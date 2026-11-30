@@ -997,13 +997,26 @@
     "tag": "v1.36.0",
     "publishedAt": "2026-11-24T07:16:50Z",
     "counts": {
-      "linux-archive": 57,
-      "linux-alt": 17,
-      "linux-appimage": 15,
-      "linux-flatpak": 8,
-      "macos-archive": 18,
-      "windows-archive": 61,
-      "windows-alt": 33
+      "linux-archive": 62,
+      "linux-alt": 19,
+      "linux-appimage": 17,
+      "linux-flatpak": 10,
+      "macos-archive": 23,
+      "windows-archive": 78,
+      "windows-alt": 42
+    }
+  },
+  {
+    "tag": "v1.36.1",
+    "publishedAt": "2026-11-30T02:12:21Z",
+    "counts": {
+      "linux-archive": 11,
+      "linux-alt": 1,
+      "linux-appimage": 2,
+      "linux-flatpak": 1,
+      "macos-archive": 4,
+      "windows-archive": 2,
+      "windows-alt": 1
     }
   }
 ]
