@@ -120,10 +120,10 @@ home-speed = Menos de um segundo até a janela abrir
 home-plugins-eyebrow = Plugins
 home-plugins = E para todo o resto
     .lede = A sua biblioteca cobre o que está no seu disco. Um plugin traz música de outro lugar, tipo um catálogo na web ou um servidor que você roda. O rox navega, busca e toca isso nos mesmos painéis e na mesma fila dos seus próprios arquivos.
-home-plugins-step-drop = Solte uma pasta
-    .body = Um plugin é uma pasta com um manifesto pequeno e um programa. Ligue os plugins nas Configurações, aperte Mostrar pasta e copie a pasta para lá.
+home-plugins-step-install = Instale um pacote
+    .body = Um plugin é um único arquivo .roxp. Instale pela página de Plugins nas configurações, abra pelo seu gerenciador de arquivos ou escolha um no Catálogo de pacotes revisados.
 home-plugins-step-approve = Ligue ele
-    .body = Ligar é a aprovação. Um cartão mostra o que o plugin faz e o que ele roda, e uma mudança em qualquer um dos arquivos dele desliga tudo de novo.
+    .body = Ligar é a aprovação. Um cartão mostra o que o plugin acrescenta e como ele roda. No Linux, isso é numa sandbox, com cada pasta ou host que ele pede listado, e no macOS e no Windows o cartão diz que ele roda com as suas permissões. Uma mudança no pacote desliga ele de novo.
 home-plugins-step-browse = Navegue nele
     .body = Ele abre num painel de Fontes externas com a página inicial da própria fonte, estantes de capas, busca e colunas ordenáveis, desenhado no seu tema.
 home-plugins-step-play = Toque, guarde ou ligue uma rádio
@@ -308,6 +308,7 @@ package-nix =
 
 download-cli = Rodando pelo terminal
     .body = Passe arquivos ou pastas para o rox e ele os toca na hora, substituindo o que estava carregado. As pastas se expandem para os arquivos de áudio direto dentro delas.
+    .files = Passe um dos arquivos do próprio rox e ele abre esse arquivo: um espaço de trabalho `.roxw`, um objeto de canvas `.roxo`, um plugin `.roxp` ou um renderizador `.roxr`. Dar dois cliques no arquivo ou soltar ele na janela faz o mesmo. Abrir um nunca aplica, posiciona ou roda nada: um espaço de trabalho entra nos seus salvos e pergunta antes de trocar o visual, um objeto é oferecido ao canvas da frente, e um plugin ou renderizador aparece desligado na página de configurações dele.
     .flags = `--enqueue` (ou `-e`) acrescenta à fila em vez de tocar. `--portable` guarda a biblioteca, as configurações e os caches numa pasta `rox-data` ao lado do executável naquela execução. Para continuar portátil entre inícios, deixe um arquivo vazio chamado `portable` ao lado do executável, ou ligue Modo portátil em Configurações > Aplicativo.
 
 download-build = Compilando você mesmo
@@ -319,10 +320,12 @@ workspaces-title = Espaços de trabalho do rox - temas e layouts compartilhávei
     .description = Um espaço de trabalho do rox é um visual inteiro num arquivo compartilhável: layout, paleta, aparência e os shaders que ele roda. Vão de uma homenagem ao Foobar2000 a um player renderizado inteiro em dither de 1 bit.
     .image-alt = O logo do rox acima da frase em inglês: a whole look in one shareable file
 
-workspaces-lede = Um espaço de trabalho é um visual inteiro num arquivo: layout, paleta, aparência e todos os shaders que ele roda, embutidos, para que um visual importado chegue completo. Carregue um pela janela de boas-vindas ou pelas configurações, mude o que quiser e passe o arquivo adiante. Quem receber vê exatamente a mesma coisa. Estes { workspace-count } já vêm com o rox.
+workspaces-lede = Um espaço de trabalho é um visual inteiro num arquivo .roxw: layout, paleta, aparência, os shaders e sinais que ele roda, e as imagens e fontes que ele usa, para que um visual importado chegue completo. Carregue um pela janela de boas-vindas ou pelas configurações, mude o que quiser e passe o arquivo adiante. Quem receber vê exatamente a mesma coisa. Estes { workspace-count } já vêm com o rox.
+
+workspaces-file = Um espaço de trabalho nunca contém um programa. Quando um visual usa um plugin ou um renderizador, o arquivo diz qual, e o rox mostra o que está faltando e oferece procurar no [Catálogo](/plugins#catalogue), onde ele é instalado e ligado pelo próprio cartão. Ao exportar, você pode acrescentar até seis capturas do visual, que aparecem no cartão dele antes de você aplicar. Abrir um espaço de trabalho coloca ele nos seus salvos e pergunta antes de trocar o visual que você tem.
 
 workspaces-critters = Como o Critters faz isso
-    .body = Um espaço de trabalho carrega os shaders dele embutidos, código e imagens juntos. Assim um visual que renderiza o aplicativo inteiro como uma impressão de 1 bit chega por inteiro, em vez de chegar como referência a um arquivo na máquina de outra pessoa. Nada roda antes de você aprovar. [Shaders e sinais](/music-visualizer).
+    .body = Um `.roxw` é um zip. O `workspace.json` dele contém o layout, a paleta, a aparência, os shaders e os sinais, e cita cada imagem e fonte que o visual usa, guardadas ao lado no arquivo como arquivos próprios. Assim, um visual que renderiza o app inteiro como uma impressão de 1 bit é importado inteiro, em vez de chegar como uma referência a um arquivo na máquina de outra pessoa. Nada roda até você aprovar. [Shaders e sinais](/music-visualizer).
 
 workspace-default = A cara do rox recém-instalado: superfícies translúcidas, tintura pelas capas desligada.
     .alt = O espaço de trabalho Default do rox: uma grade de capas ao lado de uma playlist com avaliações em estrelas, uma barra de posição em forma de onda âmbar embaixo e abas para biografia, letra e metadados.
@@ -375,7 +378,7 @@ page-nekorox = NekoRoX, e para onde ele foi
     .blurb = O fork do CaTRoX que mantive por uma década, por que parou, e quais painéis dele existem no rox hoje. Inclui o AlphaRoX, o claro.
 
 page-music-visualizer = A visualização, e a camada por baixo dela
-    .blurb = Painéis de espectro e forma de onda, presets Milkdrop pelo projectM, shaders WGSL sobre qualquer painel ou sobre a janela inteira, e os sinais nomeados tirados do áudio que movem tudo isso.
+    .blurb = Painéis de espectro e forma de onda, presets do Milkdrop via projectM, shaders WGSL, um canvas que se move com a música, renderizadores, e os sinais nomeados tirados do áudio que movem tudo isso.
 
 page-cue-sheets = Rips em FLAC e CUE
     .blurb = Uma imagem de disco inteiro e o sheet dela, indexados como faixas de verdade que buscam, ordenam, fazem scrobble e emendam sem intervalo umas nas outras.
@@ -393,7 +396,7 @@ page-control = Um player para construir em cima
     .blurb = O socket de controle JSON-RPC, os eventos que ele empurra, o proxy MCP e o stream de saída para o Icecast, e como as peças somam no seu próprio front end.
 
 page-plugins = Plugins, e o que eles trazem
-    .blurb = Como os plugins trazem música de fora para o rox: navegar, guardar, rádio, o que aprova ao ligar um, e como escrever o seu.
+    .blurb = Como plugins trazem música de fora para o rox e renderizadores desenham imagens nele: instalar um pacote, a sandbox no Linux, o que ligar um aprova, o Catálogo, e como escrever o seu.
 
 page-best-music-player = O melhor player de música para uma coleção local
     .blurb = O que de fato separa os players quando sua coleção é grande de verdade, e como o campo se sai numa coleção de 50.000 faixas.
@@ -457,7 +460,7 @@ linux-benchmarks = Os benchmarks são só de players de Linux
 linux-benchmarks-1 = A tabela de comparação deste site foi rodada no Linux contra software de Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks e Tauon, todos numa máquina só com a mesma coleção de 50.000 faixas. O rox coloca uma janela na tela em 0,3 segundo e estabiliza em 134 MB. O mais leve depois dele que chega a terminar de carregar usa quase o triplo de memória.
 
 linux-limit-arch = Só x86_64. Não existe build de Linux para aarch64, então placas ARM e Asahi precisam compilar do código.
-linux-limit-plugins = [Plugins](/plugins) trazem fontes de música, letras, busca de tags, informações de artistas e ações de menu. Eles não processam áudio nem desenham painéis próprios, então nada aqui substitui um componente do Foobar2000 que faça uma dessas coisas.
+linux-limit-plugins = [Plugins](/plugins) acrescentam fontes de música, letras, busca de tags, informações de artistas e ações de menu, e renderizadores desenham imagens num painel, num canvas ou atrás da janela. No Linux, os dois rodam numa sandbox que limita cada um ao que o cartão dele lista. Nenhum dos dois processa áudio ou acrescenta um tipo novo de painel, então nada aqui substitui um componente do Foobar2000 que faça uma dessas coisas.
 
 ## Windows
 
@@ -486,7 +489,7 @@ windows-integration-1 = As teclas de mídia e a sobreposição com a faixa tocan
 windows-integration-2 = Tem ícone de bandeja com fechar-para-a-bandeja, então fechar a última janela deixa a música tocando em vez de encerrá-la, e o ícone é o caminho de volta. Um espaço de trabalho também pode tirar a moldura da janela, ou manter a moldura e abrir mão só da borda de redimensionamento, o que deixa a sombra, os snap layouts e o Win+seta intactos e sacrifica apenas o arraste pela borda.
 
 windows-limit-signing = Só x86_64, e o binário não é assinado, então conte com o SmartScreen uma vez.
-windows-limit-plugins = [Plugins](/plugins) trazem fontes de música, letras, busca de tags, informações de artistas e ações de menu. Eles não processam áudio nem desenham painéis próprios, então um componente do Foobar2000 que faça uma dessas coisas não tem equivalente aqui.
+windows-limit-plugins = [Plugins](/plugins) acrescentam fontes de música, letras, busca de tags, informações de artistas e ações de menu, e renderizadores desenham imagens num painel, num canvas ou atrás da janela. Nenhum dos dois processa áudio ou acrescenta um tipo novo de painel, então um componente do Foobar2000 que faça uma dessas coisas não tem equivalente aqui. O rox não tem sandbox no Windows. Lá os dois rodam com as suas permissões, e o cartão diz isso antes de você ligar um.
 
 ## macOS
 
@@ -513,7 +516,7 @@ macos-coreaudio-1 = O modo exclusivo dirige o dispositivo pelo CoreAudio na taxa
 
 macos-limit-silicon = Só Apple Silicon. Não existe build para Intel, então um Mac Intel precisa compilar do código.
 macos-limit-xcode = Compilar do código precisa do Xcode, com nix ou sem: o gpui compila shaders Metal em tempo de build e o nix não consegue distribuir a toolchain Metal da Apple.
-macos-limit-plugins = [Plugins](/plugins) trazem fontes de música, letras, busca de tags, informações de artistas e ações de menu. Eles não processam áudio nem desenham painéis próprios, então um componente do Foobar2000 que faça uma dessas coisas não tem equivalente aqui.
+macos-limit-plugins = [Plugins](/plugins) acrescentam fontes de música, letras, busca de tags, informações de artistas e ações de menu, e renderizadores desenham imagens num painel, num canvas ou atrás da janela. Nenhum dos dois processa áudio ou acrescenta um tipo novo de painel, então um componente do Foobar2000 que faça uma dessas coisas não tem equivalente aqui. O rox não tem sandbox no macOS. Lá os dois rodam com as suas permissões, e o cartão diz isso antes de você ligar um.
 
 ## Melhor player de música para uma coleção local
 
@@ -549,7 +552,7 @@ best-measured = Como o primeiro fica quando medido
 best-shortlist = A lista curta honesta
     .p1 = Se você está no Windows e já usa o [Foobar2000](/foobar2000-alternative), você tem a resposta e a tem há vinte anos. Nada nesta página bate um Foobar2000 que funciona na plataforma dele.
     .p2 = Se você quer algo com um grande ecossistema de plugins e um longo histórico no Linux, Quod Libet e Strawberry são respostas de verdade, e os dois demoram mais para carregar uma coleção deste tamanho do que são agradáveis depois de carregada. Se o critério de tagging é o que realmente te interessa, isso está escrito à parte como [alternativa ao Mp3tag](/mp3tag-alternative), e o lado da sonoridade do critério um está em [ReplayGain](/replaygain).
-    .p3 = O rox é a resposta se você quer o formato do Foobar2000 nativamente no Linux ou no macOS: painéis que você monta, tagging profundo, temas como arquivos únicos compartilháveis, e um player que coloca uma janela na tela em menos de um segundo com uma coleção deste tamanho. Ele é novo, e os [plugins](/plugins) dele param em fontes, letras, busca de tags e informações de artistas. Os dois são custos reais.
+    .p3 = O rox é a resposta se você quer o formato do Foobar2000 nativamente no Linux ou no macOS: painéis que você monta, tagging profundo, temas como arquivos únicos compartilháveis, e um player que coloca uma janela na tela em menos de um segundo com uma coleção deste tamanho. Ele é novo, e os [plugins](/plugins) dele param em fontes, letras, busca de tags e informações de artistas, com renderizadores para o visual e nada para DSP. Os dois são custos reais.
     .aside = Os cinco critérios acima são o piso, e não o teto. As avaliações vão para os próprios arquivos por FMPS e POPM, e não para um banco de dados que você não pode levar. Os gêneros com vários valores são unificados como uma opinião da biblioteca, sem reescrever as suas tags. Se é esse tipo de coisa que você vinha querendo de uma biblioteca, é este que você aponta para o seu disco.
 
 best-closer = Ponha à prova na sua própria coleção
@@ -574,7 +577,7 @@ musicbee-gaps = O que o rox não faz
 
 musicbee-gap-sync = **Sem sincronização com aparelhos.** Se você passa música para um celular ou um DAP pelo seu player, o rox não tem resposta nenhuma.
 musicbee-gap-radio = **Sem podcasts.** As rádios tocam e dá para salvar o que passa, mas o rox não assina um feed de podcast.
-musicbee-gap-plugins = **Plugins não mudam o player.** Um [plugin](/plugins) acrescenta uma fonte para navegar e tocar, ou letras, busca de tags e informações de artistas para a biblioteca inteira, então um complemento que mudasse o funcionamento do próprio player precisa já existir no rox.
+musicbee-gap-plugins = **Plugins não mudam o player.** Um [plugin](/plugins) acrescenta uma fonte para navegar e tocar, ou letras, busca de tags e informações de artistas para a biblioteca inteira, e um renderizador desenha imagens. Um complemento que mudasse como o próprio player funciona precisa já existir no rox.
 musicbee-gap-ffmpeg = **A conversão precisa do ffmpeg.** O rox converte entre formatos, mas ele dirige um ffmpeg que você instalou em vez de trazer um codificador próprio, e não recodifica no caminho para um aparelho porque não existe sincronização para a qual recodificar.
 
 musicbee-transfers = O que vem junto, e o que é melhor
@@ -624,7 +627,7 @@ catrox-limits = O que você não recupera
 
 catrox-limit-panels = Nem todo painel do CaTRoX tem equivalente. O rox tem uns quarenta tipos de painel próprios e não são os mesmos quarenta.
 catrox-limit-youtube = Sem reprodução do YouTube. CaTRoX e NekoRoX tinham isso por componentes; o rox toca o que está no seu disco.
-catrox-limit-plugins = Plugins trazem fontes, letras, busca de tags e informações de artistas, e não processam áudio nem desenham painéis. O que você resolveria com esse tipo de componente do foobar2000 precisa já existir no rox ou não existe de jeito nenhum.
+catrox-limit-plugins = Plugins trazem fontes, letras, busca de tags e informações de artistas, e renderizadores desenham imagens, mas nenhum dos dois processa áudio ou acrescenta um tipo novo de painel. O que você teria resolvido com esse tipo de componente do foobar2000 precisa já existir no rox, ou simplesmente não existe.
 catrox-limit-fidelity = É uma recriação feita de fora. Os detalhes diferem, e uma correspondência pixel a pixel nunca foi o objetivo.
 
 # $others é a quantidade de espaços de trabalho que vêm com o rox menos este
@@ -732,7 +735,7 @@ fb-row-source = Código disponível
 
 fb-row-components = Ecossistema de componentes
     .fb = Cada um construiu sobre o anterior. Qualquer coisa que você imaginar.
-    .rox = Plugins para fontes, letras, busca de tags e informações de artistas. Sem DSP, sem interface.
+    .rox = Plugins para fontes, letras, busca de tags e informações de artistas, renderizadores para o visual. Sem DSP, sem UI.
 
 fb-row-maturity = Maturidade
     .fb = Desde 2002. Ele não te surpreende.
@@ -743,7 +746,7 @@ fb-row-footprint = Pegada
     .rox = Um binário de 62 MB, 134 MB residentes com 50 mil faixas.
 
 fb-not = Quem não deveria trocar
-    .p1 = Se você está no Windows, seus componentes estão configurados e o setup está estável há uma década, não há nada aqui que valha a bagunça. Se você depende de um componente do Foobar2000 para DSP ou para um painel próprio, o rox não consegue substituí-lo: os plugins dele trazem fontes, letras, busca de tags e informações de artistas, e param por aí. Se você quer um software que já cometeu todos os erros dele, o rox é quatro anos novo demais.
+    .p1 = Se você está no Windows, seus componentes estão configurados e o setup está estável há uma década, não há nada aqui que valha a bagunça. Se você depende de um componente do Foobar2000 para DSP ou para um painel de interface próprio, o rox não consegue substituí-lo: os plugins dele trazem fontes, letras, busca de tags e informações de artistas, os renderizadores dele desenham imagens, e param por aí. Se você quer um software que já cometeu todos os erros dele, o rox é quatro anos novo demais.
     .p2 = Se você mudou para o Linux e deixou o setup para trás, ou está num Mac segurando um player sem o ecossistema que o justificava, é essa a lacuna em que isto foi construído.
     .p3 = O outro lado de chegar tarde merece ser dito. Nada no rox precisa continuar compatível com uma decisão tomada em 2002, e é assim que um visual inteiro acaba sendo um arquivo compartilhável em vez de um grafo de componentes, que uma base de código cobre as três plataformas, e que uns quarenta tipos de painel já vêm junto em vez de serem montados um download por vez. É também por isso que a identidade de uma faixa nunca ficou presa a caminhos de arquivo, que é o que torna possível, mais adiante, juntar uma coleção local com qualquer outra coisa. A maior parte desses 62 MB é a mesma história.
     .aside = Painéis que se destacam em janelas de verdade do sistema, ou uma paleta que se retinge pela capa que estiver tocando, nunca entraram na tabela acima. Não havia o que colocar na outra coluna. Se são diferenças assim que você procura, o rox é o lugar.
@@ -816,8 +819,8 @@ viz-milkdrop = Milkdrop, num painel e atrás de tudo
     .p2 = Escolher preset abre um navegador em janela própria: uma árvore de pastas ou uma grade de miniaturas, um filtro, uma chave de favoritos e navegação pelo teclado. Clicar num preset já o carrega atrás da janela, então o que você vê é o render de verdade e não uma prévia. A rotação define o que Próximo, Anterior e a troca por tempo percorrem, e a trava segura um preset de uma faixa para a outra.
     .p3 = O mesmo motor roda como fundo atrás de cada janela, composto sobre a capa desfocada na intensidade que você define. Um preset pode manter as próprias cores, inverter para o tema claro, pintar na paleta ou pegar a cor da capa que toca mantendo o próprio detalhe, e um tom de álbum puxa os matizes para a capa. Uma fila parada faz ele sumir num fade e a thread de render para, então um visual parado não custa nada.
 
-viz-shaders = Shaders, em quatro superfícies
-    .p1 = Um shader do rox é um estágio de fragmento WGSL. Ele pode rodar sobre o corpo de um único painel, como um painel de Shader próprio, como um overlay sobre a janela inteira, ou como um fundo pintando debaixo de todos os painéis, atrás da capa. Overlay e fundo têm cada um uma chave que os estende para todas as janelas abertas do rox. Mesma linguagem, mesmo bloco de uniforms, mesmo roteamento em todos eles.
+viz-shaders = Shaders, em cada superfície que o rox tem
+    .p1 = Um shader do rox é um estágio de fragmento WGSL. Ele pode rodar sobre o corpo de um único painel, como um painel de Shader próprio, como um overlay sobre a janela inteira, como um fundo por cima da capa e debaixo de todos os painéis, ou como um item num canvas. Overlay e fundo têm cada um uma chave que os estende para todas as janelas abertas do rox. Mesma linguagem, mesmo bloco de uniforms, mesmo roteamento em todos eles.
     .p2 = Todo shader recebe o relógio, a resolução, o ponteiro, e oito floats de metadados que descrevem o momento: volume, onde o cursor está dentro da faixa, se o áudio está de fato se movendo, a duração da faixa, e quão escura a paleta atual renderiza. Assim um shader consegue se vestir para claro e escuro, em vez de servir só ao tema contra o qual foi escrito.
     .p3 = Um shader de painel também pode ler o que o painel realmente desenhou. Um vínculo de máscara entrega a ele a própria pintura do painel reproduzida sobre transparência, e os painéis publicam a forma do conteúdo deles, então uma sombra ou um brilho segue uma capa em letterbox em vez das barras vazias dos dois lados.
     .p4 = Passando de um estágio, um comentário `// @pass` divide o texto numa cadeia de até oito, cada um capaz de ler pelo nome os passes anteriores. É disso que uma pirâmide de blur ou um bloom de dois estágios precisa. Uma linha `// @asset` nomeia uma imagem para amostrar, e `// @asset art: @cover` vincula a capa da faixa que toca, revinculando quando a faixa vira. Nove exemplos vêm com o aplicativo, cada um demonstrando uma parte diferente desse contrato em vez de nove variações de um plasma.
@@ -825,9 +828,17 @@ viz-shaders = Shaders, em quatro superfícies
 
 viz-signals = Os sinais são a parte diferente
     .p1 = Um shader com um relógio dentro é um protetor de tela. O que o torna uma visualização é o que você dá de comer a ele, e no rox isso é um conjunto de sinais nomeados compartilhado pelo aplicativo inteiro. Você os monta numa janela própria, em Aplicativo, ao lado do equalizador, e ela traz um espectro e um transporte pelo mesmo motivo que o equalizador traz: você escolhe uma banda de olho e de ouvido, contra aquilo que está realmente tocando.
-    .p2 = Cinco tipos de fonte. Uma **banda** é a energia entre duas frequências, o sinal em que uma onda cavalga. **Nível** é a mistura inteira. Um **onset** pulsa quando uma banda salta acima da média recente dela, o sinal em que uma batida cavalga. Um **gatilho** pulsa quando uma banda cruza uma linha que você desenhou, para material em que a média móvel nunca chega a cair e um onset silencia depois do primeiro compasso. Um **total** soma outro sinal ao longo do tempo e dá a volta em um, então um shader pode lê-lo como uma fase que avança enquanto a música está alta e empaca enquanto não está.
+    .p2 = Seis tipos de fonte. Uma **banda** é a energia entre duas frequências, o sinal em que uma onda cavalga. **Nível** é a mistura inteira. Um **onset** pulsa quando uma banda salta acima da média recente dela, o sinal em que uma batida cavalga. Uma **batida** pulsa a cada batida numa banda, e continua achando as batidas quando a música é densa e alta. Um **gatilho** pulsa quando uma banda cruza uma linha que você desenhou, para material em que a média móvel nunca chega a cair e um onset silencia depois do primeiro compasso. Um **total** soma outro sinal ao longo do tempo e dá a volta em um, então um shader pode lê-lo como uma fase que avança enquanto a música está alta e empaca enquanto não está.
     .p3 = Cada um traz uma suavização de resposta e um gate. O gate é a configuração que merece o lugar dela: uma banda cavalgando no ruído da sala segura todo controle preso a ela ligeiramente fora do repouso para sempre, e um limiar com uma curva acima dele entrega silêncio entre as batidas no lugar disso. O medidor desenha o valor sem gate com o limiar marcado por cima, já que uma barra que sumiu debaixo do próprio gate não ajudaria em nada a posicionar o gate.
-    .p4 = Uma rota liga um sinal a um parâmetro com um intervalo de saída: este sinal, este alvo, daqui até ali. Dezesseis slots chegam a todo shader, e os slots para os quais nada está roteado ganham um controle simples na página de configurações, então um visual pode ser metade regido pela música e metade ajustado na mão.
+    .p4 = Uma rota liga um sinal a um parâmetro com um intervalo de saída e uma curva: este sinal, este alvo, daqui até ali, curvado como você escolher. As rotas chegam aos dezesseis slots que todo shader tem, e à posição, rotação, escala e opacidade de um item do canvas. Um slot de shader para o qual nada está roteado ganha um controle simples, então um visual pode ser metade regido pela música e metade ajustado na mão.
+
+viz-canvas = O canvas
+    .p1 = Um painel Canvas coloca itens em profundidade sob uma única câmera: grades que contêm painéis comuns, imagens, texto, shaders, e grupos deles que se movem e se inclinam juntos. Imagens, alvos de renderização e shaders simples ganham perspectiva de verdade. Painéis e texto ficam planos de frente para a tela e ainda assim mantêm a ordem de profundidade e a paralaxe. Um canvas pode preencher a janela inteira.
+    .p2 = Uma rota move a posição, rotação, escala ou opacidade de um item conforme um sinal, ou conforme um ciclo de tempo que corre no relógio do próprio canvas. Um clique num item pode rodar um comando da lista do rox, a mesma de onde um botão de Controles personalizados escolhe. Texto pode mostrar o que está tocando com um padrão de marcadores `%field%`, e um item pode mudar de aparência ou sumir conforme o estado do player, escolhido em listas.
+    .p3 = Exportar objeto salva um item, muitas vezes um grupo, como um arquivo `.roxo` com as imagens, shaders e sinais que ele usa. Assim, um relógio ou um selo do visual de outra pessoa pode ir para o seu canvas sem trocar o seu.
+
+viz-renderers = Renderizadores
+    .body = Um renderizador é um programa fora do rox que desenha a imagem de um painel Renderizador, de um alvo de renderização num canvas ou do fundo da janela. O rox manda para ele os sinais da música e a posição de reprodução e mostra os quadros que ele devolve, então ele pode desenhar o que um único estágio WGSL não consegue, como vídeo ou uma cena 3D, sem que nada do código dele rode dentro do rox. Ele é instalado como um pacote `.roxr` e ligado por um cartão, numa sandbox no Linux. [Como renderizadores são instalados e rodam](/plugins#renderers).
 
 viz-tap = Medido antes do controle de volume
     .body = O ponto de escuta que a visualização lê fica antes do volume de saída. Abaixar a música fazia com que ela parecesse mais quieta do que é, e um sinal ajustado num volume ficava errado em outro. O equalizador e o ReplayGain continuam aparecendo, já que rodam antes e fazem parte do que você está ouvindo.
@@ -837,17 +848,19 @@ viz-critters = Critters, como argumento
     .caption = Carregue pela janela de boas-vindas, depois abra as configurações e desmonte. [O resto deles](/workspaces).
 
 viz-trust = Rodando o shader de um estranho
-    .p1 = Os shaders viajam dentro dos arquivos de espaço de trabalho, o que significa que um visual importado chega carregando código de outra pessoa.
+    .p1 = Os shaders viajam dentro dos arquivos de espaço de trabalho e de objeto, o que significa que um visual importado chega carregando código de outra pessoa.
     .p2 = Nada roda antes de você mandar. O código de cada shader recebe uma impressão digital, e a lista de aprovados é local da máquina e só é escrita por uma ação direta: você escolheu o arquivo, você recarregou, você escolheu uma predefinição, você apertou Aprovar. Um visual que chegou num pacote fica ali inerte, com um botão embaixo, até então. Os exemplos que vêm com o rox são confiáveis por construção, porque estão compilados dentro do binário.
     .p3 = Ligar um deles abre uma janela de confirmação que espera por uma resposta em vez de contar o tempo, e essa janela nunca é sombreada. Faça o shader o que fizer com o resto da tela, o caminho de volta continua legível.
 
 viz-limits = O que não está coberto
     .aside = A distância entre “quero o player inteiro piscando no bumbo” e ter isso é uma banda, um gate e uma rota, e nenhum dos três precisa recompilar nada.
 
-viz-limit-routes = As rotas alcançam os slots dos shaders e os controles do painel de partículas. As configurações de todo outro painel continuam sendo controles que você ajusta na mão.
+viz-limit-routes = As rotas alcançam os slots dos shaders e os itens do canvas. As configurações próprias de um painel, como a faixa de frequências de um espectro, continuam sendo controles que você ajusta na mão, então um painel que se move com a música é um painel num canvas.
+viz-limit-canvas = Num canvas, painéis e texto ficam planos de frente para a tela. Um shader que lê a tela, uma imagem ou o próprio último quadro, ou que tem mais de um passe, também fica plano.
+viz-limit-renderers = Renderizadores só rodam numa sandbox no Linux. No macOS e no Windows, um renderizador roda como um programa com as suas permissões, e o cartão dele diz isso antes de você ligar.
 viz-limit-avs = Presets Milkdrop, não AVS. Não existe importador para o AVS do Winamp. E um preset é um arquivo no seu disco, então qual está carregado fica por máquina em vez de viajar dentro de um espaço de trabalho.
-viz-limit-midi = Sem superfície de controle MIDI ou OSC. O passe de overlay e os passes de painel são o que existe, movidos pelo áudio e pelo ponteiro.
-viz-limit-battery = Um passe de janela inteira é um passe de GPU de verdade a cada quadro. Num laptop na bateria, isso é uma escolha que você está fazendo.
+viz-limit-midi = Sem superfície de controle MIDI ou OSC. O que se move é movido pelo áudio, pelo ponteiro e pelo relógio próprio de um canvas.
+viz-limit-battery = Um passe de janela inteira é um passe de GPU de verdade a cada quadro, e um fundo de renderizador ou um canvas com uma rota de tempo mantêm a janela desenhando com a música parada. Num laptop na bateria, isso é uma escolha que você está fazendo.
 
 viz-closer = Experimente na sua própria coleção
     .body = Nada aqui liga para lugar nenhum: a análise é o áudio que já está passando pelo player. Mais sobre [o que um espaço de trabalho carrega](/workspaces).
@@ -976,6 +989,7 @@ ctl-refused = O servidor que o rox se recusa a ser
 
 ctl-socket = Um socket, o player inteiro
     .p1 = O protocolo é JSON-RPC 2.0, um objeto por linha, aberto com um handshake de versão. `transport.*` comanda o deck: alternar, buscar posição, volume, o trecho A-B. `queue.*` edita a ordem de reprodução por id estável de entrada, então a linha que você moveu ainda é a linha que você quis mover. `library.*` busca, devolve as tags completas da faixa que toca e entrega a capa. `library.rescan` e `tasks.*` iniciam, acompanham e param as varreduras e as passagens de análise, e a resposta ao início traz a contagem de faixas e a estimativa de tempo que a janela teria mostrado. Todo método lê e comanda o mesmo player e a mesma biblioteca que os painéis, então o socket nunca pode dizer algo que a interface não diria.
+    .files = `library.add_folder` e `library.remove_folder` editam as pastas que a biblioteca lê. `settings.*` lê e ajusta o que as chaves da janela de configurações ajustam, e deixa para a janela as contas, as pastas e programas que o rox usa, o dispositivo de áudio e cada aprovação. `workspace.import`, `plugins.install` e `renderers.install` fazem o que dois cliques no arquivo fazem, e `workspace.export`, `objects.export` e os dois verbos `pack` escrevem o que Exportar e Empacotar escreveriam na janela. `plugins.browse`, `plugins.search` e `plugins.action` alcançam a fonte de um plugin do jeito que o painel dele faz. Nenhum deles aplica um visual, aprova um shader ou liga um plugin.
     .p2 = O precedente é o IPC JSON do mpv e o protocolo do mpd, e o custo também é o deles: um consumidor precisa de um cliente de socket onde um servidor teria oferecido curl. O `roxctl`, o cliente de referência na árvore do código, cobre o caso do shell, uma chamada por invocação, `--json` quando um script está lendo, então `roxctl next` e `roxctl search miles davis` funcionam antes de você escrever uma linha de qualquer coisa.
 
 ctl-events = Empurrar, para você nunca fazer polling
@@ -1003,14 +1017,19 @@ ctl-closer = Traga um cliente de socket
 ## Plugins
 
 plg-title = Plugins para o rox: traga qualquer fonte de música para o seu player
-    .description = Os plugins do rox trazem fontes de música externas para o player, para navegar, buscar, tocar, guardar na sua biblioteca ou rodar como rádio. Como funcionam, o que você aprova, e como escrever um em qualquer linguagem.
+    .description = Plugins do rox trazem fontes de música de fora para o player, e renderizadores desenham imagens nele. Como os dois são instalados, o que a sandbox segura, o que você aprova, e como escrever o seu.
 plg-breadcrumb = Plugins
 plg-h1 = Traga o resto da sua música para cá
     .lede = Um plugin traz uma fonte de música externa para o rox. O rox navega por essa fonte, busca nela, toca sem intervalo e guarda o que você pedir, nos mesmos painéis e na mesma fila dos arquivos do seu disco.
 
 plg-what = O que é um plugin
-    .p1 = Um plugin é uma pasta com um manifesto pequeno e um programa. O programa pode ser um script Python ou um binário nativo, e ele conversa com o rox pela entrada e saída padrão. O rox inicia ele na primeira vez que algo precisa, e reinicia se ele cair. Cinco quedas em dez minutos param o plugin até você desligar e ligar de novo.
-    .p2 = O que um plugin pode fazer é uma lista curta: listar e buscar num catálogo, sincronizar coleções para a sua biblioteca, servir áudio, rodar uma rádio, linkar para as próprias páginas na web, e acrescentar painéis prontos sob o nome dele. Ele não pode acrescentar botões, mudar a cara do rox ou mexer em outros painéis. Plugins trazem fontes, e o player em volta continua sendo do rox.
+    .p1 = Um plugin é um manifesto e um programa, empacotados num único arquivo `.roxp`. O programa pode ser um script com o interpretador dele, como Python 3 ou Node, ou um binário nativo, e ele conversa com o rox pela entrada e saída padrão. O rox inicia ele na primeira vez que algo precisa, e reinicia se ele cair. Cinco quedas em dez minutos param o plugin até você desligar e ligar de novo.
+    .p2 = O que um plugin pode fazer é uma lista curta: listar e buscar num catálogo, sincronizar coleções para a sua biblioteca, servir áudio, rodar uma rádio, linkar para as próprias páginas na web, acrescentar itens aos menus das faixas dele, e acrescentar painéis prontos sob o nome dele. Ele também pode responder letras, busca de tags e informações de artistas para qualquer faixa da sua biblioteca, com ou sem uma fonte própria. Ele não pode rodar código na janela do rox, mudar a cara do rox ou mexer em outros painéis. Desenhar imagens é trabalho de um renderizador, mais abaixo nesta página.
+
+plg-install = Instalando um
+    .p1 = Ligue Ativar plugins no topo de Configurações > Plugins, aperte Instalar e escolha o `.roxp` do plugin. Abrir o arquivo pelo gerenciador de arquivos ou soltar ele na janela do rox faz o mesmo. O plugin aparece desligado na página de Plugins, e instalar não roda nada.
+    .p2 = Para atualizar um plugin, instale o `.roxp` novo dele. Ele substitui o antigo, e o plugin desliga até você ligar de novo. Aí o cartão mostra o que mudou. Desinstalar, a lixeira na linha dele, move o pacote para a lixeira do sistema e apaga as faixas, coleções sincronizadas e configurações do plugin. O que o plugin guardou na própria pasta de dados fica.
+    .p3 = Um plugin também pode ser uma pasta comum dentro da pasta de plugins, que Mostrar pasta abre. Esse é o caminho para escrever um: o rox carrega uma pasta do mesmo jeito que carrega um pacote, e o botão de empacotar transforma ela num pacote quando estiver pronta para compartilhar.
 
 plg-browse = Navegando numa fonte
     .p1 = Cada plugin rodando ganha uma entrada em Adicionar painel > Plugins, que abre um painel de Fontes externas sobre a fonte dele. O painel lista as pastas, playlists e álbuns do plugin, busca, mostra a capa e carrega mais conforme você rola. A página inicial de um serviço entra no nível mais alto do painel, então ela já está ali sem precisar de um clique.
@@ -1026,22 +1045,42 @@ plg-radio = Rádio
     .p2 = As faixas da rádio tocam pelo próprio motor do rox, como qualquer outra faixa. Elas não entram na sua biblioteca, a estação pula o que já tocou nesta sessão, e continua depois de reiniciar. Desligue Continuar tocando em Configurações > Reprodução e a fila para no final.
 
 plg-trust = O que você está aprovando
-    .p1 = Um plugin novo aparece desligado. Ligar ele é a aprovação, e o cartão que você confirma diz o que o plugin é, o que ele pode fazer, quais programas ele precisa, e que ele roda como um programa no seu computador com as suas permissões.
-    .p2 = A aprovação cobre exatamente os arquivos da pasta do plugin. Se algum deles mudar, o plugin se desliga sozinho e mostra Alterado no disco até você aprovar de novo, e aí o cartão mostra o que mudou no manifesto dele. Remover na página de Plugins apaga as faixas, coleções sincronizadas, configurações e aprovação do plugin, e deixa a pasta dele intacta.
-plg-sandbox = Não é uma sandbox
-    .body = Um plugin tem o seu acesso à rede e aos seus arquivos, como qualquer programa que você roda. Ligue os que você rodaria como programa de qualquer jeito. O rox não vem com plugins de nenhum serviço, e os três no repositório dele são exemplos.
+    .p1 = Um plugin novo aparece desligado. Ligar ele é a aprovação, e o cartão que você confirma diz o que o plugin acrescenta ao rox, quais programas ele usa e se eles estão neste computador, e como ele roda: na sandbox, com cada coisa que pede além dela numa linha própria, ou com as suas permissões.
+    .p2 = A aprovação cobre os arquivos do pacote, por um hash de cada um deles, e como o cartão disse que ele roda: o nível de sandbox, cada pedido e o que o kernel deste sistema consegue impor. Uma mudança em qualquer um deles desliga o plugin até você aprovar de novo, e uma lista de hosts alterada também. Quando os arquivos dele mudam, a linha dele mostra Alterado no disco, e aí o cartão mostra o que mudou no manifesto. A aprovação é guardada por máquina, então um arquivo de configurações copiado não traz a decisão de outra pessoa.
+plg-sandbox = A sandbox no Linux
+    .p1 = No Linux, um plugin roda numa sandbox, a não ser que o manifesto dele peça para rodar fora. Ele pode ler e executar os próprios arquivos, guardar arquivos numa pasta de dados e numa pasta pessoal que o rox cria para ele, e usar as bibliotecas e programas do sistema. Ele não pode ler os seus arquivos nem os dados do rox, usar a rede, alcançar o seu desktop ou o barramento de sessão dele, nem mandar sinais para o rox. O kernel impõe isso com Landlock e um filtro seccomp.
+    .p2 = Todo o resto o plugin pede no manifesto, e cada pedido é uma linha no cartão dele: a rede, as pastas da sua biblioteca, as suas próprias pastas como Música ou Imagens, ou uma pasta que você escolhe nas configurações dele. As pastas são só leitura. Um plugin que precisa da rede normalmente cita os hosts com que fala. O rox então dá a ele uma rede própria cuja única saída é um proxy dentro do rox. O proxy deixa ele alcançar esses hosts e nada mais, e recusa um nome da lista que aponte para um endereço da sua própria rede. O que o plugin tentou alcançar e por que foi recusado aparece na linha dele.
+    .p3 = Um plugin que pede a rede inteira pode alcançar qualquer computador, e o cartão dele diz isso. Debaixo da linha da rede, o cartão também diz o que o plugin poderia mandar para lá, a partir do que o rox entrega a ele, como o que você busca e toca pela fonte dele, o que você digita nas configurações dele e as tags das faixas que ele é chamado para consultar.
+    .p4 = Um plugin pode, em vez disso, pedir para rodar fora da sandbox, com as suas permissões. O cartão dele diz isso com o aviso mais forte, e a linha dele mostra Fora da sandbox. Isso é para o que a sandbox não consegue segurar, como um programa auxiliar que precisa do chaveiro ou de um dispositivo.
+    .p5 = Um kernel velho demais para parte da sandbox ainda impõe o resto, e o cartão cita cada coisa que ele não consegue impedir, inclusive alcançar hosts fora da lista quando o kernel não consegue dar ao plugin uma rede própria. Um kernel sem Landlock não consegue isolar nada, e aí o cartão diz que o plugin vai rodar com as suas permissões.
+
+plg-elsewhere = Sem sandbox no macOS nem no Windows
+    .body = O rox não tem sandbox para plugins no macOS e no Windows. Lá, um plugin roda como um programa com as suas permissões, o cartão diz isso antes de você ligar, e a linha dele mostra Sem sandbox neste sistema. Ligue os que você rodaria como programa de qualquer jeito. O rox não vem com plugins para nenhum serviço, e os três no repositório dele são exemplos.
+
+plg-renderers = Renderizadores
+    .p1 = Um renderizador é um programa que desenha uma imagem dentro do rox. Ele vem como um arquivo `.roxr`, aparece na própria página Renderizadores nas configurações, e tem uma chave própria que Ativar plugins não alcança. O rox dá a ele memória compartilhada para desenhar quadros, manda os sinais da música e a posição de reprodução, e mostra o que ele desenha. Ele não acrescenta nada à sua biblioteca e nunca mexe no áudio.
+    .p2 = Ele desenha em um de três lugares. Um painel Renderizador se encaixa, vira aba e se solta como qualquer painel. Um alvo de renderização é um item num [canvas](/music-visualizer) que se move, muda de escala e se inclina com o resto. Fundo de renderizador, em Configurações > Aparência, coloca um atrás de todos os painéis como fundo da janela. Cada painel e cada alvo roda a própria cópia do renderizador, só enquanto está na tela, e o rox nunca inicia um ao abrir.
+    .p3 = Instalar e ligar funcionam como num plugin, com o mesmo cartão. No Linux, um renderizador roda na mesma sandbox, com a placa de vídeo e uma pasta de cache própria, e pode pedir a rede ou pastas só leitura. O cartão também lista o que o rox vai entregar a ele: os sinais, a posição de reprodução e o seu ponteiro enquanto está sobre a imagem, e se ele pedir, as cores do seu tema, a capa que está tocando e o espectro e o tempo da música. O espectro é o quão alta está cada frequência, nunca o som em si. No macOS e no Windows, um renderizador roda com as suas permissões, como um plugin.
+    .p4 = Tem dois exemplos no [repositório](@renderer-examples). O bars é um único arquivo Python na biblioteca padrão, e o plasma é um programa em Rust com configurações que você pode mudar num alvo de renderização. O [guia de renderizadores](@renderer-guide) cobre o manifesto, o protocolo e a memória compartilhada.
+
+plg-catalogue = O Catálogo
+    .p1 = Aplicativo > Catálogo no rox navega por espaços de trabalho, renderizadores, plugins e objetos de canvas que foram revisados antes de entrar na lista. Instalar baixa um, confere com o tamanho e a soma SHA-256 que o Catálogo informa, e passa pelo mesmo caminho de um arquivo aberto do disco, com o mesmo cartão. Nada é aplicado ou ligado até você mandar.
+    .p2 = As abas Renderizadores e Plugins listam pacotes em sandbox, com o acesso à rede indicado em cada item. Um pacote que roda com as suas permissões só aparece atrás de um filtro que conta quantos são, e o filtro fica desligado toda vez que a janela abre. No macOS e no Windows, esse filtro contém tudo dessas duas abas, porque lá nada roda em sandbox.
+    .p3 = A mesma lista está na web em [catalogue.rox.music](@catalogue), onde cada pacote tem um link de instalação. O link abre o Catálogo no rox nesse pacote e deixa para você apertar Instalar. Com Verificar atualizações ligado, o rox procura uma vez por dia versões mais novas do que você instalou por ele.
 
 plg-write = Escreva o seu
-    .p1 = Um plugin fala JSON-RPC, uma mensagem por linha pela entrada e saída padrão, então serve qualquer linguagem que leia e escreva linhas. O [guia de plugins](@plugin-guide) cobre o manifesto, cada método, os tempos limite e como o áudio chega ao player. O botão Guia de plugins na página de Plugins abre ele para a versão que você está rodando.
-    .p2 = Tem três exemplos no [repositório](@plugin-examples), todos em Python sem nada além da biblioteca padrão. O tones gera tons e acordes senoidais, e é o exemplo para aprender o protocolo. O Internet Archive usa cada parte opcional do protocolo contra um catálogo de verdade, com estantes na home, visões, colunas, rádio e links. O Lyrics Folder não tem faixas próprias e responde letras para qualquer faixa da sua biblioteca a partir de uma pasta de arquivos `.lrc`.
-    .p3 = O modo desenvolvedor na linha de um plugin aprova as suas próprias mudanças na pasta dele até você fechar o rox, e reinicia o plugin toda vez que você salva. Cada parte mais nova do protocolo é opcional. O rox lista as que ele suporta quando o plugin inicia, então um plugin nunca precisa mandar algo que um rox mais antigo recusaria.
+    .p1 = Um plugin fala JSON-RPC, uma mensagem por linha pela entrada e saída padrão, então serve qualquer linguagem que leia e escreva linhas. O [guia de plugins](@plugin-guide) cobre o manifesto, a sandbox, cada método, os tempos limite e como o áudio chega ao player. O botão Guia de plugins na página de Plugins abre ele para a versão que você está rodando.
+    .p2 = Tem três exemplos no [repositório](@plugin-examples), todos em Python sem nada além da biblioteca padrão, e cada um roda na sandbox pedindo só o que usa. O tones gera tons e acordes senoidais, não pede nada, e é o exemplo para aprender o protocolo. O Internet Archive usa cada parte opcional do protocolo contra um catálogo de verdade, com estantes na home, visões, colunas, rádio e links, e lista os hosts que alcança. O Lyrics Folder não tem faixas próprias e responde letras para qualquer faixa da sua biblioteca a partir de uma pasta de arquivos `.lrc`, a pasta que você define nas configurações dele.
+    .p3 = Escreva um plugin como uma pasta dentro da pasta de plugins. O modo desenvolvedor na linha dele aprova as suas próprias mudanças até você fechar o rox e reinicia o plugin toda vez que você salva, mas uma mudança no que o manifesto declara ainda desliga ele. O botão de empacotar, ao lado, grava a pasta num `.roxp` para compartilhar.
+    .p4 = `rox --check` lê um pacote do jeito que a instalação lê e imprime o nível de sandbox, os pedidos e o cartão dele como texto, sem abrir janela. Cada parte mais nova do protocolo é opcional. O rox lista as que ele suporta quando o plugin inicia, então um plugin nunca precisa mandar algo que um rox mais antigo recusaria.
 
 plg-limits = Onde os plugins param
-plg-limit-scope = Plugins trazem fontes, letras, busca de tags, informações de artistas e ações de menu, e param por aí. Um componente do foobar2000 que mudasse o player em si, tipo um painel novo ou um DSP, não tem equivalente em plugin.
+plg-limit-scope = Plugins trazem fontes, letras, busca de tags, informações de artistas e ações de menu, e renderizadores desenham imagens. Nenhum dos dois processa áudio ou roda código na janela do rox, então um componente do foobar2000 que acrescentava um DSP ou um tipo novo de painel não tem equivalente.
+plg-limit-signin = Um plugin em sandbox não pode abrir um navegador, usar o chaveiro ou esperar um login numa porta local. O rox abre os links de um plugin no seu navegador quando você clica neles, então entrar numa conta passa por um link, um código de dispositivo ou um token que você cola nas configurações dele.
 plg-limit-python = Plugins em script precisam de Python 3 na máquina. A maioria das instalações de Linux tem, e Windows e macOS geralmente não.
 plg-limit-flatpak = O Flatpak não enxerga programas instalados no sistema hospedeiro. Ele inclui Python 3, então um plugin que só precisa da biblioteca padrão roda do jeito que está. Qualquer outra coisa precisa vir na própria pasta `bin` do plugin.
 plg-limit-macos = Um app de Mac aberto pelo Finder ou pelo Dock não pega o PATH do seu shell, então programas instalados com o Homebrew aparecem como ausentes até você adicionar a pasta do Homebrew em Pastas de programas nas Configurações > Plugins.
-plg-limit-windows = No Windows, os arquivos de um plugin nativo não podem ser substituídos enquanto ele roda. Desligue antes de atualizar a pasta dele.
+plg-limit-windows = No Windows, os arquivos de um plugin nativo guardado como pasta não podem ser substituídos enquanto ele roda, então desligue antes de atualizar a pasta. Um pacote não precisa disso: a versão nova é extraída ao lado da cópia em execução.
 
 plg-closer = Experimente um
-    .body = Baixe o rox, ligue Ativar plugins nas Configurações > Plugins, e copie o [exemplo do Internet Archive](@plugin-archive) para a pasta de plugins. Precisa de rede e nenhuma conta.
+    .body = Baixe o rox, ligue Ativar plugins em Configurações > Plugins, aperte Mostrar pasta e copie para dentro a pasta do [exemplo do Internet Archive](@plugin-archive). Precisa de rede e nenhuma conta, e no Linux ele só alcança os hosts do próprio Internet Archive.

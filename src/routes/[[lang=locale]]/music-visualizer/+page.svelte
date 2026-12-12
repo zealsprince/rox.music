@@ -83,6 +83,22 @@
 </section>
 
 <section class="block band">
+  <div class="shell narrow">
+    <h2>{t('viz-canvas')}</h2>
+    <div class="prose">
+      <p>{t('viz-canvas.p1')}</p>
+      <p><Rich key="viz-canvas.p2" /></p>
+      <p><Rich key="viz-canvas.p3" /></p>
+    </div>
+  </div>
+</section>
+
+<section class="shell narrow block">
+  <h2>{t('viz-renderers')}</h2>
+  <p class="prose"><Rich key="viz-renderers.body" /></p>
+</section>
+
+<section class="block band">
   <div class="shell">
     <h2>{t('viz-critters')}</h2>
     <p class="prose wide-prose">{t('viz-critters.body')}</p>
@@ -109,6 +125,8 @@
     <h2>{t('viz-limits')}</h2>
     <ul class="limits">
       <li>{t('viz-limit-routes')}</li>
+      <li>{t('viz-limit-canvas')}</li>
+      <li>{t('viz-limit-renderers')}</li>
       <li>{t('viz-limit-avs')}</li>
       <li>{t('viz-limit-midi')}</li>
       <li>{t('viz-limit-battery')}</li>

@@ -185,6 +185,9 @@ const ALIASES: Record<string, { href: string, rel?: string, plain?: boolean }> =
   '@plugin-guide': { href: SITE.pluginGuide },
   '@plugin-examples': { href: `${SITE.repo}/tree/main/examples/plugins` },
   '@plugin-archive': { href: `${SITE.repo}/tree/main/examples/plugins/internet-archive` },
+  '@renderer-guide': { href: SITE.rendererGuide },
+  '@renderer-examples': { href: `${SITE.repo}/tree/main/examples/renderers` },
+  '@catalogue': { href: SITE.catalogue },
   // Plain, because it sits in the method note under a table whose own player
   // column already suppresses its arrows: one arrow down there would read as a
   // different kind of link rather than as the same one.

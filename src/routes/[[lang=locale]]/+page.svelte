@@ -19,7 +19,7 @@
   import { SITE } from '$data/site'
   import { WORKSPACE_COUNT, WORKSPACES } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
-  import { Compass, FolderInput, ListPlus, ShieldCheck } from '@lucide/svelte'
+  import { Compass, ListPlus, PackagePlus, ShieldCheck } from '@lucide/svelte'
 
   const { data }: { data: PageData } = $props()
 
@@ -123,7 +123,7 @@
   const videoPoster = `${base}${heroEntry.path}-${heroEntry.widths[heroEntry.widths.length - 1]}.webp`
 
   const PLUGIN_STEPS = [
-    { key: 'home-plugins-step-drop', icon: FolderInput },
+    { key: 'home-plugins-step-install', icon: PackagePlus },
     { key: 'home-plugins-step-approve', icon: ShieldCheck },
     { key: 'home-plugins-step-browse', icon: Compass },
     { key: 'home-plugins-step-play', icon: ListPlus },

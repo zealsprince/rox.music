@@ -41,6 +41,7 @@
     <h2>{t('ctl-socket')}</h2>
     <div class="prose">
       <p><Rich key="ctl-socket.p1" /></p>
+      <p><Rich key="ctl-socket.files" /></p>
       <p><Rich key="ctl-socket.p2" /></p>
     </div>
   </div>

@@ -31,6 +31,7 @@
 <section class="shell intro">
   <h1>{t('nav-workspaces')}</h1>
   <p class="prose lede">{t('workspaces-lede', { count: WORKSPACE_COUNT })}</p>
+  <p class="prose more"><Rich key="workspaces-file" /></p>
 </section>
 
 <!--
@@ -105,6 +106,11 @@
   .lede {
     margin-top: var(--space-md);
     font-size: var(--step-1);
+    color: var(--text-secondary);
+  }
+
+  .more {
+    margin-top: var(--space-md);
     color: var(--text-secondary);
   }
 

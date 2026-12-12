@@ -32,12 +32,23 @@
 <section class="shell narrow block">
   <h2>{t('plg-what')}</h2>
   <div class="prose">
-    <p>{t('plg-what.p1')}</p>
+    <p><Rich key="plg-what.p1" /></p>
     <p>{t('plg-what.p2')}</p>
   </div>
 </section>
 
 <section class="block band">
+  <div class="shell narrow">
+    <h2>{t('plg-install')}</h2>
+    <div class="prose">
+      <p><Rich key="plg-install.p1" /></p>
+      <p><Rich key="plg-install.p2" /></p>
+      <p>{t('plg-install.p3')}</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
   <!-- The shot is portrait, so on a wide screen it stands beside the text
        rather than under it, where it would run two screens tall. -->
   <div class="shell browse">
@@ -59,36 +70,72 @@
   </div>
 </section>
 
-<section class="shell narrow block">
-  <h2>{t('plg-play')}</h2>
-  <div class="prose">
-    <p>{t('plg-play.p1')}</p>
-    <p>{t('plg-play.p2')}</p>
-    <p>{t('plg-play.p3')}</p>
-  </div>
-</section>
-
 <section class="block band">
   <div class="shell narrow">
-    <h2>{t('plg-radio')}</h2>
+    <h2>{t('plg-play')}</h2>
     <div class="prose">
-      <p>{t('plg-radio.p1')}</p>
-      <p>{t('plg-radio.p2')}</p>
+      <p>{t('plg-play.p1')}</p>
+      <p>{t('plg-play.p2')}</p>
+      <p>{t('plg-play.p3')}</p>
     </div>
   </div>
 </section>
 
 <section class="shell narrow block">
-  <h2>{t('plg-trust')}</h2>
+  <h2>{t('plg-radio')}</h2>
   <div class="prose">
-    <p>{t('plg-trust.p1')}</p>
-    <p>{t('plg-trust.p2')}</p>
+    <p>{t('plg-radio.p1')}</p>
+    <p>{t('plg-radio.p2')}</p>
+  </div>
+</section>
+
+<section class="block band">
+  <div class="shell narrow">
+    <h2>{t('plg-trust')}</h2>
+    <div class="prose">
+      <p>{t('plg-trust.p1')}</p>
+      <p>{t('plg-trust.p2')}</p>
+    </div>
+  </div>
+</section>
+
+<section class="shell narrow block">
+  <h2>{t('plg-sandbox')}</h2>
+  <div class="prose">
+    <p>{t('plg-sandbox.p1')}</p>
+    <p>{t('plg-sandbox.p2')}</p>
+    <p>{t('plg-sandbox.p3')}</p>
+    <p>{t('plg-sandbox.p4')}</p>
+    <p>{t('plg-sandbox.p5')}</p>
   </div>
 
   <div class="callout-wrap">
-    <Callout label={t('plg-sandbox')}>
-      <p>{t('plg-sandbox.body')}</p>
+    <Callout label={t('plg-elsewhere')}>
+      <p>{t('plg-elsewhere.body')}</p>
     </Callout>
+  </div>
+</section>
+
+<!-- The visualizer page links here for how a renderer installs, so the id is
+     a link target. -->
+<section class="block band" id="renderers">
+  <div class="shell narrow">
+    <h2>{t('plg-renderers')}</h2>
+    <div class="prose">
+      <p><Rich key="plg-renderers.p1" /></p>
+      <p><Rich key="plg-renderers.p2" /></p>
+      <p>{t('plg-renderers.p3')}</p>
+      <p><Rich key="plg-renderers.p4" /></p>
+    </div>
+  </div>
+</section>
+
+<section class="shell narrow block" id="catalogue">
+  <h2>{t('plg-catalogue')}</h2>
+  <div class="prose">
+    <p>{t('plg-catalogue.p1')}</p>
+    <p>{t('plg-catalogue.p2')}</p>
+    <p><Rich key="plg-catalogue.p3" /></p>
   </div>
 </section>
 
@@ -98,7 +145,8 @@
     <div class="prose">
       <p><Rich key="plg-write.p1" /></p>
       <p><Rich key="plg-write.p2" /></p>
-      <p>{t('plg-write.p3')}</p>
+      <p><Rich key="plg-write.p3" /></p>
+      <p><Rich key="plg-write.p4" /></p>
     </div>
   </div>
 </section>
@@ -107,6 +155,7 @@
   <h2>{t('plg-limits')}</h2>
   <ul class="limits">
     <li>{t('plg-limit-scope')}</li>
+    <li>{t('plg-limit-signin')}</li>
     <li>{t('plg-limit-python')}</li>
     <li><Rich key="plg-limit-flatpak" /></li>
     <li>{t('plg-limit-macos')}</li>

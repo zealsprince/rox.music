@@ -340,7 +340,9 @@
     <p>{t('download-cli.body')}</p>
     <pre><code>rox ~/music/albums/loveless
 rox --enqueue track.flac
+rox ~/Downloads/nightfall.roxw
 rox --portable</code></pre>
+    <p><Rich key="download-cli.files" /></p>
     <p><Rich key="download-cli.flags" /></p>
   </div>
 </section>

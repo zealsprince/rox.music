@@ -14,6 +14,10 @@ export const SITE = {
   releases: 'https://github.com/zealsprince/rox/releases',
   docs: 'https://github.com/zealsprince/rox/tree/main/docs',
   pluginGuide: 'https://github.com/zealsprince/rox/blob/main/README_PLUGINS.md',
+  rendererGuide: 'https://github.com/zealsprince/rox/blob/main/README_RENDERERS.md',
+  // The web listing of what the in-app Catalog installs. The address spells it
+  // catalogue, the app's window says Catalog.
+  catalogue: 'https://catalogue.rox.music',
   // The project rather than either component. Both catalogs live under it, and
   // someone arriving from the language picker wants the app translated as much
   // as the pages: a new language that only covers the site is half a language.
