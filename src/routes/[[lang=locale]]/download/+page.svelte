@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Platform, Release } from '$types/release'
   import type { PageData } from './$types'
+  import Callout from '$components/Callout.svelte'
   import DownloadStats from '$components/DownloadStats.svelte'
   import Meta from '$components/Meta.svelte'
   import PlatformIcon from '$components/PlatformIcon.svelte'
@@ -8,7 +9,9 @@
   import StructuredData from '$components/StructuredData.svelte'
   import { PACKAGES } from '$data/packages'
   import { PLATFORMS } from '$data/platforms'
+  import { BRIDGE_NOTES, BRIDGE_VERSION } from '$data/upgrade'
   import { i18n } from '$lib/i18n/context'
+  import { parseVersion } from '$lib/version'
   import { Download } from '@lucide/svelte'
 
   const { data }: { data: PageData } = $props()
@@ -61,6 +64,13 @@
       dateStyle: 'long',
       timeZone: 'UTC',
     }).format(new Date(iso))
+
+  // A release on a later major than the bridge converts the data folder it
+  // opens, and v1 can't read the converted copy. Its channel carries the
+  // upgrade notice. A v1 release never does.
+  const majorOf = (version: string): number => parseVersion(version)?.core[0] ?? 0
+  const crosses = (release: Release): boolean =>
+    majorOf(release.version) > majorOf(BRIDGE_VERSION)
 
   // The two channels the page can show. The candidate only exists while one
   // outranks the stable build, so most of the time this is a list of one and
@@ -120,6 +130,25 @@
       </p>
     {/each}
   </div>
+  <!--
+    Above the cards rather than under them, since it has to be read before the
+    download. It follows the channel the same way the version line does, so it
+    only shows while a release that converts the data folder is the one picked.
+  -->
+  {#each channels as channel (channel.id)}
+    {#if crosses(channel.release)}
+      <div class="upgrade" data-channel={channel.id}>
+        <Callout label={t('download-upgrade')}>
+          <p>
+            <Rich
+              key="download-upgrade.body"
+              args={{ version: BRIDGE_VERSION, notes: BRIDGE_NOTES }}
+            />
+          </p>
+        </Callout>
+      </div>
+    {/if}
+  {/each}
 </section>
 
 <!--
@@ -355,11 +384,15 @@ rox --portable</code></pre>
     align-items: baseline;
   }
 
-  /* Only the picked channel's line renders; the other stays out of the flow,
-     so whichever one is showing sits right after the switcher. */
-  .intro:has(#channel-candidate:checked) .version p[data-channel='stable'],
-  .intro:has(#channel-stable:checked) .version p[data-channel='candidate'] {
+  /* Only the picked channel's line and notice render; the other stays out of
+     the flow, so whichever one is showing sits right after the switcher. */
+  .intro:has(#channel-candidate:checked) :is(.version p, .upgrade)[data-channel='stable'],
+  .intro:has(#channel-stable:checked) :is(.version p, .upgrade)[data-channel='candidate'] {
     display: none;
+  }
+
+  .upgrade {
+    margin-top: var(--space-md);
   }
 
   .version strong {

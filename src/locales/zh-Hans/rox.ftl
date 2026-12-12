@@ -264,6 +264,8 @@ download-missing = 这个版本没有 { $platform } 构建。[去发布页看看
 download-channel-stable = 最新版
 download-channel-candidate = 预发布版
     .body = 下一个版本的预览版，提前放出来是为了在正式发布前找出最后的问题。想帮忙测试就用这个，正式版发布后 rox 会把你更新过去。
+download-upgrade = 从 v1 升级
+    .body = rox v2 改变了设置、工作区和媒体库的存储方式，而且转换是单向的：v2 转换过的数据，v1 读不了。v2 在转换任何东西之前都会先问你，并且先把你 v{ $version } 的文件复制到数据文件夹里的 `backup/{ $version }` 文件夹。你的数据必须被 v{ $version } 打开过一次，所以如果你用的是更旧的版本，先[更新到 v{ $version }]({ $notes })并启动一次，再安装 v2。那里的发行说明讲了其余的内容，包括怎么退回去。
 
 install-linux-tarball = 解压到任意位置，运行 `./rox`。
 install-linux-deb = 用 `apt install ./rox_*.deb` 安装。

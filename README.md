@@ -81,16 +81,23 @@ scoping class never lands on markup it didn't compile.
 
 ## Release data
 
-The download page fetches the latest release from the GitHub API during prerender and
+The download page fetches the newest releases from the GitHub API during prerender and
 bakes it into the HTML. `src/lib/server/release.ts` falls back to a local cache, then to
 the committed snapshot `src/data/release.fallback.json`, with a warning when it does.
 A new rox release triggers a rebuild here through a `repository_dispatch` of type
 `rox-release`, fired by rox's release workflow.
 
-Regenerate the fallback snapshot when rox's asset naming changes:
+Regenerate the fallback snapshot when rox's asset naming changes. It's the listing the
+loader reads, cut down to the newest stable release and any candidates published after
+it, with only the fields the loader uses:
 
 ```bash
-curl -s https://api.github.com/repos/zealsprince/rox/releases/latest > /tmp/rel.json
+gh api 'repos/zealsprince/rox/releases?per_page=10' \
+  | jq '[.[] | select(.draft | not)]
+        | .[:(map(.prerelease) | index(false)) + 1]
+        | map({tag_name, html_url, published_at, draft, prerelease,
+               assets: [.assets[] | {name, browser_download_url, size}]})' \
+  > src/data/release.fallback.json
 ```
 
 ## Download counts
