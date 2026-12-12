@@ -201,8 +201,8 @@ feature-lyrics = 歌词和历史
 feature-playlists = 活得下来的播放列表
     .body = 收藏、拖动重排、M3U、PLS 和 XSPF 进出，还有重新跑一次保存好的查询、而不是拿着快照的智能播放列表。文件走了又回来，条目照样还在。
 
-feature-binary = 一个可执行文件，不用装
-    .body = 一个 tar 包、一个 AppImage、一个 Flatpak、一个 DMG 或者一个 zip，另外还有 AUR 和 Nix flake。便携模式把媒体库和设置放在可执行文件旁边的文件夹里。
+feature-binary = 一个可执行文件，装不装随你
+    .body = 一个 tar 包、一个 AppImage、一个 Flatpak、一个 DMG，Windows 上则是安装程序或者 zip，另外还有 AUR 和 Nix flake。便携模式把媒体库和设置放在可执行文件旁边的文件夹里。
     .link = 去下载
 
 features-sources = 来源
@@ -307,7 +307,7 @@ package-nix =
 
 download-cli = 从终端运行
     .body = 把文件或文件夹传给 rox，它会立刻播放它们，替换已经载入的内容。文件夹会展开成它里面直接放着的音频文件。
-    .flags = `--enqueue`（或 `-e`）是追加到接下来的队列而不是直接播。`--portable` 让这一次运行把媒体库、设置和缓存放在可执行文件旁边的 `rox-data` 文件夹里。要让它跨次启动一直生效，在可执行文件旁边放一个名为 `portable` 的空文件，或者在“行为”设置里打开开关。
+    .flags = `--enqueue`（或 `-e`）是追加到接下来的队列而不是直接播。`--portable` 让这一次运行把媒体库、设置和缓存放在可执行文件旁边的 `rox-data` 文件夹里。要让它跨次启动一直生效，在可执行文件旁边放一个名为 `portable` 的空文件，或者在“设置 > 应用”里打开“便携模式”。
 
 download-build = 自己构建
     .body = 有 Nix 的话，`nix develop` 再 `cargo run`，就能进到带着 Rust 工具链和 gpui 运行时要加载的那些库的开发环境。没有 Nix 就需要 stable Rust、cmake 和你发行版里 gpui 的系统库，再把两个 vendor 脚本跑一遍。[README 的开发章节](@readme-dev)里有完整清单。
@@ -401,7 +401,7 @@ page-linux = Linux 上的 rox
     .blurb = AUR 和 Nix、Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，还有那张全是 Linux 播放器的对比表。
 
 page-windows = Windows 上的 rox
-    .blurb = 一个不带安装程序的 zip、便携模式、WASAPI 独占输出，以及在 Foobar2000 主场跟它竞争的诚实说法。
+    .blurb = 安装程序或便携 zip、WASAPI 独占输出，以及在 Foobar2000 主场跟它竞争的诚实说法。
 
 page-macos = macOS 上的 rox
     .blurb = Apple Silicon、已签名并公证、菜单在系统菜单栏里、CoreAudio 独占输出。
@@ -456,12 +456,12 @@ linux-benchmarks = 基准测试里全是 Linux 播放器
 linux-benchmarks-1 = 本站那张对比表是在 Linux 上、拿 Linux 软件跑的：Elisa、fooyin、Quod Libet、Strawberry、Museeks 和 Tauon，同一台机器，同一个五万首曲目媒体库。rox 0.3 秒出窗口，稳定在 134 MB。下一个能跑完加载的最轻的那个，内存差不多是它的三倍。
 
 linux-limit-arch = 只有 x86_64。没有 aarch64 的 Linux 构建，所以 ARM 板子和 Asahi 得自己从源码构建。
-linux-limit-plugins = [插件](/plugins)只带来音乐来源，不做别的，所以这里没有任何东西能替掉你依赖的某个 Foobar2000 组件。
+linux-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作。它们不能处理音频，也不能画自己的面板，所以这里没有任何东西能替掉做这两件事之一的 Foobar2000 组件。
 
 ## Windows
 
-windows = rox - 一款不用安装程序的 Windows 音乐播放器
-    .description = 面向大型本地媒体库的原生 Windows 音乐播放器。一个不带安装程序的 zip、便携模式、WASAPI 独占输出、深度标签编辑，还有你自己拼的面板。
+windows = rox - 一款可安装也可便携的 Windows 音乐播放器
+    .description = 面向大型本地媒体库的原生 Windows 音乐播放器。安装程序或便携 zip、WASAPI 独占输出、深度标签编辑，还有你自己拼的面板。
     .h1 = 一款 Windows 音乐播放器，作者早就不用 Windows 了
     .lede = Windows 是 Foobar2000 的主场，而且它在那儿非常好。这一页会诚实地说这件事，也会说你为什么可能还是想要 rox。
     .aside = 在这儿搭出来的东西就是一个文件，拿到旁边那台 Linux 或 Mac 机器上打开是一样的。要是你花一个周末搭的配置曾经困死在某一个操作系统上，这件事值得一个下午。
@@ -472,7 +472,7 @@ windows-awkward-1 = 如果你用 Windows，你的 Foobar2000 已经配成你喜�
 windows-awkward-2 = 值得看一眼的理由很窄，但都是真的。你手边还有 Linux 或 Mac 机器，想在上面用同一个播放器、同一套布局。你要源码可读、许可是 AGPL，而不是闭源免费软件。或者你要的是这样一种分享外观的方式：一整套外观就是一个文件，发给谁都行，而不是一堆组件、配置和脚本，只有在原来那台机器上才拼得回来。
 
 windows-install = 怎么装
-windows-install-1 = 解压到任意位置，运行 `rox.exe`。没有安装程序、没有服务、没有卸载项，关掉之后后台也什么都不留。
+windows-install-1 = 运行安装程序，rox 就会出现在开始菜单里，之后的新版本会原地升级。也可以把便携版解压到任意位置，运行 `rox.exe`，连卸载项都没有。两种方式都没有服务，关掉之后后台也什么都不留。
 windows-install-2 = 便携模式把媒体库、设置和缓存放在可执行文件旁边的 `rox-data` 文件夹里，所以整个东西可以住在 U 盘上。传 `--portable` 只管这一次，或者在可执行文件旁边放一个名为 `portable` 的空文件让它一直生效。
 windows-install-3 = 这个可执行文件没有代码签名，所以 SmartScreen 第一次会拦。选“更多信息”，再点“仍要运行”。签名证书要花钱，免费播放器掏不起，把这件事说出来比装作那个警告是 bug 要好。
 
@@ -485,7 +485,7 @@ windows-integration-1 = 媒体键和“正在播放”浮层走的是 SMTC，也
 windows-integration-2 = 有托盘图标和“关到托盘”，所以关掉最后一个窗口是让音乐继续放，而不是结束它，图标就是回去的路。工作区也可以把窗口边框整个去掉，或者保留边框只去掉调整大小的那圈边，这样阴影、贴靠布局和 Win+方向键都还在，只放弃了边缘拖拽。
 
 windows-limit-signing = 只有 x86_64，而且没有签名，所以 SmartScreen 会拦一次。
-windows-limit-plugins = [插件](/plugins)只带来音乐来源，不做别的，所以某个特定的 Foobar2000 组件在这里没有对应物。
+windows-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作。它们不能处理音频，也不能画自己的面板，所以做这两件事之一的 Foobar2000 组件在这里没有对应物。
 
 ## macOS
 
@@ -512,7 +512,7 @@ macos-coreaudio-1 = 独占模式通过 CoreAudio 按文件自身的采样率驱�
 
 macos-limit-silicon = 只有 Apple Silicon。没有 Intel 构建，所以 Intel Mac 得自己从源码构建。
 macos-limit-xcode = 从源码构建需要 Xcode，用不用 nix 都一样：gpui 在构建时编译 Metal 着色器，而 nix 没法带上 Apple 的 Metal 工具链。
-macos-limit-plugins = [插件](/plugins)只带来音乐来源，不做别的，所以某个特定的 Foobar2000 组件在这里没有对应物。
+macos-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作。它们不能处理音频，也不能画自己的面板，所以做这两件事之一的 Foobar2000 组件在这里没有对应物。
 
 ## 本地媒体库最好的播放器
 
@@ -548,11 +548,11 @@ best-measured = 第一条实测出来是什么样
 best-shortlist = 老实说，能挑的就这几个
     .p1 = 如果你在 Windows 上，而且已经在用 [Foobar2000](/foobar2000-alternative)，那你二十年前就有答案了。这一页上没有任何东西能在它自己的平台上赢过一套跑得好好的 Foobar2000。
     .p2 = 如果你想要插件生态庞大、在 Linux 上有长期记录的东西，Quod Libet 和 Strawberry 都是真答案，两个用起来都挺舒服，前提是先等它们把这么大的媒体库加载完。要是标签那一条才是你真正在意的，它另外写成了一篇 [Mp3tag 替代品](/mp3tag-alternative)；第一条里响度那一面在 [ReplayGain](/replaygain) 那篇。
-    .p3 = 如果你想要的是在 Linux 或 macOS 上原生的 Foobar2000 那个形状，rox 就是答案：自己拼的面板、深度标签、作为单个可分享文件的主题，还有面对这么大的媒体库依然一秒之内出窗口。它很新，它的[插件](/plugins)也只带音乐来源进来。这两条都是真实的代价。
+    .p3 = 如果你想要的是在 Linux 或 macOS 上原生的 Foobar2000 那个形状，rox 就是答案：自己拼的面板、深度标签、作为单个可分享文件的主题，还有面对这么大的媒体库依然一秒之内出窗口。它很新，它的[插件](/plugins)也只到来源、歌词、标签查询和艺人信息为止。这两条都是真实的代价。
     .aside = 上面那五条是底线，不是上限。评分通过 FMPS 和 POPM 进到文件本身，不是进一个你带不走的数据库；多值流派是作为媒体库的一种看法合并的，不是把你的标签改写掉。要是这类东西正是你一直想从媒体库那儿得到的，那就把它指向你的硬盘。
 
 best-closer = 拿你自己的收藏去量
-    .body = 真正算数的基准是你硬盘上的那个。自由开源，不用账号，没有安装程序。
+    .body = 真正算数的基准是你硬盘上的那个。自由开源，不用账号，不想安装的话直接从文件夹运行。
 
 ## MusicBee
 
@@ -573,7 +573,7 @@ musicbee-gaps = rox 不做什么
 
 musicbee-gap-sync = **不做设备同步。** 如果你是通过播放器把音乐搬到手机或者随身听上的，rox 完全没有答案。
 musicbee-gap-radio = **没有播客。** 网络电台能放，也能顺手录下来，但 rox 不会去订阅播客源。
-musicbee-gap-plugins = **插件只带音乐进来。** [插件](/plugins)添加的是一个可以浏览和播放的来源，所以改变播放器本身工作方式的附加组件，得是 rox 里已经有的功能。
+musicbee-gap-plugins = **插件不改播放器本身。** [插件](/plugins)添加的是一个可以浏览和播放的来源，或者面向整个媒体库的歌词、标签查询和艺人信息，所以改变播放器本身工作方式的附加组件，得是 rox 里已经有的功能。
 musicbee-gap-ffmpeg = **转换需要 ffmpeg。** rox 能在格式之间转换，但它驱动的是你自己装的 ffmpeg，而不是自带一个编码器；它也不会在送去设备的路上重编码，因为根本没有同步这回事。
 
 musicbee-transfers = 什么能搬过来，什么更好
@@ -591,7 +591,7 @@ musicbee-split = 诚实的分界
     .aside = 把一个面板弹进它自己的系统窗口，或者把整套布局作为单个文件递给别人，这两件事在功能对比表里没有行，因为对面没有可比的东西。要是你一直想要的就是这个，rox 就在这儿。
 
 musicbee-closer = 拿你自己的媒体库试试
-    .body = 自由开源，采用 AGPL，不用账号，没有安装程序。要是你其实正要离开的是那套配置，这里还有一篇 [Foobar2000 对比](/foobar2000-alternative)。
+    .body = 自由开源，采用 AGPL，不用账号，不想安装的话直接从文件夹运行。要是你其实正要离开的是那套配置，这里还有一篇 [Foobar2000 对比](/foobar2000-alternative)。
 
 ## CaTRoX
 
@@ -623,7 +623,7 @@ catrox-limits = 你拿不回来的东西
 
 catrox-limit-panels = 不是每个 CaTRoX 面板都有对应物。rox 有自己那四十来种面板，但不是同一批四十种。
 catrox-limit-youtube = 没有 YouTube 播放。CaTRoX 和 NekoRoX 都通过组件有过；rox 放的是你硬盘上的东西。
-catrox-limit-plugins = 插件只带来音乐来源，所以你打算用某个 foobar2000 组件解决的事，要么 rox 里已经有，要么就没有。
+catrox-limit-plugins = 插件能添加来源、歌词、标签查询和艺人信息，但不能处理音频，也不能画面板。你打算用这类 foobar2000 组件解决的事，要么 rox 里已经有，要么就没有。
 catrox-limit-fidelity = 这是一次从外面看着做出来的重现。细节会有出入，逐像素一致从来不是目标。
 
 # $others 是随附工作区的总数减掉这一套。以前写的是字面上的“五套”，两套
@@ -730,7 +730,7 @@ fb-row-source = 源码可得
 
 fb-row-components = 组件生态
     .fb = 一代接一代往上垒。你想得到的都有。
-    .rox = 插件只管音乐来源，不做别的。
+    .rox = 插件管来源、歌词、标签查询和艺人信息。没有 DSP，没有界面。
 
 fb-row-maturity = 成熟度
     .fb = 从 2002 年起。它不会给你意外。
@@ -741,13 +741,13 @@ fb-row-footprint = 体积
     .rox = 一个 62 MB 的可执行文件，五万首曲目下常驻 134 MB。
 
 fb-not = 谁不该换
-    .p1 = 如果你在 Windows 上，组件都配好了，这套东西稳定了十年，那这里没有任何值得你折腾的东西。如果你依赖某个特定的 Foobar2000 组件，rox 替不了它：它的插件只带音乐来源进来，不做别的。如果你想要的是一个已经把所有错都犯完了的软件，rox 还差四年火候。
+    .p1 = 如果你在 Windows 上，组件都配好了，这套东西稳定了十年，那这里没有任何值得你折腾的东西。如果你依赖某个 Foobar2000 组件来做 DSP 或者提供它自己的面板，rox 替不了它：它的插件只能添加来源、歌词、标签查询和艺人信息，到此为止。如果你想要的是一个已经把所有错都犯完了的软件，rox 还差四年火候。
     .p2 = 如果你搬去了 Linux，把那套配置留在了身后，或者你在 Mac 上，手里的播放器没了当初让它值得的那个生态，那这个东西造出来对着的就是这个空缺。
     .p3 = 来得晚也有另一面，值得说清楚。rox 里没有任何东西必须跟 2002 年做的某个决定保持兼容，正因如此，一整套外观最后是一个可分享的文件而不是一张组件依赖图；一份代码覆盖三个平台；四十来种面板随包一起来，而不是一次一个下载地攒出来。这也是曲目标识从一开始就没跟文件路径绑死的原因，而那正是以后能把本地媒体库和别的东西合起来的关键。那 62 MB 里大部分讲的是同一个故事。
     .aside = 面板能弹进真正的系统窗口，调色板能跟着正在播放的封面重新染色，这两件事从来没进过上面那张表。另一列里没有东西可填。要是你想要的正是这类差别，rox 就是该去的地方。
 
 fb-closer = 拿你自己的媒体库试试
-    .body = 免费，开源，采用 AGPL，不用账号，没有安装程序。把它指向那个能把别的播放器搞垮的收藏。
+    .body = 免费，开源，采用 AGPL，不用账号，不想安装的话直接从文件夹运行。把它指向那个能把别的播放器搞垮的收藏。
     .fine = 或者先读[源码](@repo)。播放器既然要你给出标签写入权限，这么评估它是合理的。还在掂量？[把媒体库播放器分开的那些标准](/best-music-player)另外写了一篇，附带基准测试。
 
 ## Mp3tag
@@ -793,7 +793,7 @@ mp3tag-stay = 谁该继续用 Mp3tag
     .aside = 写入路径是那个没有对手可比的部分。覆盖原文件之前先校验音频流的哈希，标签工具一般不这么干，除非它早就打算对着你全部的收藏跑。要是你想在一次编辑和你的文件之间垫上这么一层谨慎，这里就有。
 
 mp3tag-closer = 让它指向你一直在躲的那个文件夹
-    .body = 自由开源，不用账号，没有安装程序。[媒体库那一面](/best-music-player)另外写了一篇；如果你是从一套 Windows 配置里出来的，这里还有 [MusicBee](/musicbee-alternative) 和 [Foobar2000](/foobar2000-alternative) 的对比。
+    .body = 自由开源，不用账号，不想安装的话直接从文件夹运行。[媒体库那一面](/best-music-player)另外写了一篇；如果你是从一套 Windows 配置里出来的，这里还有 [MusicBee](/musicbee-alternative) 和 [Foobar2000](/foobar2000-alternative) 的对比。
 
 ## 可视化
 
@@ -891,7 +891,7 @@ neko-had-nav = 树形和筛选导航
 neko-had-mini = 迷你和微型播放器模式
     .now = 每套工作区带一个迷你布局，从播放控制里切换，窗口大小自己算一份。
 neko-had-ontop = 总在最前
-    .now = 还没有。窗口就是普通窗口。
+    .now = 窗口控件里的“置顶”按钮能让窗口保持在其他窗口之上，“迷你播放器置顶”则在迷你布局下自动置顶。在 Wayland 上需要 KWin，并且不能是 Flatpak 安装。
 neko-had-ratings = 评分和播放次数视图
     .now = 五星或十分制评分，写入 POPM 和 FMPS，还有一个可排序的播放次数列。
 neko-had-youtube = YouTube 音频搜索和播放
@@ -1028,15 +1028,15 @@ plg-trust = 你在批准什么
     .p2 = 批准针对的正好是插件文件夹里的那些文件。其中任何一个变了，插件就会自己关掉，显示“磁盘上已改动”，直到你再次批准；那张卡片会告诉你清单里改了什么。“插件”页里的“移除”会去掉插件的曲目、同步的收藏、设置和批准，但不会动它的文件夹。
 
 plg-sandbox = 不是沙盒
-    .body = 插件跟你运行的任何程序一样，拿到的是你的网络权限和你的文件。只打开那些你本来就愿意当程序运行的插件。rox 不为任何服务自带插件，仓库里那两个是示例。
+    .body = 插件跟你运行的任何程序一样，拿到的是你的网络权限和你的文件。只打开那些你本来就愿意当程序运行的插件。rox 不为任何服务自带插件，仓库里那三个是示例。
 
 plg-write = 自己写一个
     .p1 = 插件说的是 JSON-RPC，通过标准输入输出一行一条消息，所以任何能读写文本行的语言都能用。[插件指南](@plugin-guide)讲了清单、每个方法、超时设置，还有音频是怎么到播放器的。“插件”页上的“插件指南”按钮会为你正在跑的这个版本打开它。
-    .p2 = [仓库](@plugin-examples)里有两个示例。tones 生成正弦音和和弦，是用来学协议的那个。Internet Archive 用上了协议里所有可选的部分，对着一个真实的目录：主页的封面架、多种视图、列、电台和链接，全用 Python 写的，除了标准库什么都没多用。
+    .p2 = [仓库](@plugin-examples)里有三个示例，全用 Python 写的，除了标准库什么都没多用。tones 生成正弦音和和弦，是用来学协议的那个。Internet Archive 用上了协议里所有可选的部分，对着一个真实的目录：主页的封面架、多种视图、列、电台和链接。Lyrics Folder 自己没有曲目，它从一个装着 `.lrc` 文件的文件夹里，为你媒体库里的任何曲目提供歌词。
     .p3 = 插件那一行的“开发者模式”，会在你退出 rox 之前自动批准你对它文件夹的改动，每次保存都会重启这个插件。协议里较新的每一部分都是可选加入的。插件启动的时候，rox 会告诉它自己支持哪些，所以插件永远不用发一个老版本 rox 会拒绝的东西。
 
 plg-limits = 插件到哪儿就不管了
-plg-limit-scope = 插件只带来源，不做别的。像新面板或者 DSP 这种改播放器本身的 foobar2000 组件，插件没有对应的东西。
+plg-limit-scope = 插件能带来来源、歌词、标签查询、艺人信息和菜单操作，到此为止。像新面板或者 DSP 这种改播放器本身的 foobar2000 组件，插件没有对应的东西。
 plg-limit-python = 脚本类插件需要这台机器上有 Python 3。大多数 Linux 装机自带，Windows 和 macOS 通常没有。
 plg-limit-flatpak = Flatpak 看不到宿主机上装的程序。它自带 Python 3，所以只依赖标准库的插件能直接跑。别的都得放进插件自己的 `bin` 文件夹里。
 plg-limit-macos = 从 Finder 或程序坞启动的 Mac 应用拿不到你 shell 的 PATH，所以用 Homebrew 装的程序会显示成缺失，除非你在“设置 > 插件”的“程序文件夹”里加上 Homebrew 的文件夹。

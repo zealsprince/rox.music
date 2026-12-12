@@ -194,8 +194,8 @@ feature-lyrics = Letras e historial
 feature-playlists = Listas que sobreviven
     .body = Favoritos, reordenar arrastrando, M3U, PLS y XSPF de entrada y de salida, y listas inteligentes que vuelven a ejecutar una consulta guardada en vez de guardar una foto fija. Las entradas sobreviven a que un archivo se vaya y vuelva.
 
-feature-binary = Un binario, sin instalador
-    .body = Un tarball, un AppImage, un Flatpak, un DMG o un zip, además del AUR y un flake de Nix. El modo portátil guarda la biblioteca y los ajustes en una carpeta junto al ejecutable.
+feature-binary = Un binario, instalador opcional
+    .body = Un tarball, un AppImage, un Flatpak, un DMG, o para Windows un instalador o un zip, además del AUR y un flake de Nix. El modo portátil guarda la biblioteca y los ajustes en una carpeta junto al ejecutable.
     .link = Consíguelo
 
 features-sources = Fuentes
@@ -301,7 +301,7 @@ package-nix =
 
 download-cli = Ejecutarlo desde una terminal
     .body = Pásale a rox archivos o carpetas y los reproduce al momento, reemplazando lo que estuviera cargado. Las carpetas se expanden a los archivos de audio que hay dentro.
-    .flags = `--enqueue` (o `-e`) añade a la cola en vez de reproducir. `--portable` guarda la biblioteca, los ajustes y las cachés en una carpeta `rox-data` junto al ejecutable durante esa ejecución. Para que siga siendo portátil entre arranques, deja un archivo vacío llamado `portable` junto al ejecutable, o activa el interruptor en los ajustes de Comportamiento.
+    .flags = `--enqueue` (o `-e`) añade a la cola en vez de reproducir. `--portable` guarda la biblioteca, los ajustes y las cachés en una carpeta `rox-data` junto al ejecutable durante esa ejecución. Para que siga siendo portátil entre arranques, deja un archivo vacío llamado `portable` junto al ejecutable, o activa Modo portátil en Ajustes > Aplicación.
 
 download-build = Compilarlo tú mismo
     .body = Con Nix, `nix develop` y luego `cargo run` te da un entorno de desarrollo con la toolchain de Rust y las bibliotecas que gpui carga en tiempo de ejecución. Sin Nix necesitas Rust estable, cmake y las bibliotecas de sistema de gpui desde tu distribución, más una pasada de los dos scripts vendor. La [sección de desarrollo del README](@readme-dev) tiene la lista completa.
@@ -395,7 +395,7 @@ page-linux = rox en Linux
     .blurb = AUR y Nix, Wayland y X11, salida exclusiva por ALSA, teclas multimedia por MPRIS, y la tabla de benchmarks donde solo hay reproductores de Linux.
 
 page-windows = rox en Windows
-    .blurb = Un zip sin instalador, modo portátil, salida exclusiva por WASAPI, y una lectura honesta de lo que es competir con Foobar2000 en su propia casa.
+    .blurb = Un instalador o un zip portátil, salida exclusiva por WASAPI, y una lectura honesta de lo que es competir con Foobar2000 en su propia casa.
 
 page-macos = rox en macOS
     .blurb = Apple Silicon, firmado y notarizado, menús en la barra del sistema, salida exclusiva por CoreAudio.
@@ -450,12 +450,12 @@ linux-benchmarks = Los benchmarks son todos de reproductores de Linux
 linux-benchmarks-1 = La tabla comparativa de esta web se hizo en Linux contra software de Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks y Tauon, todos en una máquina con la misma biblioteca de 50.000 pistas. rox abre la ventana en 0,3 segundos y se estabiliza en 134 MB. El siguiente más ligero que llega a cargar del todo usa casi el triple de memoria.
 
 linux-limit-arch = Solo x86_64. No hay compilación de Linux para aarch64, así que las placas ARM y Asahi necesitan compilar desde el código.
-linux-limit-plugins = [Los plugins](/plugins) traen fuentes de música y nada más, así que nada de esto sustituye a un componente concreto de Foobar2000 del que dependas.
+linux-limit-plugins = [Los plugins](/plugins) añaden fuentes de música, letras, búsqueda de etiquetas, información de artistas y acciones de menú. No pueden procesar audio ni dibujar paneles propios, así que nada de esto sustituye a un componente de Foobar2000 que haga cualquiera de las dos cosas.
 
 ## Windows
 
-windows = rox - un reproductor de música para Windows sin instalador
-    .description = Un reproductor de música nativo de Windows para bibliotecas locales grandes. Un zip sin instalador, modo portátil, salida exclusiva por WASAPI, edición profunda de etiquetas, y paneles que compones tú.
+windows = rox - un reproductor de música para Windows, instalado o portátil
+    .description = Un reproductor de música nativo de Windows para bibliotecas locales grandes. Un instalador o un zip portátil, salida exclusiva por WASAPI, edición profunda de etiquetas, y paneles que compones tú.
     .h1 = Un reproductor de música para Windows, de alguien que dejó Windows
     .lede = Windows es la casa de Foobar2000 y ahí es muy bueno. Esta página es honesta sobre eso, y sobre los motivos concretos por los que aun así podrías querer rox.
     .aside = Lo que montes aquí es un archivo, y se abre igual en la máquina con Linux o Mac que tienes al lado. Si alguna vez una configuración a la que le dedicaste un fin de semana se te quedó atrapada en un sistema operativo, esa es la parte que merece una tarde.
@@ -466,7 +466,7 @@ windows-awkward-1 = Si usas Windows, tienes Foobar2000 configurado a tu gusto y 
 windows-awkward-2 = Los motivos para mirar de todas formas son estrechos y reales. Quieres el mismo reproductor y la misma disposición en la máquina con Linux o Mac que también usas. Quieres que el código se pueda leer y que la licencia sea la AGPL en vez de freeware cerrado. O quieres una historia de temas donde un aspecto entero es un archivo que le puedes mandar a alguien, en lugar de una carpeta de componentes, configuraciones y scripts que solo se vuelve a montar en tu máquina.
 
 windows-install = Instalarlo
-windows-install-1 = Descomprime donde quieras y ejecuta `rox.exe`. No hay instalador, ni servicio, ni entrada de desinstalación, ni nada ejecutándose en segundo plano una vez cerrado.
+windows-install-1 = Ejecuta el instalador y rox aparece en tu menú Inicio, donde cada versión nueva se actualiza en el sitio. O descomprime la versión portátil donde quieras y ejecuta `rox.exe`, sin ninguna entrada de desinstalación. En los dos casos no hay servicio, y nada sigue ejecutándose en segundo plano una vez cerrado.
 windows-install-2 = El modo portátil guarda la biblioteca, los ajustes y las cachés en una carpeta `rox-data` junto al ejecutable, así que todo cabe en una memoria USB. Pasa `--portable` para una ejecución, o deja un archivo vacío llamado `portable` junto al ejecutable para que sea permanente.
 windows-install-3 = El binario no está firmado, así que SmartScreen protestará la primera vez. Más información, y luego Ejecutar de todas formas. Los certificados de firma cuestan un dinero que un reproductor gratuito no tiene, y decirlo es mejor que fingir que el aviso es un fallo.
 
@@ -479,7 +479,7 @@ windows-integration-1 = Las teclas multimedia y el aviso de "sonando ahora" lleg
 windows-integration-2 = Hay un icono de bandeja con salida a la bandeja, así que cerrar la última ventana deja la música sonando en vez de terminarla, y el icono es la forma de volver. Un espacio de trabajo también puede quitar el marco de la ventana, o mantener el marco y quitar solo el borde de redimensión, lo que deja intactas la sombra, los diseños de anclaje y Win+flecha y renuncia únicamente al arrastre del borde.
 
 windows-limit-signing = Solo x86_64, y el binario no está firmado, así que cuenta con SmartScreen una vez.
-windows-limit-plugins = [Los plugins](/plugins) traen fuentes de música y nada más, así que un componente concreto de Foobar2000 no tiene equivalente aquí.
+windows-limit-plugins = [Los plugins](/plugins) añaden fuentes de música, letras, búsqueda de etiquetas, información de artistas y acciones de menú. No pueden procesar audio ni dibujar paneles propios, así que un componente de Foobar2000 que haga cualquiera de las dos cosas no tiene equivalente aquí.
 
 ## macOS
 
@@ -506,7 +506,7 @@ macos-coreaudio-1 = El modo exclusivo maneja el dispositivo por CoreAudio a la f
 
 macos-limit-silicon = Solo Apple Silicon. No hay compilación para Intel, así que un Mac con Intel necesita compilar desde el código.
 macos-limit-xcode = Compilar desde el código necesita Xcode, con nix o sin él: gpui compila shaders de Metal al compilar y nix no puede distribuir la toolchain de Metal de Apple.
-macos-limit-plugins = [Los plugins](/plugins) traen fuentes de música y nada más, así que un componente concreto de Foobar2000 no tiene equivalente aquí.
+macos-limit-plugins = [Los plugins](/plugins) añaden fuentes de música, letras, búsqueda de etiquetas, información de artistas y acciones de menú. No pueden procesar audio ni dibujar paneles propios, así que un componente de Foobar2000 que haga cualquiera de las dos cosas no tiene equivalente aquí.
 
 ## El mejor reproductor de música para una biblioteca local
 
@@ -542,11 +542,11 @@ best-measured = Cómo queda el primero al medirlo
 best-shortlist = La lista corta honesta
     .p1 = Si usas Windows y ya tienes [Foobar2000](/foobar2000-alternative), tienes la respuesta y la tienes desde hace veinte años. Nada de esta página le gana a un Foobar2000 que funciona en su propia plataforma.
     .p2 = Si quieres algo con un ecosistema grande de plugins y un largo historial en Linux, Quod Libet y Strawberry son respuestas de verdad. A los dos les cuesta cargar una biblioteca de este tamaño más de lo agradables que resultan luego. Si el criterio del etiquetado es el que de verdad te importa, eso está escrito aparte como [alternativa a Mp3tag](/mp3tag-alternative), y el lado de la sonoridad del primer criterio está cubierto en [ReplayGain](/replaygain).
-    .p3 = rox es la respuesta si quieres la forma de Foobar2000 de manera nativa en Linux o macOS: paneles que compones, etiquetado profundo, temas como archivos que se comparten, y un reproductor que abre la ventana en menos de un segundo con una biblioteca de este tamaño. Es nuevo, y sus [plugins](/plugins) solo traen fuentes de música. Las dos cosas son costes reales.
+    .p3 = rox es la respuesta si quieres la forma de Foobar2000 de manera nativa en Linux o macOS: paneles que compones, etiquetado profundo, temas como archivos que se comparten, y un reproductor que abre la ventana en menos de un segundo con una biblioteca de este tamaño. Es nuevo, y sus [plugins](/plugins) se quedan en fuentes, letras, búsqueda de etiquetas e información de artistas. Las dos cosas son costes reales.
     .aside = Los cinco criterios de arriba son el suelo, no el techo. Las valoraciones van en los propios archivos a través de FMPS y POPM y no en una base de datos que no te puedes llevar, y los géneros de valores múltiples se unifican como una opinión de la biblioteca en vez de como una reescritura de tus etiquetas. Si eso es lo que llevas tiempo queriendo de una biblioteca, este es el que hay que apuntar a tu disco.
 
 best-closer = Mídelo con tu propia colección
-    .body = El benchmark que importa es el que está en tu disco. Libre y de código abierto, sin cuenta, sin instalador.
+    .body = El benchmark que importa es el que está en tu disco. Libre y de código abierto, sin cuenta, y funciona desde una carpeta si prefieres no instalar nada.
 
 ## MusicBee
 
@@ -567,7 +567,7 @@ musicbee-gaps = Lo que rox no hace
 
 musicbee-gap-sync = **Sin sincronización con dispositivos.** Si mueves música a un teléfono o a un DAP desde tu reproductor, rox no tiene ninguna respuesta.
 musicbee-gap-radio = **Sin podcasts.** Las emisoras de radio suenan y se pueden guardar sobre la marcha, pero rox no se suscribe a un feed de podcast.
-musicbee-gap-plugins = **Los plugins solo traen música.** Un [plugin](/plugins) añade una fuente para explorar y reproducir, así que un complemento que cambiara cómo funciona el propio reproductor tiene que existir ya en rox.
+musicbee-gap-plugins = **Los plugins no cambian el reproductor.** Un [plugin](/plugins) añade una fuente para explorar y reproducir, o letras, búsqueda de etiquetas e información de artistas para toda la biblioteca, así que un complemento que cambiara cómo funciona el propio reproductor tiene que existir ya en rox.
 musicbee-gap-ffmpeg = **La conversión necesita ffmpeg.** rox convierte entre formatos, pero maneja un ffmpeg que instalaste tú en vez de llevar un codificador propio, y no recodifica de camino a un dispositivo porque no hay sincronización para la que recodificar.
 
 musicbee-transfers = Qué se traslada, y qué es mejor
@@ -585,7 +585,7 @@ musicbee-split = A quién le sirve esto y a quién no
     .aside = Sacar un panel a su propia ventana del sistema, o pasarle a alguien tu disposición entera como un solo archivo, no son filas de una comparación de funciones porque no hay nada al otro lado con lo que compararlas. Si eso es lo que llevas buscando, está en rox.
 
 musicbee-closer = Ponlo a prueba con tu propia biblioteca
-    .body = Libre y de código abierto bajo la AGPL, sin cuenta y sin instalador. También hay una [comparación con Foobar2000](/foobar2000-alternative), por si esa es la configuración que estás dejando de verdad.
+    .body = Libre y de código abierto bajo la AGPL, sin cuenta, y funciona desde una carpeta si prefieres no instalar nada. También hay una [comparación con Foobar2000](/foobar2000-alternative), por si esa es la configuración que estás dejando de verdad.
 
 ## CaTRoX
 
@@ -617,7 +617,7 @@ catrox-limits = Lo que no recuperas
 
 catrox-limit-panels = No todos los paneles de CaTRoX tienen equivalente. rox tiene sus propios cuarenta y pico tipos de panel y no son los mismos cuarenta.
 catrox-limit-youtube = Sin reproducción de YouTube. CaTRoX y NekoRoX la tenían por componentes; rox reproduce lo que hay en tu disco.
-catrox-limit-plugins = Los plugins solo traen fuentes de música, así que lo que hubieras resuelto con un componente de foobar2000 tiene que existir ya en rox o no existir en absoluto.
+catrox-limit-plugins = Los plugins añaden fuentes, letras, búsqueda de etiquetas e información de artistas, y no pueden procesar audio ni dibujar paneles. Lo que hubieras resuelto con ese tipo de componente de foobar2000 tiene que existir ya en rox o no existir en absoluto.
 catrox-limit-fidelity = Es una recreación hecha desde fuera. Los detalles difieren, y una coincidencia exacta al píxel nunca fue el objetivo.
 
 # $others es la cuenta de espacios de trabajo incluidos menos este.
@@ -723,7 +723,7 @@ fb-row-source = Código disponible
 
 fb-row-components = Ecosistema de componentes
     .fb = Cada uno construyó sobre el anterior. Lo que se te ocurra, ya existe.
-    .rox = Plugins para fuentes de música, y nada más.
+    .rox = Plugins para fuentes, letras, búsqueda de etiquetas e información de artistas. Sin DSP, sin interfaz.
 
 fb-row-maturity = Madurez
     .fb = Desde 2002. No te da sorpresas.
@@ -734,13 +734,13 @@ fb-row-footprint = Huella
     .rox = Un binario de 62 MB, 134 MB residentes con 50.000 pistas.
 
 fb-not = Quién no debería cambiar
-    .p1 = Si usas Windows, tienes tus componentes configurados y la cosa lleva una década estable, aquí no hay nada que compense el lío de cambiar. Si dependes de un componente concreto de Foobar2000, rox no puede sustituirlo: sus plugins traen fuentes de música y nada más. Si quieres software que ya haya cometido todos sus errores, rox es cuatro años demasiado joven.
+    .p1 = Si usas Windows, tienes tus componentes configurados y la cosa lleva una década estable, aquí no hay nada que compense el lío de cambiar. Si dependes de un componente de Foobar2000 para DSP o para un panel propio, rox no puede sustituirlo: sus plugins añaden fuentes, letras, búsqueda de etiquetas e información de artistas, y ahí se quedan. Si quieres software que ya haya cometido todos sus errores, rox es cuatro años demasiado joven.
     .p2 = Si te mudaste a Linux y dejaste la configuración atrás, o estás en un Mac con un reproductor sin el ecosistema que lo justificaba, ese es el hueco en el que se construyó esto.
     .p3 = El otro lado de llegar tarde merece decirse. Nada en rox tiene que seguir siendo compatible con una decisión tomada en 2002, que es cómo un aspecto entero acaba siendo un solo archivo que se comparte en vez de un grafo de componentes, cómo una sola base de código cubre las tres plataformas, y cómo cuarenta y pico tipos de panel vienen de serie en vez de montarse una descarga cada vez. También es por lo que la identidad de una pista nunca se ató a las rutas de archivo, que es lo que hace posible fusionar más adelante una biblioteca local con cualquier otra cosa. La mayor parte de esos 62 MB es la misma historia.
     .aside = Los paneles que salen a ventanas del sistema de verdad, o una paleta que se retiñe con la carátula que esté sonando, nunca llegaron a la tabla de arriba. No había nada que poner en la otra columna. Si diferencias así son lo que buscas, rox es tu sitio.
 
 fb-closer = Ponlo a prueba con tu propia biblioteca
-    .body = Libre, de código abierto bajo la AGPL, sin cuenta y sin instalador. Apúntalo a la colección que rompe otros reproductores.
+    .body = Libre, de código abierto bajo la AGPL, sin cuenta, y funciona desde una carpeta si prefieres no instalar nada. Apúntalo a la colección que rompe otros reproductores.
     .fine = O lee antes el [código](@repo). Es una forma razonable de evaluar un reproductor que quiere permiso de escritura sobre tus etiquetas. ¿Sigues dándole vueltas? Los [criterios que separan a los reproductores de biblioteca](/best-music-player) están escritos aparte, benchmarks incluidos.
 
 ## Mp3tag
@@ -786,7 +786,7 @@ mp3tag-stay = Quién debería quedarse con Mp3tag
     .aside = La ruta de escritura es la parte que no tiene contraparte con la que compararse. Verificar el hash del flujo de audio antes de renombrar sobre un original no es algo que haga un etiquetador salvo que espere que lo apunten a todo lo que tienes. Si esa es la clase de cautela que quieres entre una edición y tus archivos, aquí la tienes.
 
 mp3tag-closer = Apúntalo a la carpeta que llevas evitando
-    .body = Libre y de código abierto, sin cuenta, sin instalador. El [lado de la biblioteca](/best-music-player) está escrito aparte, y si vienes de una configuración de Windows también hay una comparación con [MusicBee](/musicbee-alternative) y otra con [Foobar2000](/foobar2000-alternative).
+    .body = Libre y de código abierto, sin cuenta, y funciona desde una carpeta si prefieres no instalar nada. El [lado de la biblioteca](/best-music-player) está escrito aparte, y si vienes de una configuración de Windows también hay una comparación con [MusicBee](/musicbee-alternative) y otra con [Foobar2000](/foobar2000-alternative).
 
 ## El visualizador
 
@@ -884,7 +884,7 @@ neko-had-nav = Navegación por árbol y por filtros
 neko-had-mini = Modos de reproductor mini y micro
     .now = Una disposición mini por espacio de trabajo, conmutada desde el transporte, con su propio tamaño de ventana.
 neko-had-ontop = Siempre encima
-    .now = Nada por ahora. La ventana es una ventana normal.
+    .now = Un botón Fijar en los controles de ventana mantiene la ventana por encima de las demás, y Reproductor mini siempre encima la fija cuando está el diseño mini. En Wayland hace falta KWin y una instalación fuera de Flatpak.
 neko-had-ratings = Vistas de valoración y de reproducciones
     .now = Valoraciones de cinco estrellas o de diez puntos, escritas en POPM y FMPS, y una columna de reproducciones ordenable.
 neko-had-youtube = Búsqueda y reproducción de audio de YouTube
@@ -1020,15 +1020,15 @@ plg-trust = Qué estás aprobando
     .p1 = Un plugin nuevo aparece apagado. Activarlo es la aprobación, y la tarjeta que confirmas dice qué es el plugin, qué puede hacer, qué programas necesita, y que se ejecuta como un programa en tu ordenador con tus permisos.
     .p2 = La aprobación cubre exactamente los archivos de la carpeta del plugin. Si alguno cambia, el plugin se apaga solo y muestra Cambiado en el disco hasta que lo apruebas de nuevo, y entonces la tarjeta muestra qué cambió en su manifiesto. Quitar en la página de Plugins borra las pistas, colecciones sincronizadas, ajustes y aprobación del plugin, y deja su carpeta tal cual.
 plg-sandbox = No es un espacio aislado
-    .body = Un plugin tiene tu acceso a la red y tus archivos, como cualquier programa que ejecutas. Activa los que ejecutarías igualmente como programa. rox no trae plugins de ningún servicio, y los dos de su repositorio son ejemplos.
+    .body = Un plugin tiene tu acceso a la red y tus archivos, como cualquier programa que ejecutas. Activa los que ejecutarías igualmente como programa. rox no trae plugins de ningún servicio, y los tres de su repositorio son ejemplos.
 
 plg-write = Escribe el tuyo
     .p1 = Un plugin habla JSON-RPC, un mensaje por línea sobre la entrada y salida estándar, así que vale cualquier lenguaje que lea y escriba líneas. La [guía de plugins](@plugin-guide) cubre el manifiesto, cada método, los tiempos de espera y cómo llega el audio al reproductor. El botón Guía de plugins en la página de Plugins la abre para la versión que tienes.
-    .p2 = Hay dos ejemplos en el [repositorio](@plugin-examples). tones genera tonos y acordes sinusoidales, y es el que sirve para aprender el protocolo. Internet Archive usa cada parte opcional del protocolo contra un catálogo real, con estantes de inicio, vistas, columnas, radio y enlaces, en Python sin nada más allá de la biblioteca estándar.
+    .p2 = Hay tres ejemplos en el [repositorio](@plugin-examples), todos en Python sin nada más allá de la biblioteca estándar. tones genera tonos y acordes sinusoidales, y es el que sirve para aprender el protocolo. Internet Archive usa cada parte opcional del protocolo contra un catálogo real, con estantes de inicio, vistas, columnas, radio y enlaces. Lyrics Folder no tiene pistas propias y da letras para cualquier pista de tu biblioteca desde una carpeta de archivos `.lrc`.
     .p3 = El modo desarrollador en la fila de un plugin aprueba tus propios cambios en su carpeta hasta que cierras rox, y reinicia el plugin cada vez que guardas. Cada parte más reciente del protocolo es opcional. rox lista las que admite cuando el plugin arranca, así que un plugin nunca tiene que mandar algo que un rox más antiguo rechazaría.
 
 plg-limits = Dónde se paran los plugins
-plg-limit-scope = Los plugins traen fuentes y nada más. Un componente de foobar2000 que cambiara el propio reproductor, como un panel nuevo o un DSP, no tiene equivalente en plugins.
+plg-limit-scope = Los plugins traen fuentes, letras, búsqueda de etiquetas, información de artistas y acciones de menú, y ahí se quedan. Un componente de foobar2000 que cambiara el propio reproductor, como un panel nuevo o un DSP, no tiene equivalente en plugins.
 plg-limit-python = Los plugins con script necesitan Python 3 en la máquina. La mayoría de instalaciones de Linux lo tienen, y Windows y macOS normalmente no.
 plg-limit-flatpak = El Flatpak no ve los programas instalados en el sistema anfitrión. Incluye Python 3, así que un plugin que solo necesite la biblioteca estándar funciona tal cual. Cualquier otra cosa tiene que venir en la propia carpeta `bin` del plugin.
 plg-limit-macos = Una app de Mac abierta desde Finder o el Dock no recibe el PATH de tu shell, así que los programas instalados con Homebrew aparecen como ausentes hasta que añadas la carpeta de Homebrew a Carpetas de programas en Ajustes > Plugins.
