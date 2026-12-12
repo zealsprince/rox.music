@@ -11,9 +11,8 @@ export interface Platform {
   /** Message keys for the archive's install lines, one line each. */
   steps: string[]
   /**
-   * Message key for the line under the card: the gatekeeping note on Windows'
-   * unsigned builds, the package-manager pointer on Linux. Rendered through
-   * `<Rich>`, so it can carry a link.
+   * Message key for the line under the card, such as the package-manager
+   * pointer on Linux. Rendered through `<Rich>`, so it can carry a link.
    */
   footnote: string | null
   /**

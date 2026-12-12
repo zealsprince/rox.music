@@ -270,7 +270,6 @@ install-macos-1 = Das DMG öffnen.
 install-macos-2 = rox nach Programme ziehen.
 install-windows-installer = Setup ausführen. rox landet im Startmenü.
 install-windows-portable = Irgendwohin entpacken und `rox.exe` starten.
-install-windows-caveat = Wenn SmartScreen sich beschwert: Weitere Informationen, dann Trotzdem ausführen.
 
 download-btn-tarball = Tarball herunterladen
     .short = Tarball
@@ -468,7 +467,7 @@ windows-awkward-2 = Die Gründe, trotzdem hinzusehen, sind eng gefasst und echt.
 windows-install = Installieren
 windows-install-1 = Führ das Setup aus, und rox landet in deinem Startmenü, wo jede neue Version es an Ort und Stelle aktualisiert. Oder entpack die portable Version irgendwohin und starte `rox.exe`, dann gibt es nicht einmal einen Eintrag in der Softwareliste. So oder so gibt es keinen Dienst, und nichts läuft im Hintergrund weiter, sobald es zu ist.
 windows-install-2 = Der portable Modus hält Bibliothek, Einstellungen und Caches in einem Ordner `rox-data` neben der ausführbaren Datei, das Ganze lebt also auf einem Stick. Übergib `--portable` für einen Start, oder lege eine leere Datei namens `portable` daneben, damit es dauerhaft gilt.
-windows-install-3 = Die Binärdatei ist nicht signiert, SmartScreen wird sich beim ersten Mal also melden. Weitere Informationen, dann Trotzdem ausführen. Signaturzertifikate kosten Geld, das ein kostenloser Player nicht hat, und das zu sagen ist besser, als so zu tun, als wäre die Warnung ein Fehler.
+windows-install-3 = Seit v1.35.1 ist das Setup signiert, ebenso `rox.exe` und `rox-mcp.exe` im Setup und in der portablen Version.
 
 windows-wasapi = Exklusive Ausgabe über WASAPI
 windows-wasapi-1 = Der exklusive Modus übernimmt den Endpunkt in WASAPI exclusive, was die eigene Abtastrate und Bittiefe der Datei ohne Zwischenschritt vor den Wandler stellt. rox meldet zurück, was das Gerät tatsächlich angenommen hat, wenn die Hardware deine 192 kHz also still abgelehnt hat, erfährst du es von einer Anzeige statt aus einer Forumsdiskussion.
@@ -478,7 +477,7 @@ windows-integration = Der Rest der Windows-Anbindung
 windows-integration-1 = Medientasten und die Titeleinblendung laufen über SMTC, dieselbe Systemoberfläche, die eingebaute Apps benutzen, die Lautstärke-Einblendung zeigt also den Titel und die Transportknöpfe funktionieren.
 windows-integration-2 = Es gibt ein Tray-Symbol mit Schließen-ins-Tray, das Schließen des letzten Fensters lässt die Musik also weiterlaufen, und das Symbol ist der Weg zurück. Eine Arbeitsfläche kann den Fensterrahmen auch ganz weglassen, oder den Rahmen behalten und nur den Größenänderungsrand aufgeben, was Schatten, Snap-Layouts und Win+Pfeil intakt lässt und allein das Ziehen an der Kante kostet.
 
-windows-limit-signing = Nur x86_64, und die Binärdatei ist unsigniert, rechne also einmal mit SmartScreen.
+windows-limit-arch = Nur x86_64. Es gibt keinen ARM64-Build für Windows.
 windows-limit-plugins = [Plugins](/plugins) bringen Musikquellen, Songtexte, Tag-Suche, Künstlerinfos und Menüaktionen. Audio verarbeiten oder eigene Panels zeichnen können sie nicht, eine Foobar2000-Komponente, die eins von beidem tut, hat hier also kein Gegenstück.
 
 ## macOS

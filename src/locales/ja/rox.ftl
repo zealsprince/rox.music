@@ -266,7 +266,6 @@ install-macos-1 = DMG を開く。
 install-macos-2 = rox をアプリケーションフォルダーにドラッグする。
 install-windows-installer = セットアップを実行すると、スタートメニューに rox が追加される。
 install-windows-portable = 好きな場所に展開して `rox.exe` を実行する。
-install-windows-caveat = SmartScreen が止めたら、詳細情報を開いて実行してください。
 
 download-btn-tarball = tarball をダウンロード
     .short = tarball
@@ -464,7 +463,7 @@ windows-awkward-2 = それでも見る理由は、狭いけれど本物です。
 windows-install = インストール
 windows-install-1 = セットアップを実行すれば rox はスタートメニューに入り、新しいバージョンはその場で上書き更新されます。あるいはポータブル版を好きな場所に展開して `rox.exe` を実行すれば、アンインストール項目すら残りません。どちらでもサービスはなく、閉じれば裏で動くものも残りません。
 windows-install-2 = ポータブルモードはライブラリ、設定、キャッシュを実行ファイルの隣の `rox-data` フォルダーに置くので、全体が USB メモリに収まります。1 回だけなら `--portable`、恒久的にするなら実行ファイルの隣に `portable` という名前の空ファイルを置いてください。
-windows-install-3 = バイナリはコード署名していないので、初回は SmartScreen が止めます。詳細情報から実行してください。署名証明書には無料のプレイヤーには出せないお金がかかります。その警告を不具合のように装うより、そう言うほうがましです。
+windows-install-3 = v1.35.1 以降、セットアップはコード署名済みで、セットアップ版にもポータブル版にも入っている `rox.exe` と `rox-mcp.exe` も署名してあります。
 
 windows-wasapi = WASAPI の排他出力
 windows-wasapi-1 = 排他モードは WASAPI exclusive でエンドポイントを取り、ファイル自身のレートとビット深度を、何も挟まずにコンバーターの手前へ置きます。rox はデバイスが実際に受けた値を返すので、ハードウェアが 192 kHz を黙って断っていたら、フォーラムの言い争いではなく表示で分かります。
@@ -474,7 +473,7 @@ windows-integration = Windows 連携の残り
 windows-integration-1 = メディアキーと再生中のオーバーレイは SMTC を通ります。組み込みアプリと同じ仕組みなので、音量キーのパネルに曲が出て、再生ボタンも効きます。
 windows-integration-2 = トレイアイコンとトレイに残す動作があるので、最後のウィンドウを閉じても音楽は止まらず、アイコンから戻れます。ワークスペースでウィンドウ枠を外すこともできますし、枠は残してリサイズ用の縁だけ落とせば、影とスナップレイアウトと Win+方向キーはそのままで、縁のドラッグだけを手放せます。
 
-windows-limit-signing = x86_64 のみ、バイナリは未署名なので SmartScreen が一度出ます。
+windows-limit-arch = x86_64 のみ。ARM64 の Windows ビルドはありません。
 windows-limit-plugins = [プラグイン](/plugins) が加えられるのは音楽のソース、歌詞、タグ検索、アーティスト情報、メニューのアクションです。音声の処理や独自パネルの描画はできないので、そのどちらかをする Foobar2000 コンポーネントに相当するものはここにありません。
 
 ## macOS

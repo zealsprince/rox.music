@@ -271,7 +271,6 @@ install-macos-1 = Open the DMG.
 install-macos-2 = Drag rox into Applications.
 install-windows-installer = Run the setup. rox lands in your Start menu.
 install-windows-portable = Unzip it anywhere and run `rox.exe`.
-install-windows-caveat = If SmartScreen objects, choose More info, then Run anyway.
 
 download-btn-tarball = Download Tarball
     .short = Tarball
@@ -469,7 +468,7 @@ windows-awkward-2 = The reasons to look anyway are narrow and real. You want the
 windows-install = Installing it
 windows-install-1 = Run the setup and rox lands in your Start menu, and each new version upgrades it in place. Or unzip the portable build anywhere and run `rox.exe`, which leaves no uninstaller entry at all. Either way there's no service, and nothing keeps running in the background once it's closed.
 windows-install-2 = Portable mode keeps the library, settings and caches in a `rox-data` folder next to the executable, so the whole thing lives on a stick. Pass `--portable` for one run, or drop an empty file named `portable` beside the executable to make it permanent.
-windows-install-3 = The binary isn't code-signed, so SmartScreen will object the first time. More info, then Run anyway. Signing certificates cost money that a free player doesn't have, and saying so is better than pretending the warning is a bug.
+windows-install-3 = Since v1.35.1 the setup is code-signed, and so are `rox.exe` and `rox-mcp.exe` in both the setup and the portable build.
 
 windows-wasapi = Exclusive output through WASAPI
 windows-wasapi-1 = Exclusive mode takes the endpoint in WASAPI exclusive, which puts the file's own rate and bit depth in front of the converter with nothing in between. rox reports back what the device actually accepted, so if the hardware quietly refused your 192 kHz you find out from a readout rather than from a forum argument.
@@ -479,7 +478,7 @@ windows-integration = The rest of the Windows integration
 windows-integration-1 = Media keys and the now-playing overlay come through SMTC, the same system surface built-in apps use, so the volume-key panel shows the track and the transport buttons work.
 windows-integration-2 = There is a tray icon with quit-to-tray, so closing the last window leaves the music playing rather than ending it, and the icon is the way back in. A workspace can also take the window frame off, or keep the frame and drop only the resize border, which leaves the shadow, the snap layouts and Win+arrow intact and gives up the edge drag alone.
 
-windows-limit-signing = x86_64 only, and the binary is unsigned, so expect SmartScreen once.
+windows-limit-arch = x86_64 only. There is no ARM64 Windows build.
 windows-limit-plugins = [Plugins](/plugins) add music sources, lyrics, tag lookups, artist info and menu actions. They can't process audio or draw panels of their own, so a Foobar2000 component that does either has no equivalent here.
 
 ## macOS

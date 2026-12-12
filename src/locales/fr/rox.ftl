@@ -284,7 +284,6 @@ install-macos-1 = Ouvre le DMG.
 install-macos-2 = Glisse rox dans Applications.
 install-windows-installer = Lance le setup. rox arrive dans le menu Démarrer.
 install-windows-portable = Décompresse le zip n'importe où et lance `rox.exe`.
-install-windows-caveat = Si SmartScreen proteste, choisis Informations complémentaires, puis Exécuter quand même.
 
 download-btn-tarball = Télécharger le tarball
     .short = Tarball
@@ -482,7 +481,7 @@ windows-awkward-2 = Les raisons de regarder quand même sont précises, et bien 
 windows-install = L'installer
 windows-install-1 = Lance l'installeur et rox arrive dans ton menu Démarrer, où chaque nouvelle version se met à jour sur place. Ou décompresse la version portable n'importe où et lance `rox.exe`, sans la moindre entrée de désinstallation. Dans les deux cas, pas de service, et rien ne continue de tourner en arrière-plan une fois fermé.
 windows-install-2 = Le mode portable garde la bibliothèque, les réglages et les caches dans un dossier `rox-data` à côté de l'exécutable, l'ensemble tient donc sur une clé. Passe `--portable` pour un lancement, ou dépose un fichier vide nommé `portable` à côté de l'exécutable pour que ce soit permanent.
-windows-install-3 = Le binaire n'est pas signé, SmartScreen protestera donc la première fois. Informations complémentaires, puis Exécuter quand même. Les certificats de signature coûtent de l'argent qu'un lecteur gratuit n'a pas, et le dire vaut mieux que de faire passer l'avertissement pour un bug.
+windows-install-3 = Depuis v1.35.1, l'installeur est signé, tout comme `rox.exe` et `rox-mcp.exe`, dans l'installeur comme dans la version portable.
 
 windows-wasapi = Sortie exclusive via WASAPI
 windows-wasapi-1 = Le mode exclusif prend le point de terminaison en WASAPI exclusive, ce qui place la fréquence et la profondeur du fichier devant le convertisseur, sans rien entre les deux. rox rapporte ce que le périphérique a réellement accepté, donc si le matériel a discrètement refusé tes 192 kHz, tu le lis à l'écran plutôt que dans une discussion de forum.
@@ -492,7 +491,7 @@ windows-integration = Le reste de l'intégration Windows
 windows-integration-1 = Les touches multimédias et l'incrustation de lecture en cours passent par SMTC, la même surface système qu'utilisent les applications intégrées, donc le panneau des touches de volume affiche le titre et les boutons de lecture fonctionnent.
 windows-integration-2 = Il y a une icône de barre système avec fermeture vers la barre, fermer la dernière fenêtre laisse donc la musique tourner, et l'icône est le chemin du retour. Un espace de travail peut aussi retirer le cadre de la fenêtre, ou garder le cadre et n'abandonner que la bordure de redimensionnement, ce qui laisse intacts l'ombre, les dispositions Snap et Win+flèche, et ne sacrifie que le redimensionnement par les bords.
 
-windows-limit-signing = x86_64 uniquement, et le binaire n'est pas signé, attends-toi donc à SmartScreen une fois.
+windows-limit-arch = x86_64 uniquement. Il n'y a pas de build Windows ARM64.
 windows-limit-plugins = Les [plugins](/plugins) ajoutent des sources musicales, des paroles, la recherche de tags, des infos d'artiste et des actions de menu. Ils ne peuvent ni traiter l'audio ni dessiner leurs propres panneaux, un composant Foobar2000 qui fait l'un ou l'autre n'a donc pas d'équivalent ici.
 
 ## macOS

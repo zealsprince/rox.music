@@ -276,7 +276,6 @@ install-macos-1 = 打开 DMG。
 install-macos-2 = 把 rox 拖进“应用程序”。
 install-windows-installer = 运行安装程序，rox 会出现在开始菜单中。
 install-windows-portable = 解压到任意位置，运行 `rox.exe`。
-install-windows-caveat = 如果 SmartScreen 拦下来，选“更多信息”，再点“仍要运行”。
 
 download-btn-tarball = 下载压缩包
     .short = 压缩包
@@ -474,7 +473,7 @@ windows-awkward-2 = 值得看一眼的理由很窄，但都是真的。你手边
 windows-install = 怎么装
 windows-install-1 = 运行安装程序，rox 就会出现在开始菜单里，之后的新版本会原地升级。也可以把便携版解压到任意位置，运行 `rox.exe`，连卸载项都没有。两种方式都没有服务，关掉之后后台也什么都不留。
 windows-install-2 = 便携模式把媒体库、设置和缓存放在可执行文件旁边的 `rox-data` 文件夹里，所以整个东西可以住在 U 盘上。传 `--portable` 只管这一次，或者在可执行文件旁边放一个名为 `portable` 的空文件让它一直生效。
-windows-install-3 = 这个可执行文件没有代码签名，所以 SmartScreen 第一次会拦。选“更多信息”，再点“仍要运行”。签名证书要花钱，免费播放器掏不起，把这件事说出来比装作那个警告是 bug 要好。
+windows-install-3 = 从 v1.35.1 起，安装程序带有代码签名，安装程序和便携版里的 `rox.exe` 与 `rox-mcp.exe` 也都签了名。
 
 windows-wasapi = 通过 WASAPI 的独占输出
 windows-wasapi-1 = 独占模式以 WASAPI 独占方式接管端点，把文件自身的采样率和位深直接送到转换器前面，中间不夹任何东西。rox 会回报设备实际接受了什么，所以硬件要是悄悄拒了你的 192 kHz，那是一个读数告诉你的，不是论坛吵架告诉你的。
@@ -484,7 +483,7 @@ windows-integration = Windows 集成的其余部分
 windows-integration-1 = 媒体键和“正在播放”浮层走的是 SMTC，也就是内置应用用的那套系统界面，所以音量键弹出的面板会显示曲目，播放按钮也能用。
 windows-integration-2 = 有托盘图标和“关到托盘”，所以关掉最后一个窗口是让音乐继续放，而不是结束它，图标就是回去的路。工作区也可以把窗口边框整个去掉，或者保留边框只去掉调整大小的那圈边，这样阴影、贴靠布局和 Win+方向键都还在，只放弃了边缘拖拽。
 
-windows-limit-signing = 只有 x86_64，而且没有签名，所以 SmartScreen 会拦一次。
+windows-limit-arch = 只有 x86_64。没有 ARM64 的 Windows 构建。
 windows-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作。它们不能处理音频，也不能画自己的面板，所以做这两件事之一的 Foobar2000 组件在这里没有对应物。
 
 ## macOS

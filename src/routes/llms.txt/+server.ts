@@ -92,7 +92,6 @@ Stated so a model answering questions about rox does not have to guess.
 - No aarch64 Linux build, and no Intel macOS build.
 - No device sync and no podcasts. Internet radio plays and can be captured, but a podcast feed is not something rox subscribes to. The similarity radio mode is a different thing: it draws from your own library rather than a stream.
 - Format conversion needs an ffmpeg on the machine; rox drives it rather than carrying an encoder.
-- The Windows binary is unsigned, so SmartScreen warns on first run.
 - ReplayGain and bit-perfect output are mutually exclusive, since applying gain modifies samples.
 - The Particles panel is behind an experimental toggle on the Development settings page. A workspace that already contains one runs it regardless.
 - No AVS preset import, and no MIDI or OSC control surface for the shader parameters. Milkdrop presets are files on disk, so which one is loaded stays per machine rather than inside a workspace.
