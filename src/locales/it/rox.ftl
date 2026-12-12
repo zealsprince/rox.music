@@ -468,7 +468,7 @@ linux-desktop-1 = I tasti multimediali e il brano in riproduzione passano da un 
 linux-desktop-2 = L'icona nell'area di notifica va sul bus tramite StatusNotifierItem, ed è questo che rende sicura la chiusura in tray: se non c'è nessun host SNI in esecuzione a riceverla, chiudere l'ultima finestra chiude davvero, invece di lasciare in giro un processo senza interfaccia a cui non puoi più tornare.
 
 linux-benchmarks = Nei benchmark ci sono solo lettori Linux
-linux-benchmarks-1 = La tabella comparativa di questo sito è stata eseguita su Linux contro software Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks e Tauon, tutti su una sola macchina con la stessa libreria da 50.000 tracce. rox mostra una finestra in 0,3 secondi e si assesta a 134 MB. Il secondo più leggero, tra quelli che arrivano in fondo al caricamento, usa quasi il triplo della memoria.
+linux-benchmarks-1 = La tabella comparativa di questo sito è stata eseguita su Linux contro software Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks e Tauon, tutti su una sola macchina con la stessa libreria da 50.000 tracce. rox mostra una finestra in 0,3 secondi e si assesta a 180 MB. Il secondo più leggero, tra quelli che arrivano in fondo al caricamento, usa circa il doppio della memoria.
 
 linux-limit-arch = Solo x86_64. Non c'è una build Linux aarch64, quindi le schede ARM e Asahi richiedono una compilazione dai sorgenti.
 linux-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu. Non possono elaborare l'audio né disegnare pannelli propri, quindi qui niente sostituisce un componente Foobar2000 che faccia l'una o l'altra cosa.
@@ -754,12 +754,12 @@ fb-row-maturity = Maturità
 
 fb-row-footprint = Ingombro
     .fb = Notoriamente minuscolo.
-    .rox = Un binario da 62 MB, 134 MB residenti a 50k tracce.
+    .rox = Un binario da 166 MB in un download da 56 MB, 180 MB residenti a 50k tracce.
 
 fb-not = Chi non dovrebbe cambiare
     .p1 = Se sei su Windows, i tuoi componenti sono configurati e la cosa è stabile da un decennio, qui non c'è niente che valga il disturbo. Se dipendi da un componente Foobar2000 per un DSP o un pannello tutto suo, rox non può sostituirlo: i suoi plugin aggiungono sorgenti, testi, ricerca dei tag e informazioni sugli artisti, e si fermano lì. Se vuoi un software che ha già fatto tutti i suoi errori, rox è giovane di quattro anni.
     .p2 = Se sei passato a Linux lasciandoti dietro la configurazione, o sei su un Mac con un lettore privo dell'ecosistema che lo giustificava, è quello il vuoto in cui questo è stato costruito.
-    .p3 = Vale la pena dire anche l'altro lato dell'arrivare tardi. Niente in rox deve restare compatibile con una decisione presa nel 2002, ed è così che un look intero finisce per essere un file condivisibile invece di un grafo di componenti, che una sola base di codice copre tutte e tre le piattaforme, e che una quarantina di tipi di pannello arrivano inclusi invece di essere montati un download alla volta. È anche il motivo per cui l'identità di una traccia non è mai stata legata ai percorsi dei file, ed è questo che renderà possibile più avanti unire una libreria locale con qualcos'altro. Gran parte di quei 62 MB racconta la stessa storia.
+    .p3 = Vale la pena dire anche l'altro lato dell'arrivare tardi. Niente in rox deve restare compatibile con una decisione presa nel 2002, ed è così che un look intero finisce per essere un file condivisibile invece di un grafo di componenti, che una sola base di codice copre tutte e tre le piattaforme, e che una quarantina di tipi di pannello arrivano inclusi invece di essere montati un download alla volta. È anche il motivo per cui l'identità di una traccia non è mai stata legata ai percorsi dei file, ed è questo che renderà possibile più avanti unire una libreria locale con qualcos'altro. Gran parte di quei 166 MB racconta la stessa storia.
     .aside = Pannelli che si staccano in vere finestre di sistema, o una palette che si ritinge dalla copertina in riproduzione, non sono mai entrati nella tabella qui sopra. Non c'era niente da mettere nell'altra colonna. Se è questo il genere di differenze che cerchi, rox è il posto giusto.
 
 fb-closer = Mettilo alla prova sulla tua libreria

@@ -447,7 +447,7 @@ linux-desktop-1 = Media keys and now-playing come through a real MPRIS service, 
 linux-desktop-2 = The tray icon goes on the bus through StatusNotifierItem, which is what makes quit-to-tray safe: if no SNI host is running to receive it, closing the last window quits instead of stranding a headless process you can't get back to.
 
 linux-benchmarks = The benchmarks are all Linux players
-linux-benchmarks-1 = The comparison table on this site was run on Linux against Linux software: Elisa, fooyin, Quod Libet, Strawberry, Museeks and Tauon, all on one machine with the same 50,000-track library. rox gets a window up in 0.3 seconds and settles at 134 MB. The next lightest that finishes loading uses nearly three times the memory.
+linux-benchmarks-1 = The comparison table on this site was run on Linux against Linux software: Elisa, fooyin, Quod Libet, Strawberry, Museeks and Tauon, all on one machine with the same 50,000-track library. rox gets a window up in 0.3 seconds and settles at 180 MB. The next lightest that finishes loading uses about twice the memory.
 
 linux-limit-arch = x86_64 only. There is no aarch64 Linux build, so ARM boards and Asahi need a source build.
 linux-limit-plugins = [Plugins](/plugins) add music sources, lyrics, tag lookups, artist info and menu actions. They can't process audio or draw panels of their own, so nothing here replaces a Foobar2000 component that does either.
@@ -732,12 +732,12 @@ fb-row-maturity = Maturity
 
 fb-row-footprint = Footprint
     .fb = Famously tiny.
-    .rox = One 62 MB binary, 134 MB resident at 50k tracks.
+    .rox = One 166 MB binary in a 56 MB download, 180 MB resident at 50k tracks.
 
 fb-not = Who should not switch
     .p1 = If you're on Windows, your components are configured, and the setup has been stable for a decade, there is nothing here worth the disruption. If you depend on a Foobar2000 component for DSP or a panel of its own, rox can't replace it: its plugins add sources, lyrics, tag lookups and artist info, and stop there. If you want software that has already made all its mistakes, rox is four years too young.
     .p2 = If you moved to Linux and left the setup behind, or you're on a Mac holding a player without the ecosystem that justified it, that's the gap this was built in.
-    .p3 = The other side of arriving late is worth stating. Nothing in rox has to stay compatible with a decision made in 2002, which is how a whole look ends up as one shareable file instead of a component graph, how one codebase covers all three platforms, and how forty-odd panel types ship in the box rather than getting assembled one download at a time. It's also why track identity was never tied to file paths, which is the thing that makes merging a local library with anything else possible later. Most of that 62 MB is the same story.
+    .p3 = The other side of arriving late is worth stating. Nothing in rox has to stay compatible with a decision made in 2002, which is how a whole look ends up as one shareable file instead of a component graph, how one codebase covers all three platforms, and how forty-odd panel types ship in the box rather than getting assembled one download at a time. It's also why track identity was never tied to file paths, which is the thing that makes merging a local library with anything else possible later. Most of that 166 MB is the same story.
     .aside = Panels that pop out into real OS windows, or a palette that retints itself from whatever cover is playing, never made the table above. There was nothing to put in the other column. If differences like that are what you're after, rox is the place to be.
 
 fb-closer = Try it against your own library

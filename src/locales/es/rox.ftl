@@ -446,7 +446,7 @@ linux-desktop-1 = Las teclas multimedia y el "sonando ahora" llegan por un servi
 linux-desktop-2 = El icono de la bandeja entra en el bus por StatusNotifierItem, que es lo que hace seguro el salir a la bandeja: si no hay ningún host SNI escuchando, cerrar la última ventana cierra el programa en vez de dejar colgado un proceso sin interfaz al que no puedes volver.
 
 linux-benchmarks = Los benchmarks son todos de reproductores de Linux
-linux-benchmarks-1 = La tabla comparativa de esta web se hizo en Linux contra software de Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks y Tauon, todos en una máquina con la misma biblioteca de 50.000 pistas. rox abre la ventana en 0,3 segundos y se estabiliza en 134 MB. El siguiente más ligero que llega a cargar del todo usa casi el triple de memoria.
+linux-benchmarks-1 = La tabla comparativa de esta web se hizo en Linux contra software de Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks y Tauon, todos en una máquina con la misma biblioteca de 50.000 pistas. rox abre la ventana en 0,3 segundos y se estabiliza en 180 MB. El siguiente más ligero que llega a cargar del todo usa más o menos el doble de memoria.
 
 linux-limit-arch = Solo x86_64. No hay compilación de Linux para aarch64, así que las placas ARM y Asahi necesitan compilar desde el código.
 linux-limit-plugins = [Los plugins](/plugins) añaden fuentes de música, letras, búsqueda de etiquetas, información de artistas y acciones de menú. No pueden procesar audio ni dibujar paneles propios, así que nada de esto sustituye a un componente de Foobar2000 que haga cualquiera de las dos cosas.
@@ -730,12 +730,12 @@ fb-row-maturity = Madurez
 
 fb-row-footprint = Huella
     .fb = Minúscula, y famosa por serlo.
-    .rox = Un binario de 62 MB, 134 MB residentes con 50.000 pistas.
+    .rox = Un binario de 166 MB en una descarga de 56 MB, 180 MB residentes con 50.000 pistas.
 
 fb-not = Quién no debería cambiar
     .p1 = Si usas Windows, tienes tus componentes configurados y la cosa lleva una década estable, aquí no hay nada que compense el lío de cambiar. Si dependes de un componente de Foobar2000 para DSP o para un panel propio, rox no puede sustituirlo: sus plugins añaden fuentes, letras, búsqueda de etiquetas e información de artistas, y ahí se quedan. Si quieres software que ya haya cometido todos sus errores, rox es cuatro años demasiado joven.
     .p2 = Si te mudaste a Linux y dejaste la configuración atrás, o estás en un Mac con un reproductor sin el ecosistema que lo justificaba, ese es el hueco en el que se construyó esto.
-    .p3 = El otro lado de llegar tarde merece decirse. Nada en rox tiene que seguir siendo compatible con una decisión tomada en 2002, que es cómo un aspecto entero acaba siendo un solo archivo que se comparte en vez de un grafo de componentes, cómo una sola base de código cubre las tres plataformas, y cómo cuarenta y pico tipos de panel vienen de serie en vez de montarse una descarga cada vez. También es por lo que la identidad de una pista nunca se ató a las rutas de archivo, que es lo que hace posible fusionar más adelante una biblioteca local con cualquier otra cosa. La mayor parte de esos 62 MB es la misma historia.
+    .p3 = El otro lado de llegar tarde merece decirse. Nada en rox tiene que seguir siendo compatible con una decisión tomada en 2002, que es cómo un aspecto entero acaba siendo un solo archivo que se comparte en vez de un grafo de componentes, cómo una sola base de código cubre las tres plataformas, y cómo cuarenta y pico tipos de panel vienen de serie en vez de montarse una descarga cada vez. También es por lo que la identidad de una pista nunca se ató a las rutas de archivo, que es lo que hace posible fusionar más adelante una biblioteca local con cualquier otra cosa. La mayor parte de esos 166 MB es la misma historia.
     .aside = Los paneles que salen a ventanas del sistema de verdad, o una paleta que se retiñe con la carátula que esté sonando, nunca llegaron a la tabla de arriba. No había nada que poner en la otra columna. Si diferencias así son lo que buscas, rox es tu sitio.
 
 fb-closer = Ponlo a prueba con tu propia biblioteca

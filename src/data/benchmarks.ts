@@ -23,7 +23,7 @@ export interface Benchmark {
 // three of the four languages this table now renders in. The formatters below
 // take the locale and put the separator where that language puts it.
 export const BENCHMARKS: Benchmark[] = [
-  { player: 'rox', url: null, windowUpSecs: 0.3, loadedSecs: 2.3, memoryMb: 134, idleCpu: 0.005, self: true },
+  { player: 'rox', url: null, windowUpSecs: 0.3, loadedSecs: 2.3, memoryMb: 180, idleCpu: 0.005, self: true },
   { player: 'Elisa', url: 'https://invent.kde.org/multimedia/elisa', windowUpSecs: 0.7, loadedSecs: null, memoryMb: 206, idleCpu: 0.74, self: false },
   { player: 'fooyin', url: 'https://github.com/fooyin/fooyin', windowUpSecs: 0.3, loadedSecs: 18, memoryMb: 364, idleCpu: 0, self: false },
   { player: 'Quod Libet', url: 'https://github.com/quodlibet/quodlibet', windowUpSecs: null, loadedSecs: 19, memoryMb: 384, idleCpu: 0.002, self: false },
@@ -40,7 +40,7 @@ export const BENCHMARKS: Benchmark[] = [
 export const BENCHMARK_FOOTNOTE_URL = 'https://github.com/DeaDBeeF-Player/deadbeef'
 
 // Bars are scaled linearly against the worst result, not log. The whole point is
-// that 134 MB against 2.8 GB is a 21x gap, and a log axis would flatter everyone
+// that 180 MB against 2.8 GB is a nearly 16x gap, and a log axis would flatter everyone
 // else by hiding it.
 const MAX_MEMORY = Math.max(...BENCHMARKS.map(b => b.memoryMb))
 const MAX_LOADED = Math.max(...BENCHMARKS.map(b => b.loadedSecs ?? 0))
