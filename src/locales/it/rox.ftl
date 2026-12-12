@@ -207,7 +207,7 @@ feature-themes = Temi come file condivisibili
     .link = Quelli inclusi, { workspace-count } in tutto
 
 feature-shaders = Visual che ascoltano
-    .body = Scrivi uno shader WGSL su un pannello o sull'intera finestra, oppure fai girare preset Milkdrop tramite projectM. Segnali con un nome ricavati dallo spettro viaggiano sugli ingressi degli shader.
+    .body = Scrivi uno shader WGSL su un pannello o sull'intera finestra, fai girare preset Milkdrop tramite projectM, oppure lascia che un renderer, un programma a parte, disegni l'immagine. Segnali con un nome ricavati dallo spettro alimentano sia gli shader sia i renderer.
     .link = Shader e segnali
 
 feature-lyrics = Testi e cronologia
@@ -492,7 +492,7 @@ windows-awkward-2 = I motivi per dare comunque un'occhiata sono pochi e concreti
 windows-install = Installarlo
 windows-install-1 = Avvia l'installer e rox finisce nel tuo menu Start, dove ogni nuova versione lo aggiorna sul posto. Oppure estrai la versione portatile dove vuoi e avvia `rox.exe`, senza nemmeno una voce di disinstallazione. In entrambi i casi nessun servizio, e niente resta in esecuzione in background una volta chiuso.
 windows-install-2 = La modalità portatile tiene libreria, impostazioni e cache in una cartella `rox-data` accanto all'eseguibile, quindi tutto sta su una chiavetta. Passa `--portable` per un avvio, oppure metti un file vuoto chiamato `portable` accanto all'eseguibile per renderlo permanente.
-windows-install-3 = Dalla v1.35.1 l'installer è firmato, e lo sono anche `rox.exe` e `rox-mcp.exe`, sia nell'installer sia nella versione portatile.
+windows-install-3 = L'installer è firmato, e lo sono anche `rox.exe` e `rox-mcp.exe`, sia nell'installer sia nella versione portatile.
 
 windows-wasapi = Uscita esclusiva tramite WASAPI
 windows-wasapi-1 = La modalità esclusiva prende l'endpoint in WASAPI exclusive, il che mette la frequenza e la profondità di bit del file davanti al convertitore senza niente in mezzo. rox riferisce cosa ha davvero accettato il dispositivo, quindi se l'hardware ha rifiutato in silenzio i tuoi 192 kHz lo scopri da un valore a schermo invece che da una discussione su un forum.
@@ -502,8 +502,12 @@ windows-integration = Il resto dell'integrazione con Windows
 windows-integration-1 = I tasti multimediali e il riquadro del brano in riproduzione passano da SMTC, la stessa superficie di sistema che usano le app integrate, quindi il pannello dei tasti del volume mostra la traccia e i pulsanti di riproduzione funzionano.
 windows-integration-2 = C'è un'icona nell'area di notifica con la chiusura in tray, quindi chiudere l'ultima finestra lascia la musica in riproduzione invece di fermarla, e l'icona è la strada per rientrare. Uno spazio di lavoro può anche togliere del tutto la cornice della finestra, o tenerla e rinunciare solo al bordo di ridimensionamento, il che lascia intatti l'ombra, i layout Snap e Win+freccia e costa solo il trascinamento dal bordo.
 
+windows-renderers = Renderer, sulla scia di Spout
+windows-renderers-1 = Su Windows Spout è il modo in cui i software per VJ passano fotogrammi dal vivo da un programma all'altro, e i renderer di rox riprendono quell'idea: un programma disegna, rox mostra. Un renderer disegna un pannello Renderer, un target su una [tela](/music-visualizer) o lo sfondo della finestra, nutrito dai segnali della musica, così un'immagine che gli shader di rox non sanno fare, come una scena 3D, può arrivare da un programma fatto apposta. I fotogrammi viaggiano su un canale tutto di rox, un blocco di memoria condivisa che rox presta al renderer. Su Linux rox può prestare anche una texture della GPU, e su Windows ogni fotogramma passa dalla memoria condivisa. La scheda con cui accendi un renderer dice che gira con i tuoi permessi. [Come funzionano i renderer](/plugins#renderers).
+
 windows-limit-arch = Solo x86_64. Non c'è una build Windows ARM64.
 windows-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi un componente Foobar2000 che fa una delle due cose qui non ha un equivalente. rox non ha una sandbox su Windows. Lì girano entrambi con i tuoi permessi, e la scheda lo dice prima che tu ne accenda uno.
+windows-limit-spout = rox non invia né riceve Spout. Altri software per VJ non possono prendere quello che rox disegna, e rox non può mostrare i fotogrammi di un mittente Spout.
 
 ## macOS
 
@@ -528,9 +532,13 @@ macos-native-2 = Chiudere l'ultima finestra lascia rox nel Dock invece di uscire
 macos-coreaudio = Uscita esclusiva tramite CoreAudio
 macos-coreaudio-1 = La modalità esclusiva pilota il dispositivo tramite CoreAudio alla frequenza propria del file, e riferisce cosa ha accettato l'hardware invece di cosa era stato richiesto. Utile soprattutto se hai un DAC che se lo merita, e disattivata di default perché togliere un dispositivo al resto del sistema dovrebbe essere una decisione presa apposta.
 
+macos-renderers = Renderer, sulla scia di Syphon
+macos-renderers-1 = Syphon ha dato ai software per VJ su Mac un modo per passare fotogrammi dal vivo da un programma all'altro, e i renderer portano quella divisione dei ruoli dentro rox. Un renderer è un programma a parte che disegna un pannello Renderer, un target su una [tela](/music-visualizer) o lo sfondo dietro tutti i pannelli, con i segnali della musica come ingresso. I suoi fotogrammi arrivano a rox attraverso memoria condivisa che rox gli presta, un canale tutto di rox, e la sua scheda dice che gira con i tuoi permessi. [Come funzionano i renderer](/plugins#renderers).
+
 macos-limit-silicon = Solo Apple Silicon. Non c'è una build Intel, quindi un Mac Intel richiede una compilazione dai sorgenti.
 macos-limit-xcode = Compilare dai sorgenti richiede Xcode, con o senza nix: gpui compila shader Metal in fase di build e nix non può distribuire la toolchain Metal di Apple.
 macos-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi un componente Foobar2000 che fa una delle due cose qui non ha un equivalente. rox non ha una sandbox su macOS. Lì girano entrambi con i tuoi permessi, e la scheda lo dice prima che tu ne accenda uno.
+macos-limit-syphon = rox non ha né un server né un client Syphon. Altri software per VJ non possono prendere quello che rox disegna, e i fotogrammi che un'altra app serve via Syphon non si possono mostrare in rox.
 
 ## Miglior lettore per una libreria locale
 
@@ -852,10 +860,10 @@ viz-canvas = La tela
     .p3 = Esporta oggetto salva un elemento, spesso un gruppo, come file `.roxo` con le immagini, gli shader e i segnali che usa. Così un orologio o un badge dal look di qualcun altro può finire sulla tua tela senza sostituire il tuo.
 
 viz-renderers = Renderer
-    .body = Un renderer è un programma fuori da rox che disegna l'immagine per un pannello Renderer, un target di render su una tela o lo sfondo della finestra. rox gli manda i segnali della musica e la posizione di riproduzione e mostra i fotogrammi che riscrive, così può disegnare quello che un singolo stadio WGSL non può, come un video o una scena 3D, senza che il suo codice giri dentro rox. Si installa come pacchetto `.roxr` e si accende con una scheda, in una sandbox su Linux. [Come si installano e girano i renderer](/plugins#renderers).
+    .body = Un renderer è un programma fuori da rox che disegna l'immagine per un pannello Renderer, un target di render su una tela o lo sfondo della finestra. È la divisione dei ruoli che Spout e Syphon hanno reso familiare nei software per VJ, un programma che disegna e un altro che mostra, portata qui su memoria condivisa che rox dà al renderer. rox gli manda i segnali della musica e la posizione di riproduzione e mostra i fotogrammi che riscrive, così può disegnare quello che un singolo stadio WGSL non può, come un video o una scena 3D, senza che il suo codice giri dentro rox. Si installa come pacchetto `.roxr` e si accende con una scheda, in una sandbox su Linux. [Come si installano e girano i renderer](/plugins#renderers).
 
 viz-tap = Misurato prima della manopola del volume
-    .body = Il punto di prelievo che le visualizzazioni leggono sta prima del volume di uscita. Abbassare la musica prima la faceva sembrare più debole di quello che è, e un segnale tarato a un volume era sbagliato a un altro. L'equalizzatore e ReplayGain si vedono comunque, dato che agiscono a monte e fanno parte di quello che stai ascoltando.
+    .body = Il punto di prelievo che le visualizzazioni leggono sta prima del volume di uscita. Abbassare la musica non la fa sembrare più debole di quello che è, e un segnale tarato a un volume resta giusto a qualsiasi altro. L'equalizzatore e ReplayGain si vedono comunque, dato che agiscono a monte e fanno parte di quello che stai ascoltando.
 
 viz-critters = Critters, come argomento
     .body = Uno degli spazi di lavoro inclusi è l'intero lettore reso come stampa a 1 bit: un dithering ordinato su ogni superficie, toni che collassano con i bassi profondi, e un muro di rumore dietro i pannelli che si muove con il brano. Sono cinque segnali e quattro shader in un singolo file, e niente di tutto questo è un caso speciale nell'applicazione.
@@ -1073,7 +1081,7 @@ plg-elsewhere = Nessuna sandbox su macOS o Windows
     .body = rox non ha una sandbox per i plugin su macOS e Windows. Lì un plugin gira come programma con i tuoi permessi, la scheda lo dice prima che tu lo accenda, e la sua riga mostra Senza sandbox su questo sistema. Accendi quelli che faresti girare come programma comunque. rox non include plugin per nessun servizio, e i tre nel suo repository sono esempi.
 
 plg-renderers = Renderer
-    .p1 = Un renderer è un programma che disegna un'immagine dentro rox. Arriva come file `.roxr`, compare nella sua pagina Renderer nelle impostazioni, e ha un interruttore suo che Attiva i plugin non raggiunge. rox gli dà memoria condivisa in cui disegnare fotogrammi, gli manda i segnali della musica e la posizione di riproduzione, e mostra quello che disegna. Non aggiunge niente alla tua libreria e non tocca mai l'audio.
+    .p1 = Un renderer è un programma che disegna un'immagine dentro rox. L'idea viene da Spout su Windows e da Syphon su macOS, che i software per VJ usano per passare video dal vivo da un programma all'altro: un programma disegna i fotogrammi e un altro li mostra. rox porta quei fotogrammi su un canale tutto suo, quindi un renderer si scrive per rox. Riceve memoria condivisa in cui disegnare fotogrammi, i segnali della musica e la posizione di riproduzione, e rox mostra quello che disegna. Arriva come file `.roxr`, compare nella sua pagina Renderer nelle impostazioni, e ha un interruttore suo che Attiva i plugin non raggiunge. Non aggiunge niente alla tua libreria e non tocca mai l'audio.
     .p2 = Disegna in uno di tre posti. Un pannello Renderer si aggancia, va in schede e si stacca come qualsiasi pannello. Un target di render è un elemento su una [tela](/music-visualizer) che si muove, scala e si inclina con il resto. Sfondo renderer, in Impostazioni > Aspetto, ne mette uno dietro tutti i pannelli come sfondo della finestra. Ogni pannello e ogni target avvia la propria copia del renderer, solo finché è sullo schermo, e rox non ne avvia mai uno all'avvio.
     .p3 = Installare e accendere funzionano come per un plugin, con la stessa scheda. Su Linux un renderer gira nella stessa sandbox, con la scheda grafica e una cartella di cache sua, e può chiedere la rete o cartelle in sola lettura. La scheda elenca anche quello che rox gli darà: i segnali, la posizione di riproduzione e il tuo puntatore quando è sopra l'immagine, e su richiesta i colori del tuo tema, la copertina in riproduzione e lo spettro e il tempo della musica. Lo spettro è quanto è forte ogni frequenza, mai il suono stesso. Su macOS e Windows un renderer gira con i tuoi permessi, come un plugin.
     .p4 = Due esempi sono nel [repository](@renderer-examples). bars è un solo file Python sulla libreria standard, e plasma è un programma Rust con impostazioni che puoi cambiare su un target di render. La [guida ai renderer](@renderer-guide) copre il manifest, il protocollo e la memoria condivisa.

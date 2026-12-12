@@ -199,7 +199,7 @@ feature-themes = Des thèmes qui tiennent dans un fichier
     .link = Les { workspace-count } livrés
 
 feature-shaders = Des visuels qui écoutent
-    .body = Écris un shader WGSL sur un panneau ou sur toute la fenêtre, ou fais tourner des préréglages Milkdrop via projectM. Des signaux nommés issus du spectre circulent sur les entrées des shaders.
+    .body = Écris un shader WGSL sur un panneau ou sur toute la fenêtre, fais tourner des préréglages Milkdrop via projectM, ou laisse un moteur de rendu, un programme à part, dessiner l'image. Des signaux nommés issus du spectre alimentent aussi bien les shaders que les moteurs de rendu.
     .link = Shaders et signaux
 
 feature-lyrics = Paroles et historique
@@ -484,7 +484,7 @@ windows-awkward-2 = Les raisons de regarder quand même sont précises, et bien 
 windows-install = L'installer
 windows-install-1 = Lance l'installeur et rox arrive dans ton menu Démarrer, où chaque nouvelle version se met à jour sur place. Ou décompresse la version portable n'importe où et lance `rox.exe`, sans la moindre entrée de désinstallation. Dans les deux cas, pas de service, et rien ne continue de tourner en arrière-plan une fois fermé.
 windows-install-2 = Le mode portable garde la bibliothèque, les réglages et les caches dans un dossier `rox-data` à côté de l'exécutable, l'ensemble tient donc sur une clé. Passe `--portable` pour un lancement, ou dépose un fichier vide nommé `portable` à côté de l'exécutable pour que ce soit permanent.
-windows-install-3 = Depuis v1.35.1, l'installeur est signé, tout comme `rox.exe` et `rox-mcp.exe`, dans l'installeur comme dans la version portable.
+windows-install-3 = L'installeur est signé, tout comme `rox.exe` et `rox-mcp.exe`, dans l'installeur comme dans la version portable.
 
 windows-wasapi = Sortie exclusive via WASAPI
 windows-wasapi-1 = Le mode exclusif prend le point de terminaison en WASAPI exclusive, ce qui place la fréquence et la profondeur du fichier devant le convertisseur, sans rien entre les deux. rox rapporte ce que le périphérique a réellement accepté, donc si le matériel a discrètement refusé tes 192 kHz, tu le lis à l'écran plutôt que dans une discussion de forum.
@@ -494,8 +494,12 @@ windows-integration = Le reste de l'intégration Windows
 windows-integration-1 = Les touches multimédias et l'incrustation de lecture en cours passent par SMTC, la même surface système qu'utilisent les applications intégrées, donc le panneau des touches de volume affiche le titre et les boutons de lecture fonctionnent.
 windows-integration-2 = Il y a une icône de barre système avec fermeture vers la barre, fermer la dernière fenêtre laisse donc la musique tourner, et l'icône est le chemin du retour. Un espace de travail peut aussi retirer le cadre de la fenêtre, ou garder le cadre et n'abandonner que la bordure de redimensionnement, ce qui laisse intacts l'ombre, les dispositions Snap et Win+flèche, et ne sacrifie que le redimensionnement par les bords.
 
+windows-renderers = Moteurs de rendu, à la manière de Spout
+windows-renderers-1 = Sous Windows, Spout est la façon dont les logiciels de VJ passent des images en direct d'un programme à un autre, et les moteurs de rendu de rox reprennent cette idée : un programme dessine, rox affiche. Un moteur de rendu dessine un panneau Moteur de rendu, une cible sur un [canevas](/music-visualizer) ou le fond de la fenêtre, nourri des signaux de la musique, si bien qu'une image que les shaders de rox ne savent pas faire, comme une scène 3D, peut venir d'un programme conçu pour ça. Les images passent par un canal propre à rox, un bloc de mémoire partagée qu'il prête au moteur de rendu. Sous Linux, rox peut aussi prêter une texture GPU, et sous Windows chaque image passe par la mémoire partagée. La carte avec laquelle tu actives un moteur de rendu dit qu'il s'exécute avec tes droits. [Comment fonctionnent les moteurs de rendu](/plugins#renderers).
+
 windows-limit-arch = x86_64 uniquement. Il n'y a pas de build Windows ARM64.
 windows-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et les moteurs de rendu dessinent des images dans un panneau, sur un canevas ou derrière la fenêtre. Aucun ne peut traiter l'audio ni ajouter un nouveau type de panneau, donc un composant Foobar2000 qui fait l'un ou l'autre n'a pas d'équivalent ici. rox n'a pas de bac à sable sous Windows. Les deux y s'exécutent avec tes droits, et la carte le dit avant que tu en actives un.
+windows-limit-spout = rox n'envoie ni ne reçoit de Spout. Les autres logiciels de VJ ne peuvent pas récupérer ce que rox dessine, et rox ne peut pas afficher les images d'un émetteur Spout.
 
 ## macOS
 
@@ -520,9 +524,13 @@ macos-native-2 = Fermer la dernière fenêtre laisse rox dans le Dock au lieu de
 macos-coreaudio = Sortie exclusive via CoreAudio
 macos-coreaudio-1 = Le mode exclusif pilote le périphérique via CoreAudio à la fréquence propre du fichier, et rapporte ce que le matériel a accepté plutôt que ce qui a été demandé. Utile surtout si tu as un DAC qui vaut la peine, et désactivé par défaut parce que retirer un périphérique au reste du système devrait être une décision prise exprès.
 
+macos-renderers = Moteurs de rendu, à la manière de Syphon
+macos-renderers-1 = Syphon a donné aux logiciels de VJ sur Mac un moyen de passer des images en direct d'un programme à un autre, et les moteurs de rendu amènent ce partage des rôles dans rox. Un moteur de rendu est un programme à part qui dessine un panneau Moteur de rendu, une cible sur un [canevas](/music-visualizer) ou le fond derrière tous les panneaux, avec les signaux de la musique en entrée. Ses images arrivent à rox par une mémoire partagée que rox lui prête, un canal propre à rox, et sa carte dit qu'il s'exécute avec tes droits. [Comment fonctionnent les moteurs de rendu](/plugins#renderers).
+
 macos-limit-silicon = Apple Silicon uniquement. Il n'y a pas de build Intel, un Mac Intel demande donc une compilation depuis les sources.
 macos-limit-xcode = Compiler depuis les sources demande Xcode, avec ou sans nix : gpui compile des shaders Metal à la compilation et nix ne peut pas livrer la chaîne d'outils Metal d'Apple.
 macos-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et les moteurs de rendu dessinent des images dans un panneau, sur un canevas ou derrière la fenêtre. Aucun ne peut traiter l'audio ni ajouter un nouveau type de panneau, donc un composant Foobar2000 qui fait l'un ou l'autre n'a pas d'équivalent ici. rox n'a pas de bac à sable sous macOS. Les deux y s'exécutent avec tes droits, et la carte le dit avant que tu en actives un.
+macos-limit-syphon = rox n'a ni serveur ni client Syphon. Les autres logiciels de VJ ne peuvent pas récupérer ce que rox dessine, et les images qu'une autre app sert via Syphon ne peuvent pas s'afficher dans rox.
 
 ## Meilleur lecteur pour une bibliothèque locale
 
@@ -844,10 +852,10 @@ viz-canvas = Le canevas
     .p3 = Exporter l'objet enregistre un élément, souvent un groupe, comme fichier `.roxo` avec les images, shaders et signaux qu'il utilise. Une horloge ou un badge tiré de l'apparence de quelqu'un d'autre peut ainsi aller sur ton canevas sans remplacer la tienne.
 
 viz-renderers = Moteurs de rendu
-    .body = Un moteur de rendu est un programme hors de rox qui dessine l'image d'un panneau Moteur de rendu, d'une cible de rendu sur un canevas ou du fond de la fenêtre. rox lui envoie les signaux de la musique et la position de lecture, et affiche les images qu'il renvoie, pour qu'il dessine ce qu'un seul étage WGSL ne peut pas, comme de la vidéo ou une scène 3D, sans que son code s'exécute dans rox. Il s'installe comme paquet `.roxr` et s'active par une carte, dans un bac à sable sous Linux. [Comment les moteurs de rendu s'installent et s'exécutent](/plugins#renderers).
+    .body = Un moteur de rendu est un programme hors de rox qui dessine l'image d'un panneau Moteur de rendu, d'une cible de rendu sur un canevas ou du fond de la fenêtre. C'est le partage des rôles que Spout et Syphon ont rendu familier dans les logiciels de VJ, un programme qui dessine et un autre qui affiche, porté ici par une mémoire partagée que rox donne au moteur de rendu. rox lui envoie les signaux de la musique et la position de lecture, et affiche les images qu'il renvoie, pour qu'il dessine ce qu'un seul étage WGSL ne peut pas, comme de la vidéo ou une scène 3D, sans que son code s'exécute dans rox. Il s'installe comme paquet `.roxr` et s'active par une carte, dans un bac à sable sous Linux. [Comment les moteurs de rendu s'installent et s'exécutent](/plugins#renderers).
 
 viz-tap = Mesuré avant le bouton de volume
-    .body = Le point de mesure que lisent les visuels se situe avant le volume de sortie. Baisser la musique la faisait auparavant paraître plus faible qu'elle ne l'est, et un signal réglé à un volume était faux à un autre. L'égaliseur et ReplayGain restent visibles, puisqu'ils agissent en amont et font partie de ce que tu entends.
+    .body = Le point de mesure que lisent les visuels se situe avant le volume de sortie. Baisser la musique ne la fait pas paraître plus faible qu'elle ne l'est, et un signal réglé à un volume reste juste à tous les autres. L'égaliseur et ReplayGain restent visibles, puisqu'ils agissent en amont et font partie de ce que tu entends.
 
 viz-critters = Critters, en guise d'argument
     .body = L'un des espaces de travail livrés, c'est le lecteur entier rendu en impression 1 bit : un tramage ordonné sur chaque surface, des tons qui s'écrasent avec les infrabasses, et un mur de bruit derrière les panneaux qui bouge avec le morceau. Ce sont cinq signaux et quatre shaders dans un seul fichier, et rien de tout cela n'est un cas particulier dans l'application.
@@ -1064,7 +1072,7 @@ plg-elsewhere = Pas de bac à sable sous macOS ni Windows
     .body = rox n'a pas de bac à sable pour les plugins sous macOS et Windows. Là, un plugin s'exécute comme un programme avec tes droits, la carte le dit avant que tu l'actives, et sa ligne affiche Pas de bac à sable sur ce système. N'active que ceux que tu ferais tourner comme programme de toute façon. rox ne livre aucun plugin pour aucun service, et les trois de son dépôt sont des exemples.
 
 plg-renderers = Moteurs de rendu
-    .p1 = Un moteur de rendu est un programme qui dessine une image dans rox. Il arrive comme fichier `.roxr`, apparaît sur sa propre page Moteurs de rendu dans les réglages, et a son propre interrupteur, qu'Activer les plugins n'atteint pas. rox lui donne une mémoire partagée où dessiner des images, lui envoie les signaux de la musique et la position de lecture, et affiche ce qu'il dessine. Il n'ajoute rien à ta bibliothèque et ne touche jamais à l'audio.
+    .p1 = Un moteur de rendu est un programme qui dessine une image dans rox. L'idée vient de Spout sous Windows et de Syphon sous macOS, dont se servent les logiciels de VJ pour passer de la vidéo en direct d'un programme à un autre : un programme dessine les images et un autre les affiche. rox fait passer ces images par un canal à lui, donc un moteur de rendu s'écrit pour rox. Il reçoit une mémoire partagée où dessiner des images, les signaux de la musique et la position de lecture, et rox affiche ce qu'il dessine. Il arrive comme fichier `.roxr`, apparaît sur sa propre page Moteurs de rendu dans les réglages, et a son propre interrupteur, qu'Activer les plugins n'atteint pas. Il n'ajoute rien à ta bibliothèque et ne touche jamais à l'audio.
     .p2 = Il dessine à l'un de trois endroits. Un panneau Moteur de rendu s'ancre, se met en onglet et se détache comme n'importe quel panneau. Une cible de rendu est un élément sur un [canevas](/music-visualizer) qui bouge, change d'échelle et s'incline avec le reste. Fond de moteur de rendu, dans Réglages > Apparence, en place un derrière tous les panneaux comme fond de la fenêtre. Chaque panneau et chaque cible lance sa propre copie du moteur de rendu, seulement tant qu'il est à l'écran, et rox n'en lance jamais au démarrage.
     .p3 = L'installation et l'activation fonctionnent comme pour un plugin, avec la même carte. Sous Linux, un moteur de rendu s'exécute dans le même bac à sable, avec la carte graphique et un dossier de cache à lui, et il peut demander le réseau ou des dossiers en lecture seule. La carte liste aussi ce que rox lui donnera : les signaux, la position de lecture et ton pointeur tant qu'il est sur l'image, et sur demande les couleurs de ton thème, la pochette en cours et le spectre et le tempo de la musique. Le spectre, c'est le volume de chaque fréquence, jamais le son lui-même. Sous macOS et Windows, un moteur de rendu s'exécute avec tes droits, comme un plugin.
     .p4 = Deux exemples sont dans le [dépôt](@renderer-examples). bars est un seul fichier Python sur la bibliothèque standard, et plasma est un programme Rust avec des réglages que tu peux changer sur une cible de rendu. Le [guide des moteurs de rendu](@renderer-guide) couvre le manifeste, le protocole et la mémoire partagée.

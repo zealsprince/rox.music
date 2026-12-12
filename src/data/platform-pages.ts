@@ -104,8 +104,12 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
         heading: 'windows-integration',
         body: ['windows-integration-1', 'windows-integration-2'],
       },
+      {
+        heading: 'windows-renderers',
+        body: ['windows-renderers-1'],
+      },
     ],
-    limits: ['windows-limit-arch', 'windows-limit-plugins'],
+    limits: ['windows-limit-arch', 'windows-limit-plugins', 'windows-limit-spout'],
   },
 
   macos: {
@@ -128,7 +132,11 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
         heading: 'macos-coreaudio',
         body: ['macos-coreaudio-1'],
       },
+      {
+        heading: 'macos-renderers',
+        body: ['macos-renderers-1'],
+      },
     ],
-    limits: ['macos-limit-silicon', 'macos-limit-xcode', 'macos-limit-plugins'],
+    limits: ['macos-limit-silicon', 'macos-limit-xcode', 'macos-limit-plugins', 'macos-limit-syphon'],
   },
 }
