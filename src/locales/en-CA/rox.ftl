@@ -1056,7 +1056,7 @@ plg-renderers = Renderers
     .p4 = Two examples are in the [repository](@renderer-examples). bars is one Python file on the standard library, and plasma is a Rust program with settings you can change on a render target. The [renderer guide](@renderer-guide) covers the manifest, the wire and the shared memory.
 
 plg-addons = Add-ons
-    .p1 = Application > Add-ons in rox browses workspaces, renderers, plugins and canvas objects that were reviewed before they were listed. Install downloads one, checks it against the size and SHA-256 checksum the listing states, and hands it to the same path a file opened from disk takes, with the same card. Nothing applies or switches on until you say so.
+    .p1 = Application > Add-ons in rox browses workspaces, renderers and plugins that were reviewed before they were listed. Install downloads one, checks it against the size and SHA-256 checksum the listing states, and hands it to the same path a file opened from disk takes, with the same card. Nothing applies or switches on until you say so.
     .p2 = The Renderers and Plugins tabs list sandboxed packages, with network access shown on each entry. A package that runs with your permissions shows only behind a filter that counts them, and the filter is off each time the window opens. On macOS and Windows that filter holds everything on those two tabs, since nothing there is sandboxed.
     .p3 = The same listing is on the web at [addons.rox.music](@addons), where each package has an install link. The link opens the Add-ons window in rox on that package and leaves pressing Install to you. With Check for Updates on, rox looks once a day for newer versions of what you installed from it.
 

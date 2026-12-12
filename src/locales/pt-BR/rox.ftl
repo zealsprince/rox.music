@@ -1063,7 +1063,7 @@ plg-renderers = Renderizadores
     .p4 = Tem dois exemplos no [repositório](@renderer-examples). O bars é um único arquivo Python na biblioteca padrão, e o plasma é um programa em Rust com configurações que você pode mudar num alvo de renderização. O [guia de renderizadores](@renderer-guide) cobre o manifesto, o protocolo e a memória compartilhada.
 
 plg-addons = Complementos
-    .p1 = Aplicativo > Complementos no rox navega por espaços de trabalho, renderizadores, plugins e objetos de canvas que foram revisados antes de entrar na lista. Instalar baixa um, confere com o tamanho e a soma SHA-256 que a lista informa, e passa pelo mesmo caminho de um arquivo aberto do disco, com o mesmo cartão. Nada é aplicado ou ligado até você mandar.
+    .p1 = Aplicativo > Complementos no rox navega por espaços de trabalho, renderizadores e plugins que foram revisados antes de entrar na lista. Instalar baixa um, confere com o tamanho e a soma SHA-256 que a lista informa, e passa pelo mesmo caminho de um arquivo aberto do disco, com o mesmo cartão. Nada é aplicado ou ligado até você mandar.
     .p2 = As abas Renderizadores e Plugins listam pacotes em sandbox, com o acesso à rede indicado em cada item. Um pacote que roda com as suas permissões só aparece atrás de um filtro que conta quantos são, e o filtro fica desligado toda vez que a janela abre. No macOS e no Windows, esse filtro contém tudo dessas duas abas, porque lá nada roda em sandbox.
     .p3 = A mesma lista está na web em [addons.rox.music](@addons), onde cada pacote tem um link de instalação. O link abre a janela Complementos no rox nesse pacote e deixa para você apertar Instalar. Com Verificar atualizações ligado, o rox procura uma vez por dia versões mais novas do que você instalou por ela.
 
