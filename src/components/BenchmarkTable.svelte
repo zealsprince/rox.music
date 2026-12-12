@@ -147,7 +147,7 @@
 
   /* A measure under each number rather than a block behind it: in flow, inside
      the cell's own box, so nothing bleeds into the neighbouring column. Scaled
-     linearly against the worst result, because 134 MB against 2.8 GB is the
+     linearly against the worst result, because 180 MB against 2.8 GB is the
      entire point of this section and a log axis would hide it. */
   .bar-cell .value {
     display: block;

@@ -44,7 +44,7 @@
     The per-platform hrefs enhance.js reads to rewrite the button above. Present
     in the HTML so resolving one needs no fetch, hidden because the button is
     the interface. Anchors rather than <link rel="prefetch">, which would have
-    the browser speculatively pull a 20 MB binary.
+    the browser speculatively pull a whole download.
   -->
   {#each release.assets as asset (asset.platform)}
     <a

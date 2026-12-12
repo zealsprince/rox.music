@@ -292,7 +292,6 @@ install-macos-1 = Apri il DMG.
 install-macos-2 = Trascina rox in Applicazioni.
 install-windows-installer = Avvia il setup. rox finisce nel menu Start.
 install-windows-portable = Estrai lo zip dove vuoi e avvia `rox.exe`.
-install-windows-caveat = Se SmartScreen protesta, scegli Ulteriori informazioni e poi Esegui comunque.
 
 download-btn-tarball = Scarica il tarball
     .short = Tarball
@@ -472,7 +471,7 @@ linux-desktop-1 = I tasti multimediali e il brano in riproduzione passano da un 
 linux-desktop-2 = L'icona nell'area di notifica va sul bus tramite StatusNotifierItem, ed è questo che rende sicura la chiusura in tray: se non c'è nessun host SNI in esecuzione a riceverla, chiudere l'ultima finestra chiude davvero, invece di lasciare in giro un processo senza interfaccia a cui non puoi più tornare.
 
 linux-benchmarks = Nei benchmark ci sono solo lettori Linux
-linux-benchmarks-1 = La tabella comparativa di questo sito è stata eseguita su Linux contro software Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks e Tauon, tutti su una sola macchina con la stessa libreria da 50.000 tracce. rox mostra una finestra in 0,3 secondi e si assesta a 134 MB. Il secondo più leggero, tra quelli che arrivano in fondo al caricamento, usa quasi il triplo della memoria.
+linux-benchmarks-1 = La tabella comparativa di questo sito è stata eseguita su Linux contro software Linux: Elisa, fooyin, Quod Libet, Strawberry, Museeks e Tauon, tutti su una sola macchina con la stessa libreria da 50.000 tracce. rox mostra una finestra in 0,3 secondi e si assesta a 180 MB. Il secondo più leggero, tra quelli che arrivano in fondo al caricamento, usa circa il doppio della memoria.
 
 linux-limit-arch = Solo x86_64. Non c'è una build Linux aarch64, quindi le schede ARM e Asahi richiedono una compilazione dai sorgenti.
 linux-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Su Linux girano entrambi in una sandbox che li tiene a quello che dice la loro scheda. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi niente qui sostituisce un componente Foobar2000 che fa una delle due cose.
@@ -493,7 +492,7 @@ windows-awkward-2 = I motivi per dare comunque un'occhiata sono pochi e concreti
 windows-install = Installarlo
 windows-install-1 = Avvia l'installer e rox finisce nel tuo menu Start, dove ogni nuova versione lo aggiorna sul posto. Oppure estrai la versione portatile dove vuoi e avvia `rox.exe`, senza nemmeno una voce di disinstallazione. In entrambi i casi nessun servizio, e niente resta in esecuzione in background una volta chiuso.
 windows-install-2 = La modalità portatile tiene libreria, impostazioni e cache in una cartella `rox-data` accanto all'eseguibile, quindi tutto sta su una chiavetta. Passa `--portable` per un avvio, oppure metti un file vuoto chiamato `portable` accanto all'eseguibile per renderlo permanente.
-windows-install-3 = Il binario non è firmato, quindi SmartScreen protesterà la prima volta. Ulteriori informazioni, poi Esegui comunque. I certificati di firma costano soldi che un lettore gratuito non ha, e dirlo è meglio che far passare l'avviso per un bug.
+windows-install-3 = Dalla v1.35.1 l'installer è firmato, e lo sono anche `rox.exe` e `rox-mcp.exe`, sia nell'installer sia nella versione portatile.
 
 windows-wasapi = Uscita esclusiva tramite WASAPI
 windows-wasapi-1 = La modalità esclusiva prende l'endpoint in WASAPI exclusive, il che mette la frequenza e la profondità di bit del file davanti al convertitore senza niente in mezzo. rox riferisce cosa ha davvero accettato il dispositivo, quindi se l'hardware ha rifiutato in silenzio i tuoi 192 kHz lo scopri da un valore a schermo invece che da una discussione su un forum.
@@ -503,7 +502,7 @@ windows-integration = Il resto dell'integrazione con Windows
 windows-integration-1 = I tasti multimediali e il riquadro del brano in riproduzione passano da SMTC, la stessa superficie di sistema che usano le app integrate, quindi il pannello dei tasti del volume mostra la traccia e i pulsanti di riproduzione funzionano.
 windows-integration-2 = C'è un'icona nell'area di notifica con la chiusura in tray, quindi chiudere l'ultima finestra lascia la musica in riproduzione invece di fermarla, e l'icona è la strada per rientrare. Uno spazio di lavoro può anche togliere del tutto la cornice della finestra, o tenerla e rinunciare solo al bordo di ridimensionamento, il che lascia intatti l'ombra, i layout Snap e Win+freccia e costa solo il trascinamento dal bordo.
 
-windows-limit-signing = Solo x86_64, e il binario non è firmato, quindi aspettati SmartScreen una volta.
+windows-limit-arch = Solo x86_64. Non c'è una build Windows ARM64.
 windows-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi un componente Foobar2000 che fa una delle due cose qui non ha un equivalente. rox non ha una sandbox su Windows. Lì girano entrambi con i tuoi permessi, e la scheda lo dice prima che tu ne accenda uno.
 
 ## macOS
@@ -758,12 +757,12 @@ fb-row-maturity = Maturità
 
 fb-row-footprint = Ingombro
     .fb = Notoriamente minuscolo.
-    .rox = Un binario da 62 MB, 134 MB residenti a 50k tracce.
+    .rox = Un binario da 166 MB in un download da 56 MB, 180 MB residenti a 50k tracce.
 
 fb-not = Chi non dovrebbe cambiare
     .p1 = Se sei su Windows, i tuoi componenti sono configurati e la cosa è stabile da un decennio, qui non c'è niente che valga il disturbo. Se dipendi da un componente Foobar2000 per un DSP o un pannello di interfaccia tutto suo, rox non può sostituirlo: i suoi plugin aggiungono sorgenti, testi, ricerca dei tag e informazioni sugli artisti, i suoi renderer disegnano immagini, e si fermano lì. Se vuoi un software che ha già fatto tutti i suoi errori, rox è giovane di quattro anni.
     .p2 = Se sei passato a Linux lasciandoti dietro la configurazione, o sei su un Mac con un lettore privo dell'ecosistema che lo giustificava, è quello il vuoto in cui questo è stato costruito.
-    .p3 = Vale la pena dire anche l'altro lato dell'arrivare tardi. Niente in rox deve restare compatibile con una decisione presa nel 2002, ed è così che un look intero finisce per essere un file condivisibile invece di un grafo di componenti, che una sola base di codice copre tutte e tre le piattaforme, e che una quarantina di tipi di pannello arrivano inclusi invece di essere montati un download alla volta. È anche il motivo per cui l'identità di una traccia non è mai stata legata ai percorsi dei file, ed è questo che renderà possibile più avanti unire una libreria locale con qualcos'altro. Gran parte di quei 62 MB racconta la stessa storia.
+    .p3 = Vale la pena dire anche l'altro lato dell'arrivare tardi. Niente in rox deve restare compatibile con una decisione presa nel 2002, ed è così che un look intero finisce per essere un file condivisibile invece di un grafo di componenti, che una sola base di codice copre tutte e tre le piattaforme, e che una quarantina di tipi di pannello arrivano inclusi invece di essere montati un download alla volta. È anche il motivo per cui l'identità di una traccia non è mai stata legata ai percorsi dei file, ed è questo che renderà possibile più avanti unire una libreria locale con qualcos'altro. Gran parte di quei 166 MB racconta la stessa storia.
     .aside = Pannelli che si staccano in vere finestre di sistema, o una palette che si ritinge dalla copertina in riproduzione, non sono mai entrati nella tabella qui sopra. Non c'era niente da mettere nell'altra colonna. Se è questo il genere di differenze che cerchi, rox è il posto giusto.
 
 fb-closer = Mettilo alla prova sulla tua libreria

@@ -71,7 +71,7 @@ export const PLATFORMS: Platform[] = [
     artifact: 'windows-x86_64',
     archive: 'zip',
     steps: ['install-windows-portable'],
-    footnote: 'install-windows-caveat',
+    footnote: null,
     cta: 'download-btn-portable',
     // The installer leads: per-user install, Start menu entry, in-place
     // upgrades. The zip stays for people who want portable mode.

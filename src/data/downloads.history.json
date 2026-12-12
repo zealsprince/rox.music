@@ -1086,6 +1086,227 @@
         "windows-archive": 1095,
         "windows-alt": 621
       }
+    },
+    {
+      "date": "2026-11-25",
+      "total": 3829,
+      "channels": {
+        "linux-archive": 828,
+        "linux-alt": 354,
+        "linux-appimage": 309,
+        "linux-flatpak": 185,
+        "macos-archive": 415,
+        "windows-archive": 1106,
+        "windows-alt": 632
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "total": 3884,
+      "channels": {
+        "linux-archive": 839,
+        "linux-alt": 356,
+        "linux-appimage": 310,
+        "linux-flatpak": 188,
+        "macos-archive": 421,
+        "windows-archive": 1127,
+        "windows-alt": 643
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "total": 3921,
+      "channels": {
+        "linux-archive": 849,
+        "linux-alt": 359,
+        "linux-appimage": 314,
+        "linux-flatpak": 189,
+        "macos-archive": 425,
+        "windows-archive": 1135,
+        "windows-alt": 650
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "total": 3941,
+      "channels": {
+        "linux-archive": 852,
+        "linux-alt": 360,
+        "linux-appimage": 318,
+        "linux-flatpak": 190,
+        "macos-archive": 425,
+        "windows-archive": 1146,
+        "windows-alt": 650
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "total": 3981,
+      "channels": {
+        "linux-archive": 861,
+        "linux-alt": 366,
+        "linux-appimage": 321,
+        "linux-flatpak": 191,
+        "macos-archive": 427,
+        "windows-archive": 1158,
+        "windows-alt": 657
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "total": 4045,
+      "channels": {
+        "linux-archive": 877,
+        "linux-alt": 369,
+        "linux-appimage": 325,
+        "linux-flatpak": 194,
+        "macos-archive": 436,
+        "windows-archive": 1177,
+        "windows-alt": 667
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "total": 4147,
+      "channels": {
+        "linux-archive": 910,
+        "linux-alt": 374,
+        "linux-appimage": 333,
+        "linux-flatpak": 200,
+        "macos-archive": 446,
+        "windows-archive": 1202,
+        "windows-alt": 682
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "total": 4224,
+      "channels": {
+        "linux-archive": 937,
+        "linux-alt": 383,
+        "linux-appimage": 343,
+        "linux-flatpak": 203,
+        "macos-archive": 450,
+        "windows-archive": 1214,
+        "windows-alt": 694
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "total": 4317,
+      "channels": {
+        "linux-archive": 969,
+        "linux-alt": 396,
+        "linux-appimage": 346,
+        "linux-flatpak": 209,
+        "macos-archive": 458,
+        "windows-archive": 1235,
+        "windows-alt": 704
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "total": 4396,
+      "channels": {
+        "linux-archive": 981,
+        "linux-alt": 404,
+        "linux-appimage": 349,
+        "linux-flatpak": 216,
+        "macos-archive": 486,
+        "windows-archive": 1247,
+        "windows-alt": 713
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "total": 4472,
+      "channels": {
+        "linux-archive": 997,
+        "linux-alt": 410,
+        "linux-appimage": 355,
+        "linux-flatpak": 219,
+        "macos-archive": 494,
+        "windows-archive": 1269,
+        "windows-alt": 728
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "total": 4580,
+      "channels": {
+        "linux-archive": 1008,
+        "linux-alt": 414,
+        "linux-appimage": 359,
+        "linux-flatpak": 222,
+        "macos-archive": 504,
+        "windows-archive": 1303,
+        "windows-alt": 770
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "total": 4623,
+      "channels": {
+        "linux-archive": 1021,
+        "linux-alt": 415,
+        "linux-appimage": 362,
+        "linux-flatpak": 225,
+        "macos-archive": 509,
+        "windows-archive": 1309,
+        "windows-alt": 782
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "total": 4668,
+      "channels": {
+        "linux-archive": 1027,
+        "linux-alt": 420,
+        "linux-appimage": 371,
+        "linux-flatpak": 230,
+        "macos-archive": 513,
+        "windows-archive": 1321,
+        "windows-alt": 786
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "total": 4710,
+      "channels": {
+        "linux-archive": 1035,
+        "linux-alt": 422,
+        "linux-appimage": 376,
+        "linux-flatpak": 232,
+        "macos-archive": 517,
+        "windows-archive": 1334,
+        "windows-alt": 794
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "total": 4752,
+      "channels": {
+        "linux-archive": 1043,
+        "linux-alt": 426,
+        "linux-appimage": 379,
+        "linux-flatpak": 235,
+        "macos-archive": 521,
+        "windows-archive": 1346,
+        "windows-alt": 802
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "total": 4799,
+      "channels": {
+        "linux-archive": 1047,
+        "linux-alt": 430,
+        "linux-appimage": 380,
+        "linux-flatpak": 238,
+        "macos-archive": 523,
+        "windows-archive": 1367,
+        "windows-alt": 814
+      }
     }
   ]
 }

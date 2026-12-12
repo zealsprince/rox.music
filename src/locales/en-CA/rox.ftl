@@ -271,7 +271,6 @@ install-macos-1 = Open the DMG.
 install-macos-2 = Drag rox into Applications.
 install-windows-installer = Run the setup. rox lands in your Start menu.
 install-windows-portable = Unzip it anywhere and run `rox.exe`.
-install-windows-caveat = If SmartScreen objects, choose More info, then Run anyway.
 
 download-btn-tarball = Download Tarball
     .short = Tarball
@@ -451,7 +450,7 @@ linux-desktop-1 = Media keys and now-playing come through a real MPRIS service, 
 linux-desktop-2 = The tray icon goes on the bus through StatusNotifierItem, which is what makes quit-to-tray safe: if no SNI host is running to receive it, closing the last window quits instead of stranding a headless process you can't get back to.
 
 linux-benchmarks = The benchmarks are all Linux players
-linux-benchmarks-1 = The comparison table on this site was run on Linux against Linux software: Elisa, fooyin, Quod Libet, Strawberry, Museeks and Tauon, all on one machine with the same 50,000-track library. rox gets a window up in 0.3 seconds and settles at 134 MB. The next lightest that finishes loading uses nearly three times the memory.
+linux-benchmarks-1 = The comparison table on this site was run on Linux against Linux software: Elisa, fooyin, Quod Libet, Strawberry, Museeks and Tauon, all on one machine with the same 50,000-track library. rox gets a window up in 0.3 seconds and settles at 180 MB. The next lightest that finishes loading uses about twice the memory.
 
 linux-limit-arch = x86_64 only. There is no aarch64 Linux build, so ARM boards and Asahi need a source build.
 linux-limit-plugins = [Plugins](/plugins) add music sources, lyrics, tag lookups, artist info and menu actions, and renderers draw pictures in a panel, on a canvas or behind the window. On Linux both run in a sandbox that holds them to what their card lists. Neither can process audio or add a new kind of panel, so nothing here replaces a Foobar2000 component that does either.
@@ -472,7 +471,7 @@ windows-awkward-2 = The reasons to look anyway are narrow and real. You want the
 windows-install = Installing it
 windows-install-1 = Run the setup and rox lands in your Start menu, and each new version upgrades it in place. Or unzip the portable build anywhere and run `rox.exe`, which leaves no uninstaller entry at all. Either way there's no service, and nothing keeps running in the background once it's closed.
 windows-install-2 = Portable mode keeps the library, settings and caches in a `rox-data` folder next to the executable, so the whole thing lives on a stick. Pass `--portable` for one run, or drop an empty file named `portable` beside the executable to make it permanent.
-windows-install-3 = The binary isn't code-signed, so SmartScreen will object the first time. More info, then Run anyway. Signing certificates cost money that a free player doesn't have, and saying so is better than pretending the warning is a bug.
+windows-install-3 = Since v1.35.1 the setup is code-signed, and so are `rox.exe` and `rox-mcp.exe` in both the setup and the portable build.
 
 windows-wasapi = Exclusive output through WASAPI
 windows-wasapi-1 = Exclusive mode takes the endpoint in WASAPI exclusive, which puts the file's own rate and bit depth in front of the converter with nothing in between. rox reports back what the device actually accepted, so if the hardware quietly refused your 192 kHz you find out from a readout rather than from a forum argument.
@@ -482,7 +481,7 @@ windows-integration = The rest of the Windows integration
 windows-integration-1 = Media keys and the now-playing overlay come through SMTC, the same system surface built-in apps use, so the volume-key panel shows the track and the transport buttons work.
 windows-integration-2 = There is a tray icon with quit-to-tray, so closing the last window leaves the music playing rather than ending it, and the icon is the way back in. A workspace can also take the window frame off, or keep the frame and drop only the resize border, which leaves the shadow, the snap layouts and Win+arrow intact and gives up the edge drag alone.
 
-windows-limit-signing = x86_64 only, and the binary is unsigned, so expect SmartScreen once.
+windows-limit-arch = x86_64 only. There is no ARM64 Windows build.
 windows-limit-plugins = [Plugins](/plugins) add music sources, lyrics, tag lookups, artist info and menu actions, and renderers draw pictures in a panel, on a canvas or behind the window. Neither can process audio or add a new kind of panel, so a Foobar2000 component that does either has no equivalent here. rox has no sandbox on Windows. Both run with your permissions there, and the card says so before you switch one on.
 
 ## macOS
@@ -736,12 +735,12 @@ fb-row-maturity = Maturity
 
 fb-row-footprint = Footprint
     .fb = Famously tiny.
-    .rox = One 62 MB binary, 134 MB resident at 50k tracks.
+    .rox = One 166 MB binary in a 56 MB download, 180 MB resident at 50k tracks.
 
 fb-not = Who should not switch
     .p1 = If you're on Windows, your components are configured, and the setup has been stable for a decade, there is nothing here worth the disruption. If you depend on a Foobar2000 component for DSP or a UI panel of its own, rox can't replace it: its plugins add sources, lyrics, tag lookups and artist info, its renderers draw pictures, and that's where they stop. If you want software that has already made all its mistakes, rox is four years too young.
     .p2 = If you moved to Linux and left the setup behind, or you're on a Mac holding a player without the ecosystem that justified it, that's the gap this was built in.
-    .p3 = The other side of arriving late is worth stating. Nothing in rox has to stay compatible with a decision made in 2002, which is how a whole look ends up as one shareable file instead of a component graph, how one codebase covers all three platforms, and how forty-odd panel types ship in the box rather than getting assembled one download at a time. It's also why track identity was never tied to file paths, which is the thing that makes merging a local library with anything else possible later. Most of that 62 MB is the same story.
+    .p3 = The other side of arriving late is worth stating. Nothing in rox has to stay compatible with a decision made in 2002, which is how a whole look ends up as one shareable file instead of a component graph, how one codebase covers all three platforms, and how forty-odd panel types ship in the box rather than getting assembled one download at a time. It's also why track identity was never tied to file paths, which is the thing that makes merging a local library with anything else possible later. Most of that 166 MB is the same story.
     .aside = Panels that pop out into real OS windows, or a palette that retints itself from whatever cover is playing, never made the table above. There was nothing to put in the other column. If differences like that are what you're after, rox is the place to be.
 
 fb-closer = Try it against your own library
