@@ -113,7 +113,7 @@ home-plugins-eyebrow = Plugins
 home-plugins = And for everything else
     .lede = Your library covers what's on your disk. A plugin brings in music from somewhere else, like a catalogue on the web or a server you run. rox browses, searches and plays it in the same panels and the same queue as your own files.
 home-plugins-step-install = Install a package
-    .body = A plugin is one .roxp file. Install it from the Plugins page in Settings, open it from your file manager, or pick one from the Catalog of reviewed packages.
+    .body = A plugin is one .roxp file. Install it from the Plugins page in Settings, open it from your file manager, or pick a reviewed one in the Add-ons window.
 home-plugins-step-approve = Switch it on
     .body = Switching it on is the approval. A card says what the plugin adds and how it runs. On Linux that's a sandbox, with each folder or host it asks for listed, and on macOS and Windows the card says it runs with your permissions. A change to the package switches it off again.
 home-plugins-step-browse = Browse it
@@ -315,7 +315,7 @@ workspaces-title = rox workspaces - shareable themes and layouts
 
 workspaces-lede = A workspace is a whole look in one .roxw file: layout, palette, appearance, the shaders and signals it runs, and the images and fonts it uses, so an imported look arrives complete. Load one from the welcome window or settings, change anything you like, and hand the file to someone else to get the same thing back. These { workspace-count } ship in the box.
 
-workspaces-file = A workspace never holds a program. When a look uses a plugin or a renderer, the file names it, and rox says what's missing and offers to find it in the [Catalog](/plugins#catalogue), where it installs and switches on through its own card. Export can add up to six screenshots of the look, which show on its card before you apply it. Opening a workspace adds it to your saved ones and asks before it replaces the look you have.
+workspaces-file = A workspace never holds a program. When a look uses a plugin or a renderer, the file names it, and rox says what's missing and offers to find it in the [Add-ons window](/plugins#add-ons), where it installs and switches on through its own card. Export can add up to six screenshots of the look, which show on its card before you apply it. Opening a workspace adds it to your saved ones and asks before it replaces the look you have.
 
 workspaces-critters = How Critters does that
     .body = A `.roxw` is a zip. Its `workspace.json` holds the layout, palette, appearance, shaders and signals, and names each image and font the look uses, which are stored beside it in the archive as files of their own. So a look that renders the whole app as a 1-bit print imports whole rather than arriving as a reference to a file on somebody else's machine. Nothing runs until you approve it. [Shaders and signals](/music-visualizer).
@@ -389,7 +389,7 @@ page-control = A player you can build on
     .blurb = The JSON-RPC control socket, the events it pushes, the MCP proxy, and the Icecast stream out, and how the pieces add up to your own front end.
 
 page-plugins = Plugins, and what they bring in
-    .blurb = How plugins bring outside music into rox and renderers draw pictures in it: installing a package, the sandbox on Linux, what switching one on approves, the Catalog, and how to write your own.
+    .blurb = How plugins bring outside music into rox and renderers draw pictures in it: installing a package, the sandbox on Linux, what switching one on approves, the Add-ons window, and how to write your own.
 
 page-best-music-player = The best music player for a local library
     .blurb = What actually separates players once your library is real, and how the field measures up on a 50,000-track collection.
@@ -1055,10 +1055,10 @@ plg-renderers = Renderers
     .p3 = Installing and switching on work as they do for a plugin, through the same card. On Linux a renderer runs in the same sandbox, with the graphics card and a cache folder of its own, and it can ask for the network or read-only folders. The card also lists what rox will hand it: the signals, the playing position and your pointer while it's over the picture, and on request your theme's colours, the playing cover and the music's spectrum and tempo. The spectrum is how loud each frequency is, never the sound itself. On macOS and Windows a renderer runs with your permissions, as a plugin does.
     .p4 = Two examples are in the [repository](@renderer-examples). bars is one Python file on the standard library, and plasma is a Rust program with settings you can change on a render target. The [renderer guide](@renderer-guide) covers the manifest, the wire and the shared memory.
 
-plg-catalogue = The Catalog
-    .p1 = Application > Catalog in rox browses workspaces, renderers, plugins and canvas objects that were reviewed before they were listed. Install downloads one, checks it against the size and SHA-256 checksum the Catalog states, and hands it to the same path a file opened from disk takes, with the same card. Nothing applies or switches on until you say so.
+plg-addons = Add-ons
+    .p1 = Application > Add-ons in rox browses workspaces, renderers, plugins and canvas objects that were reviewed before they were listed. Install downloads one, checks it against the size and SHA-256 checksum the listing states, and hands it to the same path a file opened from disk takes, with the same card. Nothing applies or switches on until you say so.
     .p2 = The Renderers and Plugins tabs list sandboxed packages, with network access shown on each entry. A package that runs with your permissions shows only behind a filter that counts them, and the filter is off each time the window opens. On macOS and Windows that filter holds everything on those two tabs, since nothing there is sandboxed.
-    .p3 = The same listing is on the web at [catalogue.rox.music](@catalogue), where each package has an install link. The link opens the Catalog in rox on that package and leaves pressing Install to you. With Check for Updates on, rox looks once a day for newer versions of what you installed from it.
+    .p3 = The same listing is on the web at [addons.rox.music](@addons), where each package has an install link. The link opens the Add-ons window in rox on that package and leaves pressing Install to you. With Check for Updates on, rox looks once a day for newer versions of what you installed from it.
 
 plg-write = Write your own
     .p1 = A plugin speaks JSON-RPC, one message per line over standard input and output, so any language that reads and writes lines will do. The [plugin guide](@plugin-guide) covers the manifest, the sandbox, every method, the timeouts and how audio reaches the player. The Plugin Guide button on the Plugins page opens it for the version you're running.

@@ -130,12 +130,12 @@
   </div>
 </section>
 
-<section class="shell narrow block" id="catalogue">
-  <h2>{t('plg-catalogue')}</h2>
+<section class="shell narrow block" id="add-ons">
+  <h2>{t('plg-addons')}</h2>
   <div class="prose">
-    <p>{t('plg-catalogue.p1')}</p>
-    <p>{t('plg-catalogue.p2')}</p>
-    <p><Rich key="plg-catalogue.p3" /></p>
+    <p>{t('plg-addons.p1')}</p>
+    <p>{t('plg-addons.p2')}</p>
+    <p><Rich key="plg-addons.p3" /></p>
   </div>
 </section>
 

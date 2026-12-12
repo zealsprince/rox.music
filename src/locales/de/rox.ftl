@@ -114,7 +114,7 @@ home-plugins-eyebrow = Plugins
 home-plugins = Und für alles andere
     .lede = Deine Bibliothek deckt ab, was auf deiner Platte liegt. Ein Plugin holt Musik von woanders her, etwa einen Katalog im Netz oder einen Server, den du selbst betreibst. rox durchsucht, sucht und spielt sie in denselben Panels und derselben Warteschlange wie deine eigenen Dateien.
 home-plugins-step-install = Ein Paket installieren
-    .body = Ein Plugin ist eine einzige .roxp-Datei. Installier es auf der Plugins-Seite in den Einstellungen, öffne es aus deinem Dateimanager oder nimm eins aus dem Katalog geprüfter Pakete.
+    .body = Ein Plugin ist eine einzige .roxp-Datei. Installier es auf der Plugins-Seite in den Einstellungen, öffne es aus deinem Dateimanager oder nimm ein geprüftes Paket aus dem Add-ons-Fenster.
 home-plugins-step-approve = Einschalten
     .body = Es einzuschalten ist die Freigabe. Eine Karte sagt, was das Plugin hinzufügt und wie es läuft. Unter Linux ist das eine Sandbox, in der jeder Ordner und jeder Host aufgeführt ist, um den es bittet, und unter macOS und Windows sagt die Karte, dass es mit deinen Rechten läuft. Eine Änderung am Paket schaltet es wieder aus.
 home-plugins-step-browse = Durchsuchen
@@ -314,7 +314,7 @@ workspaces-title = rox-Arbeitsflächen - teilbare Themes und Layouts
 
 workspaces-lede = Eine Arbeitsfläche ist ein ganzes Erscheinungsbild in einer .roxw-Datei: Layout, Palette, Aussehen, die Shader und Signale, die sie benutzt, und die Bilder und Schriften, die sie braucht, damit ein importierter Look vollständig ankommt. Lade eine aus dem Willkommensfenster oder den Einstellungen, ändere daran, was du willst, und gib die Datei weiter, damit jemand anderes genau dasselbe zurückbekommt. Diese { workspace-count } sind mit dabei.
 
-workspaces-file = Eine Arbeitsfläche enthält nie ein Programm. Wenn ein Look ein Plugin oder einen Renderer benutzt, nennt die Datei ihn, und rox sagt, was fehlt, und bietet an, es im [Katalog](/plugins#catalogue) zu suchen, wo es über seine eigene Karte installiert und eingeschaltet wird. Beim Exportieren kannst du bis zu sechs Screenshots des Looks hinzufügen, die auf seiner Karte zu sehen sind, bevor du ihn anwendest. Eine Arbeitsfläche zu öffnen fügt sie deinen gespeicherten hinzu und fragt, bevor sie deinen jetzigen Look ersetzt.
+workspaces-file = Eine Arbeitsfläche enthält nie ein Programm. Wenn ein Look ein Plugin oder einen Renderer benutzt, nennt die Datei ihn, und rox sagt, was fehlt, und bietet an, es im [Add-ons-Fenster](/plugins#add-ons) zu suchen, wo es über seine eigene Karte installiert und eingeschaltet wird. Beim Exportieren kannst du bis zu sechs Screenshots des Looks hinzufügen, die auf seiner Karte zu sehen sind, bevor du ihn anwendest. Eine Arbeitsfläche zu öffnen fügt sie deinen gespeicherten hinzu und fragt, bevor sie deinen jetzigen Look ersetzt.
 
 workspaces-critters = Wie Critters das macht
     .body = Eine `.roxw` ist ein Zip-Archiv. Ihre `workspace.json` enthält Layout, Palette, Aussehen, Shader und Signale und nennt jedes Bild und jede Schrift, die der Look benutzt. Die liegen als eigene Dateien daneben im Archiv. So wird ein Look, der die ganze App als 1-Bit-Druck rendert, vollständig importiert, statt als Verweis auf eine Datei auf einer fremden Maschine anzukommen. Nichts läuft, bevor du es freigibst. [Shader und Signale](/music-visualizer).
@@ -388,7 +388,7 @@ page-control = Ein Player, auf dem du bauen kannst
     .blurb = Der JSON-RPC-Steuersocket, die Ereignisse, die er pusht, der MCP-Proxy und der Icecast-Stream nach draußen, und wie die Teile zusammen dein eigenes Frontend ergeben.
 
 page-plugins = Plugins, und was sie hereinholen
-    .blurb = Wie Plugins Musik von außen in rox holen und Renderer Bilder darin zeichnen: ein Paket installieren, die Sandbox unter Linux, was das Einschalten freigibt, der Katalog, und wie du dein eigenes schreibst.
+    .blurb = Wie Plugins Musik von außen in rox holen und Renderer Bilder darin zeichnen: ein Paket installieren, die Sandbox unter Linux, was das Einschalten freigibt, das Add-ons-Fenster, und wie du dein eigenes schreibst.
 
 page-best-music-player = Der beste Musikplayer für eine lokale Sammlung
     .blurb = Was Player wirklich unterscheidet, sobald deine Sammlung echt ist, und wie sich das Feld auf 50.000 Titeln schlägt.
@@ -1053,10 +1053,10 @@ plg-renderers = Renderer
     .p3 = Installieren und Einschalten funktionieren wie bei einem Plugin, über dieselbe Karte. Unter Linux läuft ein Renderer in derselben Sandbox, mit der Grafikkarte und einem eigenen Cache-Ordner, und er kann um das Netzwerk oder nur lesbare Ordner bitten. Die Karte führt auch auf, was rox ihm gibt: die Signale, die Wiedergabeposition und deinen Zeiger, solange er über dem Bild ist, und auf Wunsch die Farben deines Themes, das laufende Cover und das Spektrum und Tempo der Musik. Das Spektrum ist, wie laut jede Frequenz ist, nie der Klang selbst. Unter macOS und Windows läuft ein Renderer mit deinen Rechten, wie ein Plugin.
     .p4 = Zwei Beispiele liegen im [Repository](@renderer-examples). bars ist eine einzige Python-Datei auf der Standardbibliothek, und plasma ist ein Rust-Programm mit Einstellungen, die du an einem Render-Ziel ändern kannst. Die [Renderer-Anleitung](@renderer-guide) behandelt das Manifest, das Protokoll und den gemeinsamen Speicher.
 
-plg-catalogue = Der Katalog
-    .p1 = Anwendung > Katalog in rox durchsucht Arbeitsflächen, Renderer, Plugins und Leinwand-Objekte, die geprüft wurden, bevor sie aufgenommen wurden. Installieren lädt eins herunter, prüft es gegen die Größe und die SHA-256-Prüfsumme, die der Katalog angibt, und gibt es an denselben Weg weiter, den eine von der Festplatte geöffnete Datei nimmt, mit derselben Karte. Nichts wird angewendet oder eingeschaltet, bevor du es sagst.
+plg-addons = Add-ons
+    .p1 = Anwendung > Add-ons in rox durchsucht Arbeitsflächen, Renderer, Plugins und Leinwand-Objekte, die geprüft wurden, bevor sie aufgenommen wurden. Installieren lädt eins herunter, prüft es gegen die Größe und die SHA-256-Prüfsumme aus der Liste, und gibt es an denselben Weg weiter, den eine von der Festplatte geöffnete Datei nimmt, mit derselben Karte. Nichts wird angewendet oder eingeschaltet, bevor du es sagst.
     .p2 = Die Reiter Renderer und Plugins listen Pakete in einer Sandbox, mit dem Netzwerkzugriff an jedem Eintrag. Ein Paket, das mit deinen Rechten läuft, steht nur hinter einem Filter, der sie zählt, und der Filter ist bei jedem Öffnen des Fensters aus. Unter macOS und Windows steht alles auf diesen beiden Reitern hinter dem Filter, weil dort nichts in einer Sandbox läuft.
-    .p3 = Dieselbe Liste steht im Web unter [catalogue.rox.music](@catalogue), wo jedes Paket einen Installationslink hat. Der Link öffnet den Katalog in rox auf diesem Paket und überlässt dir den Druck auf Installieren. Mit Nach Updates suchen schaut rox einmal am Tag nach neueren Versionen dessen, was du daraus installiert hast.
+    .p3 = Dieselbe Liste steht im Web unter [addons.rox.music](@addons), wo jedes Paket einen Installationslink hat. Der Link öffnet das Add-ons-Fenster in rox auf diesem Paket und überlässt dir den Druck auf Installieren. Mit Nach Updates suchen schaut rox einmal am Tag nach neueren Versionen dessen, was du daraus installiert hast.
 
 plg-write = Schreib dein eigenes
     .p1 = Ein Plugin spricht JSON-RPC, eine Nachricht pro Zeile über Standardein- und -ausgabe, also reicht jede Sprache, die Zeilen liest und schreibt. Die [Plugin-Anleitung](@plugin-guide) behandelt das Manifest, die Sandbox, jede Methode, die Timeouts und wie Audio den Player erreicht. Der Knopf „Plugin-Anleitung“ auf der Plugins-Seite öffnet sie für die Version, die bei dir läuft.

@@ -128,7 +128,7 @@ home-plugins-eyebrow = Plugins
 home-plugins = Et pour tout le reste
     .lede = Ta bibliothèque couvre ce qui est sur ton disque. Un plugin apporte de la musique venue d'ailleurs, comme un catalogue sur le web ou un serveur que tu fais tourner. rox la parcourt, la cherche et la lit dans les mêmes panneaux et la même file d'attente que tes propres fichiers.
 home-plugins-step-install = Installe un paquet
-    .body = Un plugin, c'est un seul fichier .roxp. Installe-le depuis la page Plugins des réglages, ouvre-le depuis ton gestionnaire de fichiers, ou prends-en un dans le Catalogue des paquets relus.
+    .body = Un plugin, c'est un seul fichier .roxp. Installe-le depuis la page Plugins des réglages, ouvre-le depuis ton gestionnaire de fichiers, ou prends un paquet relu dans la fenêtre Modules complémentaires.
 home-plugins-step-approve = Active-le
     .body = L'activer, c'est l'approuver. Une carte dit ce que le plugin ajoute et comment il s'exécute. Sous Linux, c'est dans un bac à sable, avec chaque dossier ou hôte qu'il demande dans la liste, et sous macOS et Windows la carte dit qu'il s'exécute avec tes droits. Une modification du paquet le désactive à nouveau.
 home-plugins-step-browse = Parcours-le
@@ -328,7 +328,7 @@ workspaces-title = Espaces de travail rox - thèmes et dispositions partageables
 
 workspaces-lede = Un espace de travail, c'est toute une apparence dans un fichier .roxw : disposition, palette, apparence, les shaders et signaux qu'il utilise, et les images et polices dont il a besoin, pour qu'une apparence importée arrive complète. Charge-en un depuis la fenêtre d'accueil ou les réglages, change ce que tu veux, et transmets le fichier pour que quelqu'un d'autre retrouve exactement la même chose. Les { workspace-count } ci-dessous sont livrés avec rox.
 
-workspaces-file = Un espace de travail ne contient jamais de programme. Quand une apparence utilise un plugin ou un moteur de rendu, le fichier le nomme, et rox dit ce qui manque et propose de le chercher dans le [Catalogue](/plugins#catalogue), où il s'installe et s'active par sa propre carte. À l'export, tu peux ajouter jusqu'à six captures de l'apparence, visibles sur sa carte avant que tu l'appliques. Ouvrir un espace de travail l'ajoute à ceux que tu as enregistrés et demande avant de remplacer ton apparence actuelle.
+workspaces-file = Un espace de travail ne contient jamais de programme. Quand une apparence utilise un plugin ou un moteur de rendu, le fichier le nomme, et rox dit ce qui manque et propose de le chercher dans la [fenêtre Modules complémentaires](/plugins#add-ons), où il s'installe et s'active par sa propre carte. À l'export, tu peux ajouter jusqu'à six captures de l'apparence, visibles sur sa carte avant que tu l'appliques. Ouvrir un espace de travail l'ajoute à ceux que tu as enregistrés et demande avant de remplacer ton apparence actuelle.
 
 workspaces-critters = Comment Critters fait ça
     .body = Un `.roxw` est un zip. Son `workspace.json` contient la disposition, la palette, l'apparence, les shaders et les signaux, et nomme chaque image et police que l'apparence utilise, stockées à côté dans l'archive comme fichiers à part entière. Une apparence qui rend toute l'appli comme une impression 1 bit s'importe donc entière au lieu d'arriver comme une référence vers un fichier sur la machine de quelqu'un d'autre. Rien ne s'exécute avant que tu l'approuves. [Shaders et signaux](/music-visualizer).
@@ -402,7 +402,7 @@ page-control = Un lecteur sur lequel bâtir
     .blurb = Le socket de contrôle JSON-RPC, les événements qu'il pousse, le proxy MCP et le flux sortant vers Icecast, et comment les pièces s'additionnent en ton propre front-end.
 
 page-plugins = Plugins, et ce qu'ils apportent
-    .blurb = Comment les plugins font entrer de la musique de l'extérieur dans rox et les moteurs de rendu y dessinent des images : installer un paquet, le bac à sable sous Linux, ce qu'approuve l'activation, le Catalogue, et comment écrire le tien.
+    .blurb = Comment les plugins font entrer de la musique de l'extérieur dans rox et les moteurs de rendu y dessinent des images : installer un paquet, le bac à sable sous Linux, ce qu'approuve l'activation, la fenêtre Modules complémentaires, et comment écrire le tien.
 
 page-best-music-player = Le meilleur lecteur de musique pour une bibliothèque locale
     .blurb = Ce qui distingue vraiment les lecteurs une fois ta collection devenue sérieuse, et ce que donne le peloton sur 50 000 pistes.
@@ -1069,10 +1069,10 @@ plg-renderers = Moteurs de rendu
     .p3 = L'installation et l'activation fonctionnent comme pour un plugin, avec la même carte. Sous Linux, un moteur de rendu s'exécute dans le même bac à sable, avec la carte graphique et un dossier de cache à lui, et il peut demander le réseau ou des dossiers en lecture seule. La carte liste aussi ce que rox lui donnera : les signaux, la position de lecture et ton pointeur tant qu'il est sur l'image, et sur demande les couleurs de ton thème, la pochette en cours et le spectre et le tempo de la musique. Le spectre, c'est le volume de chaque fréquence, jamais le son lui-même. Sous macOS et Windows, un moteur de rendu s'exécute avec tes droits, comme un plugin.
     .p4 = Deux exemples sont dans le [dépôt](@renderer-examples). bars est un seul fichier Python sur la bibliothèque standard, et plasma est un programme Rust avec des réglages que tu peux changer sur une cible de rendu. Le [guide des moteurs de rendu](@renderer-guide) couvre le manifeste, le protocole et la mémoire partagée.
 
-plg-catalogue = Le Catalogue
-    .p1 = Application > Catalogue dans rox parcourt des espaces de travail, des moteurs de rendu, des plugins et des objets de canevas relus avant d'être listés. Installer en télécharge un, le vérifie avec la taille et la somme SHA-256 qu'indique le Catalogue, et le fait passer par le même chemin qu'un fichier ouvert depuis le disque, avec la même carte. Rien n'est appliqué ni activé avant que tu le dises.
+plg-addons = Modules complémentaires
+    .p1 = Application > Modules complémentaires dans rox parcourt des espaces de travail, des moteurs de rendu, des plugins et des objets de canevas relus avant d'être listés. Installer en télécharge un, le vérifie avec la taille et la somme SHA-256 qu'indique la liste, et le fait passer par le même chemin qu'un fichier ouvert depuis le disque, avec la même carte. Rien n'est appliqué ni activé avant que tu le dises.
     .p2 = Les onglets Moteurs de rendu et Plugins listent des paquets isolés, avec leur accès réseau indiqué sur chaque entrée. Un paquet qui s'exécute avec tes droits n'apparaît que derrière un filtre qui les compte, et ce filtre est désactivé à chaque ouverture de la fenêtre. Sous macOS et Windows, ce filtre contient tout ce qu'il y a dans ces deux onglets, puisque rien n'y est isolé.
-    .p3 = La même liste est sur le web à [catalogue.rox.music](@catalogue), où chaque paquet a un lien d'installation. Le lien ouvre le Catalogue dans rox sur ce paquet et te laisse appuyer sur Installer. Avec Rechercher les mises à jour activé, rox vérifie une fois par jour s'il y a des versions plus récentes de ce que tu y as installé.
+    .p3 = La même liste est sur le web à [addons.rox.music](@addons), où chaque paquet a un lien d'installation. Le lien ouvre la fenêtre Modules complémentaires dans rox sur ce paquet et te laisse appuyer sur Installer. Avec Rechercher les mises à jour activé, rox vérifie une fois par jour s'il y a des versions plus récentes de ce que tu y as installé.
 
 plg-write = Écris le tien
     .p1 = Un plugin parle JSON-RPC, un message par ligne sur l'entrée et la sortie standard, donc n'importe quel langage qui lit et écrit des lignes fait l'affaire. Le [guide des plugins](@plugin-guide) couvre le manifeste, le bac à sable, chaque méthode, les délais et comment l'audio atteint le lecteur. Le bouton Guide des plugins sur la page Plugins l'ouvre pour la version que tu utilises.
