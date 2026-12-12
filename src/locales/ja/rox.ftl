@@ -254,6 +254,8 @@ download-missing = このリリースに { $platform } 向けのビルドはあ�
 download-channel-stable = 最新版
 download-channel-candidate = プレリリース
     .body = 次のリリースのプレビュー版。公開前に残りのバグを見つけるため、先に出しているもの。テストを手伝ってくれるならこちらをどうぞ。正式リリースが出れば rox がそちらへ更新する。
+download-upgrade = v1 からの移行
+    .body = rox v2 では設定、ワークスペース、ライブラリの保存方法が変わり、変換は一方通行です。v2 が変換したデータを v1 は読めません。v2 は何かを変換する前に確認し、まず v{ $version } のファイルをデータフォルダー内の `backup/{ $version }` フォルダーにコピーします。データは一度 v{ $version } で開かれている必要があるので、それより古いバージョンなら先に [v{ $version } に更新]({ $notes }) して起動してから v2 を入れてください。元に戻す方法を含め、残りはそこのリリースノートにあります。
 
 install-linux-tarball = 好きな場所に展開して `./rox` を実行する。
 install-linux-deb = `apt install ./rox_*.deb` でインストールする。

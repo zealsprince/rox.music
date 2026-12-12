@@ -280,6 +280,8 @@ download-missing = Nessuna build per { $platform } in questa versione. [Controll
 download-channel-stable = Ultima
 download-channel-candidate = Anteprima
     .body = Un'anteprima della prossima versione, pubblicata in anticipo perché gli ultimi bug vengano trovati prima dell'uscita. Prendila se vuoi aiutare a provarla, e rox ti aggiornerà alla versione finale quando arriva.
+download-upgrade = Se arrivi dalla v1
+    .body = rox v2 cambia il modo in cui sono salvati impostazioni, spazi di lavoro e libreria, e la conversione è a senso unico: la v1 non può leggere i dati che la v2 ha convertito. La v2 chiede prima di convertire qualsiasi cosa, e prima copia i tuoi file della v{ $version } in una cartella `backup/{ $version }` dentro la tua cartella dei dati. La v{ $version } deve aver aperto i tuoi dati almeno una volta, quindi se hai una versione più vecchia, [aggiorna alla v{ $version }]({ $notes }) e avviala prima di installare la v2. Le note di rilascio lì spiegano il resto, compreso come tornare indietro.
 
 install-linux-tarball = Estrailo dove vuoi e avvia `./rox`.
 install-linux-deb = Installalo con `apt install ./rox_*.deb`.
