@@ -1320,6 +1320,19 @@
         "windows-archive": 1397,
         "windows-alt": 827
       }
+    },
+    {
+      "date": "2026-12-13",
+      "total": 4966,
+      "channels": {
+        "linux-archive": 1085,
+        "linux-alt": 443,
+        "linux-appimage": 392,
+        "linux-flatpak": 252,
+        "macos-archive": 536,
+        "windows-archive": 1422,
+        "windows-alt": 836
+      }
     }
   ]
 }
