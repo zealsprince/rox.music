@@ -32,7 +32,7 @@
   },
   "foobar": {
     "width": 1416,
-    "height": 848,
+    "height": 876,
     "widths": [
       640,
       1024,
@@ -43,7 +43,7 @@
   },
   "catrox": {
     "width": 1416,
-    "height": 848,
+    "height": 876,
     "widths": [
       640,
       1024,
@@ -97,12 +97,12 @@
     "lightPath": "/screenshots/critters-light"
   },
   "diffuse": {
-    "width": 1440,
-    "height": 900,
+    "width": 1416,
+    "height": 876,
     "widths": [
       640,
       1024,
-      1440
+      1416
     ],
     "path": "/screenshots/diffuse-dark",
     "lightPath": "/screenshots/diffuse-light"
