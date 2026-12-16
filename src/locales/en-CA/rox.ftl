@@ -344,6 +344,9 @@ workspace-critters = The whole app as a 1-bit print. An ordered dither over ever
 workspace-diffuse = Just the album that's playing, over a soft wash of its own cover. Monochrome on purpose, so the art carries the colour, and the library waits in a drawer on the right edge.
     .alt = The Diffuse rox workspace: one large album cover filling the left of the window against a blurred gradient of the same art, with the track title, artist and album beside it over a thin seek line, a row of transport buttons and a volume slider.
 
+workspace-evergreen = A home page for your own library: a navigation rail on the left, shelves of what you've been playing and what just arrived, and Now Playing on the right. The green accent takes on the colour of each cover.
+    .alt = The Evergreen rox workspace: a dark green navigation rail with pinned albums and playlists, a home page with a greeting, listening stats and rows of album covers, and on the right the playing track's cover above Next up and an artist panel.
+
 ## More
 
 more-title = More about rox

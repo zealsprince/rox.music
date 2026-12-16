@@ -234,7 +234,8 @@
   .tabs:has(#ws-metro:checked) ~ .panels .panel[data-panel='metro'],
   .tabs:has(#ws-phosphor:checked) ~ .panels .panel[data-panel='phosphor'],
   .tabs:has(#ws-critters:checked) ~ .panels .panel[data-panel='critters'],
-  .tabs:has(#ws-diffuse:checked) ~ .panels .panel[data-panel='diffuse'] {
+  .tabs:has(#ws-diffuse:checked) ~ .panels .panel[data-panel='diffuse'],
+  .tabs:has(#ws-evergreen:checked) ~ .panels .panel[data-panel='evergreen'] {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;

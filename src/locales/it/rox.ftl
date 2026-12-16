@@ -365,6 +365,9 @@ workspace-critters = L'intera applicazione come stampa a 1 bit. Un dithering ord
 workspace-diffuse = Solo l'album in riproduzione, su una velatura morbida ricavata dalla sua stessa copertina. Monocromatico di proposito, così il colore lo porta l'immagine, e la libreria aspetta in un cassetto sul bordo destro.
     .alt = Lo spazio di lavoro Diffuse di rox: una grande copertina riempie la parte sinistra della finestra su una sfumatura sfocata della stessa immagine, con titolo, artista e album accanto sopra una sottile linea di scorrimento, una fila di pulsanti di riproduzione e un cursore del volume.
 
+workspace-evergreen = Una home per la tua libreria: una barra di navigazione a sinistra, file di ciò che hai ascoltato e di ciò che è appena arrivato, e a destra quello che sta suonando. L'accento verde prende il colore di ogni copertina.
+    .alt = Lo spazio di lavoro Evergreen di rox: una barra di navigazione verde scuro con album e playlist fissati, una home con un saluto, statistiche di ascolto e file di copertine, e a destra la copertina del brano in riproduzione sopra la coda e un pannello dell'artista.
+
 ## Altro
 
 more-title = Altro su rox

@@ -34,6 +34,7 @@ export const WORKSPACES: Workspace[] = [
   { id: 'phosphor', name: 'Phosphor', key: 'workspace-phosphor' },
   { id: 'critters', name: 'Critters', key: 'workspace-critters' },
   { id: 'diffuse', name: 'Diffuse', key: 'workspace-diffuse' },
+  { id: 'evergreen', name: 'Evergreen', key: 'workspace-evergreen' },
 ]
 
 /**

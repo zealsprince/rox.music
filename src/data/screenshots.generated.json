@@ -107,6 +107,17 @@
     "path": "/screenshots/diffuse-dark",
     "lightPath": "/screenshots/diffuse-light"
   },
+  "evergreen": {
+    "width": 1416,
+    "height": 876,
+    "widths": [
+      640,
+      1024,
+      1416
+    ],
+    "path": "/screenshots/evergreen-dark",
+    "lightPath": "/screenshots/evergreen-light"
+  },
   "nekorox": {
     "width": 960,
     "height": 1080,
