@@ -180,7 +180,7 @@ feature-panels = Panels you compose
     .link = Next to Foobar2000
 
 feature-themes = Themes as shareable files
-    .body = A workspace is one file carrying layout, palette, appearance and shaders. Palettes can tint from the playing cover, going light or dark with the art.
+    .body = A workspace is one file carrying its layouts, palette, appearance, shaders and any built-in icons it redraws. Palettes can tint from the playing cover, going light or dark with the art.
     .link = The { workspace-count } in the box
 
 feature-shaders = Visuals that listen
@@ -313,14 +313,14 @@ workspaces-title = rox workspaces - shareable themes and layouts
     .description = A rox workspace is a whole look in one shareable file: layout, palette, appearance and the shaders it runs. They ship from a Foobar2000 tribute to a player rendered entirely in 1-bit dither.
     .image-alt = The rox logo above the words: a whole look in one shareable file
 
-workspaces-lede = A workspace is a whole look in one .roxw file: layout, palette, appearance, the shaders and signals it runs, and the images and fonts it uses, so an imported look arrives complete. Load one from the welcome window or settings, change anything you like, and hand the file to someone else to get the same thing back. These { workspace-count } ship in the box.
+workspaces-lede = A workspace is a whole look in one .roxw file: its layouts, palette and appearance, the shaders and signals it runs, the images and fonts it uses, and any built-in icons it redraws, so an imported look arrives complete. Load one from the welcome window or settings, change anything you like, and hand the file to someone else to get the same thing back. These { workspace-count } ship in the box.
 
 workspaces-file = A workspace never holds a program. When a look uses a plugin or a renderer, the file names it, and rox says what's missing and offers to find it in the [Add-ons window](/plugins#add-ons), where it installs and switches on through its own card. Export can add up to six screenshots of the look, which show on its card before you apply it. Opening a workspace adds it to your saved ones and asks before it replaces the look you have.
 
 workspaces-critters = How Critters does that
     .body = A `.roxw` is a zip. Its `workspace.json` holds the layout, palette, appearance, shaders and signals, and names each image and font the look uses, which are stored beside it in the archive as files of their own. So a look that renders the whole app as a 1-bit print imports whole rather than arriving as a reference to a file on somebody else's machine. Nothing runs until you approve it. [Shaders and signals](/music-visualizer).
 
-workspace-default = What rox looks like out of the box: translucent surfaces, art tinting off.
+workspace-default = What rox looks like out of the box: translucent surfaces, art tinting off. Its Cinema button swaps the panels for Milkdrop on a canvas under one line of synced lyrics.
     .alt = The Default rox workspace: a cover art grid beside a playlist with star ratings, an amber waveform seek bar along the bottom and tabs for biography, lyrics and metadata.
 
 workspace-foobar = The layout this whole project is an argument with. Opaque, dense, OS decorations on, menubar where it always was.
