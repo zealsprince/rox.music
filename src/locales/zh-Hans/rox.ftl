@@ -27,6 +27,7 @@ nav-home = rox 主页
 nav-main = 主导航
 nav-download = 下载
 nav-workspaces = 工作区
+nav-addons = 附加组件
 nav-more = 更多
 nav-github = rox 的 GitHub
     .stars = rox 的 GitHub，{ $stars } 颗星

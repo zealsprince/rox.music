@@ -33,6 +33,7 @@ nav-home = Главная rox
 nav-main = Основное
 nav-download = Загрузка
 nav-workspaces = Рабочие пространства
+nav-addons = Дополнения
 nav-more = Ещё
 nav-github = rox на GitHub
     .stars = rox на GitHub, { $stars ->

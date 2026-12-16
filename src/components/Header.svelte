@@ -54,6 +54,7 @@
           {link.label}
         </a>
       {/each}
+      <a class="page-link addons" href={SITE.addons} rel="noreferrer">{t('nav-addons')}</a>
       <a
         class="gh plain"
         href={SITE.repo}
@@ -168,10 +169,15 @@
       clip-path: inset(50%);
       white-space: nowrap;
     }
+
+    /* The longest label in several languages, and the footer has it. */
+    .addons {
+      display: none;
+    }
   }
 
   /* At phone widths the page links squeeze the icons into slivers. Drop them;
-     the footer carries both destinations. */
+     the footer carries them all. */
   @media (max-width: 30rem) {
     .page-link {
       display: none;

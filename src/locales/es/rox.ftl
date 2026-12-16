@@ -28,6 +28,7 @@ nav-home = Inicio de rox
 nav-main = Principal
 nav-download = Descargar
 nav-workspaces = Espacios de trabajo
+nav-addons = Complementos
 nav-more = Más
 nav-github = rox en GitHub
     .stars = rox en GitHub, { $stars } estrellas

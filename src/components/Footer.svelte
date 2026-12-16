@@ -16,6 +16,7 @@
     <nav aria-label={t('footer-nav')}>
       <a href={href('/download')}>{t('nav-download')}</a>
       <a href={href('/workspaces')}>{t('nav-workspaces')}</a>
+      <a href={SITE.addons} rel="noreferrer">{t('nav-addons')}</a>
       <!--
         The only link into the pages that sit off the nav. It has to exist:
         a page reachable from nothing but sitemap.xml is an orphan, and orphans

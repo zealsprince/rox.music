@@ -22,6 +22,7 @@ nav-home = rox home
 nav-main = Main
 nav-download = Download
 nav-workspaces = Workspaces
+nav-addons = Add-ons
 nav-more = More
 nav-github = rox on GitHub
     .stars = rox on GitHub, { $stars } stars

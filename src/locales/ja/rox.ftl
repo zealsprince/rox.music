@@ -31,6 +31,7 @@ nav-home = rox ホーム
 nav-main = メイン
 nav-download = ダウンロード
 nav-workspaces = ワークスペース
+nav-addons = アドオン
 nav-more = その他
 nav-github = GitHub の rox
     .stars = GitHub の rox、スター { $stars } 件
