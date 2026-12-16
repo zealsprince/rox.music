@@ -1062,13 +1062,13 @@
     "tag": "v1.36.5",
     "publishedAt": "2026-12-11T22:04:46Z",
     "counts": {
-      "linux-archive": 50,
-      "linux-alt": 17,
-      "linux-appimage": 15,
-      "linux-flatpak": 16,
-      "macos-archive": 21,
-      "windows-archive": 71,
-      "windows-alt": 59
+      "linux-archive": 70,
+      "linux-alt": 23,
+      "linux-appimage": 21,
+      "linux-flatpak": 19,
+      "macos-archive": 30,
+      "windows-archive": 80,
+      "windows-alt": 65
     }
   }
 ]
