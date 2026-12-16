@@ -345,7 +345,7 @@ workspace-diffuse = Just the album that's playing, over a soft wash of its own c
     .alt = The Diffuse rox workspace: one large album cover filling the left of the window against a blurred gradient of the same art, with the track title, artist and album beside it over a thin seek line, a row of transport buttons and a volume slider.
 
 workspace-evergreen = A home page for your own library: a navigation rail on the left, shelves of what you've been playing and what just arrived, and Now Playing on the right. The green accent takes on the colour of each cover.
-    .alt = The Evergreen rox workspace: a dark green navigation rail listing songs, albums, artists and playlists, a home page with a greeting, listening stats and rows of album covers, and on the right the playing track's cover above Next up and an artist panel.
+    .alt = The Evergreen rox workspace: a dark green navigation rail listing songs, albums, artists and playlists, a home page with a greeting, listening stats and rows of album covers, and on the right the playing track's cover above Next up.
 
 ## More
 

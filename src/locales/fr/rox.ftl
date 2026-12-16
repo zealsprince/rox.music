@@ -358,7 +358,7 @@ workspace-diffuse = Seulement l'album en cours, sur un voile doux tiré de sa pr
     .alt = L'espace de travail Diffuse de rox : une grande pochette d'album occupe la gauche de la fenêtre sur un dégradé flou de la même image, avec le titre, l'artiste et l'album à côté au-dessus d'une fine ligne de navigation, une rangée de commandes de lecture et un curseur de volume.
 
 workspace-evergreen = Une page d'accueil pour ta propre bibliothèque : une barre de navigation à gauche, des rangées de ce que tu as écouté et de ce qui vient d'arriver, et à droite ce qui passe. L'accent vert prend la couleur de chaque pochette.
-    .alt = L'espace de travail Evergreen de rox : une barre de navigation vert foncé avec titres, albums, artistes et playlists, une page d'accueil avec un salut, des statistiques d'écoute et des rangées de pochettes, et à droite la pochette du morceau en cours au-dessus de la file d'attente et d'un panneau d'artiste.
+    .alt = L'espace de travail Evergreen de rox : une barre de navigation vert foncé avec titres, albums, artistes et playlists, une page d'accueil avec un salut, des statistiques d'écoute et des rangées de pochettes, et à droite la pochette du morceau en cours au-dessus de la file d'attente.
 
 ## Plus
 

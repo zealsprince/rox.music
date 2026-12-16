@@ -344,7 +344,7 @@ workspace-diffuse = Nur das Album, das gerade läuft, über einem weichen Verlau
     .alt = Die Diffuse-Arbeitsfläche von rox: ein großes Albumcover füllt die linke Fensterhälfte vor einem weichgezeichneten Verlauf desselben Bildes, daneben Titel, Künstler und Album über einer dünnen Fortschrittslinie, einer Reihe Transportknöpfe und einem Lautstärkeregler.
 
 workspace-evergreen = Eine Startseite für deine eigene Bibliothek: links eine Navigationsleiste, Reihen mit dem, was du zuletzt gehört hast und was neu dazukam, und rechts, was gerade läuft. Der grüne Akzent nimmt die Farbe jedes Covers an.
-    .alt = Die Evergreen-Arbeitsfläche von rox: eine dunkelgrüne Navigationsleiste mit Titeln, Alben, Künstlern und Playlists, eine Startseite mit Begrüßung, Hörstatistik und Reihen von Albumcovern, und rechts das Cover des laufenden Titels über der Warteschlange und einem Künstler-Panel.
+    .alt = Die Evergreen-Arbeitsfläche von rox: eine dunkelgrüne Navigationsleiste mit Titeln, Alben, Künstlern und Playlists, eine Startseite mit Begrüßung, Hörstatistik und Reihen von Albumcovern, und rechts das Cover des laufenden Titels über der Warteschlange.
 
 ## Mehr
 
