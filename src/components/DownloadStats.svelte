@@ -1,18 +1,7 @@
 <script lang="ts">
   /**
-   * One full-width row per platform, split into a segment per bucket, oldest on
-   * the left. Segment shade tracks how that bucket did against the platform's
-   * own best, and the native `title` carries what the bucket is and its number.
-   *
-   * A release strip and a weekly strip are the same component on purpose: the
-   * two views answer different questions and should not look like two different
-   * features while doing it.
-   *
-   * Built at prerender like everything else here, so it works with JavaScript
-   * off. The strip is shading and a tooltip, neither of which a screen reader or
-   * a touch device gets anything from, so it's marked aria-hidden and the
-   * numbers that carry the meaning sit beside it as text. Hover is the bonus,
-   * not the interface.
+   * The strip is shading and a tooltip, which a screen reader or a touch device
+   * gets nothing from, so it is aria-hidden and the numbers sit beside it as text.
    */
 
   import type { Strip } from '$types/downloads'
@@ -34,9 +23,6 @@
 
   const number = (n: number): string => new Intl.NumberFormat(info.htmlLang).format(n)
 
-  // A floor under the shading, so a bucket nobody downloaded in still draws as a
-  // tick rather than as a gap in the strip. Without it a quiet stretch reads as
-  // missing data instead of as a quiet stretch.
   const FLOOR = 8
 
   const fill = (count: number, peak: number): number =>
@@ -48,11 +34,6 @@
   })
 </script>
 
-<!--
-  Names, strips and totals are three columns rather than three rows, so all the
-  strips sit in one scroller and move together. Every cell is the strip's
-  height, which keeps the columns lined up without the rows sharing a box.
--->
 <div class="chart">
   <div class="names">
     {#each rows as row (row.platform.id)}
@@ -63,8 +44,8 @@
     {/each}
   </div>
 
-  <!-- Reversed so the scroller opens on its far end, where the newest bucket
-       is. That's the end anyone looks at first, and it needs no script. -->
+  <!-- row-reverse makes the scroller open on its far end, where the newest
+       bucket is. -->
   <div class="scroller">
     <div class="strips" aria-hidden="true">
       {#each rows as row (row.platform.id)}
@@ -84,9 +65,6 @@
     </div>
   </div>
 
-  <!-- Bare number. Three rows repeating the word "downloads" under a heading
-       that already says it is three chances to read the same word instead of
-       the three numbers. -->
   <div class="totals">
     {#each rows as row (row.platform.id)}
       <span class="total">{number(row.stats.total)}</span>
@@ -133,16 +111,12 @@
     overflow-x: auto;
   }
 
-  /* As wide as the segments need, and never narrower than the scroller, so a
-     strip with few buckets still spans the whole column. */
   .strips {
     flex: none;
     width: max-content;
     min-width: 100%;
   }
 
-  /* Each segment gets at least a hover target's width. Past that the strip
-     scrolls rather than thinning every release down to a hairline. */
   .strip {
     display: grid;
     grid-auto-flow: column;
@@ -158,7 +132,6 @@
     background: var(--accent-hover);
   }
 
-  /* Right-aligned so the three end flush against the same edge. */
   .total {
     display: flex;
     align-items: center;

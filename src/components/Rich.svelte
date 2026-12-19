@@ -14,12 +14,9 @@
 </script>
 
 <!--
-  The one place on the site that writes {@html}, so the rule below is disabled
-  once rather than at every paragraph with a link in it.
-
-  What reaches it: a message from src/locales, HTML-escaped, with the four inline
-  forms in $lib/i18n turned back into tags. The catalogs are files in this repo,
-  the render happens at prerender, and no visitor input goes anywhere near it.
+  What reaches {@html}: a message from src/locales, HTML-escaped, with the
+  inline forms in $lib/i18n turned back into tags. The catalogs are files in
+  this repo and no visitor input gets near it.
 -->
 <!-- eslint-disable-next-line svelte/no-at-html-tags -->
 {@html rich(key, args)}

@@ -5,18 +5,12 @@ import process from 'node:process'
 import { PLATFORMS } from '$data/platforms'
 import { compareVersions, isPrerelease } from '$lib/version'
 
-// The download page is prerendered, so this runs at build time and the visitor
-// never talks to GitHub. rox's release workflow pings this repo with a
-// repository_dispatch on publish, which rebuilds the site and refreshes it.
+// rox's release workflow sends this repo a repository_dispatch on publish, which
+// rebuilds the site. The checked-in fallback keeps a GitHub outage or rate limit
+// from failing the build.
 //
-// Two layers of insurance: a local cache so `npm run dev` doesn't hit the API on
-// every restart, and a checked-in fallback so a GitHub outage or a rate limit
-// degrades the page to the last known release instead of failing the build.
-//
-// The listing rather than the `latest` endpoint, because `latest` hides
-// prereleases and a release candidate is one: the newest few releases come
-// back and the page picks the stable one and the candidate above it itself.
-// Newest first by creation, so both are inside one page of ten.
+// The listing, because the `latest` endpoint hides prereleases. GitHub lists
+// newest first by creation, so the stable and the candidate fit in one page of ten.
 
 const API = 'https://api.github.com/repos/zealsprince/rox/releases?per_page=10'
 const CACHE = path.resolve('src/data/release.generated.json')
@@ -38,21 +32,15 @@ interface ApiRelease {
   assets: ApiAsset[]
 }
 
-/** What the download page shows: the stable build, and a candidate if one is ahead of it. */
+/** The stable build, and a candidate if one is ahead of it. */
 export interface Releases {
   stable: Release
   candidate: Release | null
 }
 
 /**
- * Picks the assets a platform can claim out of a release: the archive, plus
- * every alt artifact it declares (the .deb, the AppImage, the Flatpak bundle,
- * the Windows installer). Matched on suffix rather than substring: the
- * installer's name carries the same `windows-x86_64` slug as the zip, and so
- * does the AppImage, so a substring match would hand whichever GitHub lists
- * first to both slots. An artifact with no matching asset is dropped rather
- * than rendered as a dead link, which is how a release from before the
- * AppImage and the Flatpak existed still renders its two buttons.
+ * Matched on suffix, since the AppImage carries the same slug as the tarball. An
+ * artifact with no matching asset is dropped.
  */
 function bySuffix(api: ApiAsset[], platform: Platform, suffix: string): ReleaseAsset[] {
   const match = api.find(a => a.name.endsWith(suffix))
@@ -66,11 +54,7 @@ function bySuffix(api: ApiAsset[], platform: Platform, suffix: string): ReleaseA
   }]
 }
 
-/**
- * Whether a listed release is a candidate. GitHub's flag and the tag's suffix
- * both count, so a release flagged by hand reads the same as one the workflow
- * tagged.
- */
+/** GitHub's prerelease flag and the tag's suffix both count. */
 function candidate(api: ApiRelease): boolean {
   return api.prerelease === true || isPrerelease(api.tag_name)
 }
@@ -90,14 +74,7 @@ function normalize(api: ApiRelease, stale: boolean): Release {
   }
 }
 
-/**
- * The stable release and the candidate out of a listing.
- *
- * Drafts are unpublished. The stable build is the highest version among the
- * rest that isn't a candidate; the candidate is the highest one that is, and
- * only if it's ahead of the stable build, so the section drops off the page on
- * its own the day the release it previewed ships.
- */
+/** Drafts are skipped, and a candidate only counts when it's ahead of the stable build. */
 function pick(listed: ApiRelease[], stale: boolean): Releases {
   const published = listed.filter(release => !release.draft)
   const newest = (releases: ApiRelease[]): ApiRelease | undefined =>
@@ -122,8 +99,6 @@ async function readCache(): Promise<ApiRelease[] | null> {
     if (Date.now() - stat.mtimeMs > CACHE_TTL_MS)
       return null
     const parsed = JSON.parse(await fs.readFile(CACHE, 'utf-8')) as ApiRelease[]
-    // A cache from before the listing held one release; refetch rather than
-    // read it as none.
     return Array.isArray(parsed) ? parsed : null
   }
   catch {
@@ -156,15 +131,12 @@ export async function loadReleases(): Promise<Releases> {
     return pick(fresh, false)
   }
   catch (error) {
-    // Loud, because a build that silently ships a stale version number is worse
-    // than one that tells you why.
     console.warn(`[release] live fetch failed, falling back: ${(error as Error).message}`)
     const raw = await fs.readFile(FALLBACK, 'utf-8')
     return pick(JSON.parse(raw) as ApiRelease[], true)
   }
 }
 
-/** The stable release alone, which is all any page but the download page shows. */
 export async function loadRelease(): Promise<Release> {
   return (await loadReleases()).stable
 }

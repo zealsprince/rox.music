@@ -7,17 +7,6 @@
   const { t, alternate, path, info } = i18n()
 </script>
 
-<!--
-  A <details> rather than a button and a menu, because the site ships no
-  framework JavaScript and this has to work with none. The browser handles the
-  open state; the only thing it costs is that clicking elsewhere on the page
-  doesn't close it, which is the honest price of a menu with no script behind
-  it.
-
-  Every entry is a real link to the same page in that language, which is also
-  what the prerender crawler follows to find the translated routes at all: no
-  picker, no /de.
--->
 <details class="lang">
   <summary title={t('language-picker')}>
     <Languages size={16} strokeWidth={2} aria-hidden="true" />
@@ -44,12 +33,6 @@
       </li>
     {/each}
 
-    <!--
-      The one entry that isn't a language. Someone who opened this menu and
-      didn't find theirs has already told us what they want; sending them to a
-      dead end when the place to fix it exists would be a waste of the only
-      moment they'll ever care.
-    -->
     <li class="missing">
       <a class="plain" href={SITE.translate} rel="noreferrer">
         {t('language-missing')}
@@ -134,8 +117,6 @@
     color: var(--accent-text);
   }
 
-  /* Ruled off from the languages above because it doesn't do what they do:
-     every other row swaps the page, this one leaves the site. */
   .missing {
     margin-top: 0.25rem;
     padding-top: 0.25rem;
@@ -147,10 +128,19 @@
     font-size: var(--step--1);
   }
 
-  /* Same call the GitHub label makes: past this width the mark carries it. */
   @media (max-width: 48rem) {
     .current {
       display: none;
+    }
+
+    /* The button sits left of centre here, so the menu hangs off the header's
+       right edge instead of the button's. */
+    .lang {
+      position: static;
+    }
+
+    ul {
+      top: 100%;
     }
   }
 </style>

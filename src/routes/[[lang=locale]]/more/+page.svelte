@@ -18,8 +18,6 @@
 
 <section class="shell narrow intro">
   <h1>{TITLE}</h1>
-  <!-- No count in the copy. "Five pages" was true when this was written and
-       becomes a lie the first time someone adds a sixth. -->
   <p class="prose lede">{t('more-lede')}</p>
 </section>
 
@@ -33,7 +31,7 @@
 
 <section class="shell narrow block">
   <h2>{t('more-pages')}</h2>
-  <ul class="pages">
+  <ul class="pages wide">
     {#each SIDE_PAGES as item (item.path)}
       <li>
         <h3><a href={href(item.path)}>{t(item.key)}</a></h3>
@@ -48,49 +46,44 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-top: var(--space-md);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
-  .block {
-    padding-bottom: var(--space-xl);
-  }
-
-  .block h2 {
-    font-size: var(--step-2);
-    margin-bottom: var(--space-lg);
-  }
-
+  /* One row per page, ruled off like the guides on the home page, in two
+     columns on a wide window. */
   .pages {
-    list-style: none;
+    display: grid;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: var(--space-lg);
+    border-bottom: 1px solid var(--border);
+    list-style: none;
+  }
+
+  @media (min-width: 951px) {
+    .pages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gap);
+    }
+  }
+
+  .pages li {
+    padding-block: 1.1em 1.25em;
+    border-top: 1px solid var(--border);
   }
 
   .pages h3 {
-    font-size: var(--step-1);
-    margin-bottom: var(--space-xs);
+    margin-bottom: 0.3em;
+    font-size: clamp(19px, 1.65vw, 32px);
+    line-height: 1.2;
+  }
+
+  .pages h3 a {
+    color: var(--text-bright);
+  }
+
+  .pages h3 a:hover {
+    color: var(--accent-text);
   }
 
   .pages p {
-    color: var(--text-secondary);
-    font-size: var(--step--1);
-  }
-
-  .closer {
-    color: var(--text-muted);
-    font-size: var(--step--1);
+    max-width: 62ch;
+    color: var(--text);
   }
 </style>

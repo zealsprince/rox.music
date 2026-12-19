@@ -1,19 +1,12 @@
-// The only thing that writes src/data/downloads.history.json.
-//
-// GitHub hands out `download_count` as a running total and keeps no history
-// behind it, so the only way the site ever gets a downloads-over-time chart is
-// if something writes the number down. That's this, run from a scheduled
-// workflow that commits the result: git is the database, one row a day, five
-// integers a row.
-//
-// Idempotent. Run it twice on the same day and the second run overwrites that
-// day's row rather than adding a second one, so a manual run or a re-run after
-// a failed commit can't put a phantom zero-delta step in the chart.
+// The only thing that writes src/data/downloads.history.json, the only copy of
+// the download time series, since GitHub keeps no history of `download_count`.
+// snapshot.yml runs it daily and commits the result. A second run on the same
+// day overwrites that day's row.
 //
 //   npm run snapshot
 //
-// It also refreshes downloads.fallback.json, which is what the build falls back
-// to when the API is down or rate-limited. Same commit, same cadence.
+// It also refreshes downloads.fallback.json, which the build falls back to when
+// the API is down or rate-limited.
 
 import type { History } from '../src/lib/downloads'
 import fs from 'node:fs/promises'
@@ -38,8 +31,7 @@ async function main(): Promise<void> {
   if (counted.length === 0)
     throw new Error('the API returned no releases, refusing to record a zero')
 
-  // UTC, to match the cron the workflow runs on. A local date would shift the
-  // row across a day boundary depending on where the runner is.
+  // UTC, to match the workflow's cron.
   const today = new Date().toISOString().slice(0, 10)
   const sample = snapshot(counted, today)
 

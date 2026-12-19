@@ -5,13 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  # rox's release workflow fires this on publish, so a new version rebuilds the
-  # download page without anyone touching this repo.
+  # rox's release workflow fires this on publish.
   repository_dispatch:
     types: [rox-release]
-  # The header's star count and the download page's version are baked in at
-  # build time, so the site only learns about either when it rebuilds. A push
-  # and a release both trigger one; this catches the days with neither.
+  # GitHub data is fetched at build time, so it only refreshes on a rebuild.
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
@@ -42,13 +39,10 @@ jobs:
 
       - run: npm run typecheck
 
-      # Every locale carries every key the source does. A hole falls back to
-      # English on the live site, which is the right behaviour there and the
-      # wrong one in a pull request.
       - run: npm run locales
 
-      # GITHUB_TOKEN lifts the release lookup off the 60/hour anonymous limit,
-      # which shared CI runners hit surprisingly often.
+      # GITHUB_TOKEN lifts the GitHub API calls off the 60/hour anonymous limit,
+      # which shared runners hit.
       - name: Build
         run: npm run build
         env:
@@ -61,7 +55,6 @@ jobs:
           path: ./build
 
   deploy:
-    # Pull requests build and typecheck but do not publish.
     if: github.event_name != 'pull_request'
     needs: build
     environment:

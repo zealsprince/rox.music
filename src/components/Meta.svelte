@@ -7,14 +7,8 @@
   interface Props {
     title: string
     description: string
-    /**
-     * The exact <title>, bypassing the "<title> - rox" suffix. For pages where
-     * front-loading the words people search beats a tidy naming pattern:
-     * "Download rox for Linux, macOS or Windows" earns its length in a result
-     * list, "Download - rox" does not.
-     */
+    /** The exact <title>, bypassing the "<title> - rox" suffix. */
     fullTitle?: string
-    /** Path to an OG image under static/, or the default social card. */
     image?: string
     /** Alt text for the social card, read out by screen readers on X and Mastodon. */
     imageAlt?: string
@@ -31,19 +25,13 @@
   }: Props = $props()
 
   // Prerendered, so page.url is the build-time URL and not the deployed origin.
-  // The canonical origin comes from SITE instead. This is also what keeps the
-  // http:// copy of the site from competing with https:// in the index.
-  //
-  // The locale prefix is already in page.url.pathname, so every translation
-  // remains its own canonical URL. Pointing them all at the English one would
-  // be telling Google the translations are duplicates and to drop them.
+  // The origin comes from SITE.
   const canonical = $derived(new URL(page.url.pathname, SITE.origin).href)
   const imageUrl = $derived(new URL(image, SITE.origin).href)
   const full = $derived(fullTitle ?? `${title} - ${SITE.name}`)
 
-  // Every language this page exists in, this one included: hreflang is a set of
-  // mutual claims, and a page that doesn't list itself is one Google throws the
-  // whole cluster out over.
+  // hreflang has to list this page too: Google discards a cluster whose pages
+  // don't list themselves.
   const languages = alternates(path, SITE.origin)
 </script>
 
@@ -52,11 +40,6 @@
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
 
-  <!--
-    x-default goes to the English URL. It is not "the English version", it's
-    where a request whose language nobody here speaks should land, and English
-    at the site root is the honest answer for a Rust music player.
-  -->
   {#each languages as { locale, url } (locale.id)}
     <link rel="alternate" hreflang={locale.htmlLang} href={url} />
     {#if locale.id === SOURCE_LOCALE}
@@ -65,15 +48,8 @@
   {/each}
 
   <!--
-    `index, follow` is already the default, so it's the two limits after it that
-    earn this tag. Without `max-image-preview:large` Google caps the thumbnail
-    next to a result at a postage stamp, and this site's whole argument is what
-    it looks like: the screenshot is the pitch, and a large preview is the
-    difference between showing it and describing it. It's also the gate on
-    appearing in Discover at all.
-
-    `max-snippet:-1` lifts the description cap so the full sentence can show
-    rather than a truncated clause.
+    `index, follow` is the default. `max-image-preview:large` lifts the small
+    thumbnail Google shows otherwise, and `max-snippet:-1` lifts the snippet cap.
   -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 
@@ -89,8 +65,7 @@
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={imageUrl} />
-  <!-- Dimensions let a card render at the right size before the image lands,
-       which is the difference between a large card and a cropped one. -->
+  <!-- Without dimensions a card can render cropped before the image lands. -->
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />

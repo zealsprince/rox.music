@@ -1,47 +1,20 @@
 import type { Platform } from '$types/release'
 
-/**
- * The long-form platform pages.
- *
- * The shape lives here and the words live in the catalogs. Only the frame is
- * shared between the three pages: every sentence is written from what rox
- * actually does on that OS, and three pages of the same copy with the platform
- * name swapped would be a doorway set, which is both a policy problem and a
- * useless page. If a platform ever stops having enough of its own to say,
- * delete its entry rather than pad it.
- *
- * Sourced from the rox repo: `crates/rox-playback/src/output/` for the audio
- * backends, `crates/rox/src/integrations/` for tray and media controls,
- * `crates/rox/src/workspace/native_menu.rs` for the macOS menubar, and
- * `.github/workflows/release.yml` for what actually gets built and signed.
- */
-
 export interface Section {
-  /** Message key for the heading. */
   heading: string
-  /** Message keys, one paragraph each, rendered in order. */
+  /** Message keys, one paragraph each. */
   body: string[]
-  /** Optional shell block under the prose, identical in every language. */
   commands?: string[]
 }
 
 export interface PlatformPage {
   id: Platform['id']
   /**
-   * Message key carrying this page's framing: value is the full `<title>`,
-   * front-loading the words people search, with `.description`, `.h1`, `.lede`
-   * and `.aside` as attributes.
-   *
-   * `.aside` is the turn after the limits: what this platform gets that has no
-   * counterpart to name. Deliberately different examples on every page.
-   * Repeating one pair of features across all three would undo the thing that
-   * keeps these from reading as one page with the OS swapped, and it's the
-   * section most likely to slip into that, since a closing pitch is the easiest
-   * thing to template.
+   * Message key. Value is the `<title>`, with `.description`, `.h1`, `.lede` and
+   * `.aside` as attributes.
    */
   key: string
   sections: Section[]
-  /** Message keys. Things a person would be annoyed to discover after downloading. */
   limits: string[]
 }
 
@@ -104,6 +77,10 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
         heading: 'windows-integration',
         body: ['windows-integration-1', 'windows-integration-2'],
       },
+      {
+        heading: 'windows-renderers',
+        body: ['windows-renderers-1'],
+      },
     ],
     limits: ['windows-limit-arch', 'windows-limit-plugins'],
   },
@@ -127,6 +104,10 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
       {
         heading: 'macos-coreaudio',
         body: ['macos-coreaudio-1'],
+      },
+      {
+        heading: 'macos-renderers',
+        body: ['macos-renderers-1'],
       },
     ],
     limits: ['macos-limit-silicon', 'macos-limit-xcode', 'macos-limit-plugins'],

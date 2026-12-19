@@ -2,9 +2,9 @@
   import type { PageData } from './$types'
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
+  import LookShot from '$components/LookShot.svelte'
   import Meta from '$components/Meta.svelte'
   import Rich from '$components/Rich.svelte'
-  import Screenshot from '$components/Screenshot.svelte'
   import StructuredData from '$components/StructuredData.svelte'
   import { WORKSPACE_COUNT } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
@@ -29,11 +29,6 @@
   <h1>{t('catrox-h1')}</h1>
   <p class="prose lede">{t('catrox-h1.lede')}</p>
 
-  <!--
-    Attribution above the fold, not in a footnote. The whole page trades on a
-    name other people made, and burying the credit under the pitch would be the
-    version of this that deserves the criticism.
-  -->
   <div class="credit">
     <Callout label={t('catrox-credit')}>
       <p><Rich key="catrox-credit.body" /></p>
@@ -65,19 +60,15 @@
     <p><Rich key="catrox-recreation.body" /></p>
   </div>
 
-  <!--
-    `sizes` matches the reading column measured at 787px; see the comparison
-    page for the derivation.
-  -->
-  <div class="shot">
-    <Screenshot
-      id="catrox"
+  <figure class="capture">
+    <LookShot
+      look="catrox"
+      crop={{ x: 0, y: 0, w: 0.62, h: 0.96 }}
       alt={t('catrox-shot-alt')}
-      sizes="(min-width: 827px) 787px, calc(100vw - 2.5rem)"
+      width="min(54vw, 1000px)"
     />
-  </div>
-
-  <div class="prose after-shot">
+  </figure>
+  <div class="prose">
     <p>{t('catrox-recreation.after')}</p>
   </div>
 </section>
@@ -104,64 +95,7 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-top: var(--space-md);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
   .credit {
     margin-top: var(--space-lg);
-  }
-
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
-  .shot {
-    margin-top: var(--space-lg);
-  }
-
-  .after-shot {
-    margin-top: var(--space-lg);
-  }
-
-  .limits {
-    margin: 0;
-    padding-left: 1.1rem;
-    color: var(--text-secondary);
-    font-size: var(--step--1);
-  }
-
-  .limits li + li {
-    margin-top: var(--space-sm);
-  }
-
-  .aside {
-    margin-top: var(--space-lg);
-    color: var(--text-bright);
-    font-style: italic;
-  }
-
-  .closer .prose {
-    margin-bottom: var(--space-lg);
   }
 </style>

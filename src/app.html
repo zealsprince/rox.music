@@ -1,35 +1,38 @@
 <!doctype html>
-<html lang="%lang%" class="dark">
+<html lang="%lang%" class="dark" data-look="default">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--
-      Two icon tags, because the .ico is not an SVG and declaring it as one is
-      the kind of mismatch a strict consumer drops the whole tag over. Google's
-      favicon crawler is one of them, and a result row with no favicon next to
-      it is the visible cost. The SVG is listed second so browsers that scale it
-      prefer it; the .ico stays as the floor for the ones that don't.
+      Two tags, each with its real type. Google's favicon crawler drops a tag
+      whose declared type doesn't match the file. The SVG comes second so
+      browsers that can scale it prefer it.
     -->
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="32x32" />
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/icon-180.png" />
     <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
-    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#ededed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#efeeea" media="(prefers-color-scheme: light)" />
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
     <!--
-      Sets the theme class before first paint so a light-mode visitor never sees
-      a dark flash. Stored choice wins over the OS preference. Inline and tiny on
-      purpose: this is the one script that has to run before the document paints.
+      Sets the theme class and the chosen workspace before first paint, so it
+      has to stay inline. A stored theme wins over the OS preference.
     -->
     <script>
+      const root = document.documentElement
+      root.classList.add('js')
       try {
         const stored = localStorage.getItem('rox-theme')
         const dark = stored ? stored === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches
-        document.documentElement.classList.toggle('dark', dark)
-        document.documentElement.classList.toggle('light', !dark)
+        root.classList.toggle('dark', dark)
+        root.classList.toggle('light', !dark)
+
+        const look = localStorage.getItem('rox-look')
+        if (look && /^[a-z]+$/.test(look))
+          root.dataset.look = look
       } catch {}
     </script>
     %sveltekit.body%

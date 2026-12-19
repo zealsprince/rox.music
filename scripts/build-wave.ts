@@ -1,7 +1,5 @@
-// Draws the hero's backdrop tile: the dot field with the dots stacked into
-// waveforms, as an alpha PNG the page uses as a CSS mask. Rasterised here
-// rather than shipped as an SVG, so the browser paints a small bitmap instead
-// of a few thousand circles every time the hero lays out. Output is committed.
+// Draws a tiling field of dots stacked into waveforms, as an alpha PNG used as a
+// CSS mask. Output is committed.
 //
 //   npm run wave
 
@@ -12,8 +10,8 @@ import sharp from 'sharp'
 
 const OUT = path.resolve('static/hero-wave.png')
 
-// The tile in CSS pixels, drawn at twice that for 2x screens. The page sizes
-// the mask to this: keep mask-size in +page.svelte in step.
+// The tile in CSS pixels, drawn at twice that for 2x screens. Keep mask-size in
+// +page.svelte in step.
 const TILE = { width: 576, height: 288 }
 const SCALE = 2
 
@@ -34,12 +32,7 @@ function rng(seed: number): () => number {
 const random = rng(5)
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v))
 
-/**
- * One row's envelope as a sum of whole-period sines, so the row repeats
- * seamlessly across the tile's edge. Each row draws its own phases and
- * weights, which is what keeps the swells of one row off the swells of the
- * next.
- */
+/** A sum of whole-period sines, so the row repeats seamlessly across the tile's edge. */
 function envelope(): (x: number) => number {
   const parts = [1, 2, 3, 5].map(period => ({
     period,

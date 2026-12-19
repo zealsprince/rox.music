@@ -29,6 +29,7 @@ nav-home = Accueil rox
 nav-main = Principal
 nav-download = Téléchargement
 nav-workspaces = Espaces de travail
+nav-addons = Modules complémentaires
 nav-more = Plus
 nav-github = rox sur GitHub
     .stars = rox sur GitHub, { $stars } étoiles
@@ -37,6 +38,46 @@ language-picker = Langue
 language-missing = Ta langue n'y est pas ?
 theme-toggle = Changer de thème
     .label = Basculer entre le thème clair et le thème sombre
+
+# La barre fixée en bas de la fenêtre. Elle choisit l'espace de travail qui
+# colore la page, et le thème clair ou sombre.
+bar-group = Apparence de la page
+bar-workspace = Espace de travail
+bar-previous = Espace de travail précédent
+bar-next = Espace de travail suivant
+
+# Read by a screen reader after the workspace's name on the button in the bar
+# that opens the large view of all nine.
+bar-browse = Parcourir les espaces de travail
+
+# The button in the large view that puts the site in the workspace on show.
+bar-apply = Utiliser cet espace de travail
+
+# Shown in place of bar-apply, and on the hover card, when the workspace on
+# show is the one the site is already in.
+bar-applied = Utilisé
+
+bar-close = Fermer
+
+# One line each on the card that appears over a workspace's colour chip in the
+# bar. Short enough to sit under the name in a narrow card.
+bar-line-default = rox tel quel : surfaces translucides, teinte de pochette désactivée.
+
+bar-line-foobar = La disposition foobar2000 classique. Opaque, dense, barre de menus à sa place.
+
+bar-line-catrox = Le skin foobar2000 CaTRoX, recréé.
+
+bar-line-llama = Winamp tel que tu t'en souviens. Tahoma, sombre, sans décorations.
+
+bar-line-metro = Panneaux plats et teinte de pochette : la palette suit la pochette.
+
+bar-line-phosphor = Du monospace partout, un terminal qui joue de la musique.
+
+bar-line-critters = Toute l'appli en impression 1 bit, tramée sur chaque surface.
+
+bar-line-diffuse = Juste l'album en cours, sur un voile de sa pochette.
+
+bar-line-evergreen = Une page d'accueil pour ta bibliothèque, avec En cours à droite.
 
 footer-credit = rox est développé par [Andrew Lake (zealsprince)](@author) en Rust sur [gpui](@gpui), le framework d'interface derrière [Zed](@zed). Libre et open source sous [AGPL-3.0](@license).
 footer-nav = Pied de page
@@ -105,48 +146,416 @@ app-feature-subsonic = Synchronisation des bibliothèques Subsonic et OpenSubson
 
 ## Accueil
 
-# Volontairement pas une traduction de la phrase anglaise. Le h1 porte la voix,
-# pas le référencement : c'est site-tagline qui porte "alternative à Foobar2000"
-# pour Google, donc cette ligne est libre de transmettre le sentiment plutôt que
-# de rejouer la blague de l'original. Revenir à une version littérale enlèverait
-# à la page d'accueil ce qui fait son intérêt.
-home-hero = Le lecteur d'aujourd'hui, pas celui d'hier.
-    .lede = Un lecteur de musique pour ceux dont la bibliothèque locale est grande et taguée avec soin. Les panneaux, tu les composes toi-même ; un thème, c'est un seul fichier, à donner à qui tu veux. Natif sur Linux, macOS et Windows.
-    .alt = rox avec l'espace de travail par défaut façon NekoRoX : bibliothèque, pochette, file d'attente et un panneau de spectre
+# _..._ marque le passage dans la couleur de l'apparence. Le garder court : il
+# tient sur une ligne, en très grand.
+home-hero = Un lecteur de musique _à démonter._
+    .lede = rox est un lecteur libre et open source pour ta musique, d'où qu'elle vienne. Mets la file d'attente sur un second écran, range la bibliothèque dans un tiroir, ou laisse les basses faire bouger la pochette. Partage toute ta configuration en un seul fichier.
 
-# The three proof points under the hero's button. The number is formatted
-# by the page and comes first; these are the words under it.
-home-proof-window = du lancement à la fenêtre
-home-proof-memory = de mémoire avec { $tracks } pistes chargées
-home-proof-license = libre et open source
+# Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
+home-hero-foobar = Le lecteur de musique _qui prend le relais._
+    .lede = rox est un lecteur libre et open source qui reprend la forme que Foobar2000 a imposée. Une quarantaine de types de panneaux à disposer toi-même, une édition de tags à laquelle tu peux confier une vraie collection, et toute une apparence dans un seul fichier, sous Linux, macOS et Windows.
 
-home-speed = Une fenêtre en moins d'une seconde
-    .body = rox tient dans un seul binaire et démarre avant que tu n'aies lâché la souris.
+# CaTRoX recreates a foobar2000 skin. For people who build their own look.
+home-hero-catrox = Un lecteur de musique _à ton image._
+    .lede = rox est un lecteur libre et open source que tu construis avec des panneaux. Pars de l'espace de travail CaTRoX, réorganise une quarantaine de types de panneaux, change la palette, les polices et les shaders. Puis passe toute l'apparence à quelqu'un en un seul fichier.
 
+# Llama is shaped like Winamp. For people who miss it.
+home-hero-llama = Le lecteur de musique _que tu attendais._
+    .lede = rox est un lecteur libre et open source, et son espace de travail Llama, c'est Winamp tel que tu t'en souviens. Réduis-le à une bande de 510 sur 216 avec son propre spectre, ou lance tes préréglages Milkdrop dans un panneau ou derrière toute la fenêtre.
 
-home-plugins-eyebrow = Plugins
-home-plugins = Et pour tout le reste
-    .lede = Ta bibliothèque couvre ce qui est sur ton disque. Un plugin apporte de la musique venue d'ailleurs, comme un catalogue sur le web ou un serveur que tu fais tourner. rox la parcourt, la cherche et la lit dans les mêmes panneaux et la même file d'attente que tes propres fichiers.
-home-plugins-step-drop = Dépose un dossier
-    .body = Un plugin est un dossier contenant un petit manifeste et un programme. Active les plugins dans les réglages, appuie sur Afficher le dossier et copie-le dedans.
-home-plugins-step-approve = Active-le
-    .body = L'activer, c'est l'approuver. Une carte dit ce que fait le plugin et ce qu'il exécute, et une modification de l'un de ses fichiers le désactive à nouveau.
-home-plugins-step-browse = Parcours-le
-    .body = Il s'ouvre dans un panneau Sources externes avec la page d'accueil propre à la source, des étagères de pochettes, une recherche et des colonnes triables, dessiné dans ton thème.
-home-plugins-step-play = Lis-le, garde-le, ou lance une radio
-    .body = Ses pistes se mettent en file, se lisent sans blanc et vont dans les playlists comme les tiennes. Garde un album et il rejoint ta bibliothèque. Lance une radio et le service choisit la suite.
-home-plugins-more = Comment fonctionnent les plugins
-home-plugins-write = Écris le tien
-home-plugins-shot = Le plugin d'exemple Internet Archive dans un panneau Sources externes : un avis en haut, des lignes à parcourir, des étagères de pochettes de sorties, et des colonnes de téléchargements et d'année.
-home-plugins-caption = L'[exemple Internet Archive](@plugin-archive), parcourant des sorties Creative Commons de la collection de netlabels de l'Archive. Il est dans le dépôt de rox, prêt à copier.
-home-plugins-marks = Ce qui est à l'écran
-home-plugins-mark-panel = Son propre panneau, ancré et dans le thème comme le reste
-home-plugins-mark-notice = Une ligne venue du plugin, avec un lien
-home-plugins-mark-shelf = Des étagères de pochettes qui défilent latéralement
-home-plugins-mark-fields = Des colonnes que le service connaît, triées d'un clic
+# Metro: one player across Linux, macOS and Windows.
+home-hero-metro = Un lecteur de musique _qui unifie tes OS._
+    .lede = rox est un lecteur libre et open source avec une version native pour Linux, macOS et Windows. Chacune gère les touches multimédias et la sortie exclusive de son système, et une apparence construite sur l'une s'ouvre à l'identique sur les deux autres.
 
-home-closer = À toi d'en faire quelque chose
-    .body = rox est livré avec { workspace-count } espaces de travail, à un clic dans la fenêtre d'accueil. Chacun est un fichier unique portant la disposition, la palette et les shaders qu'il utilise : modifiable, cassable, transmissible. [Les voir tous](/workspaces).
+# Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
+home-hero-phosphor = Un lecteur de musique _conçu pour 20XX._
+    .lede = rox est un lecteur libre et open source écrit en Rust, sans moteur de navigateur dedans. Un socket local permet à un script ou à une barre d'état de le piloter, et il affiche une fenêtre sur 50 000 pistes en moins d'une seconde.
+
+# Evergreen: for people who want a player that behaves.
+home-hero-evergreen = Un lecteur de musique _sur qui compter._
+    .lede = rox est un lecteur libre et open source sans compte, sans télémétrie et sans rapport de plantage. Les modifications de tags vont dans une copie vérifiée avant de remplacer ton fichier, et une mise à jour dont la somme de contrôle ne correspond pas est refusée.
+
+# Critters runs shaders driven by the music over the whole window.
+home-hero-critters = Un lecteur de musique _qui a du rythme._
+    .lede = rox est un lecteur libre et open source avec le visualiseur intégré. Tire un temps, une bande ou une attaque de la musique et envoie-les dans des shaders sur un panneau, derrière les panneaux ou sur toute la fenêtre. Les préréglages Milkdrop y tournent aussi.
+
+# Diffuse shows only the playing album.
+home-hero-diffuse = Un lecteur de musique _qui s'efface._
+    .lede = rox est un lecteur libre et open source qui peut se réduire à l'album en cours. La bibliothèque attend dans un tiroir, rien ne tourne en arrière-plan une fois fermé, et lire tes propres fichiers ne touche jamais au réseau.
+
+# La capture d'écran à côté du texte d'accroche se sépare en panneaux, et les
+# boutons ronds sur les jointures échangent deux voisins.
+home-stage = Un espace de travail rox à démonter
+home-stage-edit = Déplacer les panneaux
+    .done = Terminé
+home-stage-reset = Réinitialiser les panneaux
+home-stage-swap =
+    .x = Échanger gauche et droite
+    .y = Échanger haut et bas
+
+# $tracks est la taille de la bibliothèque du banc d'essai. $window, $loaded et
+# $memory sont les chiffres de rox tirés du tableau à côté, déjà formatés avec
+# leurs unités.
+home-library = { $tracks } pistes. Ouvert en { $window }.
+    .body = C'est le temps entre le lancement et l'apparition de la fenêtre. Avec la bibliothèque sur un SSD externe, le processeur se calme au bout de { $loaded } et le lecteur entier occupe { $memory }.
+    .scan = Le premier scan prend environ trois minutes sur ce disque. rox lit les tags et la durée de chaque fichier, puis surveille tes dossiers pour suivre les changements.
+home-library-more = Le scanner de bibliothèque en détail
+
+home-queue = Une file d'attente pour toute ta musique.
+    .body = Commence par un FLAC sur ton disque. Mets en file un album de ton serveur Subsonic. Ou passe par un plugin pour lire ce qui se trouve ailleurs. Dans rox, ils s'enchaînent.
+    .next = Quand la file d'attente est vide, Continuer la lecture choisit quelque chose que tu as délaissé. Règle l'ordre de lecture sur Proches et chaque morceau est suivi d'un autre qui lui ressemble. L'analyse tourne sur ta machine.
+home-queue-plugins = Comment fonctionnent les plugins
+home-queue-addons = Trouver des modules complémentaires
+
+# Five tabs, each pairing a short story with a real file, command or settings
+# dialog from rox. The value of home-int names the section for screen readers.
+# Names in code (plugin.json, rox-mcp, rox ctl, file paths) stay as they are.
+home-int = Intégrations
+    .tabs = Façons de connecter rox
+
+home-int-plugins = Plugins
+    .title = Ajoute ta propre source.
+    .body = Un plugin est un petit programme qui ajoute une source extérieure à rox, comme le catalogue d'un service et sa radio. Il parle en JSON sur l'entrée et la sortie standard, donc n'importe quel langage convient.
+    .trust = Chaque plugin s'installe désactivé et s'exécute dans un bac à sable. Celui-ci peut joindre les hôtes qu'il nomme et rien d'autre.
+    .more = Comment fonctionnent les plugins
+    .file = L'exemple Internet Archive, tiré du dépôt de rox
+
+# The lettered notes beside the manifest. Play Similar, Open in Browser, Copy
+# Link and Download Original are labels in rox's own menus.
+home-int-plugins-note =
+    .entry = rox le lance avec python3 et parle par son entrée et sa sortie standard
+    .network = Les seuls hôtes que le bac à sable le laisse joindre
+    .radio = Ajoute Lire des pistes proches à ses pistes, albums et artistes
+    .links = Ajoute Ouvrir dans le navigateur et Copier le lien
+    .action = Ajoute Download Original aux menus de ses pistes
+    .pack = Empaqueté avec son script dans un seul fichier .roxp
+
+home-int-radio = Radio
+    .title = Écoute le morceau dès le début.
+    .body = Colle l'URL d'un flux dans Réglages > Radio ou choisis une station dans l'annuaire. rox garde en mémoire ce que la station diffuse, pour que tu puisses mettre en pause, revenir en arrière là où le morceau a commencé et sauter au direct quand tu es prêt.
+    .capture = Active l'enregistrement et chaque morceau que la station joue en entier est sauvegardé dans un dossier, avec ses tags.
+    .more = Stations et tampon du direct
+    .alt = Le tampon du direct d'une station, quinze minutes, dessiné comme une bande de morceaux, avec la station qui arrive au bord du direct à droite. La tête de lecture se trouve au début du morceau précédant celui à l'antenne, quatre minutes cinquante-huit derrière le direct, et les morceaux joués en entier sont sauvegardés en fichiers en dessous.
+
+home-radio-fig =
+    .buffer = Tampon du direct
+    .live = EN DIRECT
+    .jump = Revenir au direct
+    .play = Lecture
+    .pause = Pause
+    .capture = Enregistrement des morceaux
+    .on = Activé
+    .off = Désactivé
+    .head = Tête de lecture
+
+# Notes under the Radio figure. Live Buffer is rox's own label.
+home-int-radio-note =
+    .buffer = Tampon du direct garde 15 minutes par défaut. Règle-le de 30 secondes à 12 heures dans Réglages > Lecture
+    .marks = Les repères de morceaux viennent du titre annoncé par la station, donc l'un d'eux peut tomber à quelques secondes près
+    .capture = L'enregistrement garde les octets de la station tels quels, donc un flux MP3 donne des fichiers MP3. Le morceau en cours à ton arrivée est ignoré
+
+home-int-subsonic = Subsonic
+    .title = Ton serveur, avec tes fichiers.
+    .body = Ajoute Navidrome, Gonic ou tout autre serveur Subsonic dans Réglages > Bibliothèque. Ses albums rejoignent ta bibliothèque, les favoris et les notes lui sont renvoyés, et rox lit le fichier d'origine, jamais un transcodage.
+    .more = Les serveurs dans ta bibliothèque
+
+# rox's own Add a Subsonic Server dialog, redrawn. Every label and placeholder
+# is the one rox shows, so match rox's translation where it has one.
+home-int-dialog = Ajouter un serveur Subsonic
+    .note = Fonctionne avec tout serveur qui parle l'API Subsonic
+    .name = Nom
+    .name-hint = Maison
+    .server = Serveur
+    .login = Identifiants
+    .user = Nom d'utilisateur
+    .password = Mot de passe
+    .connect = Connecter
+    .cancel = Annuler
+    .add = Ajouter
+
+home-int-dialog-note =
+    .where = Réglages > Bibliothèque, Ajouter sous Sources
+    .rest = L'adresse du serveur, sans /rest à la fin
+    .vault = Le mot de passe est gardé dans accounts.json, jamais dans settings.json
+
+home-int-mcp = MCP
+    .title = Laisse l'IA piloter le lecteur.
+    .body = `rox-mcp` est livré à côté de l'appli et donne le lecteur en outils à Claude ou à tout client MCP : chercher dans la bibliothèque, lire et remplir la file d'attente, manier les commandes de lecture. Il reste éteint tant que tu n'as pas activé Activer les fonctions IA dans Réglages > Application, puis Activer le serveur MCP.
+    .more = MCP et le socket de contrôle
+    .config = Réglages > MCP > Config client
+    .path = Le chemin de rox dans Applications sous macOS. La page de réglages remplit celui de ton installation.
+    .tools = Outils
+    .plugins = Ces quatre-là demandent Laisser les clients MCP utiliser les plugins
+
+home-int-ipc = IPC
+    .title = Pilote le lecteur au terminal.
+    .body = rox écoute sur un socket local, un tube nommé sous Windows, et accepte du JSON-RPC de tout ce qui tourne sous ton compte. Aucun port n'est ouvert. `rox ctl` est la ligne de commande pour développeurs qui lui parle. Elle reste éteinte tant que tu n'as pas activé Activer rox ctl dans Réglages > Application. Ensuite chaque appel est une commande, et `--json` donne à un script la réponse brute.
+    .more = Contrôle et automatisation
+    .file = rox ctl, avec le plugin d'exemple Tones synchronisé à la bibliothèque
+    .method = Méthode du socket
+
+# Notes under the IPC session. Enable rox ctl and Control Socket are rox's own
+# labels.
+home-int-ipc-note =
+    .gate = Désactivé par défaut. Activer rox ctl se trouve sous Socket de contrôle dans Réglages > Application
+    .check = rox vérifie l'interrupteur à chaque commande, donc le couper refuse la suivante
+    .socket = Le socket sert rox-mcp et tout autre client JSON-RPC dans les deux cas
+
+# Trois onglets, chacun avec un dessin que le lecteur peut manipuler. Aucun ne
+# produit de son. La valeur de home-sound est aussi écrite en grand le long de
+# la section.
+home-sound = Audio
+    .tabs = Fonctions audio
+
+# Link under the ReplayGain and Output tabs to the page about ReplayGain.
+home-sound-page = ReplayGain et sortie bit-perfect
+
+home-eq = Égaliseur
+    .title = Règle ton casque.
+    .body = Trouve ton modèle dans AutoEq et pars d'une correction mesurée pour ce casque. Calme des aigus trop vifs ou donne un peu plus de poids à la grosse caisse. Enregistre le résultat comme préréglage.
+    .bands = Dix bandes, chacune jusqu'à 12 dB dans les deux sens. Fais-en glisser une sur n'importe quelle fréquence de 20 Hz à 20 kHz, et fais défiler la molette dessus pour l'élargir ou l'affiner.
+home-eq-presets = Exemples de courbes d'EQ
+home-eq-preset =
+    .loudness = Loudness
+    .vocals = Voix
+    .flat = Plat
+home-eq-plot = Réponse en fréquence combinée des dix bandes
+home-eq-hint = Fais glisser une bande pour voir la réponse. Gains en dB, fréquences en Hz.
+
+# Crossfeed and stereo width, from the Spatial part of the equalizer window.
+home-space = Spatial
+    .title = La scène devant toi.
+    .body = Au casque, une guitare placée tout à gauche reste dans une oreille et l'autre n'entend rien. Crossfeed envoie à chaque côté un peu de l'autre, avec 0,26 ms de retard et un filtre passe-bas à 700 Hz, et la scène se place devant toi. Largeur resserre le mix vers le mono ou l'étale au-delà de ce qu'il était.
+    .surround = Pour un surround virtuel, choisis l'un des huit profils HeSuVi intégrés à la fenêtre de l'égaliseur, ou charge une réponse impulsionnelle à toi depuis un fichier WAV.
+
+# A phase scope (goniometer) plots left against right. It heads the drawing.
+home-space-scope = Oscilloscope de phase
+
+home-space-correlation = Corrélation
+
+home-space-crossfeed = Crossfeed
+
+home-space-width = Largeur
+
+home-space-plot = Oscilloscope de phase du mix d'exemple après crossfeed et largeur
+
+home-space-hint = Un mix d'exemple avec une partie tout à gauche, une tout à droite et une au centre. Le mono se tient droit, et une corrélation de +1 veut dire que les deux côtés portent le même signal.
+
+home-fade = Fondu enchaîné
+    .title = Fondu entre les albums.
+    .curve = Le morceau suivant entre pendant que le précédent s'éteint, sur 12 secondes au plus. C'est un fondu à puissance égale, donc la jonction garde son volume : les deux morceaux sont à -3 dB là où les courbes se croisent.
+    .album = Quand tu écoutes des pistes consécutives d'un même album, rox ne touche pas à la transition. Un concert s'écoute d'une traite.
+home-fade-tracks =
+    .out = Piste sortante
+    .in = Piste entrante
+home-fade-plot = Deux pistes qui se chevauchent dans un fondu enchaîné
+
+# Two buttons: where the next track in the queue comes from.
+home-fade-next = Piste suivante
+    .other = D'un autre album
+    .same = Même album
+
+# A switch named after the rox setting, showing its state.
+home-fade-inside = Fondre à l'intérieur des albums
+    .on = Activé
+    .off = Désactivé
+
+# Under the drawing, followed by a number of seconds.
+home-fade-overlap = Chevauchement
+
+home-fade-gapless = Transition sans blanc, sans chevauchement
+
+home-gain = ReplayGain
+    .heading = Volume réglé une fois.
+    .body = En mode Piste, ReplayGain garde une file d'attente aléatoire à un niveau d'écoute constant. Le mode Album préserve l'écart entre une intro calme et la piste forte qui suit.
+    .measured = rox lit les tags de gain, y compris les gains R128 d'Opus, et mesure lui-même les fichiers sans tags par rapport à -18 LUFS. Préampli remonte toute la bibliothèque, et le pic indiqué dans les tags de chaque piste plafonne le gain pour qu'elle ne sature jamais.
+home-gain-levels = Niveaux des pistes d'exemple
+
+# The rox setting and its three choices.
+home-gain-mode = Niveler par
+    .off = Désactivé
+    .track = Piste
+    .album = Album
+
+home-gain-preamp = Préampli
+
+# Small tag beside the first two example tracks.
+home-gain-album = Album
+
+home-gain-hint = Quatre pistes d'exemple, les deux premières d'un album mesuré à { $album } LUFS. Les barres pleines sont ce qui joue, la ligne en tirets est la référence de { $reference } LUFS plus Préampli, et un trait marque chaque pic. Une valeur en pointillés est retenue par son pic.
+
+# Output device settings: Exclusive Mode and Sample Rate.
+home-out = Sortie
+    .title = Évite le mixeur système.
+    .body = Mode exclusif réserve le périphérique de sortie à rox seul sur ALSA, WASAPI et CoreAudio, et le fait tourner à la fréquence du fichier quand le matériel la prend. Sous Windows, il est encore marqué expérimental. Partagé joue par le mixeur du bureau avec tout le reste.
+    .status = L'état de la sortie dit ce que le périphérique a accepté et si quelque chose a rééchantillonné le fichier. Quand une fréquence doit changer, rox la convertit avec un filtre sinus cardinal fenêtré à 128 coefficients.
+
+home-out-path = Chemin du signal
+
+home-out-file = Fichier
+
+home-out-mode = Mode
+    .shared = Partagé
+    .exclusive = Exclusif
+
+home-out-rate = Fréquence d'échantillonnage
+    .follow = Suivre le fichier
+
+# The four boxes of the signal path, after File.
+home-out-node =
+    .resampler = Rééchantillonneur
+    .mixer = Mixeur système
+    .device = Périphérique
+
+# Shown in the resampler box when the rates match.
+home-out-pass = Transparent
+
+home-out-mixer =
+    .in = Dans le chemin
+    .out = Contourné
+
+# Over a copy of the status line rox shows in its audio settings.
+home-out-example = Exemple d'état
+
+home-out-native = Le fichier en lecture est en { $rate } Hz, donc rien ne le rééchantillonne
+
+home-out-resampled = Le fichier en lecture est en { $rate } Hz, rééchantillonné pour atteindre le périphérique
+
+home-out-plot = Chemin du signal du fichier jusqu'au périphérique
+
+# L is the default keyboard shortcut and stays as it is.
+home-ab = Répéter A-B
+    .title = Boucle le passage ardu.
+    .body = Appuie sur L là où un passage commence et encore là où il finit. rox le boucle sans trou à la jonction aussi longtemps qu'il le faut. Un troisième appui efface les repères et la piste continue.
+    .keys = La boucle peut durer un quart de seconde seulement, et L se réassigne comme n'importe quel autre raccourci de rox.
+
+# Followed by the example track's length.
+home-ab-track = Piste d'exemple
+
+home-ab-start = Début (A)
+
+home-ab-end = Fin (B)
+
+home-ab-loop = Durée de la boucle
+
+home-ab-plot = Forme d'onde d'une piste d'exemple avec le passage en boucle marqué
+
+# Five tabs, each with a looping capture from rox beside it. The value of
+# home-composition is also set large down the side of the section. Each tab's
+# .title is set very large and should wrap to two lines like the others, so
+# keep them about as short. Ember is a renderer and Rings, Mandala and Jets
+# are its scenes; Critters is a workspace; Cream of the Crop is a preset pack.
+# These names stay as they are. Renderer panel, Canvas panel, Shader panel,
+# Rescan, Album Color and Song Theming are names in the rox app: use the app's
+# own translation for them.
+home-composition = Composition
+    .tabs = Types de visuels
+
+home-visuals-more = Explorer les visuels et les signaux
+
+home-renderers = Moteurs de rendu
+    .title = Moteur de rendu au rythme.
+    .body = Un moteur de rendu est un programme extérieur à rox qui dessine l'image d'un panneau Moteur de rendu, d'une cible de rendu sur un canevas ou du fond de la fenêtre. rox lui envoie les signaux de la musique et affiche les images qu'il renvoie, si bien qu'il peut dessiner une scène 3D sans qu'aucun de son code ne tourne dans rox.
+    .ember = Ember en est un. Il simule un gaz incandescent sur le GPU et le fait bouger avec le spectre et le rythme, en quatorze scènes. Voici Rings qui réagit à _Kosmonaut_ de Meganeko, teinté de l'apparence que porte cette page.
+    .alt = La scène Rings d'Ember réagissant à Kosmonaut de Meganeko
+    .more = Comment les moteurs de rendu s'installent et tournent
+
+home-canvas = Canevas
+    .title = Une scène pour le morceau.
+    .body = Un panneau Canevas place des éléments en profondeur sous une seule caméra : des grilles qui contiennent des panneaux ordinaires, des images, du texte, des shaders et des cibles de rendu. Les images, le texte, les cibles de rendu et les shaders simples prennent une vraie perspective, et une route déplace n'importe quel élément selon un signal ou un cycle de temps.
+    .built = Le dessin utilise la caméra par défaut de rox : une grille de panneaux, une image, un shader, une cible de rendu et une ligne de texte, chacun à sa propre profondeur. Une route sur un sinus de 4 secondes fait tourner l'image.
+    .alt = Cinq éléments de Canevas à des profondeurs différentes sous une seule caméra, au-dessus d'un sol qui s'éloigne : une grille de panneaux, une image, un shader, une cible de rendu et le texte %title%. Une route de temps fait tourner l'image.
+
+# Labels inside the Canvas figure. Each is the app's own name for the thing.
+home-canvas-fig =
+    .grid = Grille
+    .image = Image
+    .text = Texte
+    .shader = Shader
+    .target = Cible de rendu
+    .camera = Caméra
+    .fov = Champ de vision
+    .stage = Plateau
+    .time = Temps
+    .sine = Sinus
+    .rotation-y = Rotation Y
+
+home-milkdrop = Milkdrop
+    .title = Classiques, bien ancrés.
+    .body = Un panneau Milkdrop rend des préréglages via libprojectM, et il s'ancre, se met en onglet et se détache comme n'importe quel autre panneau. Le même moteur tourne en fond derrière chaque fenêtre, sur la pochette floutée.
+    .packs = Dépose un pack comme Cream of the Crop dans le dossier des préréglages et lance Réanalyser. Couleur de l'album décale les teintes d'un préréglage vers la pochette.
+    .alt = Un préréglage Milkdrop dessinant des volutes de lumière dorée sur un fond sombre, dans des couleurs qui suivent l'espace de travail que porte la page
+
+home-milkdrop-fig =
+    .next = Préréglage suivant
+
+home-shaders = Shaders
+    .title = Un shader sur tout panneau.
+    .body = Un shader rox est une seule étape de fragment WGSL. Il s'exécute sur le corps d'un seul panneau, comme un panneau Shader à lui, sur toute la fenêtre, ou en fond sous chaque panneau. Le shader d'un panneau peut lire ce que son panneau a dessiné, si bien qu'une ombre ou une lueur suit le contenu.
+    .glass = La vitre ici est une illustration : un seul fragment shader, exécuté dans ton navigateur, qui déforme et dépolit le morceau de Diffuse placé dessous. Diffuse lui-même porte un shader de verre sur les bords de sa pochette.
+    .alt = Illustration d'une vitre dépolie posée sur un morceau de l'espace de travail Diffuse, qui déforme la pochette, les détails de la piste et la ligne de navigation en dessous
+
+# { workspace-count } renders the number of shipped workspaces as a word.
+home-theming = Thèmes
+    .title = Porte un look, ou crée-le.
+    .body = Un espace de travail est toute une apparence dans un fichier : dispositions, palette et aspect, avec les shaders et les signaux qu'il utilise. rox est livré avec { workspace-count } espaces de travail, chacun en sombre et en clair, et Couleurs du morceau peut teinter la palette vers la pochette en cours.
+    .share = Modifies-en un, puis exporte-le depuis la page Espace de travail des Réglages en fichier `.roxw` pour que quelqu'un d'autre l'applique.
+    .grid = Les espaces de travail livrés avec rox
+    .more = Six façons de configurer rox
+
+# Les quatre fichiers que rox produit et accepte, chacun avec sa pochette de
+# disque. _..._ est en italique.
+home-exchange = Crée-le. _Partage-le._
+    .body = Partage un fichier directement ou parcours la fenêtre Modules complémentaires dans l'app. Les plugins et les moteurs de rendu démarrent désactivés pour que tu puisses d'abord vérifier leurs accès.
+home-exchange-workspace = Espace de travail
+    .body = Exporte toute la disposition du lecteur depuis les Réglages. Sa palette, ses polices, ses images et ses shaders voyagent avec.
+    .link = Explorer les espaces de travail
+home-exchange-object = Objet
+    .body = Sélectionne un groupe sur le canevas et choisis Exporter l'objet. Un ami peut déposer ta surcouche de paroles dans sa propre scène.
+    .link = Construire un canevas
+home-exchange-plugin = Plugin
+    .body = Fais entrer un catalogue dans la bibliothèque. Pars de l'exemple Internet Archive et adapte ses étagères et sa recherche.
+    .link = Ouvrir l'exemple
+home-exchange-renderer = Moteur de rendu
+    .body = Transforme les signaux de la musique en image animée. Utilise-le dans un panneau, derrière la bibliothèque ou sur un canevas.
+    .link = Écrire un moteur de rendu
+home-exchange-browse = Parcourir les modules complémentaires
+
+# Huit tâches sous forme de questions. La valeur est la tâche, `.body` la façon
+# dont rox s'y prend et `.link` la page qui va plus loin.
+home-guides = Au-delà du bouton lecture.
+home-guides-more = En savoir plus sur rox
+
+# The four headings the eight tasks are paired under, set small in capitals.
+home-guides-group =
+    .library = Ta bibliothèque
+    .albums = Albums entiers
+    .sources = Autres sources
+    .programs = Autres programmes
+home-guide-tags = Corriger les tags d'un coffret
+    .body = Ouvre Santé de la bibliothèque pour trouver les disques sans année ou avec un trou dans la numérotation des pistes. Sélectionne tout le coffret, prévisualise un rechercher-remplacer, puis écris les modifications dans les fichiers. Si tu pars de simples noms de fichiers, devine les tags d'après le motif des noms ou cherche la sortie sur MusicBrainz.
+    .link = Édition par lots et notes
+home-guide-cue = Lire un FLAC de disque entier piste par piste
+    .body = Place une feuille cue à côté du rip. Chaque morceau a sa ligne dans ta bibliothèque, pour que tu puisses mettre en file juste le rappel ou lire tout le concert sans blanc. Le fichier d'origine reste intact.
+    .link = Comment fonctionnent les feuilles cue
+home-guide-gapless = Garder un album live sans blanc
+    .body = Active le fondu enchaîné pour ta file d'attente aléatoire. rox ne touche pas aux pistes consécutives d'un même album. Utilise ReplayGain en mode Album pour préserver la dynamique du concert, ou passe en sortie exclusive et vérifie le format que ton DAC a accepté.
+    .link = ReplayGain, EQ et sortie bit-perfect
+home-guide-ear = Construire une file à l'oreille
+    .body = Demande à rox d'analyser l'audio de ta collection. Il mesure le tempo et d'autres caractéristiques sur ta machine, puis trie les pistes selon leur ressemblance sonore. Pour un mix récurrent, écris la recherche sous forme de playlist intelligente. Les nouveaux résultats apparaissent à mesure que tu ajoutes de la musique.
+    .link = Autres outils de bibliothèque
+home-guide-server = Écouter la musique de ton serveur
+    .body = Connecte un serveur Subsonic ou OpenSubsonic et parcours son catalogue à côté de tes fichiers. Pour d'autres sources, installe un plugin depuis Modules complémentaires. Vérifie les dossiers et les hôtes qu'il demande avant de l'activer. Ses pistes vont dans la même file d'attente.
+    .link = Serveurs, stations et plugins
+home-guide-radio = Revenir en arrière sur une radio
+    .body = Colle l'URL d'un flux ou choisis une station dans l'annuaire. Mets l'émission en pause, remonte dans le tampon du direct, ou active l'enregistrement des morceaux pour sauvegarder des morceaux entiers au format de la station, avec tags et pochette.
+    .link = Stations et tampon du direct
+home-guide-stream = Envoyer les paroles vers un stream
+    .body = Garde la file d'attente et la bibliothèque sur ton bureau. N'envoie que les paroles synchronisées, la pochette ou le spectre sur fond transparent, via Spout sous Windows ou Syphon sous macOS. Pour une diffusion audio seule, rox peut alimenter un point de montage Icecast.
+    .link = Six façons de configurer rox
+home-guide-script = Piloter rox depuis un script
+    .body = Utilise le socket JSON-RPC local pour chercher dans la bibliothèque, ajouter des morceaux à la file d'attente ou mettre à jour ta barre d'état quand une piste change. Un proxy MCP optionnel expose les mêmes commandes à un client d'IA. Il est désactivé au départ.
+    .link = Contrôle et automatisation
 
 ## Le tableau de mesures
 
@@ -157,83 +566,10 @@ benchmark-loaded = Entièrement chargé
 benchmark-memory = Mémoire
 benchmark-idle-cpu = CPU au repos
 benchmark-never-settles = ne se stabilise jamais
+benchmark-no-reading = Un tiret signifie qu'il n'y a pas de mesure.
 
 benchmark-method = J'ai mesuré tout cela moi-même, sur une seule machine (Ryzen 9 5950X, Linux/Wayland), avec la même bibliothèque de 50 000 pistes sur un SSD externe, chaque lecteur passé dans le même banc d'essai avec sa bibliothèque chargée. La mémoire est le PSS sur l'ensemble de l'arbre de processus. « Chargé » signifie que le CPU s'est stabilisé après le lancement ; le repos, c'est un lecteur en pause avec la fenêtre visible.
     .deadbeef = [DeaDBeeF](@deadbeef) se serait posé à 44 Mo et aurait gagné sur la mémoire, mais il n'a jamais eu de ligne : son analyseur MP3 part en segfault en plein import de cette bibliothèque, à chaque tentative. rox indexe les 50 000 pistes, y compris les fichiers tronqués sur lesquels il bute.
-
-## La grille de fonctionnalités
-
-features-library = Bibliothèque
-features-playback = Lecture
-features-looks = Apparence
-features-daily = Au quotidien
-
-feature-library = Une bibliothèque qui tient la charge
-    .body = Un scanner parallèle lit les tags complets, les durées réelles et le codec propre à chaque fichier, pas un survol d'en-tête. La surveillance des dossiers survit aux renommages, et rien ne disparaît en silence.
-    .link = Ce qui casse à 50 000 pistes
-
-feature-tagging = Un tagage digne de confiance
-    .body = Un éditeur complet, écritures atomiques, modifications par lots et rechercher-remplacer. Les notes vivent dans les fichiers eux-mêmes via FMPS et POPM. Recherche via MusicBrainz, iTunes et Deezer.
-    .link = Face à Mp3tag
-
-feature-cue = Les rips CUE se lisent comme des pistes
-    .body = Un FLAC couvrant tout un disque, à côté de sa feuille cue, s'indexe en vraies lignes. Chaque segment se navigue, se scrobble, se trie et enchaîne sans blanc sur le suivant, exactement comme un fichier.
-    .link = Comment fonctionnent les segments
-
-feature-gapless = Lecture sans blanc
-    .body = Un seul flux, avec lecture aléatoire, répétition, lire ensuite et répétition A-B. Les signets et les repères de session, eux éphémères, restent sur la barre de position. Les touches multimédias et la lecture en cours fonctionnent sur les trois plateformes.
-
-feature-equalizer = Dix bandes et du bit-perfect
-    .body = Un égaliseur dans sa propre fenêtre, avec des préréglages que tu enregistres et la base de casques AutoEq dedans. Le fondu enchaîné laisse tranquilles les enchaînements voulus d'un album, et la sortie exclusive dit ce que le matériel a accepté.
-    .link = ReplayGain et bit-perfect
-
-feature-similarity = Trié à l'oreille
-    .body = rox décrit tes pistes à partir de leur propre audio, tempo compris, et ordonne la suite par ressemblance. Tout tourne sur ta machine, sur tes fichiers, sans service dans la boucle.
-
-feature-panels = Des panneaux que tu composes
-    .body = Une quarantaine de types de panneaux, de la bibliothèque et la file d'attente aux grilles d'artistes et aux VU-mètres. Duplique-en un avec sa configuration ou détache-le dans une fenêtre. Les pochettes se légendent avec l'année, le genre ou la dernière écoute.
-    .link = Face à Foobar2000
-
-feature-themes = Des thèmes qui tiennent dans un fichier
-    .body = Un espace de travail est un fichier portant disposition, palette, apparence et shaders. Les palettes peuvent se teinter d'après la pochette en cours et basculer clair ou sombre avec l'image.
-    .link = Les { workspace-count } livrés
-
-feature-shaders = Des visuels qui écoutent
-    .body = Écris un shader WGSL sur un panneau ou sur toute la fenêtre, ou fais tourner des préréglages Milkdrop via projectM. Des signaux nommés issus du spectre circulent sur les entrées des shaders.
-    .link = Shaders et signaux
-
-feature-lyrics = Paroles et historique
-    .body = Synchronisées ou simples, depuis des fichiers annexes, des tags ou lrclib, avec un éditeur qui réécrit là où il a lu. Un journal d'écoute alimente le panneau d'historique et les statistiques, et les scrobbles Last.fm s'importent avec leurs propres dates.
-
-feature-playlists = Des playlists qui survivent
-    .body = Favoris, réorganisation par glisser, M3U, PLS et XSPF dans les deux sens, et playlists intelligentes qui relancent une requête enregistrée au lieu de figer un instantané. Les entrées survivent au départ et au retour d'un fichier.
-
-feature-binary = Un binaire, installeur facultatif
-    .body = Une archive tar, un AppImage, un Flatpak, un DMG, ou pour Windows un installeur ou un zip, plus l'AUR et un flake Nix. Le mode portable garde la bibliothèque et les réglages dans un dossier à côté de l'exécutable.
-    .link = Le télécharger
-
-features-sources = Sources
-
-feature-radio = Une radio qui se rembobine
-    .body = Colle l'URL d'un flux ou choisis une station dans l'annuaire radio-browser. Une station se met en file et se scrobble comme un morceau, et un tampon direct te laisse mettre l'émission en pause et la rembobiner.
-
-feature-subsonic = Ton serveur dans la bibliothèque
-    .body = Un serveur Subsonic ou OpenSubsonic synchronise son catalogue ici, et les lignes se parcourent, se cherchent et se lisent comme des fichiers. Les flux demandent l'original, donc le sans-blanc et ReplayGain tiennent toujours.
-
-feature-capture = Des morceaux pris à l'antenne
-    .body = La capture écrit les morceaux entiers qu'une station passe dans un dossier à toi, au format du flux, tagués, avec la pochette à côté. Désactivée tant que tu ne l'actives pas.
-
-features-beyond = Au-delà de la fenêtre
-
-feature-ipc = Un socket, pas un serveur
-    .body = JSON-RPC sur un socket local : transport, file d'attente, recherche et événements poussés. L'auth tient aux permissions de fichiers, rien n'écoute sur un port.
-    .link = Ce que tu peux bâtir dessus
-
-feature-mcp = Le lecteur comme outils MCP
-    .body = Un proxy à côté de l'application met le socket sur MCP : un client IA peut demander ce qui joue ou piloter la platine. Désactivé par défaut, revérifié à chaque appel.
-
-feature-broadcast = Diffuse vers Icecast
-    .body = Un client source pousse ce que rox joue en MP3 à ton point de montage. En sortie seulement : la face réseau est à Icecast, un serveur mort n'arrête jamais la lecture.
 
 ## Le bouton de téléchargement, partout où il apparaît
 
@@ -242,8 +578,10 @@ download-cta = Télécharger rox
 # garder : le script ne connaît aucune langue et ne sait que substituer, donc
 # c'est ici que l'ordre des mots doit être bon.
 download-cta-detected = Télécharger pour %s
+download-all = Tous les téléchargements
 download-packaged = Sous Arch ou NixOS ? [Installe-le plutôt depuis l'AUR ou le flake Nix](/download#packages).
-download-meta = v{ $version } · Linux, macOS, Windows · [tous les téléchargements](/download)
+download-meta = [tous les téléchargements](/download)
+    .platforms = Linux, macOS, Windows
 
 ## Chiffres de téléchargement, partout où ils apparaissent
 
@@ -314,21 +652,13 @@ package-nix =
 
 download-cli = Le lancer depuis un terminal
     .body = Passe des fichiers ou des dossiers à rox et il les joue immédiatement, en remplaçant ce qui était chargé. Un dossier se déplie en les fichiers audio qu'il contient directement.
+    .files = Donne-lui l'un de ses propres fichiers et rox l'ouvre à la place : un espace de travail `.roxw`, un objet de canevas `.roxo`, un plugin `.roxp` ou un moteur de rendu `.roxr`. Double-cliquer sur le fichier ou le déposer sur la fenêtre fait la même chose. En ouvrir un n'applique, ne place et n'exécute jamais rien : un espace de travail rejoint ceux que tu as enregistrés et demande avant de remplacer l'apparence, un objet est proposé au canevas au premier plan, et un plugin ou un moteur de rendu apparaît désactivé sur sa page de réglages.
     .flags = `--enqueue` (ou `-e`) ajoute à la file d'attente au lieu de lire tout de suite. `--portable` garde la bibliothèque, les réglages et les caches dans un dossier `rox-data` à côté de l'exécutable, pour ce lancement. Pour rester portable d'un lancement à l'autre, dépose un fichier vide nommé `portable` à côté de l'exécutable, ou active Mode portable dans Réglages > Application.
 
 download-build = Le compiler toi-même
     .body = Avec Nix, `nix develop` puis `cargo run` te donnent un shell de développement portant la chaîne d'outils Rust et les bibliothèques que gpui charge à l'exécution. Sans Nix, il te faut Rust stable, cmake et les bibliothèques système de gpui depuis ta distribution, plus un passage des deux scripts vendor. La [section développement du README](@readme-dev) donne la liste complète.
 
 ## Espaces de travail
-
-workspaces-title = Espaces de travail rox - thèmes et dispositions partageables
-    .description = Un espace de travail rox, c'est toute une apparence dans un fichier partageable : disposition, palette, apparence et les shaders qu'il utilise. Ils vont d'un hommage à Foobar2000 à un lecteur entièrement rendu en tramage 1 bit.
-    .image-alt = Le logo rox au-dessus de la phrase en anglais : a whole look in one shareable file
-
-workspaces-lede = Un espace de travail, c'est toute une apparence dans un fichier : disposition, palette, apparence et tous les shaders qu'il utilise, embarqués pour qu'une apparence importée arrive complète. Charge-en un depuis la fenêtre d'accueil ou les réglages, change ce que tu veux, et transmets le fichier pour que quelqu'un d'autre retrouve exactement la même chose. Les { workspace-count } ci-dessous sont livrés avec rox.
-
-workspaces-critters = Comment Critters fait ça
-    .body = Un espace de travail embarque ses shaders, code source et images compris, pour qu'une apparence qui rend toute l'application en impression 1 bit s'importe entière au lieu d'arriver sous forme de référence vers un fichier sur la machine de quelqu'un d'autre. Rien ne s'exécute avant ton approbation. [Shaders et signaux](/music-visualizer).
 
 workspace-default = À quoi ressemble rox tel quel : surfaces translucides, teinte d'après la pochette désactivée.
     .alt = L'espace de travail Default de rox : une grille de pochettes à côté d'une playlist avec notes en étoiles, une barre de navigation en forme d'onde ambre en bas et des onglets pour la biographie, les paroles et les métadonnées.
@@ -353,6 +683,9 @@ workspace-critters = Toute l'application en impression 1 bit. Un tramage ordonn�
 
 workspace-diffuse = Seulement l'album en cours, sur un voile doux tiré de sa propre pochette. Monochrome à dessein, pour que la couleur vienne de l'image, et la bibliothèque attend dans un tiroir sur le bord droit.
     .alt = L'espace de travail Diffuse de rox : une grande pochette d'album occupe la gauche de la fenêtre sur un dégradé flou de la même image, avec le titre, l'artiste et l'album à côté au-dessus d'une fine ligne de navigation, une rangée de commandes de lecture et un curseur de volume.
+
+workspace-evergreen = Une page d'accueil pour ta propre bibliothèque : une barre de navigation à gauche, des rangées de ce que tu as écouté et de ce qui vient d'arriver, et à droite ce qui passe. L'accent vert prend la couleur de chaque pochette.
+    .alt = L'espace de travail Evergreen de rox : une barre de navigation vert foncé avec titres, albums, artistes et playlists, une page d'accueil avec un salut, des statistiques d'écoute et des rangées de pochettes, et à droite la pochette du morceau en cours au-dessus de la file d'attente.
 
 ## Plus
 
@@ -381,7 +714,7 @@ page-nekorox = NekoRoX, et ce qu'il est devenu
     .blurb = Le fork de CaTRoX que j'ai maintenu pendant dix ans, pourquoi il s'est arrêté, et lesquels de ses panneaux existent dans rox aujourd'hui. Y compris AlphaRoX, le clair.
 
 page-music-visualizer = La visualisation, et la couche en dessous
-    .blurb = Panneaux de spectre et de forme d'onde, préréglages Milkdrop via projectM, shaders WGSL sur n'importe quel panneau ou sur toute la fenêtre, et les signaux nommés tirés de l'audio qui les pilotent.
+    .blurb = Panneaux de spectre et de forme d'onde, préréglages Milkdrop via projectM, shaders WGSL, un canevas qui bouge avec la musique, des moteurs de rendu, et les signaux nommés tirés de l'audio qui les animent.
 
 page-cue-sheets = Rips FLAC et CUE
     .blurb = Une image de disque entier et sa feuille, indexées en vraies pistes qui se naviguent, se trient, se scrobblent et enchaînent sans blanc.
@@ -399,7 +732,7 @@ page-control = Un lecteur sur lequel bâtir
     .blurb = Le socket de contrôle JSON-RPC, les événements qu'il pousse, le proxy MCP et le flux sortant vers Icecast, et comment les pièces s'additionnent en ton propre front-end.
 
 page-plugins = Plugins, et ce qu'ils apportent
-    .blurb = Comment les plugins apportent de la musique extérieure dans rox : parcourir, garder, la radio, ce qu'approuve l'activation, et comment écrire le tien.
+    .blurb = Comment les plugins font entrer de la musique de l'extérieur dans rox et les moteurs de rendu y dessinent des images : installer un paquet, le bac à sable, ce qu'approuve l'activation, la fenêtre Modules complémentaires, et comment écrire le tien.
 
 page-best-music-player = Le meilleur lecteur de musique pour une bibliothèque locale
     .blurb = Ce qui distingue vraiment les lecteurs une fois ta collection devenue sérieuse, et ce que donne le peloton sur 50 000 pistes.
@@ -412,6 +745,15 @@ page-windows = rox sous Windows
 
 page-macos = rox sous macOS
     .blurb = Apple Silicon, signé et notarisé, menus dans la barre système, sortie exclusive CoreAudio.
+
+page-stream = De la musique qui n'est pas sur ton disque
+    .blurb = Un serveur Subsonic reflété dans la bibliothèque, des stations de radio avec un tampon de retour en arrière et la capture des morceaux, le scrobbling, et la diffusion vers Icecast.
+
+page-setups = Six façons de le configurer
+    .blurb = Un poste d'étiquetage, une salle d'écoute, un mini-lecteur, une installation visuelle, un lecteur piloté à distance et une copie portable, avec les panneaux, les fenêtres et les réglages que chacun demande.
+
+page-made = Comment rox est fabriqué
+    .blurb = En quoi rox est écrit, comment il est testé, mesuré et publié, ce qu'il envoie sur le réseau, et qui l'écrit.
 
 ## Introuvable
 
@@ -426,7 +768,7 @@ platform-breadcrumb = rox sous { $platform }
 platform-limits = Ce qu'il ne peut pas faire sous { $platform }
 platform-closer = Pointe-le sur ta bibliothèque
     .body = Libre et open source sous AGPL. Pas de compte, et rien qui tourne en arrière-plan une fois fermé.
-platform-more = Plus sur [à quoi il ressemble](/workspaces), la [comparaison complète avec Foobar2000](/foobar2000-alternative), ou ce que fait réellement la sortie exclusive ci-dessus, dans [ReplayGain et bit-perfect](/replaygain).
+platform-more = Plus sur [à quoi il ressemble](/#looks), la [comparaison complète avec Foobar2000](/foobar2000-alternative), ou ce que fait réellement la sortie exclusive ci-dessus, dans [ReplayGain et bit-perfect](/replaygain).
 
 ## Linux
 
@@ -463,7 +805,7 @@ linux-benchmarks = Le tableau de mesures ne contient que des lecteurs Linux
 linux-benchmarks-1 = Le tableau comparatif de ce site a été mesuré sous Linux contre des logiciels Linux : Elisa, fooyin, Quod Libet, Strawberry, Museeks et Tauon, tous sur une seule machine avec la même bibliothèque de 50 000 pistes. rox affiche une fenêtre en 0,3 seconde et se stabilise à 180 Mo. Le concurrent le plus léger qui arrive au bout du chargement consomme à peu près deux fois plus de mémoire.
 
 linux-limit-arch = x86_64 uniquement. Il n'y a pas de build Linux aarch64, donc les cartes ARM et Asahi demandent une compilation depuis les sources.
-linux-limit-plugins = Les [plugins](/plugins) ajoutent des sources musicales, des paroles, la recherche de tags, des infos d'artiste et des actions de menu. Ils ne peuvent ni traiter l'audio ni dessiner leurs propres panneaux, donc rien ici ne remplace un composant Foobar2000 qui fait l'un ou l'autre.
+linux-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et les moteurs de rendu dessinent des images dans un panneau, sur un canevas ou derrière la fenêtre. Sous Linux, les deux s'exécutent dans un bac à sable qui les tient à ce que leur carte indique. Aucun ne peut traiter l'audio ni ajouter un nouveau type de panneau, donc rien ici ne remplace un composant Foobar2000 qui fait l'un ou l'autre.
 
 ## Windows
 
@@ -481,7 +823,7 @@ windows-awkward-2 = Les raisons de regarder quand même sont précises, et bien 
 windows-install = L'installer
 windows-install-1 = Lance l'installeur et rox arrive dans ton menu Démarrer, où chaque nouvelle version se met à jour sur place. Ou décompresse la version portable n'importe où et lance `rox.exe`, sans la moindre entrée de désinstallation. Dans les deux cas, pas de service, et rien ne continue de tourner en arrière-plan une fois fermé.
 windows-install-2 = Le mode portable garde la bibliothèque, les réglages et les caches dans un dossier `rox-data` à côté de l'exécutable, l'ensemble tient donc sur une clé. Passe `--portable` pour un lancement, ou dépose un fichier vide nommé `portable` à côté de l'exécutable pour que ce soit permanent.
-windows-install-3 = Depuis v1.35.1, l'installeur est signé, tout comme `rox.exe` et `rox-mcp.exe`, dans l'installeur comme dans la version portable.
+windows-install-3 = L'installeur est signé, tout comme `rox.exe` et `rox-mcp.exe`, dans l'installeur comme dans la version portable.
 
 windows-wasapi = Sortie exclusive via WASAPI
 windows-wasapi-1 = Le mode exclusif prend le point de terminaison en WASAPI exclusive, ce qui place la fréquence et la profondeur du fichier devant le convertisseur, sans rien entre les deux. rox rapporte ce que le périphérique a réellement accepté, donc si le matériel a discrètement refusé tes 192 kHz, tu le lis à l'écran plutôt que dans une discussion de forum.
@@ -491,8 +833,11 @@ windows-integration = Le reste de l'intégration Windows
 windows-integration-1 = Les touches multimédias et l'incrustation de lecture en cours passent par SMTC, la même surface système qu'utilisent les applications intégrées, donc le panneau des touches de volume affiche le titre et les boutons de lecture fonctionnent.
 windows-integration-2 = Il y a une icône de barre système avec fermeture vers la barre, fermer la dernière fenêtre laisse donc la musique tourner, et l'icône est le chemin du retour. Un espace de travail peut aussi retirer le cadre de la fenêtre, ou garder le cadre et n'abandonner que la bordure de redimensionnement, ce qui laisse intacts l'ombre, les dispositions Snap et Win+flèche, et ne sacrifie que le redimensionnement par les bords.
 
+windows-renderers = Moteurs de rendu, à la manière de Spout
+windows-renderers-1 = Sous Windows, Spout est la façon dont les logiciels de VJ passent des images en direct d'un programme à un autre, et les moteurs de rendu de rox reprennent cette idée : un programme dessine, rox affiche. Un moteur de rendu dessine un panneau Moteur de rendu, une cible sur un [canevas](/music-visualizer) ou le fond de la fenêtre, nourri des signaux de la musique, si bien qu'une image que les shaders de rox ne savent pas faire, comme une scène 3D, peut venir d'un programme conçu pour ça. Les images passent par un canal propre à rox, un bloc de mémoire partagée qu'il prête au moteur de rendu, et rox peut aussi lui prêter une texture Direct3D 11 où dessiner. Un moteur de rendu s'exécute dans un AppContainer à lui, et la carte avec laquelle tu l'actives liste ce qu'il demande. rox parle aussi Spout lui-même. Un panneau comme les paroles, la pochette ou le spectre peut sortir comme émetteur Spout avec un fond transparent pour qu'OBS ou Resolume le récupèrent, et un panneau Moteur de rendu, une cible sur un canevas ou le fond peuvent afficher n'importe quel émetteur Spout du même ordinateur. [Comment fonctionnent les moteurs de rendu](/plugins#renderers).
+
 windows-limit-arch = x86_64 uniquement. Il n'y a pas de build Windows ARM64.
-windows-limit-plugins = Les [plugins](/plugins) ajoutent des sources musicales, des paroles, la recherche de tags, des infos d'artiste et des actions de menu. Ils ne peuvent ni traiter l'audio ni dessiner leurs propres panneaux, un composant Foobar2000 qui fait l'un ou l'autre n'a donc pas d'équivalent ici.
+windows-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et les moteurs de rendu dessinent des images dans un panneau, sur un canevas ou derrière la fenêtre. Aucun ne peut traiter l'audio ni ajouter un nouveau type de panneau, donc un composant Foobar2000 qui fait l'un ou l'autre n'a pas d'équivalent ici. Les deux s'exécutent dans un bac à sable, un AppContainer à eux, qui ne peut pas les empêcher de lire le registre ou quoi que ce soit sur un disque FAT ou exFAT. La carte nomme les deux. Si le dossier de données de rox est sur un disque FAT, exFAT ou réseau, rox ne peut rien isoler, et la carte dit que le plugin ou le moteur de rendu s'exécute avec tes droits.
 
 ## macOS
 
@@ -517,9 +862,12 @@ macos-native-2 = Fermer la dernière fenêtre laisse rox dans le Dock au lieu de
 macos-coreaudio = Sortie exclusive via CoreAudio
 macos-coreaudio-1 = Le mode exclusif pilote le périphérique via CoreAudio à la fréquence propre du fichier, et rapporte ce que le matériel a accepté plutôt que ce qui a été demandé. Utile surtout si tu as un DAC qui vaut la peine, et désactivé par défaut parce que retirer un périphérique au reste du système devrait être une décision prise exprès.
 
+macos-renderers = Moteurs de rendu, à la manière de Syphon
+macos-renderers-1 = Syphon a donné aux logiciels de VJ sur Mac un moyen de passer des images en direct d'un programme à un autre, et les moteurs de rendu amènent ce partage des rôles dans rox. Un moteur de rendu est un programme à part qui dessine un panneau Moteur de rendu, une cible sur un [canevas](/music-visualizer) ou le fond derrière tous les panneaux, avec les signaux de la musique en entrée. Ses images arrivent à rox par une mémoire partagée que rox lui prête, un canal propre à rox. Il s'exécute sous un profil Seatbelt qui tient hors de sa portée tes fichiers, le presse-papiers et tes autres apps, et sa carte liste ce qu'il demande. rox parle aussi Syphon lui-même. Un panneau comme les paroles, la pochette ou le spectre peut sortir comme serveur Syphon avec un fond transparent pour qu'OBS ou Resolume le récupèrent, et un panneau Moteur de rendu, une cible sur un canevas ou le fond peuvent afficher n'importe quel serveur Syphon du même Mac. [Comment fonctionnent les moteurs de rendu](/plugins#renderers).
+
 macos-limit-silicon = Apple Silicon uniquement. Il n'y a pas de build Intel, un Mac Intel demande donc une compilation depuis les sources.
 macos-limit-xcode = Compiler depuis les sources demande Xcode, avec ou sans nix : gpui compile des shaders Metal à la compilation et nix ne peut pas livrer la chaîne d'outils Metal d'Apple.
-macos-limit-plugins = Les [plugins](/plugins) ajoutent des sources musicales, des paroles, la recherche de tags, des infos d'artiste et des actions de menu. Ils ne peuvent ni traiter l'audio ni dessiner leurs propres panneaux, un composant Foobar2000 qui fait l'un ou l'autre n'a donc pas d'équivalent ici.
+macos-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et les moteurs de rendu dessinent des images dans un panneau, sur un canevas ou derrière la fenêtre. Aucun ne peut traiter l'audio ni ajouter un nouveau type de panneau, donc un composant Foobar2000 qui fait l'un ou l'autre n'a pas d'équivalent ici. Les deux s'exécutent dans un bac à sable, un profil Seatbelt qui les limite à ce que liste leur carte, comme sous Linux.
 
 ## Meilleur lecteur pour une bibliothèque locale
 
@@ -555,7 +903,7 @@ best-measured = À quoi ressemble le premier critère, mesuré
 best-shortlist = La sélection honnête
     .p1 = Si tu es sous Windows et que tu utilises déjà [Foobar2000](/foobar2000-alternative), tu as la réponse et tu l'as depuis vingt ans. Rien sur cette page ne bat une installation Foobar2000 qui marche, sur sa propre plateforme.
     .p2 = Si tu veux quelque chose avec un large écosystème de plugins et un long passé sous Linux, Quod Libet et Strawberry sont deux vraies réponses, et tous deux mettent plus de temps à charger une bibliothèque de cette taille qu'ils ne sont agréables une fois chargés. Si le critère du tagage est celui qui t'intéresse vraiment, il est traité à part comme [alternative à Mp3tag](/mp3tag-alternative), et le versant sonore du premier critère est couvert dans [ReplayGain](/replaygain).
-    .p3 = rox est la réponse si tu veux la forme Foobar2000 nativement sous Linux ou macOS : des panneaux que tu composes, un tagage approfondi, des thèmes en un fichier partageable, et un lecteur qui affiche une fenêtre en moins d'une seconde face à une bibliothèque de cette taille. Il est jeune, et ses [plugins](/plugins) s'arrêtent aux sources, aux paroles, à la recherche de tags et aux infos d'artiste. Ce sont deux coûts réels.
+    .p3 = rox est la réponse si tu veux la forme Foobar2000 nativement sous Linux ou macOS : des panneaux que tu composes, un tagage approfondi, des thèmes en un fichier partageable, et un lecteur qui affiche une fenêtre en moins d'une seconde face à une bibliothèque de cette taille. Il est jeune, et ses [plugins](/plugins) s'arrêtent aux sources, aux paroles, à la recherche de tags et aux infos d'artiste, avec des moteurs de rendu pour le visuel et rien pour le DSP. Ce sont deux coûts réels.
     .aside = Les cinq critères ci-dessus sont le plancher, pas le plafond. Les notes vont dans les fichiers eux-mêmes via FMPS et POPM plutôt que dans une base que tu ne peux pas emporter, et les genres à valeurs multiples fusionnent comme un avis de la bibliothèque au lieu de réécrire tes tags. Si c'est le genre de chose que tu attendais d'une bibliothèque, voilà celui à pointer sur ton disque.
 
 best-closer = Mesure-le sur ta propre collection
@@ -580,7 +928,7 @@ musicbee-gaps = Ce que rox ne fait pas
 
 musicbee-gap-sync = **Pas de synchronisation d'appareils.** Si tu transfères de la musique vers un téléphone ou un baladeur depuis ton lecteur, rox n'a strictement rien à proposer.
 musicbee-gap-radio = **Pas de podcasts.** Les stations de radio se lisent et peuvent s'enregistrer au passage, mais rox ne s'abonne pas à un flux de podcast.
-musicbee-gap-plugins = **Les plugins ne changent pas le lecteur.** Un [plugin](/plugins) ajoute une source à parcourir et à lire, ou des paroles, la recherche de tags et des infos d'artiste pour toute la bibliothèque, donc une extension qui aurait changé le fonctionnement du lecteur lui-même doit déjà exister dans rox.
+musicbee-gap-plugins = **Les plugins ne changent pas le lecteur.** Un [plugin](/plugins) ajoute une source à parcourir et à lire, ou des paroles, la recherche de tags et des infos d'artiste pour toute la bibliothèque, et un moteur de rendu dessine des images. Une extension qui changeait le fonctionnement du lecteur lui-même doit déjà exister dans rox.
 musicbee-gap-ffmpeg = **La conversion demande ffmpeg.** rox convertit entre formats, mais il pilote un ffmpeg que tu as installé au lieu d'embarquer son propre encodeur, et il ne réencode pas en route vers un appareil puisqu'il n'y a pas de synchronisation qui le demanderait.
 
 musicbee-transfers = Ce qui se transpose, et ce qu'on y gagne
@@ -630,14 +978,14 @@ catrox-limits = Ce que tu ne récupères pas
 
 catrox-limit-panels = Tous les panneaux de CaTRoX n'ont pas d'équivalent. rox a une quarantaine de types de panneaux à lui et ce ne sont pas les mêmes quarante.
 catrox-limit-youtube = Pas de lecture YouTube. CaTRoX et NekoRoX l'avaient tous deux via des composants ; rox lit ce qui est sur ton disque.
-catrox-limit-plugins = Les plugins ajoutent des sources, des paroles, la recherche de tags et des infos d'artiste, et ne peuvent ni traiter l'audio ni dessiner de panneaux. Ce que tu aurais résolu avec ce genre de composant foobar2000 doit déjà exister dans rox ou n'existe pas du tout.
+catrox-limit-plugins = Les plugins ajoutent des sources, des paroles, la recherche de tags et des infos d'artiste, et les moteurs de rendu dessinent des images, mais aucun ne peut traiter l'audio ni ajouter un nouveau type de panneau. Ce que tu aurais réglé avec ce genre de composant foobar2000 doit déjà exister dans rox ou ne pas exister du tout.
 catrox-limit-fidelity = C'est une recréation faite de l'extérieur. Les détails diffèrent, et une correspondance au pixel près n'a jamais été le but.
 
 # $others, c'est le nombre d'espaces de travail livrés moins celui-ci. Ça
 # disait « Cinq » en toutes lettres, ce qui a cessé d'être vrai il y a deux
 # espaces de travail.
 catrox-closer = Essaie-le
-    .body = L'espace de travail CaTRoX est livré avec, à un clic dans la fenêtre d'accueil. { $others } autres l'accompagnent, dont une [disposition Foobar et une autre à la WinAmp](/workspaces).
+    .body = L'espace de travail CaTRoX est livré avec, à un clic dans la fenêtre d'accueil. { $others } autres l'accompagnent, dont une [disposition Foobar et une autre à la WinAmp](/#looks).
 
 ## Feuilles cue
 
@@ -738,7 +1086,7 @@ fb-row-source = Code disponible
 
 fb-row-components = Écosystème de composants
     .fb = Chacun a bâti sur le précédent. Tout ce que tu peux imaginer.
-    .rox = Des plugins pour des sources, des paroles, la recherche de tags et des infos d'artiste. Pas de DSP, pas d'interface.
+    .rox = Des plugins pour des sources, des paroles, la recherche de tags et des infos d'artiste, des moteurs de rendu pour le visuel. Pas de DSP, pas d'interface.
 
 fb-row-maturity = Maturité
     .fb = Depuis 2002. Il ne te surprend pas.
@@ -749,7 +1097,7 @@ fb-row-footprint = Empreinte
     .rox = Un binaire de 166 Mo dans un téléchargement de 56 Mo, 180 Mo en mémoire à 50k pistes.
 
 fb-not = Qui ferait mieux de rester où il est
-    .p1 = Si tu es sous Windows, que tes composants sont réglés et que l'installation est stable depuis une décennie, rien ici ne vaut le dérangement. Si tu dépends d'un composant Foobar2000 pour un DSP ou un panneau à lui, rox ne peut pas le remplacer : ses plugins ajoutent des sources, des paroles, la recherche de tags et des infos d'artiste, et s'arrêtent là. Si tu veux un logiciel qui a déjà fait toutes ses erreurs, rox est quatre ans trop jeune.
+    .p1 = Si tu es sous Windows, que tes composants sont réglés et que l'installation est stable depuis une décennie, rien ici ne vaut le dérangement. Si tu dépends d'un composant Foobar2000 pour un DSP ou un panneau d'interface à lui, rox ne peut pas le remplacer : ses plugins ajoutent des sources, des paroles, la recherche de tags et des infos d'artiste, ses moteurs de rendu dessinent des images, et ça s'arrête là. Si tu veux un logiciel qui a déjà fait toutes ses erreurs, rox est quatre ans trop jeune.
     .p2 = Si tu es passé à Linux en laissant l'installation derrière toi, ou si tu es sur un Mac avec un lecteur privé de l'écosystème qui le justifiait, c'est le vide dans lequel ceci a été construit.
     .p3 = L'autre versant d'arriver tard mérite d'être dit. Rien dans rox ne doit rester compatible avec une décision prise en 2002, et c'est ainsi qu'une apparence entière devient un fichier partageable au lieu d'un graphe de composants, qu'une seule base de code couvre les trois plateformes, et qu'une quarantaine de types de panneaux sont livrés d'emblée au lieu d'être assemblés téléchargement après téléchargement. C'est aussi pour ça que l'identité d'une piste n'a jamais été liée aux chemins de fichiers, et c'est ce qui rendra possible plus tard la fusion d'une bibliothèque locale avec autre chose. L'essentiel de ces 166 Mo raconte la même histoire.
     .aside = Des panneaux qui se détachent en vraies fenêtres système, ou une palette qui se reteinte d'après la pochette en cours, ne sont jamais entrés dans le tableau ci-dessus. Il n'y avait rien à mettre dans l'autre colonne. Si ce sont ces différences-là que tu cherches, c'est rox qu'il te faut.
@@ -822,8 +1170,8 @@ viz-milkdrop = Milkdrop, dans un panneau et derrière tout le reste
     .p2 = Choisir un préréglage ouvre un navigateur dans sa propre fenêtre : une arborescence de dossiers ou une grille de vignettes, un filtre, un interrupteur de favoris et la navigation au clavier. Cliquer sur un préréglage le charge tout de suite derrière la fenêtre, ce que tu vois est donc le vrai rendu et pas un aperçu. La rotation définit ce que Suivant, Précédent et le changement minuté parcourent, et le verrou garde un préréglage d'une piste à l'autre.
     .p3 = Le même moteur tourne en fond derrière chaque fenêtre, composé par-dessus la pochette floutée à l'intensité que tu règles. Un préréglage peut garder ses propres couleurs, s'inverser pour le thème clair, peindre dans la palette ou prendre la couleur de la pochette en cours en gardant son propre détail, et une teinte d'album décale les tons vers la pochette. Une file arrêtée le fait disparaître en fondu et le thread de rendu s'arrête, un visuel inactif ne coûte donc rien.
 
-viz-shaders = Des shaders, sur quatre surfaces
-    .p1 = Un shader rox est un unique étage de fragment WGSL. Il peut s'exécuter sur le corps d'un seul panneau, comme panneau Shader à part entière, en surcouche sur toute la fenêtre, ou en fond peignant sous tous les panneaux, derrière la pochette. La surcouche et le fond ont chacun un interrupteur qui les étend à toutes les fenêtres ouvertes de rox. Même langage, même bloc d'uniformes, même acheminement partout.
+viz-shaders = Des shaders, sur chaque surface de rox
+    .p1 = Un shader rox est un unique étage de fragment WGSL. Il peut s'exécuter sur le corps d'un seul panneau, comme panneau Shader à part entière, en surcouche sur toute la fenêtre, en fond par-dessus la pochette et sous tous les panneaux, ou comme élément sur un canevas. La surcouche et le fond ont chacun un interrupteur qui les étend à toutes les fenêtres ouvertes de rox. Même langage, même bloc d'uniformes, même acheminement partout.
     .p2 = Chaque shader reçoit l'horloge, la résolution, le pointeur, et huit flottants méta décrivant l'instant : le volume, où se trouve la tête de lecture dans la piste, si l'audio avance réellement, la durée de la piste, et à quel point la palette actuelle s'affiche sombre, pour qu'un même shader puisse s'habiller pour le clair comme pour le sombre au lieu d'être livré pour le seul thème sur lequel il a été écrit.
     .p3 = Un shader de panneau peut aussi lire ce que le panneau a réellement dessiné. Une liaison de masque lui remet le dessin du panneau rejoué sur de la transparence, et les panneaux publient la forme de leur contenu, une ombre ou une lueur suit donc une pochette encadrée de bandes noires plutôt que les bandes vides de part et d'autre.
     .p4 = Au-delà d'un étage, un commentaire `// @pass` découpe le texte en une chaîne pouvant aller jusqu'à huit, chacun capable de lire les passes précédentes par leur nom. C'est ce dont une pyramide de flou ou un bloom en deux étages a besoin. Une ligne `// @asset` nomme une image à échantillonner, et `// @asset art: @cover` lie la pochette de la piste en cours, et se relie à nouveau à chaque changement de piste. Neuf exemples sont livrés avec l'application, chacun démontrant une partie différente de ce contrat plutôt que neuf variations d'un plasma.
@@ -831,32 +1179,41 @@ viz-shaders = Des shaders, sur quatre surfaces
 
 viz-signals = Les signaux, c'est la partie qu'on ne trouve pas ailleurs
     .p1 = Un shader avec une horloge dedans est un économiseur d'écran. Ce qui en fait une visualisation, c'est ce dont tu le nourris, et dans rox c'est un ensemble de signaux nommés partagé par toute l'application. Tu les construis dans une fenêtre à part, sous Application, à côté de l'égaliseur, et elle embarque un spectre et des commandes de lecture pour la même raison que l'égaliseur : tu choisis une bande à l'œil et à l'oreille sur ce que tu écoutes vraiment.
-    .p2 = Cinq types de source. Une **bande**, c'est l'énergie entre deux fréquences, le signal sur lequel une montée s'appuie. Le **niveau**, c'est le mixage entier. Une **attaque** pulse quand une bande dépasse sa propre moyenne récente, le signal sur lequel une frappe s'appuie. Un **déclencheur** pulse quand une bande franchit une ligne que tu as tracée, pour la matière où la moyenne glissante ne redescend jamais et où une attaque se tait après la première mesure. Un **total** additionne un autre signal dans le temps et revient à zéro une fois arrivé à un, un shader peut donc le lire comme une phase qui avance tant que la musique est forte et s'arrête quand elle ne l'est pas.
+    .p2 = Six types de source. Une **bande**, c'est l'énergie entre deux fréquences, le signal sur lequel une montée s'appuie. Le **niveau**, c'est le mixage entier. Une **attaque** pulse quand une bande dépasse sa propre moyenne récente, le signal sur lequel une frappe s'appuie. Une **pulsation** pulse à chaque temps dans une bande, et continue de les trouver quand la musique est dense et forte. Un **déclencheur** pulse quand une bande franchit une ligne que tu as tracée, pour la matière où la moyenne glissante ne redescend jamais et où une attaque se tait après la première mesure. Un **total** additionne un autre signal dans le temps et revient à zéro une fois arrivé à un, un shader peut donc le lire comme une phase qui avance tant que la musique est forte et s'arrête quand elle ne l'est pas.
     .p3 = Chacun porte un lissage de réponse et une porte. La porte est le réglage qui mérite sa place : une bande qui suit le bruit de fond garde tous les réglages qui y sont rattachés éternellement un peu hors de leur position de repos, et un seuil avec une courbe au-dessus livre plutôt du silence entre les frappes. L'indicateur dessine la valeur d'avant la porte avec le seuil tracé en travers, puisqu'une barre disparue sous sa propre porte n'aiderait en rien à placer cette porte.
-    .p4 = Une route rattache un signal à un paramètre avec une plage de sortie : ce signal, cette cible, d'ici à là. Seize emplacements atteignent chaque shader, et les emplacements vers lesquels rien n'est acheminé reçoivent un simple curseur dans les réglages, une apparence peut donc être à moitié jouée et à moitié réglée à la main.
+    .p4 = Une route rattache un signal à un paramètre avec une plage de sortie et une courbe : ce signal, cette cible, d'ici à là, courbé comme tu le choisis. Les routes atteignent les seize emplacements de chaque shader, et la position, la rotation, l'échelle et l'opacité d'un élément de canevas. Un emplacement de shader vers lequel rien n'est acheminé reçoit un simple curseur, une apparence peut donc être à moitié jouée et à moitié réglée à la main.
+
+viz-canvas = Le canevas
+    .p1 = Un panneau Canevas place des éléments en profondeur sous une seule caméra : des grilles qui contiennent des panneaux ordinaires, des images, du texte, des shaders, et des groupes de tout cela qui bougent et s'inclinent ensemble. Les images, les cibles de rendu et les shaders simples prennent une vraie perspective. Les panneaux et le texte restent à plat face à l'écran tout en gardant leur ordre de profondeur et leur parallaxe. Un canevas peut remplir toute la fenêtre.
+    .p2 = Une route déplace la position, la rotation, l'échelle ou l'opacité d'un élément selon un signal, ou selon un cycle de temps qui tourne sur l'horloge propre du canevas. Un clic sur un élément peut lancer une commande de la liste de rox, celle où un bouton de Commandes perso fait son choix. Du texte peut afficher ce qui joue grâce à un motif avec des marqueurs `%field%`, et un élément peut changer d'aspect ou se cacher selon l'état du lecteur, choisi dans des listes.
+    .p3 = Exporter l'objet enregistre un élément, souvent un groupe, comme fichier `.roxo` avec les images, shaders et signaux qu'il utilise. Une horloge ou un badge tiré de l'apparence de quelqu'un d'autre peut ainsi aller sur ton canevas sans remplacer la tienne.
+
+viz-renderers = Moteurs de rendu
+    .body = Un moteur de rendu est un programme hors de rox qui dessine l'image d'un panneau Moteur de rendu, d'une cible de rendu sur un canevas ou du fond de la fenêtre. C'est le partage des rôles que Spout et Syphon ont rendu familier dans les logiciels de VJ, un programme qui dessine et un autre qui affiche, porté ici par une mémoire partagée que rox donne au moteur de rendu. rox lui envoie les signaux de la musique et la position de lecture, et affiche les images qu'il renvoie, pour qu'il dessine ce qu'un seul étage WGSL ne peut pas, comme de la vidéo ou une scène 3D, sans que son code s'exécute dans rox. Il s'installe comme paquet `.roxr`, s'active par une carte et s'exécute dans un bac à sable. [Comment les moteurs de rendu s'installent et s'exécutent](/plugins#renderers).
 
 viz-tap = Mesuré avant le bouton de volume
-    .body = Le point de mesure que lisent les visuels se situe avant le volume de sortie. Baisser la musique la faisait auparavant paraître plus faible qu'elle ne l'est, et un signal réglé à un volume était faux à un autre. L'égaliseur et ReplayGain restent visibles, puisqu'ils agissent en amont et font partie de ce que tu entends.
+    .body = Le point de mesure que lisent les visuels se situe avant le volume de sortie. Baisser la musique ne la fait pas paraître plus faible qu'elle ne l'est, et un signal réglé à un volume reste juste à tous les autres. L'égaliseur et ReplayGain restent visibles, puisqu'ils agissent en amont et font partie de ce que tu entends.
 
 viz-critters = Critters, en guise d'argument
     .body = L'un des espaces de travail livrés, c'est le lecteur entier rendu en impression 1 bit : un tramage ordonné sur chaque surface, des tons qui s'écrasent avec les infrabasses, et un mur de bruit derrière les panneaux qui bouge avec le morceau. Ce sont cinq signaux et quatre shaders dans un seul fichier, et rien de tout cela n'est un cas particulier dans l'application.
-    .caption = Charge-le depuis la fenêtre d'accueil, puis ouvre les réglages et démonte-le. [Tous les autres](/workspaces).
+    .caption = Charge-le depuis la fenêtre d'accueil, puis ouvre les réglages et démonte-le. [Tous les autres](/#looks).
 
 viz-trust = Exécuter le shader d'un inconnu
-    .p1 = Les shaders voyagent à l'intérieur des fichiers d'espace de travail, une apparence importée arrive donc en portant le code de quelqu'un d'autre.
+    .p1 = Les shaders voyagent à l'intérieur des fichiers d'espace de travail et d'objet, une apparence importée arrive donc avec le code de quelqu'un d'autre.
     .p2 = Rien ne s'exécute avant que tu ne le dises. Le code de chaque shader reçoit une empreinte, et la liste d'approbation est locale à la machine et n'est jamais écrite que par une action directe : tu as choisi le fichier, tu as rechargé, tu as choisi un préréglage, tu as appuyé sur Approuver. Une apparence arrivée dans un paquet reste là, inerte, avec un bouton en dessous, en attendant. Les exemples livrés avec rox sont dignes de confiance par construction, parce qu'ils sont compilés dans le binaire.
     .p3 = En activer un ouvre une fenêtre de confirmation qui attend une réponse au lieu de compter à rebours, et cette fenêtre ne passe jamais elle-même sous un shader. Quoi que le shader fasse au reste de l'écran, le chemin de sortie reste lisible.
 
 viz-limits = Ce qui n'est pas traité
     .aside = Entre « je veux que tout le lecteur clignote sur la grosse caisse » et l'avoir à l'écran, il y a une bande, une porte et une route, et aucune des trois ne demande de recompiler.
 
-viz-limit-routes = Les routes atteignent les emplacements de shaders et les réglages du panneau de particules. Les réglages de tous les autres panneaux restent des curseurs que tu places à la main.
+viz-limit-routes = Les routes atteignent les emplacements de shaders et les éléments de canevas. Les réglages propres d'un panneau, comme la plage de fréquences d'un spectre, restent des curseurs que tu places à la main, donc un panneau qui bouge avec la musique est un panneau sur un canevas.
+viz-limit-canvas = Sur un canevas, les panneaux et le texte restent à plat face à l'écran. Un shader qui lit l'écran, une image ou sa propre image précédente, ou qui fait plus d'une passe, reste à plat lui aussi.
 viz-limit-avs = Des préréglages Milkdrop, pas AVS. Il n'y a pas d'importateur pour l'AVS de Winamp. Et un préréglage est un fichier sur ton disque, celui qui est chargé reste donc propre à la machine au lieu de voyager dans un espace de travail.
-viz-limit-midi = Pas de surface de contrôle MIDI ni OSC. La passe de surcouche et les passes de panneaux sont ce qui existe, pilotées par l'audio et le pointeur.
-viz-limit-battery = Une passe sur toute la fenêtre est une vraie passe GPU à chaque image. Sur un portable sur batterie, c'est un choix que tu fais.
+viz-limit-midi = Pas de surface de contrôle MIDI ou OSC. Ce qui bouge est piloté par l'audio, le pointeur et l'horloge propre d'un canevas.
+viz-limit-battery = Une passe sur toute la fenêtre est une vraie passe GPU à chaque image, et un fond de moteur de rendu ou un canevas sur une route de temps garde la fenêtre en train de dessiner même musique arrêtée. Sur un portable sur batterie, c'est un choix que tu fais.
 
 viz-closer = Essaie-le sur ta propre bibliothèque
-    .body = Rien ici n'appelle qui que ce soit : l'analyse porte sur l'audio qui traverse déjà le lecteur. Plus sur [ce que porte un espace de travail](/workspaces).
+    .body = Rien ici n'appelle qui que ce soit : l'analyse porte sur l'audio qui traverse déjà le lecteur. Plus sur [ce que porte un espace de travail](/#exchange).
 
 ## NekoRoX
 
@@ -918,7 +1275,7 @@ neko-had-lastfm = Intégration Last.fm
     .now = Scrobbling, lecture en cours, cœurs répercutés en loves, et import des pistes aimées.
 
 neko-closer = Récupère rox
-    .body = Libre, open source, un binaire par plateforme. La [page des espaces de travail](/workspaces) montre les { workspace-count } apparences livrées, et la [comparaison foobar2000](/foobar2000-alternative) détaille les points où foobar2000 garde l'avantage.
+    .body = Libre, open source, un binaire par plateforme. La [page d'accueil](/#looks) montre les { workspace-count } apparences livrées, et la [comparaison foobar2000](/foobar2000-alternative) détaille les points où foobar2000 garde l'avantage.
 
 ## ReplayGain
 
@@ -982,11 +1339,12 @@ ctl-refused = Le serveur que rox refuse d'être
 
 ctl-socket = Un socket, tout le lecteur
     .p1 = Le protocole est JSON-RPC 2.0, un objet par ligne, ouvert par une poignée de main de version. `transport.*` pilote la platine : bascule, position, volume, la section A-B. `queue.*` édite l'ordre de lecture par identifiant d'entrée stable, la ligne que tu as déplacée reste donc la ligne que tu visais. `library.*` cherche, renvoie les tags complets de la piste en cours et remet la pochette. `library.rescan` et `tasks.*` lancent, suivent et arrêtent les réanalyses de la bibliothèque et les passes d'analyse, et la réponse au lancement porte le nombre de pistes et l'estimation de durée que la fenêtre t'aurait montrés. Chaque méthode lit et pilote le même lecteur et la même bibliothèque que les panneaux, le socket ne peut donc jamais dire quelque chose que l'interface ne dirait pas.
-    .p2 = Les précédents sont l'IPC JSON de mpv et le protocole de mpd, et leur coût aussi : un consommateur a besoin d'un client socket là où un serveur aurait offert curl. `roxctl`, le client de référence dans l'arbre des sources, couvre le cas du shell, un appel par invocation, `--json` quand c'est un script qui lit, si bien que `roxctl next` et `roxctl search miles davis` marchent avant que tu aies écrit une ligne de quoi que ce soit.
+    .files = `library.add_folder` et `library.remove_folder` modifient les dossiers que lit la bibliothèque. `settings.*` lit et règle ce que règlent les interrupteurs de la fenêtre des réglages, et laisse à la fenêtre les comptes, les dossiers et programmes que rox utilise, le périphérique audio et chaque approbation. `workspace.import`, `plugins.install` et `renderers.install` font ce que fait un double-clic sur le fichier, et `workspace.export`, `objects.export` et les deux verbes `pack` écrivent ce qu'écriraient Exporter et Empaqueter dans la fenêtre. `plugins.browse`, `plugins.search` et `plugins.action` atteignent la source d'un plugin comme le fait son panneau. Aucun n'applique une apparence, n'approuve un shader ni n'active un plugin.
+    .p2 = L'art antérieur, c'est le JSON IPC de mpv et le protocole de mpd, et le coût est le même : un consommateur a besoin d'un client socket là où un serveur aurait offert curl. `rox ctl` couvre le cas du shell depuis le binaire du lecteur lui-même. C'est un outil pour développeurs, éteint tant que tu n'as pas activé Activer rox ctl dans Réglages > Application. Ensuite, c'est un appel par invocation, `--json` quand un script lit, donc `rox ctl next` et `rox ctl search miles davis` marchent avant que tu aies écrit la moindre ligne.
 
 ctl-events = Poussé, pour ne jamais sonder
     .p1 = Un front-end qui ne peut pas s'abonner finira par sonder, les événements font donc partie du contrat depuis la version un. Appelle `subscribe` et le socket pousse des trames à mesure que les choses bougent : `event.track` au changement de piste, `event.playback` quand l'état de lecture, le volume ou la sourdine changent, `event.queue` quand l'ordre change.
-    .p2 = Un consommateur qui prend du retard est coupé plutôt qu'attendu, un client à l'arrêt ne peut donc jamais refouler jusque dans la lecture. `roxctl watch` imprime le flux à mesure qu'il arrive, soit un affichage de lecture en cours pour une barre d'état, résolu en une boucle shell.
+    .p2 = Un consommateur qui prend du retard est coupé plutôt qu'attendu, un client à l'arrêt ne peut donc jamais refouler jusque dans la lecture. `rox ctl watch` imprime le flux à mesure qu'il arrive, soit un affichage de lecture en cours pour une barre d'état, résolu en une boucle shell.
 
 ctl-mcp = MCP, qu'aucun autre lecteur n'a
     .p1 = À côté de l'application se tient `rox-mcp`, un binaire mince qui parle [MCP](@mcp-spec) sur stdio d'un côté et au socket de l'autre. Pointe Claude ou n'importe quel client MCP dessus et le lecteur devient des outils : ce qui joue, chercher dans la bibliothèque, lire la file d'attente, piloter le transport, lancer une nouvelle analyse ou une passe d'analyse. « Mets-moi quelque chose de calme des années 70 » cesse d'être une fonctionnalité que rox devrait développer et devient une phrase que ton assistant peut exécuter.
@@ -1004,23 +1362,30 @@ ctl-honest = Où est la ligne
     .body = Le socket reste local ; c'est le modèle de sécurité. L'accès distant t'appartient, à ajouter à tes conditions, un transfert SSH ou un reverse proxy devant Icecast. Deux choses de plus à prévoir : un rox en pause affame le flux jusqu'à la reprise de la lecture, et Icecast est une installation à part, le prix pour que rox n'embarque pas de serveur.
 
 ctl-closer = Apporte un client socket
-    .body = Le socket est actif partout où rox tourne, `rox-mcp` est livré à côté de l'application, et la page MCP des réglages a la ligne de config pour ton client. `roxctl` se compile depuis [les sources](@repo) en une commande cargo.
+    .body = Le socket est actif partout où rox tourne, `rox-mcp` est livré à côté de l'appli, et la page MCP des réglages a la ligne de config pour ton client. `rox ctl` est dans l'appli aussi, derrière son propre interrupteur dans Réglages > Application.
 
 ## Plugins
 
 plg-title = Des plugins pour rox : fais entrer n'importe quelle source musicale dans ton lecteur
-    .description = Les plugins de rox apportent des sources musicales extérieures dans le lecteur pour les parcourir, les chercher, les lire, les garder dans ta bibliothèque, ou les faire tourner en radio. Comment ils fonctionnent, ce que tu approuves, et comment en écrire un dans n'importe quel langage.
+    .description = Les plugins rox font entrer des sources de musique extérieures dans le lecteur, et les moteurs de rendu y dessinent des images. Comment les deux s'installent, ce que retient le bac à sable, ce que tu approuves, et comment écrire le tien.
 plg-breadcrumb = Plugins
 plg-h1 = Fais entrer le reste de ta musique
     .lede = Un plugin apporte une source musicale extérieure dans rox. rox parcourt cette source, la cherche, la lit sans blanc et garde ce que tu lui demandes, dans les mêmes panneaux et la même file d'attente que les fichiers de ton disque.
 
 plg-what = Ce qu'est un plugin
-    .p1 = Un plugin est un dossier contenant un petit manifeste et un programme. Le programme peut être un script Python ou un binaire natif, et il parle à rox par son entrée et sa sortie standard. rox le lance la première fois que quelque chose en a besoin et le redémarre s'il plante. Cinq plantages en dix minutes l'arrêtent jusqu'à ce que tu le désactives puis le réactives.
-    .p2 = Ce qu'un plugin peut faire tient en une courte liste : lister et chercher dans un catalogue, synchroniser des collections dans ta bibliothèque, servir de l'audio, faire tourner une radio, renvoyer vers ses propres pages web, et ajouter des panneaux prédéfinis sous son nom. Il ne peut pas ajouter de boutons, changer l'apparence de rox ni toucher aux autres panneaux. Les plugins apportent des sources, et le lecteur autour reste entièrement celui de rox.
+    .p1 = Un plugin, c'est un manifeste et un programme, empaquetés dans un seul fichier `.roxp`. Le programme peut être un script avec son interpréteur, comme Python 3 ou Node, ou un binaire natif, et il parle à rox par son entrée et sa sortie standard. rox le lance la première fois que quelque chose en a besoin et le redémarre s'il plante. Cinq plantages en dix minutes l'arrêtent jusqu'à ce que tu le désactives puis le réactives.
+    .p2 = Ce qu'un plugin peut faire tient en une courte liste : lister et chercher dans un catalogue, synchroniser des collections dans ta bibliothèque, servir de l'audio, faire tourner une radio, renvoyer vers ses propres pages web, ajouter des entrées aux menus de ses morceaux, et ajouter des panneaux prédéfinis sous son nom. Il peut aussi fournir des paroles, la recherche de tags et des infos d'artiste pour n'importe quel morceau de ta bibliothèque, avec ou sans source à lui. Il ne peut pas exécuter de code dans la fenêtre de rox, changer l'apparence de rox ni toucher aux autres panneaux. Dessiner des images, c'est le travail d'un moteur de rendu, plus bas sur cette page.
+
+plg-install = En installer un
+    .p1 = Active Activer les plugins en haut de Réglages > Plugins, appuie sur Installer et choisis le `.roxp` du plugin. Ouvrir le fichier depuis ton gestionnaire de fichiers ou le déposer sur la fenêtre de rox fait la même chose. Le plugin apparaît désactivé sur la page Plugins, et l'installation n'exécute rien.
+    .p2 = Pour mettre à jour un plugin, installe son nouveau `.roxp`. Il remplace l'ancien, et le plugin se désactive jusqu'à ce que tu le réactives. La carte montre alors ce qui a changé. Désinstaller, la corbeille sur sa ligne, envoie le paquet dans la corbeille du système et supprime les morceaux, les collections synchronisées et les réglages du plugin. Ce que le plugin a enregistré dans son propre dossier de données reste.
+    .p3 = Un plugin peut aussi être un simple dossier dans le dossier des plugins, qu'ouvre Afficher le dossier. C'est le chemin pour en écrire un : rox charge un dossier comme il charge un paquet, et le bouton d'empaquetage en fait un paquet quand il est prêt à être partagé.
 
 plg-browse = Parcourir une source
     .p1 = Chaque plugin actif obtient une entrée sous Ajouter un panneau > Plugins, qui ouvre un panneau Sources externes sur sa source. Le panneau liste les dossiers, playlists et albums du plugin, cherche, affiche les pochettes et en charge davantage au défilement. La page d'accueil d'un service figure au premier niveau du panneau, donc elle est là sans un clic.
     .p2 = Ce que le panneau montre d'autre dépend du plugin. Des puces au-dessus d'une liste basculent entre les vues du plugin, comme une recherche limitée aux albums. Des étagères de pochettes défilent latéralement, et une page qui n'a que des pochettes se replie en grille. Des colonnes que le service connaît et que tes tags ignorent, comme un nombre de téléchargements, se trient d'un clic sur leur en-tête. Pendant qu'une piste du plugin joue, le premier niveau la montre avec ce qui vient ensuite.
+    .shot = Le plugin d'exemple Internet Archive dans un panneau Sources externes : un avis en haut, des lignes à parcourir, une étagère de pochettes de sorties, et des colonnes de téléchargements et d'année.
+    .caption = L'[exemple Internet Archive](@plugin-archive), parcourant des sorties Creative Commons de la collection de netlabels de l'Archive. Il est dans le dépôt de rox, prêt à copier.
 
 plg-play = Lire et garder
     .p1 = Les pistes d'un plugin vont dans la file d'attente, les playlists et l'historique comme tes propres fichiers, et se lisent sans blanc à la suite. Une piste qui coupe en cours de route se reconnecte et reprend au même endroit. Un flux en direct venu d'un plugin obtient la pause et le tampon direct, comme une station de radio.
@@ -1032,22 +1397,178 @@ plg-radio = Radio
     .p2 = Les pistes de la radio se lisent via le moteur propre de rox comme n'importe quelle autre piste. Elles ne rejoignent pas ta bibliothèque, la station saute ce qui a déjà joué dans la session, et elle continue après un redémarrage. Désactive Continuer la lecture dans Réglages > Lecture et la file d'attente s'arrête à sa fin.
 
 plg-trust = Ce que tu approuves
-    .p1 = Un nouveau plugin apparaît désactivé. L'activer, c'est l'approuver, et la carte que tu confirmes dit ce qu'est le plugin, ce qu'il peut faire, quels programmes il lui faut, et qu'il s'exécute comme un programme sur ton ordinateur avec tes droits.
-    .p2 = L'approbation couvre exactement les fichiers du dossier du plugin. Si l'un d'eux change, le plugin se désactive de lui-même et affiche Modifié sur le disque jusqu'à ce que tu l'approuves à nouveau, et la carte montre alors ce qui a changé dans son manifeste. Retirer sur la page Plugins supprime les pistes, les collections synchronisées, les réglages et l'approbation du plugin, et laisse son dossier tranquille.
-plg-sandbox = Pas un bac à sable
-    .body = Un plugin a ton accès réseau et tes fichiers, comme tout programme que tu exécutes. N'active que ceux que tu ferais tourner comme programme de toute façon. rox ne livre de plugin pour aucun service, et les trois de son dépôt sont des exemples.
+    .p1 = Un nouveau plugin apparaît désactivé. L'activer, c'est l'approuver, et la carte que tu confirmes dit ce que le plugin ajoute à rox, quels programmes il utilise et s'ils sont sur cet ordinateur, et comment il s'exécute : dans le bac à sable, avec chaque chose qu'il demande en plus sur une ligne à part, ou avec tes droits.
+    .p2 = L'approbation couvre les fichiers du paquet, par une empreinte de chacun d'eux, et la façon dont la carte a dit qu'il s'exécute : le niveau de bac à sable, chaque demande et ce que le noyau de ce système peut imposer. Un changement de l'un de ces éléments désactive le plugin jusqu'à ce que tu l'approuves à nouveau, et une liste d'hôtes modifiée aussi. Quand ses fichiers changent, sa ligne affiche Modifié sur le disque, et la carte montre alors ce qui a changé dans le manifeste. L'approbation est enregistrée par machine, un fichier de réglages copié n'apporte donc pas la décision de quelqu'un d'autre.
+plg-sandbox = Le bac à sable
+    .p1 = Un plugin s'exécute dans un bac à sable, sauf si son manifeste demande à s'exécuter en dehors. Il peut lire et exécuter ses propres fichiers, garder des fichiers dans un dossier de données et un dossier personnel que rox lui crée, et utiliser les bibliothèques et programmes du système. Il ne peut pas lire tes fichiers ni les données de rox, utiliser le réseau, atteindre ton bureau, ni envoyer de signaux à rox. Sous Linux, le noyau l'impose avec Landlock et un filtre seccomp, sous macOS un profil Seatbelt, et sous Windows un AppContainer propre au plugin.
+    .p2 = Tout le reste, le plugin le demande dans son manifeste, et chaque demande est une ligne sur sa carte : le réseau, les dossiers de ta bibliothèque, tes propres dossiers comme Musique ou Images, ou un dossier que tu choisis dans ses réglages. Les dossiers sont en lecture seule. Un plugin qui a besoin du réseau nomme en général les hôtes avec lesquels il parle. rox ne lui laisse alors qu'une sortie, un proxy dans rox. Le proxy le laisse atteindre ces hôtes et rien d'autre, et refuse un nom de la liste qui pointe vers une adresse de ton propre réseau. Ce que le plugin a essayé d'atteindre et pourquoi ça a été refusé s'affiche sur sa ligne.
+    .p3 = Un plugin qui demande tout le réseau peut atteindre n'importe quel ordinateur, et sa carte le dit. Sous la ligne du réseau, la carte dit aussi ce que le plugin pourrait y envoyer, à partir de ce que rox lui donne, comme ce que tu cherches et lis par sa source, ce que tu tapes dans ses réglages, et les tags des morceaux qu'on lui demande de rechercher.
+    .p4 = Un plugin peut au contraire demander à s'exécuter hors du bac à sable, avec tes droits. Sa carte le dit avec son bandeau le plus fort, et sa ligne affiche Non isolé. C'est prévu pour ce que le bac à sable ne peut pas contenir, comme un programme d'aide qui a besoin du trousseau ou d'un périphérique.
+    .p5 = Sous Linux, un noyau trop ancien pour une partie du bac à sable impose quand même le reste, et la carte nomme chaque chose qu'il ne peut pas empêcher, y compris atteindre des hôtes hors de la liste quand le noyau ne peut pas donner au plugin un réseau à lui. Un noyau sans Landlock ne peut rien isoler du tout, et là la carte dit que le plugin s'exécutera avec tes droits. Sous Windows, rox ne peut rien isoler si son dossier de données est sur un disque FAT, exFAT ou réseau, et la carte le dit là aussi.
+
+plg-elsewhere = Sous macOS et Windows
+    .body = Le bac à sable limite un plugin à ce que liste sa carte sous Linux, macOS et Windows de la même façon, et sur aucun des trois il n'atteint un hôte qu'il ne nomme pas. Windows a deux lacunes, et la carte nomme les deux : le bac à sable n'y peut pas empêcher un plugin de lire le registre ou quoi que ce soit sur un disque FAT ou exFAT. rox ne livre aucun plugin pour aucun service, et les trois de son dépôt sont des exemples.
+
+plg-renderers = Moteurs de rendu
+    .p1 = Un moteur de rendu est un programme qui dessine une image dans rox. L'idée vient de Spout sous Windows et de Syphon sous macOS, dont se servent les logiciels de VJ pour passer de la vidéo en direct d'un programme à un autre : un programme dessine les images et un autre les affiche. rox fait passer ces images par un canal à lui, donc un moteur de rendu s'écrit pour rox. Il reçoit une mémoire partagée où dessiner des images, les signaux de la musique et la position de lecture, et rox affiche ce qu'il dessine. Il arrive comme fichier `.roxr`, apparaît sur sa propre page Moteurs de rendu dans les réglages, et a son propre interrupteur, qu'Activer les plugins n'atteint pas. Il n'ajoute rien à ta bibliothèque et ne touche jamais à l'audio.
+    .p2 = Il dessine à l'un de trois endroits. Un panneau Moteur de rendu s'ancre, se met en onglet et se détache comme n'importe quel panneau. Une cible de rendu est un élément sur un [canevas](/music-visualizer) qui bouge, change d'échelle et s'incline avec le reste. Fond de moteur de rendu, dans Réglages > Apparence, en place un derrière tous les panneaux comme fond de la fenêtre. Chaque panneau et chaque cible lance sa propre copie du moteur de rendu, seulement tant qu'il est à l'écran, et rox n'en lance jamais au démarrage.
+    .p3 = L'installation et l'activation fonctionnent comme pour un plugin, avec la même carte. Un moteur de rendu s'exécute dans le même bac à sable, avec la carte graphique et un dossier de cache à lui, et il peut demander le réseau ou des dossiers en lecture seule. La carte liste aussi ce que rox lui donnera : les signaux, la position de lecture et ton pointeur tant qu'il est sur l'image, et sur demande les couleurs de ton thème, la pochette en cours et le spectre et le tempo de la musique. Le spectre, c'est le volume de chaque fréquence, jamais le son lui-même.
+    .p4 = Deux exemples sont dans le [dépôt](@renderer-examples). bars est un seul fichier Python sur la bibliothèque standard, et plasma est un programme Rust avec des réglages que tu peux changer sur une cible de rendu. Le [guide des moteurs de rendu](@renderer-guide) couvre le manifeste, le protocole et la mémoire partagée.
+
+plg-addons = Modules complémentaires
+    .p1 = Application > Modules complémentaires dans rox parcourt des espaces de travail, des moteurs de rendu et des plugins relus avant d'être listés. Installer en télécharge un, le vérifie avec la taille et la somme SHA-256 qu'indique la liste, et le fait passer par le même chemin qu'un fichier ouvert depuis le disque, avec la même carte. Rien n'est appliqué ni activé avant que tu le dises.
+    .p2 = Les onglets Moteurs de rendu et Plugins listent des paquets isolés, avec leur accès réseau indiqué sur chaque entrée. Un paquet qui s'exécute avec tes droits n'apparaît que derrière un filtre qui les compte, et ce filtre est désactivé à chaque ouverture de la fenêtre.
+    .p3 = La même liste est sur le web à [addons.rox.music](@addons), où chaque paquet a un lien d'installation. Le lien ouvre la fenêtre Modules complémentaires dans rox sur ce paquet et te laisse appuyer sur Installer. Avec Rechercher les mises à jour activé, rox vérifie une fois par jour s'il y a des versions plus récentes de ce que tu y as installé.
 
 plg-write = Écris le tien
-    .p1 = Un plugin parle JSON-RPC, un message par ligne sur l'entrée et la sortie standard, donc n'importe quel langage qui lit et écrit des lignes fait l'affaire. Le [guide des plugins](@plugin-guide) couvre le manifeste, chaque méthode, les délais et comment l'audio atteint le lecteur. Le bouton Guide des plugins sur la page Plugins l'ouvre pour la version que tu utilises.
-    .p2 = Trois exemples sont dans le [dépôt](@plugin-examples), tous en Python sans rien de plus que la bibliothèque standard. tones génère des tonalités sinusoïdales et des accords, c'est celui pour apprendre le protocole. Internet Archive utilise chaque partie optionnelle contre un vrai catalogue, avec étagères d'accueil, vues, colonnes, radio et liens. Lyrics Folder n'a aucun morceau à lui et fournit les paroles de n'importe quel morceau de ta bibliothèque à partir d'un dossier de fichiers `.lrc`.
-    .p3 = Le mode développeur sur la ligne d'un plugin approuve tes propres modifications de son dossier jusqu'à ce que tu quittes rox, et redémarre le plugin à chaque sauvegarde. Chaque nouvelle partie du protocole est optionnelle. rox liste celles qu'il prend en charge au démarrage du plugin, un plugin n'a donc jamais besoin d'envoyer quelque chose qu'un rox plus ancien refuserait.
+    .p1 = Un plugin parle JSON-RPC, un message par ligne sur l'entrée et la sortie standard, donc n'importe quel langage qui lit et écrit des lignes fait l'affaire. Le [guide des plugins](@plugin-guide) couvre le manifeste, le bac à sable, chaque méthode, les délais et comment l'audio atteint le lecteur. Le bouton Guide des plugins sur la page Plugins l'ouvre pour la version que tu utilises.
+    .p2 = Trois exemples sont dans le [dépôt](@plugin-examples), tous en Python sans rien de plus que la bibliothèque standard, et chacun s'exécute dans le bac à sable en ne demandant que ce qu'il utilise. tones génère des tonalités sinusoïdales et des accords, ne demande rien, et c'est celui pour apprendre le protocole. Internet Archive utilise chaque partie optionnelle contre un vrai catalogue, avec étagères d'accueil, vues, colonnes, radio et liens, et liste les hôtes qu'il atteint. Lyrics Folder n'a aucun morceau à lui et répond avec des paroles pour n'importe quel morceau de ta bibliothèque à partir d'un dossier de fichiers `.lrc`, le dossier que tu fixes dans ses réglages.
+    .p3 = Écris un plugin comme dossier dans le dossier des plugins. Le mode développeur sur sa ligne approuve tes propres modifications jusqu'à ce que tu quittes rox et redémarre le plugin à chaque sauvegarde, mais un changement de ce que déclare le manifeste le désactive quand même. Le bouton d'empaquetage, à côté, écrit le dossier dans un `.roxp` à partager.
+    .p4 = `rox --check` lit un paquet comme le fait l'installation et affiche son niveau de bac à sable, ses demandes et sa carte en texte, sans ouvrir de fenêtre. Chaque nouvelle partie du protocole est optionnelle. rox liste celles qu'il prend en charge au démarrage du plugin, un plugin n'a donc jamais besoin d'envoyer quelque chose qu'un rox plus ancien refuserait.
 
 plg-limits = Où les plugins s'arrêtent
-plg-limit-scope = Les plugins apportent des sources, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et s'arrêtent là. Un composant foobar2000 qui changeait le lecteur lui-même, comme un nouveau panneau ou un DSP, n'a pas d'équivalent en plugin.
+plg-limit-scope = Les plugins apportent des sources, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et les moteurs de rendu dessinent des images. Aucun ne traite l'audio ni n'exécute de code dans la fenêtre de rox, donc un composant foobar2000 qui ajoutait un DSP ou un nouveau type de panneau n'a pas d'équivalent.
+plg-limit-signin = Un plugin dans le bac à sable ne peut pas ouvrir de navigateur, utiliser le trousseau ni attendre une connexion sur un port local. rox ouvre les liens d'un plugin dans ton navigateur quand tu cliques dessus, donc se connecter passe par un lien, un code d'appareil ou un jeton que tu colles dans ses réglages.
 plg-limit-python = Les plugins en script ont besoin de Python 3 sur la machine. La plupart des installations Linux l'ont, Windows et macOS généralement pas.
 plg-limit-flatpak = Le Flatpak ne voit pas les programmes installés sur l'hôte. Il inclut Python 3, donc un plugin qui n'a besoin que de la bibliothèque standard tourne tel quel. Tout le reste doit être livré dans le dossier `bin` propre au plugin.
 plg-limit-macos = Une app Mac lancée depuis le Finder ou le Dock n'hérite pas du PATH de ton shell, donc les programmes installés avec Homebrew apparaissent comme manquants tant que tu n'ajoutes pas le dossier de Homebrew à Dossiers de programmes dans Réglages > Plugins.
-plg-limit-windows = Sous Windows, les fichiers d'un plugin natif ne peuvent pas être remplacés pendant qu'il tourne. Désactive-le avant de mettre à jour son dossier.
+plg-limit-windows = Sous Windows, les fichiers d'un plugin natif gardé comme dossier ne peuvent pas être remplacés pendant qu'il tourne, donc désactive-le avant de mettre le dossier à jour. Un paquet n'en a pas besoin : sa nouvelle version est décompressée à côté de la copie en cours.
 
 plg-closer = Essaies-en un
-    .body = Télécharge rox, active Activer les plugins dans Réglages > Plugins, et copie l'[exemple Internet Archive](@plugin-archive) dans le dossier des plugins. Il a besoin du réseau et d'aucun compte.
+    .body = Télécharge rox, active Activer les plugins dans Réglages > Plugins, appuie sur Afficher le dossier et copie dedans le dossier de l'[exemple Internet Archive](@plugin-archive). Il a besoin du réseau et d'aucun compte, et il n'atteint que les hôtes propres d'Internet Archive.
+
+## Stream
+
+strm-title = Le streaming dans rox : Subsonic, radio et Icecast
+    .description = Comment rox lit un serveur Subsonic et la radio sur Internet à côté de tes propres fichiers, revient en arrière et enregistre ce qu'une station joue, le scrobble, et diffuse sa propre sortie vers Icecast.
+
+strm-h1 = De la musique qui n'est pas sur ton disque
+    .lede = Un serveur Subsonic, une station de radio et le catalogue d'un plugin arrivent dans la même bibliothèque, la même file d'attente et le même historique que tes fichiers. Ce que rox joue peut aussi repartir vers un serveur Icecast.
+
+strm-server = Un serveur Subsonic, dans la bibliothèque
+    .p1 = Ouvre Réglages > Bibliothèque, appuie sur Ajouter sous Sources et choisis Serveur Subsonic. Donne une adresse et un compte, appuie sur Connecter, et rox lit le catalogue du serveur dans ta bibliothèque. Ses albums se trient, se filtrent et se cherchent à côté des tiens. Tout serveur qui parle l'API Subsonic fonctionne, comme Navidrome, Gonic ou Airsonic, et tu peux en ajouter plusieurs.
+    .p2 = Lire une piste demande au serveur le fichier d'origine, jamais un transcodage : ce que rox décode est le fichier que tu as mis sur le serveur.
+    .p3 = Les coups de cœur et les notes se synchronisent dans les deux sens. Le côté qui a changé depuis la dernière synchronisation l'emporte, et rox gagne quand les deux ont changé. Les playlists et les stations de radio du serveur arrivent avec le catalogue. Avec Signaler les écoutes activé, le serveur sait ce qui joue et compte une écoute au même seuil que tes scrobbles.
+
+strm-radio = Stations de radio
+    .p1 = Colle l'URL d'un flux dans Réglages > Radio et elle devient une station. Trouver des stations cherche dans l'annuaire [radio-browser](https://www.radio-browser.info), et Importer des stations lit une liste depuis un fichier M3U, PLS ou XSPF.
+    .p2 = Les stations ont leur propre panneau. Pendant qu'une station joue, le morceau qu'elle annonce s'affiche dans le transport et entre dans ton historique et tes scrobbles.
+
+strm-rewind = Revenir en arrière dans un direct
+    .p1 = rox garde en mémoire les quinze dernières minutes d'une station, ce qui te permet de remonter au début d'un morceau que tu as pris en route. Mets en pause, et la connexion reste ouverte pendant que le tampon continue de se remplir. Lire reprend là où tu t'es arrêté, et Revenir au direct te ramène au présent.
+    .p2 = Tampon du direct, sous Réglages > Lecture, fixe jusqu'où on peut remonter, de trente secondes à douze heures, sans jamais prendre plus d'un dixième de la mémoire de la machine. Après trente minutes de pause, rox raccroche, et Lire rejoint la station en direct.
+
+strm-capture = Garder les morceaux qu'une station joue
+    .p1 = Active Enregistrer les morceaux des sources en streaming dans Réglages > Radio. Chaque morceau qu'une station joue du début à la fin est écrit dans un dossier tel qu'il est arrivé, étiqueté avec la station, avec sa pochette à côté quand on en trouve une. Ajouter à la bibliothèque fait de ce dossier une source de la bibliothèque, et les morceaux apparaissent avec le reste.
+    .p2 = Les limites des morceaux viennent des titres que la station annonce, et ceux-ci tombent à quelques secondes de l'audio : un morceau enregistré peut donc garder la fin du précédent. Un morceau plus long que le tampon du direct n'est jamais enregistré, ce qui laisse un mix ou un podcast à l'antenne.
+
+strm-plugins = Tout le reste, par les plugins
+    .body = Un plugin apporte une source que rox ne connaît pas par lui-même. Il parcourt et cherche dans un catalogue, joue depuis celui-ci, et peut garder une collection synchronisée avec ta bibliothèque. Un direct venu d'un plugin a la même pause et le même retour en arrière qu'une station. [Comment fonctionnent les plugins](/plugins).
+
+strm-scrobble = Scrobbling
+    .body = Last.fm, Libre.fm et ListenBrainz sont intégrés sous Réglages > Intégrations et partagent un seuil, c'est-à-dire la part d'une piste qui doit être jouée pour qu'elle compte. Les morceaux d'une station sont scrobblés tels que la station les annonce. Les pistes d'un plugin ne sont scrobblées que si le plugin le déclare et que tu laisses son interrupteur activé.
+
+strm-out = Le renvoyer
+    .p1 = Diffuser vers Icecast, en bas de Réglages > Intégrations, fait de rox un client source. Il se connecte à ton serveur [Icecast](@icecast) et lui envoie ce qui joue en MP3 de 96 à 320 kbps, avec l'artiste et le titre de chaque morceau. Le point de montage, les auditeurs et tout le côté réseau relèvent d'Icecast.
+    .p2 = Le flux est prélevé après ReplayGain, le fondu enchaîné et l'égaliseur, et avant le curseur de volume : les auditeurs reçoivent le son traité à plein niveau, quel que soit ton propre volume. Si le serveur est injoignable, rox réessaie toutes les cinq secondes et la lecture locale n'est jamais retardée. La [page de contrôle](/control) décrit le socket et les événements qu'une interface utiliserait en parallèle.
+
+strm-limits = Ce qui n'est pas géré
+
+strm-limit-hls = Les flux HLS ne se lisent pas. Une station doit être un seul flux continu en http ou https.
+
+strm-limit-offline = Les pistes d'un serveur ou d'un plugin ne sont pas stockées pour l'écoute hors ligne. Le catalogue reste consultable sans réseau, et l'audio est récupéré au démarrage de la piste.
+
+strm-limit-transcode = Un serveur Subsonic n'est jamais invité à transcoder, et il n'y a aucun réglage de débit. Une connexion lente reçoit le fichier complet, comme les autres.
+
+strm-limit-out = La diffusion sortante est du MP3 sur un socket simple vers Icecast. Il n'y a ni flux Opus ou FLAC, ni TLS vers le serveur, ni sortie AirPlay, Chromecast ou DLNA.
+
+strm-aside = Rien de tout cela ne passe par un compte rox, puisqu'il n'y en a pas. Chaque service ici est un serveur que tu as choisi, avec ses identifiants gardés sur ta machine.
+
+strm-closer = Pointe-le vers ton serveur
+    .body = rox est libre et open source, avec un build pour chacun de Linux, macOS et Windows. [Comment rox est fabriqué](/how-rox-is-made) liste tout ce qu'il envoie sur le réseau.
+
+## Setups
+
+setup-title = Configurations de rox : poste d'étiquetage, mini-lecteur, installation visuelle
+    .description = Six façons de configurer rox pour une tâche : un poste d'étiquetage, une salle d'écoute, un mini-lecteur, une installation visuelle, un lecteur piloté à distance et une copie portable, avec les panneaux, les fenêtres et les réglages de chacune.
+
+setup-h1 = Six façons de le configurer
+    .lede = rox est assemblé à partir de panneaux, de fenêtres et de dispositions, et les espaces de travail fournis sont des points de départ. Chaque configuration ci-dessous fait un seul travail, avec les panneaux, les fenêtres et les réglages qui la composent.
+
+setup-tag = Un poste d'étiquetage
+    .p1 = Commence par Santé de la bibliothèque, dans le menu Bibliothèque. Elle compte ce qui manque dans la collection : titres, artistes, albums, genres et années, pochettes, trous dans les numéros de piste d'un album, doublons, ReplayGain et noms de tri. Afficher ceux-ci sur une tuile liste les pistes derrière son nombre.
+    .p2 = Sélectionne-les et choisis Modifier les tags, ou appuie sur Alt+Entrée. La vue Tableau met chaque fichier sur une ligne. Deviner remplit des champs à partir du nom de fichier avec un motif comme `%artist% - %title%`, la recherche et remplacement accepte une regex, et Rechercher compare une piste à [MusicBrainz](@musicbrainz) et te fait confirmer chaque champ avant qu'il soit écrit. Chaque enregistrement passe par une copie qui est relue et vérifiée avant de remplacer ton fichier.
+    .p3 = Renommer les fichiers termine le travail. Son motif par défaut est `%albumartist%/%album%/%track% - %title%`, et un `/` dans un motif crée des dossiers à partir de la racine de la bibliothèque.
+    .tiles-alt = Santé de la bibliothèque. Un anneau montre 30 % des pistes entièrement taguées, des barres couvrent le titre, l'artiste, l'album, le genre et l'année, et des tuiles comptent les pistes sans genre, année, note, nom de tri, ReplayGain ou tempo, avec des boutons qui listent ces pistes ou comblent les manques.
+    .form-alt = Le formulaire de l'Éditeur de tags pour les pistes d'un album. Artiste, artiste de l'album, album et année ont chacun une seule valeur, et Titre et Piste affichent Valeurs multiples.
+
+setup-listen = Une salle d'écoute
+    .p1 = L'espace de travail Default a une disposition Cinema derrière un bouton à elle. Elle remplace les panneaux par un canevas de 1920 par 1080 contenant Milkdrop, les paroles synchronisées et la pochette, avec la bibliothèque dans un tiroir qui s'ouvre quand le pointeur atteint le bord du bas. Le même bouton revient en arrière.
+    .p2 = Milkdrop lit des préréglages `.milk` et rox n'en fournit aucun. Sa fenêtre de préréglages nomme trois packs qui valent le coup, et Dossiers de préréglages accepte n'importe quel dossier où tu les ranges déjà. Diffuse est la pièce plus calme : l'album en cours sur un lavis de sa propre pochette, avec la bibliothèque dans un tiroir à droite.
+    .alt = La disposition Cinema. Un préréglage Milkdrop remplit la fenêtre derrière la pochette de l'album en cours, avec la barre de navigation, le spectre et la forme d'onde en dessous.
+
+setup-mini = Un coin de l'écran
+    .p1 = Six des espaces de travail fournis ont une disposition mini, et le bouton de mini-lecteur dans la barre de menus bascule entre elle et la disposition complète. Une disposition garde sa propre taille de fenêtre, donc le mini revient à la taille où tu l'as laissé. Celui de Llama est un bandeau de 510 par 216 et celui de Metro une pochette de 320 par 440 avec ses commandes.
+    .p2 = Mini-lecteur au premier plan, sous Réglages > Application, le garde au-dessus des autres fenêtres. Sous Wayland, il faut KWin et une installation hors Flatpak.
+    .metro-alt = La disposition mini de Metro : la pochette de l'album au-dessus du titre de la piste, une barre de navigation et trois boutons de transport.
+    .llama-alt = La disposition mini de Llama : un titre défilant, une petite pochette à côté d'un spectre, une barre de navigation, les boutons de transport et un curseur de volume.
+
+setup-stage = Une installation visuelle
+    .p1 = Mets un panneau Canevas dans une disposition et construis l'image dessus avec des images, du texte, des shaders, des panneaux en direct et des moteurs de rendu, sur une scène qui part de 1920 par 1080. Fabrique des signaux à partir de l'audio, comme une bande, un niveau, une attaque ou le temps fort, et envoie-les vers la position, la rotation, l'échelle ou l'opacité d'un élément. Avec le Mode conception activé, Détacher donne au panneau sa propre fenêtre. Désactive Décorations système et Barre de titre des fenêtres secondaires avec Fenêtres secondaires sans cadre activé, et cette fenêtre n'a plus aucun cadre.
+    .p2 = Sous Windows et macOS, un panneau peut aller directement dans un autre programme. Envoyer vers Spout ou Envoyer vers Syphon, dans les réglages du panneau, l'affiche dans OBS avec un fond transparent et continue d'envoyer quand rox est réduit. Les panneaux de paroles, de pochette, d'infos de piste, de spectre et de shader peuvent tous être envoyés. Linux n'a pas d'équivalent, donc OBS y capture la fenêtre détachée.
+    .alt = Le Mode conception sur une disposition à canevas. L'élément de pochette est sélectionné, poignées visibles, et l'inspecteur du canevas liste chaque élément au-dessus de l'ancre, de la position et de la taille de l'élément sélectionné.
+
+setup-remote = Un lecteur avec télécommande
+    .p1 = rox écoute sur un socket local dès son démarrage, et tout ce qui sait ouvrir un socket peut le piloter : un widget de barre d'état, un stream deck, un script sur minuterie. Les touches multimédia arrivent par MPRIS sous Linux et par les commandes du système sous Windows et macOS. Rester dans la zone de notification garde la musique en route avec toutes les fenêtres fermées.
+    .p2 = La [page de contrôle](/control) donne le protocole, les événements qu'il pousse et le serveur MCP.
+
+setup-portable = Un lecteur sur une clé
+    .body = Active Mode portable sous Réglages > Application, et rox copie ses réglages, sa bibliothèque et ses caches dans un dossier `rox-data` à côté de l'exécutable, puis tourne depuis ce dossier au prochain lancement. Un fichier vide nommé `portable` à côté de l'exécutable fait la même chose, et `--portable` le fait pour un seul lancement. La [page de téléchargement](/download) propose les versions qui n'ont pas besoin d'installateur.
+
+setup-share = Le passer à quelqu'un
+    .p1 = Exporter, sur la ligne d'un espace de travail dans Réglages > Espace de travail, écrit un seul fichier `.roxw` avec ses dispositions, sa palette, ses polices, ses images, ses shaders et ses signaux, et jusqu'à six captures d'écran pour sa fiche.
+    .p2 = Certaines choses restent sur ta machine : la bibliothèque, la configuration des touches, les tailles de fenêtre et les épinglages, et l'interrupteur qui envoie un panneau vers un autre programme. Les plugins et les moteurs de rendu sont nommés dans le fichier, et rox propose de les trouver quand quelqu'un l'ouvre.
+
+setup-closer = Pars d'un espace fourni
+    .body = rox est livré avec { workspace-count } espaces de travail, et la barre en bas de cette page met le site à leurs couleurs, un par un.
+
+## How rox is made
+
+made-title = Comment rox est fabriqué
+    .description = En quoi rox est écrit, comment il est testé, mesuré et publié, ce qu'il envoie sur le réseau, et qui l'écrit.
+
+made-h1 = Comment rox est fabriqué
+    .lede = rox est une seule base de code Rust pour Linux, macOS et Windows, publiée depuis un dépôt public sous l'AGPL. Cette page couvre ce qu'il contient, comment une version arrive jusqu'à toi, ce qu'il envoie sur le réseau, et qui l'écrit.
+
+made-who = Une personne, avec des outils d'IA
+    .p1 = rox est écrit par une seule personne, et il est écrit avec des outils d'IA. Je le construis comme le lecteur de musique que je veux utiliser moi-même, et c'est ce qui permet à une seule personne de tenir le rythme des versions et de répondre vite aux retours. Le produit et l'UX sont de moi, et tout ce qui arrive tourne d'abord sur ma propre bibliothèque.
+    .p2 = Si c'est rédhibitoire pour toi, pas de souci. Les pull requests sont bienvenues, écrites à la main ou avec ton propre agent, et la relecture traite les deux pareil.
+
+made-stack = De quoi il est fait
+    .p1 = L'interface est [gpui](@gpui), le toolkit dessiné par le GPU derrière l'éditeur [Zed](@zed), figé sur une version et patché dans l'arbre là où rox a besoin de quelque chose que l'amont n'a pas livré. Il n'y a pas de moteur de navigateur dedans.
+    .p2 = Le décodage est fait par Symphonia, avec Opus décodé en Rust pur. La sortie passe par cpal, avec des modes exclusifs écrits pour ALSA, WASAPI et CoreAudio. La bibliothèque est un fichier SQLite lu en colonnes en mémoire, si bien que trier et chercher ne touchent jamais le disque. Les tags sont lus et écrits par Lofty. Milkdrop est libprojectM, compilé depuis les sources et lié dans le binaire.
+
+made-measure = Mesuré, puis écrit
+    .p1 = Le [tableau comparatif](/best-music-player) est de moi : sept lecteurs sur une même machine avec la même bibliothèque de 50 000 pistes, chacun passé dans le même banc d'essai. La mémoire est comptée sur tout l'arbre de processus, et chargé veut dire que le processeur s'est calmé après le lancement.
+    .p2 = Le dépôt porte son propre banc d'échelle, qui charge, cherche, filtre et trie une bibliothèque générée d'un million de pistes.
+
+made-gates = Du commit au téléchargement
+    .p1 = Chaque pull request et chaque push sur main est formaté, passé au linter avec les avertissements traités comme des erreurs, puis soumis à la suite de tests sous Linux. Une version part d'un main au vert. Elle se compile pour les trois plateformes, signe les builds macOS et Windows, notarise celui de macOS et publie une somme de contrôle pour chaque fichier. Le programme de mise à jour intégré à rox refuse un téléchargement qui ne correspond pas à sa somme de contrôle.
+    .p2 = Une version candidate suit les mêmes étapes et est publiée comme préversion. Elle ne t'arrive que si Inclure les versions candidates est activé.
+
+made-sandbox = Les modules complémentaires tournent dans un bac à sable
+    .body = Un plugin ou un moteur de rendu est un programme séparé, et rox le lance dans un bac à sable : Landlock et seccomp sous Linux, un profil Seatbelt sous macOS, un AppContainer sous Windows. Il ne peut pas lire tes fichiers ni atteindre le réseau sauf si sa fiche le dit, et rien ne tourne tant que tu ne l'as pas activé. L'activer approuve exactement les fichiers qu'il contient, par hash, donc un fichier modifié le désactive de nouveau. [Les plugins et ce qu'ils apportent](/plugins) donne le détail, y compris les deux lacunes sous Windows.
+
+made-network = Ce qu'il envoie
+    .p1 = rox n'a ni compte, ni télémétrie, ni rapport de plantage. Lire et parcourir tes propres fichiers ne touche jamais le réseau.
+    .p2 = Il demande à GitHub une nouvelle version une fois par jour, ce que la fenêtre d'accueil et les réglages peuvent désactiver, et il ne télécharge rien tant que tu ne le dis pas. Les recherches de paroles, de pochettes et de tags ne se font que lorsqu'une action de panneau en demande une. Le scrobbling, un serveur Subsonic, une station et un plugin parlent chacun au service que tu as connecté.
+    .p3 = L'analyse acoustique derrière Proches tourne sur ta machine, et le socket de contrôle est local. Les fonctions d'IA et le serveur MCP sont désactivés tant que tu ne les actives pas.
+
+made-languages = Dix langues
+    .body = L'application et ce site existent en anglais, allemand, français, italien, espagnol, portugais brésilien, russe, ukrainien, japonais et chinois simplifié. Les tests échouent quand une traduction manque une chaîne, nomme une variable différente ou n'a pas une forme plurielle dont sa langue a besoin. Les traductions se font sur [Weblate](https://hosted.weblate.org/projects/rox/app/) et arrivent sous forme de pull requests.
+
+made-licence = La licence
+    .body = rox est un logiciel libre sous [GNU AGPL, version 3](@license). libprojectM est sous LGPL et lié avec ses sources disponibles, et les polices et icônes fournies portent leurs licences à côté dans le dépôt. [Les sources](@repo) sont toutes là, avec les patchs de ses dépendances.
+
+made-closer = Lis-le, ou lance-le
+    .body = Le [dépôt](@repo) contient le code, les tickets et les guides des plugins et des moteurs de rendu. Le build tient en un seul téléchargement.

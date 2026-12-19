@@ -1,16 +1,11 @@
-// Re-encodes rox's screenshots into the responsive AVIF/WebP set the site
-// serves. The rox repo stays the source of truth: nothing here edits it, and
-// rerunning this after a screenshot changes is the whole update process.
+// Re-encodes rox's screenshots into AVIF and WebP at several widths.
 //
 //   npm run images                  # reads ../rox
 //   ROX_REPO=/path/to/rox npm run images
+//   npm run images -- default tall-default   # only these ids, the rest of the manifest kept
 //
-// A source marked `kind: 'content'` reads and writes static/content in this
-// repo instead, for images the rox repo has no business carrying.
-//
-// rox shots ship as theme pairs (Default_Dark.png / Default_Light.png). The
-// light half is optional: a missing one means the site keeps showing the dark
-// shot on a dark mat. Drop the file in and rerun.
+// `capture` and `tall` sources are the 2x site captures from the trailer
+// harness. They stay out of both repos, under ROX_CAPTURES.
 //
 // Output is committed, so a normal build needs neither sharp nor the rox
 // checkout.
@@ -18,6 +13,7 @@
 import type { Buffer } from 'node:buffer'
 import type { ScreenshotEntry, ScreenshotManifest } from '../src/data/images'
 import fs from 'node:fs/promises'
+import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import sharp from 'sharp'
@@ -26,82 +22,87 @@ import { SCREENSHOT_WIDTHS } from '../src/data/images'
 interface Source {
   id: string
   from: string
-  /**
-   * Which pile this image belongs to, deciding where it's read from, where the
-   * variants land, and what they're called. Defaults to `rox`.
-   */
+  /** Defaults to `rox`. */
   kind?: Kind
+  /** File stem when it differs from the id. */
+  name?: string
+  /** Exact widths to write, in place of the SCREENSHOT_WIDTHS ladder. */
+  widths?: number[]
 }
 
-type Kind = 'rox' | 'content'
+type Kind = 'rox' | 'content' | 'capture' | 'tall'
 
 const ROX = process.env.ROX_REPO ?? path.resolve('../rox')
 const CONTENT = path.resolve('static/content')
+const CAPTURES = process.env.ROX_CAPTURES ?? path.join(os.homedir(), '.cache/rox-trailer/captures')
 const MANIFEST = path.resolve('src/data/screenshots.generated.json')
 
-/**
- * `rox` is the app's own screenshots, read from the rox checkout. Every one of
- * them is half of a theme pair, so the output carries `-dark` or `-light`.
- *
- * `content` is everything that isn't rox: screenshots of other people's
- * software, which have no home in the rox repo and live here instead. They read
- * and write in the same folder and get no theme suffix, because a foobar2000
- * screenshot is one image rather than this site's dark half of anything.
- */
 const PLACES: Record<Kind, { in: string, out: string, url: string }> = {
   rox: { in: ROX, out: path.resolve('static/screenshots'), url: '/screenshots' },
   content: { in: CONTENT, out: CONTENT, url: '/content' },
+  capture: { in: path.join(CAPTURES, 'site-2x'), out: path.resolve('static/screenshots'), url: '/screenshots' },
+  tall: { in: path.join(CAPTURES, 'site-tall'), out: path.resolve('static/screenshots/tall'), url: '/screenshots/tall' },
 }
 
+const LOOKS = ['default', 'foobar', 'catrox', 'llama', 'metro', 'phosphor', 'critters', 'diffuse', 'evergreen']
+
+// Logical 1416x876 and 1416x1240, shot at 2x. Evergreen's look changed after
+// its preview was shot, so its 2x capture keeps the old files and takes a new stem.
+const CAPTURE_SOURCES: Source[] = LOOKS.flatMap(look => [
+  look === 'evergreen'
+    ? { id: 'evergreen-2x', name: 'evergreen-2x', from: 'evergreen-dark.png', kind: 'capture' as const, widths: [640, 1024, 1416, 2832] }
+    : { id: look, from: `${look}-dark.png`, kind: 'capture' as const, widths: [640, 1024, 1416, 2832] },
+  { id: `tall-${look}`, name: look, from: `${look}-dark.png`, kind: 'tall' as const, widths: [708, 1416, 2832] },
+])
+
 const SOURCES: Source[] = [
-  { id: 'hero', from: 'docs/0S-screenshots/Preview_Dark.png' },
-  { id: 'plugins', from: 'docs/0S-screenshots/Plugins_Dark.png' },
-  { id: 'default', from: 'crates/rox/assets/workspaces/Default_Dark.png' },
-  { id: 'foobar', from: 'crates/rox/assets/workspaces/Foobar_Dark.png' },
-  { id: 'catrox', from: 'crates/rox/assets/workspaces/CaTRoX_Dark.png' },
-  { id: 'llama', from: 'crates/rox/assets/workspaces/Llama_Dark.png' },
-  { id: 'metro', from: 'crates/rox/assets/workspaces/Metro_Dark.png' },
-  { id: 'phosphor', from: 'crates/rox/assets/workspaces/Phosphor_Dark.png' },
-  { id: 'critters', from: 'crates/rox/assets/workspaces/Critters_Dark.png' },
-  { id: 'diffuse', from: 'crates/rox/assets/workspaces/Diffuse_Dark.png' },
+  { id: 'hero', from: 'docs/screenshots/Preview_Dark.png' },
+  { id: 'plugins', from: 'docs/screenshots/Plugins_Dark.png' },
+  { id: 'evergreen', from: 'crates/rox/assets/workspaces/Evergreen_Dark.png' },
   { id: 'nekorox', from: 'nekorox.png', kind: 'content' },
   { id: 'alpharox', from: 'alpharox.png', kind: 'content' },
+  { id: 'stream-station', from: 'stream-station.png', kind: 'content' },
+  { id: 'setup-health', from: 'setup-health.png', kind: 'content' },
+  { id: 'setup-tagging', from: 'setup-tagging.png', kind: 'content' },
+  { id: 'setup-cinema', from: 'setup-cinema.png', kind: 'content' },
+  { id: 'setup-mini-metro', from: 'setup-mini-metro.png', kind: 'content' },
+  { id: 'setup-mini-llama', from: 'setup-mini-llama.png', kind: 'content' },
+  { id: 'setup-canvas', from: 'setup-canvas.png', kind: 'content' },
+  // Slices of the shots above, cut for the inner pages.
+  { id: 'setup-health-tiles', from: 'setup-health-tiles.png', kind: 'content' },
+  { id: 'setup-tag-editor', from: 'setup-tag-editor.png', kind: 'content' },
+  { id: 'setup-cinema-slice', from: 'setup-cinema-slice.png', kind: 'content' },
+  { id: 'setup-canvas-slice', from: 'setup-canvas-slice.png', kind: 'content' },
+  { id: 'plugins-shelf', from: 'plugins-shelf.png', kind: 'content' },
+  ...CAPTURE_SOURCES,
 ]
 
 const placeOf = (source: Source) => PLACES[source.kind ?? 'rox']
 
 const kb = (n: number): string => `${Math.round(n / 1024)} KB`
 
-/** `Default_Dark.png` -> `Default_Light.png` */
-const lightPath = (from: string): string => from.replace('_Dark', '_Light')
+const lightPath = (from: string): string => from.replace('_Dark', '_Light').replace('-dark.', '-light.')
 
 /**
- * The widths to emit for a source: the ladder rungs below its own width, then
- * its own width on top.
- *
- * Including the native width is the point. Without it a 1416px source topped out
- * at the 1024 rung, because 1440 was skipped as an upscale, and the browser then
- * had nothing sharp enough for a full-width slot on a 2x display.
- *
- * Every returned width is a width that gets written and is used verbatim in the
- * filename, so the manifest and the disk can't disagree.
+ * Every returned width gets written and is used verbatim in the filename, so the
+ * manifest and the disk can't disagree.
  */
-function targetWidths(intrinsicWidth: number): number[] {
+function targetWidths(intrinsicWidth: number, exact?: number[]): number[] {
+  if (exact)
+    return exact.filter(w => w <= intrinsicWidth)
+
   const rungs = SCREENSHOT_WIDTHS.filter(w => w < intrinsicWidth)
   return [...rungs, intrinsicWidth]
 }
 
-/**
- * Writes every target width of one image in both formats. Returns the widths
- * that made it to disk and the bytes they cost.
- */
 async function encodeVariant(
   raw: Buffer,
   intrinsicWidth: number,
   outDir: string,
   stem: string,
+  exact?: number[],
 ): Promise<{ widths: number[], bytes: number }> {
-  const widths = targetWidths(intrinsicWidth)
+  const widths = targetWidths(intrinsicWidth, exact)
   let bytes = 0
 
   for (const width of widths) {
@@ -130,9 +131,11 @@ async function encode(
   }
   catch {
     throw new Error(
-      kind === 'content'
-        ? `missing ${input}`
-        : `missing ${input}\nset ROX_REPO if the rox checkout is not at ${ROX}`,
+      kind === 'rox'
+        ? `missing ${input}\nset ROX_REPO if the rox checkout is not at ${ROX}`
+        : kind === 'content'
+          ? `missing ${input}`
+          : `missing ${input}\nset ROX_CAPTURES if the captures are not at ${CAPTURES}`,
     )
   }
 
@@ -140,14 +143,11 @@ async function encode(
   if (!meta.width || !meta.height)
     throw new Error(`could not read dimensions of ${input}`)
 
-  // rox output names carry the theme explicitly, since "default" would mislead:
-  // some workspaces, like Foobar, default to light. Content images are one
-  // image with no counterpart, so they keep the bare id.
-  const themed = kind === 'rox'
-  const stem = themed ? `${source.id}-dark` : source.id
-  const primary = await encodeVariant(raw, meta.width, place.out, stem)
+  const themed = kind !== 'content'
+  const name = source.name ?? source.id
+  const stem = themed ? `${name}-dark` : name
+  const primary = await encodeVariant(raw, meta.width, place.out, stem, source.widths)
 
-  // The light counterpart is optional and silently absent most of the time.
   let lightStem: string | undefined
   let lightBytes = 0
   let lightBefore = 0
@@ -156,20 +156,18 @@ async function encode(
       const lightRaw = await fs.readFile(path.join(place.in, lightPath(source.from)))
       const lightMeta = await sharp(lightRaw).metadata()
       if (lightMeta.width !== meta.width || lightMeta.height !== meta.height) {
-        // Mismatched pairs make the box jump when the theme flips, and the
-        // manifest only records one intrinsic size for both.
+        // The manifest records one intrinsic size for both halves.
         console.warn(
           `[${source.id}] light variant is ${lightMeta.width}x${lightMeta.height}, `
           + `dark is ${meta.width}x${meta.height}. Shoot the pair at one window size.`,
         )
       }
-      lightStem = `${source.id}-light`
-      const light = await encodeVariant(lightRaw, meta.width, place.out, lightStem)
+      lightStem = `${name}-light`
+      const light = await encodeVariant(lightRaw, meta.width, place.out, lightStem, source.widths)
       lightBytes = light.bytes
       lightBefore = lightRaw.length
     }
     catch {
-      // No light variant for this one. Expected until the shots exist.
       lightStem = undefined
     }
   }
@@ -187,8 +185,6 @@ async function encode(
       width: meta.width,
       height: meta.height,
       widths: primary.widths,
-      // Absolute site paths rather than an id, so a consumer never has to know
-      // which folder an image landed in or whether its name carries a theme.
       path: `${place.url}/${stem}`,
       ...(lightStem ? { lightPath: `${place.url}/${lightStem}` } : {}),
     },
@@ -199,11 +195,21 @@ async function main(): Promise<void> {
   for (const place of Object.values(PLACES))
     await fs.mkdir(place.out, { recursive: true })
 
+  const only = process.argv.slice(2)
+  const unknown = only.filter(id => !SOURCES.some(source => source.id === id))
+  if (unknown.length)
+    throw new Error(`no source named ${unknown.join(', ')}`)
+
+  // A partial run keeps the other entries as they were.
+  const manifest: ScreenshotManifest = only.length
+    ? JSON.parse(await fs.readFile(MANIFEST, 'utf8'))
+    : {}
+  const picked = only.length ? SOURCES.filter(source => only.includes(source.id)) : SOURCES
+
   let before = 0
   let after = 0
-  const manifest: ScreenshotManifest = {}
 
-  for (const source of SOURCES) {
+  for (const source of picked) {
     const result = await encode(source)
     before += result.before
     after += result.after
@@ -217,7 +223,7 @@ async function main(): Promise<void> {
     `\n${kb(before)} of sources in, ${kb(after)} out across `
     + `${SCREENSHOT_WIDTHS.length} widths and 2 formats`,
   )
-  console.log(`${withLight}/${SOURCES.length} have a light variant`)
+  console.log(`${withLight}/${Object.keys(manifest).length} have a light variant`)
   console.log(`manifest written to ${path.relative(process.cwd(), MANIFEST)}`)
 }
 

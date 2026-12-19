@@ -1,26 +1,17 @@
 /**
- * Download counts from the GitHub releases API, and the shape the site keeps
- * them in.
+ * GitHub's `download_count` is a running total per asset with no history, so
+ * anything over calendar time comes from the daily totals that
+ * scripts/snapshot-downloads.ts writes to downloads.history.json, the only copy.
  *
- * The API hands out `download_count` per asset as a running total with no
- * history behind it. Per release that's enough on its own, because a release is
- * already a point in time and the count beside it is that release's own: the
- * strips on the download page render off a cold build with nothing stored.
- *
- * Anything on a calendar axis is a different matter, and the only way to get one
- * later is to have been writing the totals down since now. `Sample` and
- * `snapshot` are that, used by scripts/snapshot-downloads.ts and by nothing that
- * renders.
- *
- * Alias-free on purpose. scripts/snapshot-downloads.ts imports this under tsx,
- * where `$lib` doesn't resolve.
+ * Alias-free: scripts/snapshot-downloads.ts imports this under tsx, where `$lib`
+ * doesn't resolve.
  */
 
 import { CHANNELS } from '../data/channels'
 
 const API = 'https://api.github.com/repos/zealsprince/rox/releases'
 const PER_PAGE = 100
-/** rox is at 42 releases. The cap is a runaway guard, not a limit anyone hits. */
+/** A runaway guard. */
 const MAX_PAGES = 10
 
 interface ApiAsset {
@@ -35,7 +26,6 @@ interface ApiRelease {
   assets: ApiAsset[]
 }
 
-/** One release, reduced to what it contributes to the counts. */
 export interface CountedRelease {
   tag: string
   publishedAt: string
@@ -43,7 +33,7 @@ export interface CountedRelease {
   counts: Record<string, number>
 }
 
-/** One day's totals, as the snapshot workflow writes them. */
+/** One day's all-time totals, as the snapshot workflow writes them. */
 export interface Sample {
   date: string
   total: number
@@ -77,13 +67,7 @@ export async function fetchReleases(token?: string): Promise<ApiRelease[]> {
   return out
 }
 
-/**
- * Releases reduced to per-channel counts, oldest first.
- *
- * Drafts are dropped, and so is anything the channel suffixes don't claim,
- * which is how SHA256SUMS.txt stays out of a chart about how many people
- * downloaded rox.
- */
+/** Oldest first. Drafts and assets no channel claims (SHA256SUMS.txt) are dropped. */
 export function countReleases(releases: ApiRelease[]): CountedRelease[] {
   return releases
     .filter(release => !release.draft)
@@ -100,7 +84,6 @@ export function countReleases(releases: ApiRelease[]): CountedRelease[] {
     .sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))
 }
 
-/** What one snapshot row records: the all-time total per channel, plus the sum. */
 export function snapshot(counted: CountedRelease[], date: string): Sample {
   const channels: Record<string, number> = {}
   for (const channel of CHANNELS)
@@ -116,8 +99,7 @@ export function snapshot(counted: CountedRelease[], date: string): Sample {
 /** The Monday of the ISO week a date falls in, as its own YYYY-MM-DD. */
 export function weekStart(date: string): string {
   const at = new Date(`${date}T00:00:00Z`)
-  // getUTCDay puts Sunday at 0. Shift so Monday is 0, since an ISO week starts
-  // on Monday and a Sunday-start week would split every release weekend.
+  // getUTCDay puts Sunday at 0. Shift so Monday is 0.
   at.setUTCDate(at.getUTCDate() - ((at.getUTCDay() + 6) % 7))
   return at.toISOString().slice(0, 10)
 }
@@ -130,25 +112,12 @@ export interface Week {
 }
 
 /**
- * Daily cumulative snapshots turned into what each week actually pulled.
+ * A week is its last sample minus the previous week's last sample. The oldest
+ * week has nothing to subtract and the current one is partial, so both are
+ * dropped. A gap in the snapshots lands on the week that ends it.
  *
- * Snapshots are running totals, so a week is worth the difference between its
- * last sample and the previous week's last sample. Three things fall out of
- * that and all three are deliberate:
- *
- *   The oldest recorded week is dropped. There's no earlier sample to subtract,
- *   so its number would be the all-time total masquerading as one week.
- *
- *   The week in progress is dropped. It's a partial week and would always draw
- *   short, which reads as a collapse in interest rather than as a Tuesday.
- *
- *   A gap in the snapshots lands on the week that ends it. If the workflow is
- *   down for ten days, those downloads are attributed to the week the next
- *   sample falls in rather than lost. Coarser, never wrong in total.
- *
- * Clamped at zero per channel, because `download_count` drops when a release is
- * deleted or an asset re-uploaded, and a negative bar is bookkeeping showing
- * through as data.
+ * Clamped at zero, since `download_count` drops when a release is deleted or an
+ * asset re-uploaded.
  */
 export function weeklyBuckets(samples: Sample[], today: string): Week[] {
   // Samples arrive oldest first, so the last write per week wins.

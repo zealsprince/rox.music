@@ -1,12 +1,6 @@
 /**
- * Version ordering for release tags, which is semver's rule with prereleases:
- * `1.25.0-rc.1` sits above every `1.24.x` and below `1.25.0` itself, and
- * `rc.10` above `rc.9`. rox's release workflow tags a candidate exactly that
- * way, so this is what lets the download page tell the newest stable build
- * from the candidate previewing the next one.
- *
- * Alias-free like `downloads.ts`, so the snapshot script can reach it under
- * tsx if it ever needs to.
+ * Semver ordering for release tags: `1.25.0-rc.1` sits above every `1.24.x` and
+ * below `1.25.0`, and `rc.10` above `rc.9`.
  */
 
 export interface ParsedVersion {
@@ -41,11 +35,7 @@ function compareIdentifier(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0
 }
 
-/**
- * Negative when `a` is the older version, positive when it's the newer, zero
- * when they're the same. Unparseable tags sort below everything, so a stray
- * "nightly" never becomes the release the page hands out.
- */
+/** Negative when `a` is older, positive when newer. Unparseable tags sort below everything. */
 export function compareVersions(a: string, b: string): number {
   const pa = parseVersion(a)
   const pb = parseVersion(b)

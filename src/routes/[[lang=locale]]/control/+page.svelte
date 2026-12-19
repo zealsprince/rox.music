@@ -41,6 +41,7 @@
     <h2>{t('ctl-socket')}</h2>
     <div class="prose">
       <p><Rich key="ctl-socket.p1" /></p>
+      <p><Rich key="ctl-socket.files" /></p>
       <p><Rich key="ctl-socket.p2" /></p>
     </div>
   </div>
@@ -95,37 +96,3 @@
     <DownloadButton release={data.release} />
   </div>
 </section>
-
-<style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-top: var(--space-md);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
-  .closer .prose {
-    margin-bottom: var(--space-lg);
-  }
-</style>

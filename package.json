@@ -23,7 +23,8 @@
   "dependencies": {
     "@fluent/bundle": "^0.19.1",
     "@fluent/langneg": "^0.7.0",
-    "@lucide/svelte": "^1.26.0"
+    "@lucide/svelte": "^1.26.0",
+    "butterchurn": "^2.6.7"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^4.13.0",

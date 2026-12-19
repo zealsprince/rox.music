@@ -1,17 +1,13 @@
-// The parity gate, the same one rox leans on: every shipped locale carries
-// exactly the keys and attributes the source does, in both directions.
+// Fails unless every locale carries exactly the source locale's keys and
+// attributes. A hole would otherwise fall back to English silently at runtime.
 //
-// A hole falls back to English silently at runtime, which is the right
-// behaviour on a live page and the wrong one in a pull request, so this is
-// where holes surface. An extra key is the other half: it means a message was
-// renamed or retired in the source and left behind in a translation, and
-// nothing else in the build would ever mention it again.
+// It also fails on a key a source file names that the source locale doesn't
+// define, which would render as the raw key.
 //
-// It also reports keys no source file references. That one only warns. A key
-// built by string concatenation looks unused to a grep, and the answer to that
-// is not to fail the build over a false positive.
+// Keys no source file references only warn: a key built by string concatenation
+// looks unused to a grep.
 //
-// Run it with `npm run locales`. CI does.
+//   npm run locales
 
 import type { Resource } from '@fluent/syntax'
 import fs from 'node:fs/promises'
@@ -21,6 +17,10 @@ import { parse } from '@fluent/syntax'
 import { LOCALES, SOURCE_LOCALE } from '../src/lib/i18n/registry'
 
 const LOCALES_DIR = path.resolve('src/locales')
+
+// `made-languages` counts the languages in its heading and names each one in
+// its body, by hand, in every catalog. Rewrite it when this number moves.
+const LANGUAGES_NAMED_IN_COPY = 10
 const SOURCE_DIRS = ['src/routes', 'src/components', 'src/data', 'src/lib']
 
 /** Every message id, plus `id.attribute` for each attribute it carries. */
@@ -47,7 +47,6 @@ async function read(locale: string): Promise<Set<string>> {
   return inventory(parse(text, {}), locale)
 }
 
-/** Every source file that could name a key, concatenated. */
 async function sourceText(): Promise<string> {
   const chunks: string[] = []
 
@@ -67,6 +66,21 @@ async function sourceText(): Promise<string> {
     await walk(path.resolve(dir))
 
   return chunks.join('\n')
+}
+
+// A key written out in full: `t('key')`, `rich('key')`, `<Rich key="key">` and
+// a `key: 'key'` in a data file. One built in a template literal can't be read
+// from the text, so those go unchecked.
+const NAMED_KEY = /(?:\b(?:t|rich)\(\s*|\bkey(?:=|:\s*))(["'])([a-z][\w.-]*)\1/g
+
+/** The keys the source names outright that the catalog doesn't define. */
+function undefinedKeys(source: string, defined: Set<string>): string[] {
+  const named = new Set<string>()
+
+  for (const match of source.matchAll(NAMED_KEY))
+    named.add(match[2])
+
+  return [...named].filter(key => !defined.has(key)).sort()
 }
 
 async function main(): Promise<void> {
@@ -95,10 +109,21 @@ async function main(): Promise<void> {
     process.exit(1)
   }
 
-  // Attributes are reached as `key.attr` from a template literal about as often
-  // as they're written out, so a message counts as referenced if its id appears
-  // anywhere. Ids are distinctive enough that a substring match is honest.
+  if (LOCALES.length !== LANGUAGES_NAMED_IN_COPY) {
+    console.error(`[locales] ${LOCALES.length} locales are registered and made-languages names ${LANGUAGES_NAMED_IN_COPY}. Rewrite it in every catalog, then update LANGUAGES_NAMED_IN_COPY.`)
+    process.exit(1)
+  }
+
   const source = await sourceText()
+  const absent = undefinedKeys(source, want)
+
+  if (absent.length) {
+    console.error(`[locales] ${absent.length} key(s) named in src that ${SOURCE_LOCALE} doesn't define: ${absent.join(', ')}`)
+    process.exit(1)
+  }
+
+  // A message counts as referenced if its id appears anywhere, since attributes
+  // are often reached as `key.attr` from a template literal.
   const ids = new Set([...want].map(key => key.split('.')[0]))
   const unused = [...ids].filter(id => !source.includes(id))
 

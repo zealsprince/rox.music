@@ -1,17 +1,7 @@
 /**
- * Site-wide localization: Fluent messages resolved against the locale in the
- * URL. Same stack as the app (rox ADR 27), for the same reason the tokens file
- * mirrors the palette: two surfaces saying the same words should say them from
- * the same kind of file, so a string moved between them keeps its key.
- *
- * The one thing that differs is where the locale comes from. rox holds a
- * process-global that a settings row swaps; here every page is prerendered at
- * a known URL, so the locale is a route parameter and `translate` takes it as
- * an argument. Nothing is global, and nothing can leak from one prerendered
- * page into the next.
- *
- * en-CA is the source locale: every key exists there, and every lookup falls
- * back to it, so a hole in a translation shows English rather than a bare key.
+ * Fluent messages resolved against the URL's locale. The locale is always an
+ * argument, never a global, since one prerender process renders every locale.
+ * Every lookup falls back to the source locale.
  */
 
 import type { LocaleInfo } from './registry'
@@ -25,10 +15,7 @@ export type MessageArgs = Record<string, string | number>
 export { LOCALE_IDS, LOCALE_PREFIXES, localeFromPath, localeInfo, LOCALES, SOURCE_LOCALE } from './registry'
 export type { LocaleInfo }
 
-/**
- * Catalogs are read through a glob rather than an import list, so adding a
- * locale stays what it is in rox: one registry row and one ftl file.
- */
+/** Globbed, so a new locale is one registry row and one ftl file. */
 const SOURCES = import.meta.glob('/src/locales/*/rox.ftl', {
   query: '?raw',
   import: 'default',
@@ -47,10 +34,8 @@ function bundle(locale: string): FluentBundle {
   if (source === undefined)
     throw new Error(`no catalog at src/locales/${locale}/rox.ftl`)
 
-  // Fluent wraps every placeable in FSI/PDI bidi isolate marks by default.
-  // None of the shipped locales are bidi and the marks survive into the HTML as
-  // invisible characters that break a `grep` of the built pages, so they stay
-  // off until an RTL locale forces the question. Same call rox makes.
+  // Fluent wraps every placeable in FSI/PDI bidi marks by default, which land in
+  // the HTML as invisible characters. Needs revisiting for an RTL locale.
   const created = new FluentBundle(localeInfo(locale).htmlLang, { useIsolating: false })
   const errors = created.addResource(new FluentResource(source))
   for (const error of errors)
@@ -103,13 +88,8 @@ function splitKey(key: string): [string, string | null] {
 }
 
 /**
- * The pseudo-locale pass, on when ROX_PSEUDOLOCALE is set: every resolved
- * string gains brackets and a third of padding, so a literal that dodged
- * extraction is the one thing on the page without brackets, and a layout that
- * can't absorb German-length text shows it before German does.
- *
- * `npm run dev` with the variable set is the way to look at it; a build with it
- * set would ship the brackets, which is why nothing sets it in CI.
+ * Pseudo-locale, on when ROX_PSEUDOLOCALE is set: brackets and a third of padding
+ * on every string. A build with it set ships the brackets.
  */
 function decorate(text: string): string {
   if (!import.meta.env.ROX_PSEUDOLOCALE)
@@ -118,24 +98,15 @@ function decorate(text: string): string {
   return `⟦${text}${pad}⟧`
 }
 
-/**
- * A translator bound to one locale. Components take this from context rather
- * than passing the locale down, so a call site is `t('key')` and reads the way
- * the app's `t!` does.
- */
 export interface Translator {
   locale: string
   info: LocaleInfo
-  /** Message lookup. */
   t: (key: string, args?: MessageArgs) => string
-  /**
-   * Message lookup, inline markup rendered. Use the `<Rich>` component rather
-   * than calling this and reaching for `{@html}` yourself.
-   */
+  /** Inline markup rendered to HTML. Use `<Rich>` rather than `{@html}` on this yourself. */
   rich: (key: string, args?: MessageArgs) => string
   /** A site path in this locale: `href('/download')`. */
   href: (path: string) => string
-  /** The same page in another locale, for the picker and the hreflang tags. */
+  /** The same page in another locale. */
   alternate: (locale: string, path: string) => string
 }
 
@@ -151,14 +122,8 @@ export function translator(locale: string): Translator {
 }
 
 /**
- * Named destinations for links inside messages: `[the source](@repo)`.
- *
- * A URL written into a catalog is a URL written four times, and the day it
- * moves, three of the copies are somebody else's language to go find. This
- * keeps every address the site links to more than once in one place, and it's
- * where a link that means something beyond "elsewhere" says so - `rel="me"` is
- * what makes the author link usable for identity verification, and it would
- * otherwise have to be split out of its sentence to survive.
+ * Named link targets for messages: `[the source](@repo)`. `rel="me"` on @author
+ * is what identity verification reads.
  */
 const ALIASES: Record<string, { href: string, rel?: string, plain?: boolean }> = {
   '@repo': { href: SITE.repo },
@@ -185,36 +150,23 @@ const ALIASES: Record<string, { href: string, rel?: string, plain?: boolean }> =
   '@plugin-guide': { href: SITE.pluginGuide },
   '@plugin-examples': { href: `${SITE.repo}/tree/main/examples/plugins` },
   '@plugin-archive': { href: `${SITE.repo}/tree/main/examples/plugins/internet-archive` },
-  // Plain, because it sits in the method note under a table whose own player
-  // column already suppresses its arrows: one arrow down there would read as a
-  // different kind of link rather than as the same one.
+  '@renderer-guide': { href: SITE.rendererGuide },
+  '@renderer-examples': { href: `${SITE.repo}/tree/main/examples/renderers` },
+  '@addons': { href: SITE.addons },
   '@deadbeef': { href: 'https://github.com/DeaDBeeF-Player/deadbeef', plain: true },
 }
 
 /**
- * The inline markup catalogs are allowed to carry, and nothing else.
- *
- * Prose on this site has links, code spans and the occasional bold run inside
- * its paragraphs, and Fluent has no markup. The alternative was splitting every
- * such sentence into three keys around its link, which puts word order in the
- * template and hands a translator fragments instead of sentences. So a message
- * can carry `[text](/path)`, `**bold**`, `_italic_` and `` `code` ``, and this
- * turns it into HTML.
- *
- * The message is escaped first, so the only tags that can reach the page are
- * the four written here. The input is a catalog we ship, never a visitor's, and
- * this runs at prerender.
+ * Turns `[text](/path)`, `**bold**`, `_italic_` and `` `code` `` in a message into
+ * HTML. The message is escaped first, so the only tags that can reach the page
+ * are these four. The input is a catalog we ship, never a visitor's.
  */
 export function renderRich(locale: string, text: string): string {
   const escaped = escapeHtml(text)
   const link = /\[([^\]]+)\]\(([^)\s]+)\)/g
 
-  // Walk the message rather than running the emphasis rules over the finished
-  // HTML, because that HTML contains hrefs. `[CaTRoX_QWR](.../CaTRoX_QWR/)`
-  // ends up with one underscore in the label and one in the URL, and a pass
-  // over the whole string reads the span between them as italics and eats the
-  // link. Only text between the links gets marked up; a label gets it on its
-  // own, and an href never gets it at all.
+  // Emphasis runs between links, never across them: an underscore in a label and
+  // one in its URL would otherwise pair up as italics and eat the link.
   let out = ''
   let cursor = 0
 
@@ -248,15 +200,17 @@ function resolveTarget(locale: string, target: string): ResolvedTarget {
   }
   if (/^[a-z]+:/i.test(target))
     return { href: target, rel: 'noreferrer', plain: false }
-  return { href: localePath(locale, target, base), rel: '', plain: false }
+
+  // A hash rides along outside the path, so `/#looks` comes out as `/de#looks`
+  // and the localized root keeps its no-trailing-slash form.
+  const [path, hash] = target.split('#')
+
+  return { href: `${localePath(locale, path, base)}${hash ? `#${hash}` : ''}`, rel: '', plain: false }
 }
 
 /**
- * Bold, italics and code spans in one run of plain text.
- *
- * Code comes out first and goes back in last. `R128_TRACK_GAIN` is a real tag
- * name that appears in a code span on the ReplayGain page, and the two
- * underscores in it are not emphasis.
+ * Code spans come out first and go back in last, so the underscores in
+ * `R128_TRACK_GAIN` aren't read as emphasis.
  */
 function inline(text: string): string {
   // A private-use codepoint as the placeholder: escapeHtml has already run, so
@@ -281,11 +235,7 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;')
 }
 
-/**
- * Every locale's URL for one path, source locale first. Feeds the hreflang
- * block, the language picker and the sitemap, so the three can't disagree about
- * where a translation lives.
- */
+/** Every locale's URL for one path, source locale first. */
 export function alternates(path: string, origin: string): { locale: LocaleInfo, url: string }[] {
   return LOCALES.map(locale => ({
     locale,
@@ -293,11 +243,7 @@ export function alternates(path: string, origin: string): { locale: LocaleInfo, 
   }))
 }
 
-/**
- * The source path behind a localized one: `/de/download` -> `/download`. The
- * inverse of `localePath`, for the places that have a URL and need to ask what
- * the same page looks like elsewhere.
- */
+/** The inverse of `localePath`: `/de/download` -> `/download`. */
 export function sourcePath(pathname: string): string {
   const stripped = pathname.replace(/\/$/, '') || '/'
   const segments = stripped.split('/').filter(Boolean)

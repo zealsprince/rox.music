@@ -2,9 +2,9 @@
   import type { PageData } from './$types'
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
+  import LookShot from '$components/LookShot.svelte'
   import Meta from '$components/Meta.svelte'
   import Rich from '$components/Rich.svelte'
-  import Screenshot from '$components/Screenshot.svelte'
   import StructuredData from '$components/StructuredData.svelte'
   import { i18n } from '$lib/i18n/context'
 
@@ -83,15 +83,34 @@
 </section>
 
 <section class="block band">
-  <div class="shell">
+  <div class="shell narrow">
+    <h2>{t('viz-canvas')}</h2>
+    <div class="prose">
+      <p>{t('viz-canvas.p1')}</p>
+      <p><Rich key="viz-canvas.p2" /></p>
+      <p><Rich key="viz-canvas.p3" /></p>
+    </div>
+  </div>
+</section>
+
+<section class="shell narrow block">
+  <h2>{t('viz-renderers')}</h2>
+  <p class="prose"><Rich key="viz-renderers.body" /></p>
+</section>
+
+<section class="block band">
+  <div class="shell narrow">
     <h2>{t('viz-critters')}</h2>
-    <p class="prose wide-prose">{t('viz-critters.body')}</p>
-    <Screenshot
-      id="critters"
-      alt={t('workspace-critters.alt')}
-      sizes="(min-width: 1180px) 1116px, (min-width: 48rem) calc(100vw - 4rem), calc(100vw - 2.5rem)"
-    />
-    <p class="prose wide-prose caption"><Rich key="viz-critters.caption" /></p>
+    <p class="prose">{t('viz-critters.body')}</p>
+    <figure class="capture">
+      <LookShot
+        look="critters"
+        crop={{ x: 0.16, y: 0, w: 0.68, h: 0.78 }}
+        alt={t('workspace-critters.alt')}
+        width="min(54vw, 1000px)"
+      />
+      <figcaption><Rich key="viz-critters.caption" /></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -109,6 +128,7 @@
     <h2>{t('viz-limits')}</h2>
     <ul class="limits">
       <li>{t('viz-limit-routes')}</li>
+      <li>{t('viz-limit-canvas')}</li>
       <li>{t('viz-limit-avs')}</li>
       <li>{t('viz-limit-midi')}</li>
       <li>{t('viz-limit-battery')}</li>
@@ -124,78 +144,10 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-top: var(--space-md);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
   /* :global, because the bold run comes out of a message through {@html} and
      Svelte's scoping class never lands on it. */
   .prose :global(strong) {
     color: var(--text-bright);
     font-weight: 600;
-  }
-
-  /* This one section runs the full shell so the screenshot gets the width it
-     needs, and the prose runs with it: a paragraph stopped at the measure over
-     a screenshot at 1116px reads as two columns that failed to line up. */
-  .wide-prose {
-    max-width: none;
-    margin-bottom: var(--space-lg);
-  }
-
-  .caption {
-    margin-top: var(--space-md);
-    margin-bottom: 0;
-    color: var(--text-secondary);
-    font-size: var(--step--1);
-  }
-
-  .callout-wrap {
-    margin-top: var(--space-lg);
-  }
-
-  .limits {
-    margin: 0;
-    padding-left: 1.1rem;
-    color: var(--text-secondary);
-    font-size: var(--step--1);
-  }
-
-  .limits li + li {
-    margin-top: var(--space-sm);
-  }
-
-  .aside {
-    margin-top: var(--space-lg);
-    color: var(--text-bright);
-    font-style: italic;
-  }
-
-  .closer .prose {
-    margin-bottom: var(--space-lg);
   }
 </style>

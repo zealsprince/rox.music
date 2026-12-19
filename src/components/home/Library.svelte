@@ -1,0 +1,285 @@
+<script lang="ts">
+  import Rich from '$components/Rich.svelte'
+  import { BENCHMARKS, cpuLabel, loadedPct, memoryLabel, memoryPct, secondsLabel } from '$data/benchmarks'
+  import { i18n } from '$lib/i18n/context'
+  import { ArrowUpRight } from '@lucide/svelte'
+
+  const { t, href, info } = i18n()
+
+  const num = info.htmlLang
+  const rox = BENCHMARKS.find(row => row.self)!
+
+  // The size of the library every player in the table was run against.
+  const TRACKS = 50_000
+
+  // A formatted label as its figure and the unit after it, so the unit can be
+  // set lighter. Splits after the last digit, which holds for "0,5 %" too.
+  function split(label: string): [string, string] {
+    const end = Math.max(...[...'0123456789'].map(digit => label.lastIndexOf(digit))) + 1
+
+    return [label.slice(0, end), label.slice(end)]
+  }
+</script>
+
+{#snippet figure(label: string)}
+  {@const [value, unit] = split(label)}
+  <span class="value">{value}</span><span class="unit">{unit}</span>
+{/snippet}
+
+<section id="library" class="reveal">
+  <div class="copy">
+    <h2>{t('home-library', { tracks: TRACKS, window: secondsLabel(num, rox.windowUpSecs!) })}</h2>
+    <p>
+      {t('home-library.body', { loaded: secondsLabel(num, rox.loadedSecs!), memory: memoryLabel(num, rox) })}
+    </p>
+    <p>{t('home-library.scan')}</p>
+    <a class="onward plain" href={href('/best-music-player')}>
+      {t('home-library-more')}
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="chart">
+    <table>
+      <caption class="visually-hidden">{t('benchmark-caption')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t('benchmark-player')}</th>
+          <th scope="col">{t('benchmark-window-up')}</th>
+          <th scope="col">{t('benchmark-loaded')}</th>
+          <th scope="col">{t('benchmark-memory')}</th>
+          <th scope="col">{t('benchmark-idle-cpu')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each BENCHMARKS as row (row.player)}
+          <tr class:self={row.self}>
+            <th scope="row">
+              {#if row.url}
+                <a class="plain" href={row.url} rel="noreferrer">{row.player}</a>
+              {:else}
+                {row.player}
+              {/if}
+            </th>
+            <td>
+              {#if row.windowUpSecs === null}
+                <span class="none">-</span>
+              {:else}
+                {@render figure(secondsLabel(num, row.windowUpSecs))}
+              {/if}
+            </td>
+            <td>
+              {#if row.loadedSecs === null}
+                <span class="none">{t('benchmark-never-settles')}</span>
+              {:else}
+                {@render figure(secondsLabel(num, row.loadedSecs))}
+              {/if}
+              <i style:--value="{loadedPct(row)}%" aria-hidden="true"></i>
+            </td>
+            <td>
+              {@render figure(memoryLabel(num, row))}
+              <i style:--value="{memoryPct(row)}%" aria-hidden="true"></i>
+            </td>
+            <td>{@render figure(cpuLabel(num, row))}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+
+    <p><Rich key="benchmark-method" /> {t('benchmark-no-reading')}</p>
+    <p><Rich key="benchmark-method.deadbeef" /></p>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 39fr 55fr;
+    align-items: center;
+    gap: 6%;
+    padding: clamp(68px, 7vw, 155px) var(--edge);
+    background: var(--bg-root);
+    color: var(--text-bright);
+  }
+
+  h2 {
+    font: 720 min(4.4vw, 90px) / 1.03 var(--font-display);
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.055em;
+    margin-left: -0.04em;
+  }
+
+  .copy p {
+    max-width: 44ch;
+    margin-block: 1.15em;
+    color: var(--text);
+    font-size: clamp(17px, 1.24vw, 23px);
+  }
+
+  .chart {
+    min-width: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(12px, 1.06vw, 19px);
+    line-height: 1.25;
+    text-align: right;
+  }
+
+  th,
+  td {
+    padding: 0.88em 0.54em;
+    border-bottom: 1px solid var(--border);
+    vertical-align: bottom;
+  }
+
+  thead th {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  tr > :first-child {
+    padding-left: 0.3em;
+    text-align: left;
+  }
+
+  tr > :last-child {
+    padding-right: 0.3em;
+  }
+
+  tbody th {
+    color: var(--text);
+    font-weight: 480;
+  }
+
+  tbody th a {
+    color: inherit;
+  }
+
+  tbody th a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Martian Mono ships as a variable face, wght 100 to 800 and wdth 75 to
+     112.5. Its default width is the widest, so the figures are pulled in. */
+  td {
+    color: var(--text);
+    font: 300 0.83em var(--font-mono);
+    font-variation-settings: 'wdth' 100;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .unit,
+  .none {
+    color: var(--text-muted);
+    font-weight: 200;
+  }
+
+  .unit {
+    margin-left: 0.1em;
+    font-size: 0.86em;
+  }
+
+  td:nth-child(3),
+  td:nth-child(4) {
+    width: 23%;
+  }
+
+  /* The bar under a figure. The number above it is the accessible value. */
+  i {
+    display: block;
+    height: 4px;
+    margin-top: 0.46em;
+    background: linear-gradient(90deg, currentcolor var(--value), var(--border) var(--value));
+    opacity: 0.56;
+  }
+
+  .self {
+    background: var(--bg-tint);
+    color: var(--accent-text);
+  }
+
+  .self i {
+    opacity: 1;
+  }
+
+  .self th,
+  .self td {
+    color: inherit;
+  }
+
+  .self th {
+    font-weight: 700;
+  }
+
+  .self .value {
+    font-weight: 560;
+  }
+
+  .self .unit {
+    color: inherit;
+    font-weight: 300;
+  }
+
+  .chart p {
+    max-width: 92ch;
+    margin-top: 0.75em;
+    color: var(--text);
+    font-size: clamp(13px, 0.94vw, 16px);
+  }
+
+  .chart p:first-of-type {
+    margin-top: 1.55em;
+  }
+
+  .chart p :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 950px) {
+    section {
+      grid-template-columns: 100%;
+      gap: 30px;
+      padding-block: 54px;
+    }
+
+    h2 {
+      font-size: min(9vw, 60px);
+    }
+
+    table {
+      font-size: clamp(11px, 3vw, 16px);
+    }
+  }
+
+  @media (max-width: 500px) {
+    th,
+    td {
+      padding: 1em 0.23em;
+    }
+
+    td {
+      font-size: 0.86em;
+    }
+
+    /* Long column names break mid-word before they push the table wider
+       than the phone. */
+    thead th {
+      hyphens: auto;
+      overflow-wrap: anywhere;
+    }
+
+    /* "Never settles" runs to three words in some languages. */
+    td:nth-child(3) {
+      width: 18%;
+      white-space: normal;
+    }
+  }
+</style>

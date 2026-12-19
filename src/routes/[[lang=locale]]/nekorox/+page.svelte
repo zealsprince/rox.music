@@ -2,6 +2,7 @@
   import type { PageData } from './$types'
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
+  import LookShot from '$components/LookShot.svelte'
   import Meta from '$components/Meta.svelte'
   import Rich from '$components/Rich.svelte'
   import Screenshot from '$components/Screenshot.svelte'
@@ -16,11 +17,6 @@
   const TITLE = t('neko-title')
   const DESCRIPTION = t('neko-title.description')
 
-  // Straight off the NekoRoX README, in its order, answered against what rox
-  // actually ships. Two of them are misses and they stay in the list: someone
-  // arriving from a decade of NekoRoX deserves to find that out here rather
-  // than after the download. The key names the old feature; `.now` is the
-  // answer.
   const CARRIED = [
     { key: 'neko-had-nav', kept: true },
     { key: 'neko-had-mini', kept: true },
@@ -48,14 +44,14 @@
   <h1>{t('neko-h1')}</h1>
   <p class="prose lede"><Rich key="neko-h1.lede" /></p>
 
-  <div class="shot portrait">
+  <figure class="portrait">
     <Screenshot
       id="nekorox"
       alt={t('neko-shot-alt')}
-      sizes="(min-width: 640px) 560px, calc(100vw - 2.5rem)"
+      sizes="(min-width: 640px) 560px, 88vw"
     />
-    <p class="caption">{t('neko-shot-caption')}</p>
-  </div>
+    <figcaption>{t('neko-shot-caption')}</figcaption>
+  </figure>
 </section>
 
 <section class="shell narrow block">
@@ -65,7 +61,7 @@
     <p><Rich key="neko-was.p2" /></p>
   </div>
 
-  <div class="credit">
+  <div class="callout-wrap">
     <Callout label={t('neko-where')}>
       <p><Rich key="neko-where.body" /></p>
     </Callout>
@@ -79,14 +75,14 @@
       <p><Rich key="neko-alpha.body" /></p>
     </div>
 
-    <div class="shot portrait">
+    <figure class="capture portrait-side">
       <Screenshot
         id="alpharox"
         alt={t('neko-alpha.alt')}
-        sizes="(min-width: 640px) 560px, calc(100vw - 2.5rem)"
+        sizes="(min-width: 951px) min(40vw, 640px), (min-width: 640px) 560px, 88vw"
         lightSource
       />
-    </div>
+    </figure>
   </div>
 </section>
 
@@ -105,16 +101,19 @@
       <p><Rich key="neko-rox.body" args={{ others: WORKSPACE_COUNT - 2 }} /></p>
     </div>
 
-    <div class="shot">
-      <Screenshot
-        id="default"
+    <!-- Cut to the same upright frame as the NekoRoX shot above, for the
+         comparison the text draws. -->
+    <figure class="capture portrait-side">
+      <LookShot
+        look="default"
+        crop={{ x: 0, y: 0, w: 0.62, h: 1 }}
         alt={t('neko-default-alt')}
-        sizes="(min-width: 827px) 787px, calc(100vw - 2.5rem)"
+        width="min(40vw, 640px)"
       />
-    </div>
+    </figure>
 
     <h3>{t('neko-carried')}</h3>
-    <ul class="carried">
+    <ul class="carried wide">
       {#each CARRIED as row (row.key)}
         <li class:gone={!row.kept}>
           <span class="had">{t(row.key)}</span>
@@ -136,88 +135,52 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
+  .portrait {
+    max-width: 560px;
+    margin-block: var(--space-xl) 0;
+    margin-right: 0;
   }
 
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-top: var(--space-md);
-    font-size: var(--step-1);
+  .portrait figcaption {
+    margin-top: var(--space-sm);
     color: var(--text-secondary);
+    font-size: var(--step--1);
   }
 
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
+  .portrait-side {
+    max-width: 640px;
   }
 
   .block h3 {
-    font-size: var(--step-1);
     margin-block: var(--space-xl) var(--space-md);
+    font-size: var(--step-2);
   }
 
-  .shot {
-    margin-top: var(--space-lg);
-  }
-
-  /* Both foobar2000 shots are taller than they are wide. At the full reading
-     measure they'd run past a laptop viewport on their own, so they get capped
-     and centred instead. */
-  .portrait {
-    max-width: 560px;
-    margin-inline: auto;
-  }
-
-  .caption {
-    margin-top: var(--space-sm);
-    font-size: var(--step--1);
-    color: var(--text-muted);
-    text-align: center;
-  }
-
-  .credit {
-    margin-top: var(--space-lg);
-  }
-
+  /* What NekoRoX had, and where each thing went, ruled in two columns. */
   .carried {
-    list-style: none;
+    display: grid;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: var(--space-md);
+    border-bottom: 1px solid var(--border);
+    list-style: none;
   }
 
   .carried li {
     display: grid;
     gap: 0.2rem;
+    padding-block: 0.8em 0.9em;
+    border-top: 1px solid var(--border);
   }
 
   .had {
-    font-size: var(--step--1);
     color: var(--text-muted);
+    font: 500 var(--step--1) / 1.4 var(--font-mono);
   }
 
   .now {
     color: var(--text-secondary);
   }
 
-  /*
-    The two misses read differently from the nine hits without needing a word to
-    say so. Struck through, because that's what happened to them.
-  */
   .gone .had {
     text-decoration: line-through;
   }
@@ -230,7 +193,10 @@
     margin-top: var(--space-lg);
   }
 
-  .closer .prose {
-    margin-bottom: var(--space-lg);
+  @media (min-width: 951px) {
+    .carried {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gap);
+    }
   }
 </style>

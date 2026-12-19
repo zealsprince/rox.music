@@ -11,8 +11,8 @@
 
   const { platform, size = 20 }: Props = $props()
 
-  // Kept here rather than in $data/platforms.ts so the data modules stay free of
-  // Svelte imports and can be read by the node scripts.
+  // Not in $data/platforms.ts: the data modules stay free of Svelte imports so
+  // the node scripts can read them.
   const ICONS = {
     linux: SiLinux,
     macos: SiApple,

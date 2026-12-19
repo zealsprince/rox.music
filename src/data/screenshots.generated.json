@@ -20,72 +20,102 @@
     "path": "/screenshots/plugins-dark"
   },
   "default": {
-    "width": 1416,
-    "height": 876,
+    "width": 2832,
+    "height": 1752,
     "widths": [
       640,
       1024,
-      1416
+      1416,
+      2832
     ],
     "path": "/screenshots/default-dark",
     "lightPath": "/screenshots/default-light"
   },
   "foobar": {
-    "width": 1416,
-    "height": 848,
+    "width": 2832,
+    "height": 1752,
     "widths": [
       640,
       1024,
-      1416
+      1416,
+      2832
     ],
     "path": "/screenshots/foobar-dark",
     "lightPath": "/screenshots/foobar-light"
   },
   "catrox": {
-    "width": 1416,
-    "height": 848,
+    "width": 2832,
+    "height": 1752,
     "widths": [
       640,
       1024,
-      1416
+      1416,
+      2832
     ],
     "path": "/screenshots/catrox-dark",
     "lightPath": "/screenshots/catrox-light"
   },
   "llama": {
-    "width": 1416,
-    "height": 876,
+    "width": 2832,
+    "height": 1752,
     "widths": [
       640,
       1024,
-      1416
+      1416,
+      2832
     ],
     "path": "/screenshots/llama-dark",
     "lightPath": "/screenshots/llama-light"
   },
   "metro": {
-    "width": 1416,
-    "height": 876,
+    "width": 2832,
+    "height": 1752,
     "widths": [
       640,
       1024,
-      1416
+      1416,
+      2832
     ],
     "path": "/screenshots/metro-dark",
     "lightPath": "/screenshots/metro-light"
   },
   "phosphor": {
-    "width": 1416,
-    "height": 876,
+    "width": 2832,
+    "height": 1752,
     "widths": [
       640,
       1024,
-      1416
+      1416,
+      2832
     ],
     "path": "/screenshots/phosphor-dark",
     "lightPath": "/screenshots/phosphor-light"
   },
   "critters": {
+    "width": 2832,
+    "height": 1752,
+    "widths": [
+      640,
+      1024,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/critters-dark",
+    "lightPath": "/screenshots/critters-light"
+  },
+  "diffuse": {
+    "width": 2832,
+    "height": 1752,
+    "widths": [
+      640,
+      1024,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/diffuse-dark",
+    "lightPath": "/screenshots/diffuse-light"
+  },
+  "evergreen": {
     "width": 1416,
     "height": 876,
     "widths": [
@@ -93,19 +123,8 @@
       1024,
       1416
     ],
-    "path": "/screenshots/critters-dark",
-    "lightPath": "/screenshots/critters-light"
-  },
-  "diffuse": {
-    "width": 1440,
-    "height": 900,
-    "widths": [
-      640,
-      1024,
-      1440
-    ],
-    "path": "/screenshots/diffuse-dark",
-    "lightPath": "/screenshots/diffuse-light"
+    "path": "/screenshots/evergreen-dark",
+    "lightPath": "/screenshots/evergreen-light"
   },
   "nekorox": {
     "width": 960,
@@ -125,5 +144,235 @@
       1068
     ],
     "path": "/content/alpharox"
+  },
+  "stream-station": {
+    "width": 1416,
+    "height": 876,
+    "widths": [
+      640,
+      1024,
+      1416
+    ],
+    "path": "/content/stream-station"
+  },
+  "setup-health": {
+    "width": 1416,
+    "height": 876,
+    "widths": [
+      640,
+      1024,
+      1416
+    ],
+    "path": "/content/setup-health"
+  },
+  "setup-tagging": {
+    "width": 1416,
+    "height": 876,
+    "widths": [
+      640,
+      1024,
+      1416
+    ],
+    "path": "/content/setup-tagging"
+  },
+  "setup-cinema": {
+    "width": 2560,
+    "height": 1440,
+    "widths": [
+      640,
+      1024,
+      1440,
+      1920,
+      2560
+    ],
+    "path": "/content/setup-cinema"
+  },
+  "setup-mini-metro": {
+    "width": 320,
+    "height": 440,
+    "widths": [
+      320
+    ],
+    "path": "/content/setup-mini-metro"
+  },
+  "setup-mini-llama": {
+    "width": 510,
+    "height": 216,
+    "widths": [
+      510
+    ],
+    "path": "/content/setup-mini-llama"
+  },
+  "setup-canvas": {
+    "width": 2560,
+    "height": 1440,
+    "widths": [
+      640,
+      1024,
+      1440,
+      1920,
+      2560
+    ],
+    "path": "/content/setup-canvas"
+  },
+  "tall-default": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/default-dark",
+    "lightPath": "/screenshots/tall/default-light"
+  },
+  "tall-foobar": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/foobar-dark",
+    "lightPath": "/screenshots/tall/foobar-light"
+  },
+  "tall-catrox": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/catrox-dark",
+    "lightPath": "/screenshots/tall/catrox-light"
+  },
+  "tall-llama": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/llama-dark",
+    "lightPath": "/screenshots/tall/llama-light"
+  },
+  "tall-metro": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/metro-dark",
+    "lightPath": "/screenshots/tall/metro-light"
+  },
+  "tall-phosphor": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/phosphor-dark",
+    "lightPath": "/screenshots/tall/phosphor-light"
+  },
+  "tall-critters": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/critters-dark",
+    "lightPath": "/screenshots/tall/critters-light"
+  },
+  "tall-diffuse": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/diffuse-dark",
+    "lightPath": "/screenshots/tall/diffuse-light"
+  },
+  "evergreen-2x": {
+    "width": 2832,
+    "height": 1752,
+    "widths": [
+      640,
+      1024,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/evergreen-2x-dark",
+    "lightPath": "/screenshots/evergreen-2x-light"
+  },
+  "tall-evergreen": {
+    "width": 2832,
+    "height": 2480,
+    "widths": [
+      708,
+      1416,
+      2832
+    ],
+    "path": "/screenshots/tall/evergreen-dark",
+    "lightPath": "/screenshots/tall/evergreen-light"
+  },
+  "setup-health-tiles": {
+    "width": 708,
+    "height": 702,
+    "widths": [
+      640,
+      708
+    ],
+    "path": "/content/setup-health-tiles"
+  },
+  "setup-tag-editor": {
+    "width": 708,
+    "height": 410,
+    "widths": [
+      640,
+      708
+    ],
+    "path": "/content/setup-tag-editor"
+  },
+  "setup-cinema-slice": {
+    "width": 1840,
+    "height": 1280,
+    "widths": [
+      640,
+      1024,
+      1440,
+      1840
+    ],
+    "path": "/content/setup-cinema-slice"
+  },
+  "setup-canvas-slice": {
+    "width": 1200,
+    "height": 1440,
+    "widths": [
+      640,
+      1024,
+      1200
+    ],
+    "path": "/content/setup-canvas-slice"
+  },
+  "plugins-shelf": {
+    "width": 1268,
+    "height": 812,
+    "widths": [
+      640,
+      1024,
+      1268
+    ],
+    "path": "/content/plugins-shelf"
   }
 }

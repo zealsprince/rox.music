@@ -1,9 +1,30 @@
 @use "./tokens.scss";
+@use "sass:math";
 @use "./vars.scss" as *;
 
-// No webfont: the system UI stack costs zero requests and zero bytes, and on
-// every platform rox ships to it is the font the OS already has in memory. See
-// the font note in the README before adding one.
+// Latin and Cyrillic subsets. Japanese and Chinese fall through to the system
+// faces at the end of each stack.
+$latin: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014, U+2018-201A,
+  U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+$cyrillic: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+
+@each $family, $file, $weight in ("Martian Grotesk", "martian-grotesk", 100 1000),
+  ("Golos Text", "golos-text", 400 900), ("Martian Mono", "martian-mono", 100 800)
+{
+  @each $subset, $range in (latin: $latin, cyrillic: $cyrillic) {
+    @font-face {
+      font-family: $family;
+      src: url("/fonts/#{$file}-#{$subset}.woff2") format("woff2");
+      font-weight: $weight;
+      font-display: swap;
+      unicode-range: $range;
+
+      @if $file == "martian-grotesk" {
+        font-stretch: 75% 200%;
+      }
+    }
+  }
+}
 
 *,
 *::before,
@@ -14,6 +35,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  // Anchors and focused controls stop short of the fixed appearance bar.
+  scroll-padding-bottom: calc(var(--bar) + 8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -32,11 +55,10 @@ html {
 
 body {
   margin: 0;
+  padding-bottom: var(--bar);
 
-  // Holds the footer at the bottom of the viewport on short pages like the 404,
-  // where it otherwise floated up under the heading. `main` takes the slack (see
-  // +layout.svelte). dvh so mobile browser chrome sliding away doesn't leave a
-  // gap, with vh first for anything that doesn't know dvh.
+  // dvh so mobile browser chrome sliding away doesn't leave a gap. vh is the
+  // fallback for browsers without dvh.
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -64,6 +86,36 @@ h4 {
   text-wrap: balance;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 720;
+  font-variation-settings: "wdth" 82;
+  letter-spacing: -0.05em;
+}
+
+h3 {
+  font-weight: 680;
+  letter-spacing: -0.04em;
+}
+
+// The tight tracking is cut for Martian Grotesk. On system CJK faces it
+// collides.
+:lang(ja),
+:lang(zh-Hans) {
+  :is(h1, h2, h3) {
+    letter-spacing: 0;
+    font-weight: 800;
+  }
+}
+
+// Japanese has no spaces, so a heading would otherwise turn in the middle of
+// a word. An engine without auto-phrase ignores this.
+:lang(ja) :is(h2, h3, h4) {
+  word-break: auto-phrase;
+}
+
 p {
   margin: 0;
   text-wrap: pretty;
@@ -79,10 +131,6 @@ a {
   }
 }
 
-// Marks links that leave the site. A masked data URI rather than an inline SVG
-// per link: no markup, no extra request, and it inherits currentColor so it
-// tracks the link through hover and both themes.
-//
 // `.plain` opts out, for links that already carry their own icon.
 a[href^="http"]:not(.plain)::after {
   content: "";
@@ -95,6 +143,10 @@ a[href^="http"]:not(.plain)::after {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
     center / contain no-repeat;
   opacity: 0.65;
+}
+
+figure {
+  margin: 0;
 }
 
 img,
@@ -133,7 +185,8 @@ pre {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  // The bright accent is 1.7:1 on the light root, too faint for a focus ring.
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -148,35 +201,12 @@ pre {
   white-space: nowrap;
 }
 
+// ── Page frame ──
+
+// Content sits on the header's margins.
 .shell {
-  width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding-inline: var(--space-md);
-
-  @media (min-width: $bp-md) {
-    padding-inline: var(--space-lg);
-  }
-
-  // The reading column, for pages that are read top to bottom rather than
-  // scanned. Everything inside shares one edge: headings, prose, screenshots,
-  // tables. Without it a paragraph stops at --measure while the screenshot
-  // under it runs to 1180px, and the eye reads the mismatch as two columns that
-  // failed to line up.
-  &.narrow {
-    max-width: calc(var(--reading) + var(--space-md) * 2);
-
-    @media (min-width: $bp-md) {
-      max-width: calc(var(--reading) + var(--space-lg) * 2);
-    }
-
-    // The column is already the measure here, so a nested .prose capping itself
-    // at --measure would put the mismatch straight back: prose short, image
-    // wide. Let it fill.
-    .prose {
-      max-width: none;
-    }
-  }
+  width: auto;
+  margin-inline: var(--edge);
 }
 
 .prose {
@@ -187,70 +217,765 @@ pre {
   }
 }
 
-// A range input drawn as a rox slider: the 4px pill track with the accent
-// fill up to the value, and the 12px knob. The fill is a gradient stop at
-// --fill, which the markup sets from the value and enhance.js moves on input.
-// With no script the knob still moves and the fill just stays where it was.
+// ── Line layer ──
 //
-// `.seek` swaps the knob for the seek panel's playhead, a thin bright bar.
-.rox-range {
-  --fill: 0%;
-  --track: var(--bg-control-hover);
+// Every top-level section in `main` is a plate. Each plate draws its own
+// stretch of two hairline rails in the side margins, in its own ink
+// (`currentColor`), so the rails run down the whole page and change colour at
+// every seam. At a seam the lower plate draws the lower halves of the marks
+// there and the plate above draws the upper halves, each in its own ink:
+//   - a crop line across each margin
+//   - a ring on the left rail and a slash through the right one
+//   - on the inner pages, a comb across the content and an accent bar whose
+//     place steps across the page from seam to seam
+// The home page draws its seams as real elements instead (Seam.svelte), so
+// they can carry type, and its plates leave the comb and bar out.
+//
+// It's all one `::before` per plate, so a section must leave its own
+// `::before` to the layer.
 
-  appearance: none;
-  width: 100%;
-  height: 1em;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
+$plate: "main section:not(section section)";
+$line: var(--line);
+$slash: linear-gradient(
+  to bottom right,
+  transparent calc(50% - 0.65px),
+  $line calc(50% - 0.65px) calc(50% + 0.65px),
+  transparent calc(50% + 0.65px)
+);
+$ring: radial-gradient(circle, transparent 4.5px, $line 4.5px 5.5px, transparent 5.5px);
 
-  &::-webkit-slider-runnable-track {
-    height: 0.25em;
-    border-radius: 0.5em;
-    background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+// A bar an eighth of the content wide, `$at` of the way across.
+@function bar($at) {
+  @return linear-gradient(
+    to right,
+    transparent calc(#{$at} * 87.5%),
+    var(--accent) 0 calc(#{$at} * 87.5% + 12.5%),
+    transparent 0
+  );
+}
+
+$comb: repeating-linear-gradient(to right, $line 0 1px, transparent 1px 8px);
+$comb-long: repeating-linear-gradient(to right, $line 0 1px, transparent 1px 64px);
+
+main {
+  counter-reset: plate;
+}
+
+:where(#{$plate}) {
+  position: relative;
+  counter-increment: plate;
+}
+
+:where(#{$plate})::before {
+  // Where the plate's top seam is drawn. The first plate runs up under the
+  // header, so its marks sit on the header's rule instead.
+  --seam: 0px;
+  --line: color-mix(in srgb, currentcolor 58%, transparent);
+  // The halves that belong to the seam below. The last plate has none.
+  --below: var(--slash) var(--slash);
+  --below-ring: 12px 12px;
+  // Width of the comb and bar on the top and bottom seams.
+  --top-w: calc(100% - var(--edge) * 2);
+  --bottom-w: calc(100% - var(--edge) * 2);
+  // Where the bar sits on the top seam and the bottom one, set per plate below.
+  --at: 0;
+  --at-next: 0;
+
+  content: "";
+  // A plate's number duplicates nothing a reader needs, so it carries empty
+  // alt text. enhance.js fills in the total.
+  content: counter(plate, decimal-leading-zero) var(--plates, "") / "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: calc(var(--seam) + 22px) 0 0 calc(var(--rail) + 10px);
+  writing-mode: vertical-lr;
+  color: color-mix(in srgb, currentcolor 74%, transparent);
+  font: 500 clamp(9px, 0.6vw, 12px) / 1 var(--font-mono);
+  letter-spacing: 0.16em;
+  white-space: pre;
+
+  // How far a tick may run in from the right rail before it meets the content.
+  --reach: min(22px, var(--edge) - var(--rail) - 4px);
+
+  background:
+    // The rails, and a heavier stroke down the left one where each plate
+    // starts, beside its number.
+    linear-gradient(currentcolor 0 0) left calc(var(--rail) - 2px) top var(--seam) / 5px 64px,
+    linear-gradient($line 0 0) left var(--rail) top 0 / 1px 100%,
+    linear-gradient($line 0 0) right var(--rail) top 0 / 1px 100%,
+    // A scale down the inside of the right rail: a tick every 12px, a long one
+    // every 96px, counted from the seam, and longer ones at each quarter of
+    // the plate.
+    repeating-linear-gradient($line 0 1px, transparent 1px 12px) right calc(var(--rail) + 1px) top var(--seam) / 4px
+      100%,
+    repeating-linear-gradient($line 0 1px, transparent 1px 96px) right calc(var(--rail) + 1px) top var(--seam) /
+      min(11px, var(--reach)) 100%,
+    linear-gradient(currentcolor 0 0) right calc(var(--rail) + 1px) top 25% / var(--reach) 1px,
+    linear-gradient(currentcolor 0 0) right calc(var(--rail) + 1px) top 50% / var(--reach) 1px,
+    linear-gradient(currentcolor 0 0) right calc(var(--rail) + 1px) top 75% / var(--reach) 1px,
+    // Crop lines across both margins, stopping short of the content.
+    linear-gradient($line 0 0) left calc(var(--rail) - 7px) top var(--seam) / calc(var(--edge) - var(--rail) - 5px)
+      1px,
+    linear-gradient($line 0 0) right calc(var(--rail) - 7px) top var(--seam) / calc(var(--edge) - var(--rail) - 5px)
+      1px,
+    // This plate's halves of the marks on its top seam.
+    $ring left calc(var(--rail) - 5.5px) top calc(var(--seam) - 6px) / 12px 12px,
+    $slash right var(--rail) top var(--seam) / var(--slash) var(--slash),
+    bar(var(--at)) left var(--edge) top var(--seam) / var(--top-w) 4px,
+    $comb-long left var(--edge) top var(--seam) / var(--top-w) 9px,
+    $comb left var(--edge) top var(--seam) / var(--top-w) 4px,
+    // And of the marks on its bottom seam.
+    $ring left calc(var(--rail) - 5.5px) bottom -6px / var(--below-ring),
+    $slash right calc(var(--rail) - var(--slash)) bottom 0 / var(--below),
+    bar(var(--at-next)) left var(--edge) bottom 0 / var(--bottom-w) 4px,
+    $comb-long left var(--edge) bottom 0 / var(--bottom-w) 9px,
+    $comb left var(--edge) bottom 0 / var(--bottom-w) 4px;
+  background-repeat: no-repeat;
+  // The padding places the label, and mustn't move the lines.
+  background-origin: border-box;
+
+  @media (max-width: 950px) {
+    padding: calc(var(--seam) + 16px) 0 0 var(--edge);
+    writing-mode: horizontal-tb;
+  }
+}
+
+:where(#{$plate})[id]::before {
+  content: "";
+  content: counter(plate, decimal-leading-zero) var(--plates, "") "   #" attr(id) / "";
+}
+
+// The bar on the seam above plate n sits at a step that climbs across the
+// content and back over ten seams. The plate above draws its other half.
+@for $n from 2 through 24 {
+  $k: ($n - 2) % 10;
+  $at: math.div(if($k <= 5, $k, 10 - $k), 5);
+
+  :where(main > section:nth-of-type(#{$n}))::before {
+    --at: #{$at};
   }
 
-  &::-moz-range-track {
-    height: 0.25em;
-    border-radius: 0.5em;
-    background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+  :where(main > section:nth-of-type(#{$n - 1}))::before {
+    --at-next: #{$at};
+  }
+}
+
+:where(main > section:first-of-type)::before {
+  --seam: var(--mast);
+  --top-w: 0px;
+}
+
+// The home page's hero opens the page and carries no number. Its seams count
+// from the section after it, and so does the margin label.
+main > #top {
+  counter-increment: none;
+}
+
+main > #top::before {
+  content: "#top" / "";
+}
+
+:where(main > section:last-of-type)::before {
+  --below: 0 0;
+  --below-ring: 0 0;
+  --bottom-w: 0px;
+}
+
+:where(main:has(> .seam) section:not(section section))::before {
+  --top-w: 0px;
+  --bottom-w: 0px;
+
+  // Set flat, the number would sit on the seam's own label.
+  @media (max-width: 950px) {
+    font-size: 0;
+  }
+}
+
+// ── Article pages ──
+//
+// Every page off the home page is a stack of plates: an `.intro`, `.block`
+// sections (some of them a tinted `.band`) and a flood `.closer`, each full
+// width with its content on the header's margins.
+//
+// Past 950px a reading block (`.narrow`) is a 12 column grid composed one of
+// three ways, picked from what the block holds:
+//   rail     the heading stands in the first four columns and stays in view
+//            beside the text, which takes the rest
+//   spread   every other block with two or more paragraphs sets its heading
+//            across the top and its paragraphs in two columns under it
+//   figure   a block with a capture or drawing puts its text in one column
+//            and the figure in the other, swapping sides from block to block
+// `.wide` content (tables, lists, ladders) runs the full width under the rail.
+
+main > section.shell {
+  margin-inline: 0;
+  padding-inline: var(--edge);
+}
+
+.block {
+  padding-block: clamp(56px, 6.4vw, 136px);
+  font-size: clamp(16px, 1.12vw, 20px);
+
+  h2 {
+    margin: 0 0 0.75em -0.04em;
+    font-size: clamp(30px, 3.5vw, 68px);
+    line-height: 1;
+    letter-spacing: -0.055em;
   }
 
-  &::-webkit-slider-thumb {
-    appearance: none;
-    width: 0.75em;
-    height: 0.75em;
-    margin-top: -0.25em;
+  // An author's own remark at the end of a section.
+  .aside {
+    margin-top: var(--space-lg);
+    color: var(--text-bright);
+    font-style: italic;
+  }
+
+  // A ruled, numbered list. `.limits` is what rox doesn't do.
+  .limits,
+  .ruled {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: limit;
+    color: var(--text-secondary);
+    font-size: 0.92em;
+
+    li {
+      position: relative;
+      padding: 0.85em 0 0.95em 3.4em;
+      border-top: 1px solid var(--border);
+      counter-increment: limit;
+
+      &::before {
+        content: counter(limit, decimal-leading-zero);
+        content: counter(limit, decimal-leading-zero) / "";
+        position: absolute;
+        left: 0;
+        top: 1.15em;
+        color: var(--accent-text);
+        font: 500 0.72em / 1 var(--font-mono);
+        letter-spacing: 0.08em;
+      }
+    }
+  }
+
+  .callout-wrap {
+    margin-top: var(--space-lg);
+  }
+
+  // A capture set between paragraphs, with or without a caption.
+  .capture {
+    margin: var(--space-xl) 0 0;
+
+    + * {
+      margin-top: var(--space-xl);
+    }
+  }
+
+  figcaption,
+  .caption {
+    max-width: 62ch;
+    margin-top: var(--space-sm);
+    padding-left: 14px;
+    border-left: 2px solid var(--accent);
+    color: var(--text-secondary);
+    font-size: var(--step--1);
+  }
+}
+
+// The grid itself, and the reading blocks inside it. The closer keeps a
+// layout of its own further down.
+$grid: ":is(.block.narrow, .block > .narrow)";
+$reading: ":is(.block:not(.closer).narrow, .block:not(.closer) > .narrow)";
+$even: ":is(.block:not(.closer):nth-child(even of .block).narrow, .block:not(.closer):nth-child(even of .block) > .narrow)";
+$figure: ":has(> :is(.capture, .side))";
+
+@media (min-width: 951px) {
+  #{$grid} {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+
+    > * {
+      min-width: 0;
+    }
+
+    // A list runs in two columns, ruled across.
+    > :is(.limits, .ruled) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gap);
+      border-bottom: 1px solid var(--border);
+    }
+
+    > :is(.limits, .ruled):has(li:only-child) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // ── Rail ──
+
+  // The heading spans every explicit row, so the text beside it stacks from
+  // the top. The last row is flexible and takes whatever height the heading
+  // has over the text, instead of the gaps opening between paragraphs.
+  #{$reading} {
+    grid-template-rows: repeat(12, auto) 1fr;
+
+    > * {
+      grid-column: 5 / -1;
+    }
+
+    > .prose {
+      max-width: var(--measure);
+    }
+
+    > h2 {
+      grid-column: 1 / span 4;
+      grid-row: 1 / -1;
+      position: sticky;
+      top: clamp(24px, 3vw, 56px);
+      margin-bottom: 0;
+      padding-right: var(--gap);
+      font-size: clamp(28px, 2.75vw, 58px);
+      hyphens: auto;
+    }
+
+    > :is(.callout-wrap, .note, .aside) {
+      grid-column: 5 / span 6;
+    }
+
+    // Wide content lands in the first row the heading leaves free, under it.
+    > :is(.wide, .table-scroll) {
+      grid-column: 1 / -1;
+    }
+
+    > :is(.wide, .table-scroll, .limits, .ruled) {
+      margin-top: var(--space-lg);
+    }
+  }
+
+  // A block with no heading, a lone callout, sits in the middle columns.
+  #{$reading}:not(:has(> h2)) > * {
+    grid-column: 3 / span 8;
+  }
+
+  // ── Spread ──
+
+  #{$even}:has(> .prose > p + p):not(#{$figure}, :has(pre, > .wide, > .limits, > .ruled)) {
+    grid-template-rows: none;
+
+    > h2 {
+      grid-column: 1 / span 9;
+      grid-row: auto;
+      position: static;
+      margin-bottom: 0.75em;
+      padding-right: 0;
+      font-size: clamp(30px, 3.5vw, 68px);
+    }
+
+    > .prose {
+      grid-column: 1 / -1;
+      // Two columns of about 68 characters each, however wide the window.
+      max-width: calc(68em + var(--gap) * 3);
+      columns: 2;
+      column-gap: calc(var(--gap) * 3);
+
+      > * {
+        margin: 0 0 var(--space-md);
+        break-inside: avoid;
+      }
+    }
+
+    > :is(.callout-wrap, .note, .aside) {
+      grid-column: 7 / -1;
+    }
+  }
+
+  // ── Figure ──
+
+  #{$reading}#{$figure} {
+    > * {
+      grid-column: 1 / span 5;
+    }
+
+    > h2 {
+      grid-row: auto;
+      position: static;
+      margin-bottom: 0.6em;
+      padding-right: 0;
+    }
+
+    > :is(.capture, .side) {
+      grid-column: 6 / -1;
+      grid-row: 1 / -1;
+      position: sticky;
+      top: clamp(24px, 3vw, 56px);
+      margin: 0;
+    }
+
+    > :is(.capture, .side) + * {
+      margin-top: var(--space-md);
+    }
+
+    // Wide content still runs the full width, under both columns.
+    > :is(.wide, .limits, .ruled, h3) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  #{$even}#{$figure} {
+    > * {
+      grid-column: 8 / -1;
+    }
+
+    > :is(.capture, .side) {
+      grid-column: 1 / span 7;
+    }
+
+    > :is(.wide, .limits, .ruled, h3) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// Two plain sections in a row share a plate. A hairline across the content
+// marks the seam, and the line layer's crop lines finish it in the margins.
+.block:not(.band, .closer) + .block:not(.band, .closer) {
+  background: linear-gradient(var(--border) 0 0) top center / calc(100% - var(--edge) * 2) 1px no-repeat;
+}
+
+.band {
+  background: linear-gradient(115deg, var(--bg-tint), var(--bg-root));
+}
+
+// The opening: a title and a lede over the look's artwork, which runs up
+// underneath the header as it does on the home page.
+.intro {
+  --mountains: url("/home/ridges.webp");
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin: calc(-1 * var(--mast) - 1px) 0 0;
+  padding: calc(var(--mast) + clamp(52px, 6vw, 128px)) var(--edge) clamp(56px, 6vw, 128px);
+  background: var(--bg-plate);
+
+  // On `::after`, since the line layer has the plate's `::before`.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--mountains) right bottom / max(100%, 1100px) 100% no-repeat;
+    filter: hue-rotate(var(--hue)) saturate(var(--sat));
+    // Faint, and gone before it reaches the title.
+    opacity: 0.5;
+    mask-image: linear-gradient(100deg, transparent 30%, black 92%);
+    pointer-events: none;
+  }
+
+  h1 {
+    max-width: 18ch;
+    margin-left: -0.05em;
+    font-size: clamp(40px, 6.2vw, 124px);
+    line-height: 0.94;
+    font-weight: 740;
+    font-variation-settings: "wdth" 78;
+    letter-spacing: -0.06em;
+  }
+
+  .lede {
+    max-width: 52ch;
+    margin-top: clamp(22px, 2.4vw, 46px);
+    color: var(--text);
+    font-size: clamp(18px, 1.5vw, 27px);
+    line-height: 1.45;
+  }
+
+  // A download button or a screenshot under the lede.
+  .lede + * {
+    margin-top: clamp(24px, 2.2vw, 44px);
+  }
+
+  // The lede steps in under the title on a wide window, onto the grid's third
+  // column, so the opening already leans the way the blocks do.
+  @media (min-width: 951px) {
+    .lede,
+    .lede ~ * {
+      margin-left: calc((100% - 11 * var(--gap)) / 12 * 2 + 2 * var(--gap));
+    }
+  }
+}
+
+html.light .intro {
+  --mountains: url("/home/ridges-light.webp");
+}
+
+[data-look="diffuse"] .intro::after {
+  opacity: 0.08;
+}
+
+// The last section floods in the look's colour, with everything in it
+// re-inked to sit on that.
+.closer {
+  --text-bright: var(--on-flood);
+  --text: var(--on-flood);
+  --text-secondary: var(--on-flood);
+  --text-muted: var(--on-flood);
+  --accent: var(--on-flood);
+  --accent-hover: color-mix(in srgb, var(--on-flood) 82%, var(--flood));
+  --accent-text: var(--on-flood);
+  --accent-text-hover: var(--on-flood);
+  --text-on-accent: var(--flood);
+  --border: color-mix(in srgb, var(--on-flood) 30%, transparent);
+  --bg-control: color-mix(in srgb, var(--on-flood) 10%, transparent);
+  --bg-panel: color-mix(in srgb, var(--on-flood) 8%, transparent);
+
+  background: var(--flood);
+  color: var(--on-flood);
+
+  // The closer is the last card: the heading runs long, the rest hangs under
+  // it on the left.
+  @media (min-width: 951px) {
+    &.narrow > *,
+    > .narrow > * {
+      grid-column: 1 / span 6;
+    }
+
+    &.narrow > h2,
+    > .narrow > h2 {
+      grid-column: 1 / span 10;
+    }
+  }
+
+  h2 {
+    font-size: clamp(34px, 5vw, 104px);
+  }
+
+  a:not(.plain) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose {
+    margin-bottom: var(--space-lg);
+  }
+}
+
+// ── Shared pieces of the full-width layout ──
+
+// Small capitals in the mono face, for control and measurement labels.
+.caps {
+  font: 520 clamp(10px, 0.72vw, 13px) / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+
+// The filled download button.
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  width: fit-content;
+  padding: 0.83em 1.45em;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font: 650 clamp(17px, 1.28vw, 23px) / 1.25 var(--font-sans);
+  letter-spacing: -0.025em;
+
+  &:hover {
+    background: var(--accent-hover);
+    color: var(--text-on-accent);
+  }
+}
+
+// An underlined text link with an arrow, in the colour of its surroundings.
+.onward {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid;
+  color: inherit;
+  font-size: clamp(15px, 1.1vw, 20px);
+  font-weight: 600;
+
+  &:hover {
+    color: inherit;
+    border-color: transparent;
+  }
+}
+
+// A word set on its side down the edge of a section.
+.vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 850 clamp(54px, 6vw, 140px) / 0.85 var(--font-display);
+  font-variation-settings: "wdth" 75;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  // Rotated kana and hanzi would read upside down. They stand upright and run
+  // top to bottom.
+  &:lang(ja),
+  &:lang(zh-Hans) {
+    transform: none;
+    text-orientation: upright;
+    letter-spacing: 0;
+    font-size: clamp(40px, 4.4vw, 100px);
+    line-height: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // Workspace and theme changes wipe across the window on a diagonal.
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: rox-wipe 0.48s cubic-bezier(0.2, 0.65, 0.24, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes rox-wipe {
+    from {
+      clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%);
+    }
+
+    to {
+      clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  // A section's top edge arrives slanted and levels out as it scrolls in. The
+  // slant is a share of the window's width, so a tall section on a phone
+  // doesn't lose its first screen to it.
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rox-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 26%;
+    }
+
+    @keyframes rox-enter {
+      from {
+        clip-path: polygon(0 0, 100% 7vw, 100% 100%, 0 100%);
+      }
+
+      to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      }
+    }
+  }
+}
+
+// ── Tabbed sections ──
+//
+// A row of tabs over panels that share one grid cell. home.js runs every
+// `[data-tabs]` list. Each panel's own layout belongs to its section.
+
+.tab-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 64px);
+  margin-bottom: 3vw;
+  border-bottom: 1px solid var(--border);
+  // A long row scrolls sideways on a phone instead of wrapping.
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  html:not(.js) & {
+    display: none;
+  }
+
+  button {
+    flex: none;
+    padding: 12px 0;
     border: 0;
-    border-radius: 50%;
-    background: var(--accent);
+    border-bottom: 4px solid transparent;
+    background: none;
+    color: var(--text);
+    font: 650 clamp(16px, 1.65vw, 32px) var(--font-display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text-bright);
+    }
+
+    &[aria-selected='true'] {
+      border-color: currentcolor;
+      color: var(--accent-text);
+    }
   }
 
-  &::-moz-range-thumb {
-    width: 0.75em;
-    height: 0.75em;
-    border: 0;
-    border-radius: 50%;
-    background: var(--accent);
-  }
+  // Once home.js has measured the row, one bar slides between the tabs in
+  // place of each tab's own border. A section can colour it with --tab-ink.
+  &[data-ink] {
+    position: relative;
 
-  &:focus-visible {
-    outline-offset: 0.25em;
-  }
+    button[aria-selected='true'] {
+      border-color: transparent;
+    }
 
-  &.seek::-webkit-slider-thumb {
-    width: 0.125em;
-    height: 1em;
-    margin-top: -0.375em;
-    border-radius: 0;
-    background: var(--text-bright);
-  }
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: var(--ink-w);
+      height: 4px;
+      background: var(--tab-ink, var(--accent-text));
+      translate: var(--ink-x) 0;
+      pointer-events: none;
+    }
 
-  &.seek::-moz-range-thumb {
-    width: 0.125em;
-    height: 1em;
-    border-radius: 0;
-    background: var(--text-bright);
+    @media (prefers-reduced-motion: no-preference) {
+      &::after {
+        transition: translate 0.34s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+    }
+  }
+}
+
+// The panels share one cell, so the section keeps the height of the tallest
+// and nothing below it moves when the tab changes.
+html.js .tab-stack {
+  display: grid;
+}
+
+html.js .tab-pane {
+  grid-area: 1 / 1;
+  min-width: 0;
+
+  &:not(.current) {
+    visibility: hidden;
+  }
+}
+
+// Stacked in one column a short panel under a tall one's height is mostly
+// blank, so on a phone each panel takes its own height.
+@media (max-width: 950px) {
+  html.js .tab-pane:not(.current) {
+    display: none;
+  }
+}
+
+html:not(.js) .tab-pane + .tab-pane {
+  margin-top: 5vw;
+}
+
+// A panel the reader just left stays up while it fades, under the new one.
+// home.js plays the motion and takes the class off when it's done.
+@media (min-width: 951px) {
+  html.js .tab-pane.leaving {
+    visibility: visible;
+    pointer-events: none;
   }
 }

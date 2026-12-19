@@ -1,20 +1,6 @@
-// Makes trailing-slash URLs resolve.
-//
 // `trailingSlash: 'never'` writes build/download.html. GitHub Pages serves that
-// for /download, but /download/ looks only for download/index.html, so anyone
-// who pastes a URL with a trailing slash gets a 404. Pages cannot redirect, and
-// people paste trailing slashes constantly.
-//
-// So every page also gets copied to <name>/index.html. Both forms return 200,
-// and because the copy carries the same canonical tag as the original, search
-// engines still index exactly one URL: the slash-free one. That is the reason to
-// copy rather than to switch trailingSlash to 'always', which would rewrite
-// every canonical and churn URLs that are already indexed.
-//
-// It walks, rather than reading the top level, because the translations live a
-// directory down: build/de/download.html needs build/de/download/index.html the
-// same way the English one does, and a flat pass would have quietly left three
-// languages' worth of pasted URLs broken.
+// for /download, but /download/ looks only for download/index.html and Pages
+// can't redirect. So every page is also copied to <name>/index.html.
 
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -22,8 +8,7 @@ import process from 'node:process'
 
 const BUILD = path.resolve('build')
 
-// index.html is already the root document, and 404.html is what Pages serves
-// for unmatched paths. Neither has a trailing-slash form worth creating.
+// 404.html is what Pages serves for unmatched paths.
 const SKIP = new Set(['index.html', '404.html'])
 
 async function alias(dir: string): Promise<number> {

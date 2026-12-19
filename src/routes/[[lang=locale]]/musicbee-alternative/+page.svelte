@@ -89,46 +89,8 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-block: var(--space-md) var(--space-lg);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
   .intro-line {
     margin-bottom: var(--space-lg);
-  }
-
-  .limits {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-sm);
-    color: var(--text-secondary);
-    font-size: var(--step--1);
   }
 
   /* :global, because the bold run comes out of a message through {@html} and
@@ -142,15 +104,5 @@
     margin-top: var(--space-md);
     color: var(--text-muted);
     font-size: var(--step--1);
-  }
-
-  .aside {
-    margin-top: var(--space-lg);
-    color: var(--text-bright);
-    font-style: italic;
-  }
-
-  .closer .prose {
-    margin-bottom: var(--space-lg);
   }
 </style>

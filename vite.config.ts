@@ -14,8 +14,6 @@ export default defineConfig({
     port: 5178,
   },
   build: {
-    // The site ships almost no JS. Inlining anything under 4k saves requests
-    // on the handful of small assets that do get imported.
     assetsInlineLimit: 4096,
   },
 })

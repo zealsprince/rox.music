@@ -1,25 +1,24 @@
-// The site's entire client runtime. Pages are prerendered with csr = false, so
-// no Svelte reaches the browser and this is the only script that does: theme
-// toggling and picking the download that matches the visitor's OS.
-//
-// Bundled by scripts/build-enhance.ts to static/js/enhance.js and loaded with
-// defer. Everything here is an enhancement, so the pages are complete and
-// usable with it blocked.
+// Runs on every page. Bundled by scripts/build-enhance.ts to
+// static/js/enhance.js.
+
+import { wireFlair } from './enhance/flair'
+import { wireLookShots } from './enhance/lookshots'
+import { wirePlates } from './enhance/plates'
+import { wireWorkspaceViews } from './enhance/workspaces'
 
 type Theme = 'dark' | 'light'
 type PlatformId = 'linux' | 'macos' | 'windows'
 
 const STORAGE_KEY = 'rox-theme'
+const LOOK_KEY = 'rox-look'
 
 function currentTheme(): Theme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
 /**
- * Screenshots with a light variant pick it through a `prefers-color-scheme`
- * media query, which is right at first paint but deaf to the manual toggle.
- * Forcing the media attribute to `all` or `not all` makes the browser
- * re-evaluate and swap the image without a reload.
+ * A `prefers-color-scheme` media query on a <source> ignores the manual toggle.
+ * Forcing media to `all` or `not all` makes the browser swap without a reload.
  */
 function applyThemeToImages(theme: Theme): void {
   const sources = document.querySelectorAll<HTMLSourceElement>('source[data-light]')
@@ -28,20 +27,8 @@ function applyThemeToImages(theme: Theme): void {
 }
 
 /**
- * A themed image only ever downloads the half matching the current theme, so
- * the toggle points every one of them at a file the browser has never seen and
- * they blink in one after another. Once the page is loaded and idle, pull the
- * other half into cache so the swap is instant.
- *
- * Each warm is a clone of the real <picture> with its media queries inverted,
- * so the browser negotiates format and width exactly the way it would for the
- * live one instead of us reconstructing a URL and guessing at avif support.
- * They run one at a time: this is background work and has no business
- * competing with anything the visitor asked for.
- *
- * Clones rather than an IntersectionObserver on the real ones because the
- * workspaces page is a CSS radio-tab switcher. Its unselected panels have no
- * layout box, so they would never intersect and never warm.
+ * Warms the off-theme half of each themed <picture> by cloning it with its media
+ * inverted, so the browser negotiates format and width as it would for the real one.
  */
 function warmOffThemeImages(): void {
   const queue = [...document.querySelectorAll<HTMLElement>('picture')]
@@ -56,9 +43,8 @@ function warmOffThemeImages(): void {
     = 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'
   document.body.append(attic)
 
-  // Read once up front. A toggle part way through would otherwise turn the rest
-  // of the queue around to fetch the half that is now on screen and already in
-  // cache, leaving the half we were warming for still missing.
+  // Read once. A toggle midway would otherwise turn the rest of the queue to the
+  // half that's already on screen and cached.
   const wantLight = currentTheme() === 'dark'
 
   const next = (): void => {
@@ -78,9 +64,7 @@ function warmOffThemeImages(): void {
       return
     }
 
-    // The clone exists to fill a cache, not to be content: no lazy gate holding
-    // it back, no priority taken from anything real, and no second copy of the
-    // alt text for a screen reader to walk into.
+    // Empty alt so a screen reader doesn't read a second copy of the real image.
     img.loading = 'eager'
     img.removeAttribute('fetchpriority')
     img.alt = ''
@@ -92,7 +76,6 @@ function warmOffThemeImages(): void {
   next()
 }
 
-/** Runs work after the page has settled, so warming never delays first paint. */
 function whenIdle(run: () => void): void {
   const start = (): void => {
     if ('requestIdleCallback' in window)
@@ -107,38 +90,104 @@ function whenIdle(run: () => void): void {
     window.addEventListener('load', start, { once: true })
 }
 
+function store(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value)
+  }
+  catch {
+    // Storage throws when blocked, as in some private modes.
+  }
+}
+
+/**
+ * Runs a change of look or theme inside a view transition where the browser
+ * has them, which app.scss draws as a diagonal wipe. home.js listens for the
+ * event to swap its capture.
+ */
+function changeAppearance(change: () => void): void {
+  const run = (): void => {
+    change()
+    document.dispatchEvent(new CustomEvent('rox:appearance'))
+  }
+
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    run()
+  else
+    document.startViewTransition(run)
+}
+
 function applyTheme(theme: Theme): void {
   const root = document.documentElement
   root.classList.toggle('dark', theme === 'dark')
   root.classList.toggle('light', theme === 'light')
   applyThemeToImages(theme)
-  try {
-    localStorage.setItem(STORAGE_KEY, theme)
-  }
-  catch {
-    // Storage blocked in private mode. The toggle still works for this page
-    // view, it just will not survive a reload.
-  }
+  store(STORAGE_KEY, theme)
 }
 
 function wireThemeToggle(): void {
   const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle')
   for (const button of buttons) {
     button.addEventListener('click', () => {
-      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark')
+      changeAppearance(() => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'))
     })
   }
 }
 
 /**
- * Best guess at the visitor's OS from the UA. Only used to promote one download
- * card that is already on the page, so a wrong guess costs a scroll and never
- * hides anything.
+ * The appearance bar's workspace swatches. The choice is the `data-look` on
+ * <html>, which tokens.scss turns into the page's colours. It's stored, and
+ * app.html's inline script puts it back before first paint.
  */
+function wireLooks(): ((id: string) => void) | null {
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-look-pick]')]
+  if (!picks.length)
+    return null
+
+  const root = document.documentElement
+  const name = document.querySelector<HTMLElement>('[data-look-name]')
+  const ids = picks.map(pick => pick.dataset.look ?? '')
+
+  const mark = (): void => {
+    // A stored id from a workspace that no longer ships falls back to the first.
+    if (!ids.includes(root.dataset.look ?? ''))
+      root.dataset.look = ids[0]
+
+    for (const pick of picks) {
+      const on = pick.dataset.look === root.dataset.look
+      pick.setAttribute('aria-pressed', String(on))
+      if (on && name)
+        name.textContent = pick.dataset.lookPick ?? ''
+    }
+  }
+
+  const choose = (id: string): void => {
+    if (id === root.dataset.look)
+      return
+
+    changeAppearance(() => {
+      root.dataset.look = id
+      store(LOOK_KEY, id)
+      mark()
+    })
+  }
+
+  for (const pick of picks)
+    pick.addEventListener('click', () => choose(pick.dataset.look ?? ids[0]))
+
+  for (const step of document.querySelectorAll<HTMLButtonElement>('[data-look-step]')) {
+    step.addEventListener('click', () => {
+      const at = ids.indexOf(root.dataset.look ?? ids[0])
+      choose(ids[(at + Number(step.dataset.lookStep) + ids.length) % ids.length])
+    })
+  }
+
+  mark()
+  return choose
+}
+
 function detectPlatform(): PlatformId | null {
   const ua = navigator.userAgent
-  // Order matters. Android carries "Linux" and iPadOS carries "Mac OS X", and
-  // neither should match a desktop build.
+  // Mobile goes first: Android UAs carry "Linux" and iOS ones carry "Mac OS X".
   if (/Android|iPhone|iPad|iPod/i.test(ua))
     return null
   if (/Win/i.test(ua))
@@ -157,13 +206,8 @@ function markPlatform(): void {
 
   document.documentElement.dataset.platform = platform
 
-  // The hero's primary button is a generic "Download" link until we know
-  // better. Swap its href and label for the matching asset.
-  //
-  // The label comes off the button as a whole sentence with `%s` where the
-  // platform name goes, because this script has no idea what language the page
-  // it landed on is in. Building it here out of a word and a name would work in
-  // English and put the pieces in the wrong order everywhere else.
+  // The label template is a whole translated sentence with `%s` for the name,
+  // since word order differs between languages.
   const primary = document.querySelector<HTMLAnchorElement>('[data-download-primary]')
   const asset = document.querySelector<HTMLAnchorElement>(
     `[data-download-asset="${platform}"]`,
@@ -178,108 +222,7 @@ function markPlatform(): void {
   }
 }
 
-/** Seconds as the seek panel's clock: m:ss. */
-function clock(secs: number): string {
-  const whole = Math.max(0, Math.round(secs))
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
-}
-
-/**
- * The home page's drawn panels take input: the seek strip, the volume, the
- * equalizer bands. Each slider is a real range input, so it already moves
- * with no script. This keeps the rest of the panel honest about it: the fill
- * behind the knob, the clocks and readouts, and the waveform's played share,
- * which the markup reads off one custom property on the panel.
- */
-function wireSliders(): void {
-  const sliders = document.querySelectorAll<HTMLInputElement>('input.rox-range')
-
-  const apply = (input: HTMLInputElement): void => {
-    const min = Number(input.min || 0)
-    const max = Number(input.max || 100)
-    const value = Number(input.value)
-    const share = (value - min) / (max - min)
-    input.style.setProperty('--fill', `${share * 100}%`)
-
-    const panel = input.closest<HTMLElement>('[data-live]')
-    if (!panel)
-      return
-    // Three spellings of one value, since CSS can't convert between them: the
-    // percentage for positions, the share for scale factors, the raw value
-    // for anything in the slider's own unit.
-    if (input.dataset.var) {
-      panel.style.setProperty(input.dataset.var, `${share * 100}%`)
-      panel.style.setProperty(`${input.dataset.var}-share`, String(share))
-      panel.style.setProperty(`${input.dataset.var}-value`, String(value))
-    }
-
-    // What the panel prints next to the slider, by what the slider is.
-    const out = (name: string, text: string): void => {
-      const target = panel.querySelector<HTMLElement>(`[data-out="${name}"]`)
-      if (target)
-        target.textContent = text
-    }
-    switch (input.dataset.kind) {
-      case 'seek': {
-        const duration = Number(input.dataset.duration || 0)
-        out('elapsed', clock(share * duration))
-        out('ending', `-${clock(duration - share * duration)}`)
-        break
-      }
-
-      case 'percent':
-        out(input.name, `${Math.round(value)}%`)
-        break
-
-      case 'db':
-        out(input.name, `${value > 0 ? '+' : ''}${value}`)
-        break
-    }
-  }
-
-  for (const input of sliders)
-    input.addEventListener('input', () => apply(input))
-
-  // The waveform is a seek strip too: a press or a drag anywhere on it moves
-  // the seek slider there, and the slider does the rest.
-  for (const wave of document.querySelectorAll<HTMLElement>('[data-waveform]')) {
-    const seekTo = (event: PointerEvent): void => {
-      const seek = wave.closest('[data-live]')?.querySelector<HTMLInputElement>('input[data-kind="seek"]')
-      if (!seek)
-        return
-
-      const box = wave.getBoundingClientRect()
-      const share = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width))
-      const min = Number(seek.min || 0)
-      const max = Number(seek.max || 100)
-      seek.value = String(min + share * (max - min))
-      apply(seek)
-    }
-
-    wave.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0)
-        return
-
-      // Captured, so the drag keeps scrubbing past the strip's ends, and
-      // the release ends it wherever it lands. No default, or the drag
-      // starts selecting the page once it leaves the panel.
-      event.preventDefault()
-      wave.setPointerCapture(event.pointerId)
-      seekTo(event)
-    })
-
-    wave.addEventListener('pointermove', (event) => {
-      if (wave.hasPointerCapture(event.pointerId))
-        seekTo(event)
-    })
-  }
-}
-
-/**
- * The workspaces page is a CSS radio-tab switcher, so a link into it can only
- * name a tab by its radio's id in the hash, and a hash on its own just scrolls
- * there. Checking the radio it names is what opens the tab.
- */
+/** A hash that names a radio input checks it, which opens a CSS radio tab. */
 function openHashTab(): void {
   const id = location.hash.slice(1)
   if (!id)
@@ -291,18 +234,21 @@ function openHashTab(): void {
 }
 
 function main(): void {
-  // Gates the CSS that reveals JS-only controls, so nothing dead ever renders.
+  // The CSS for controls that need this script keys off this class.
   document.documentElement.classList.add('js')
 
-  // A stored preference that disagrees with the OS means the inline script
-  // already set the right class while the images resolved against the wrong
-  // media query. Re-point them once, at the cost of one refetch for the
-  // minority who have overridden their OS.
+  // The inline script in app.html set the stored theme's class, but the images
+  // resolved against the OS media query.
   applyThemeToImages(currentTheme())
 
   wireThemeToggle()
-  wireSliders()
+  const choose = wireLooks()
+  if (choose)
+    wireWorkspaceViews(choose)
   markPlatform()
+  wirePlates()
+  wireLookShots()
+  wireFlair()
   openHashTab()
   window.addEventListener('hashchange', openHashTab)
   whenIdle(warmOffThemeImages)

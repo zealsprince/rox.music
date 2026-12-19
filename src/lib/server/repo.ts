@@ -2,13 +2,8 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
 
-// Repo stats for the header badge. Same shape as the release loader: fetched at
-// prerender, baked into the HTML, so a visitor never calls the GitHub API and
-// the site keeps shipping no client JavaScript for it.
-//
-// The cost is staleness. A push refreshes it, a rox release refreshes it through
-// the repository_dispatch, and the daily cron in deploy.yml catches the rest, so
-// the number is at worst a day behind.
+// Fetched at prerender. A push, a rox release (through repository_dispatch) and
+// the daily cron in deploy.yml each rebuild it.
 
 const API = 'https://api.github.com/repos/zealsprince/rox'
 const CACHE = path.resolve('src/data/repo.generated.json')

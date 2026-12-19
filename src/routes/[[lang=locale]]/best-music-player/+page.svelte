@@ -13,8 +13,7 @@
 
   const { t } = i18n()
 
-  // The year lives here and in the h1, never in the path. deploy.yml rebuilds
-  // daily, so both re-date themselves and the URL keeps working forever.
+  // The year comes from the build date. deploy.yml rebuilds daily.
   const TITLE = t('best-title', { year: YEAR })
   const DESCRIPTION = t('best-title.description')
 
@@ -43,9 +42,6 @@
   <h1>{TITLE}</h1>
   <p class="prose lede">{t('best-lede')}</p>
 
-  <!-- Kept in the intro rather than given a section of its own. A disclosure
-       belongs where the reader decides how to weigh the page, which is before
-       the first criterion, not floating in whitespace between two headings. -->
   <div class="disclosure">
     <Callout label={t('disclosure')}>
       <p>{t('best-disclosure')}</p>
@@ -80,9 +76,6 @@
     <p><Rich key="best-shortlist.p1" /></p>
     <p><Rich key="best-shortlist.p2" /></p>
     <p><Rich key="best-shortlist.p3" /></p>
-    <!-- Different examples from the ones the platform pages and the Foobar2000
-         comparison use, on purpose. These two are the library-ownership
-         argument, which is the one this page is actually about. -->
     <p class="aside">{t('best-shortlist.aside')}</p>
   </div>
 </section>
@@ -96,78 +89,83 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-top: var(--space-md);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
   .disclosure {
+    max-width: 64ch;
     margin-top: var(--space-lg);
   }
 
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
-  .criteria {
-    list-style: none;
+  /* The five criteria climb down the full width in a ladder, each one starting
+     halfway down the one before on the other side. */
+  .block .criteria {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-lg) var(--gap);
     margin: 0;
     padding: 0;
+    list-style: none;
     counter-reset: criteria;
-    display: grid;
-    gap: var(--space-lg);
   }
 
   .criteria li {
     counter-increment: criteria;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border);
   }
 
-  /* The number is decoration for a list that already has semantic order, so it
-     is generated rather than typed into the heading. */
-  .criteria h3 {
-    font-size: var(--step-1);
-    margin-bottom: var(--space-xs);
-  }
-
-  .criteria h3::before {
-    content: counter(criteria) '. ';
+  .criteria li::before {
+    content: counter(criteria, decimal-leading-zero);
+    content: counter(criteria, decimal-leading-zero) / '';
+    display: block;
+    margin-bottom: 0.18em;
     color: var(--accent-text);
-    font-variant-numeric: tabular-nums;
+    font: 760 clamp(44px, 4.6vw, 92px) / 0.9 var(--font-display);
+    font-variation-settings: 'wdth' 76;
+    letter-spacing: -0.06em;
+  }
+
+  .criteria h3 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--step-1);
   }
 
   .criteria p {
+    max-width: 58ch;
     color: var(--text-secondary);
-    font-size: var(--step--1);
   }
 
-  /* Italic and brighter than the prose around it, so it reads as the line the
-     section was walking toward rather than as a fourth paragraph. */
-  .aside {
-    margin-top: var(--space-lg);
-    color: var(--text-bright);
-    font-style: italic;
-  }
+  @media (min-width: 951px) {
+    .block .criteria {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      row-gap: 0;
+    }
 
-  .closer .prose {
-    margin-bottom: var(--space-lg);
+    .criteria li {
+      grid-column: 1 / span 5;
+      margin-bottom: var(--space-xl);
+    }
+
+    .criteria li:nth-child(even) {
+      grid-column: 7 / span 5;
+    }
+
+    .criteria li:nth-child(1) {
+      grid-row: 1 / span 2;
+    }
+
+    .criteria li:nth-child(2) {
+      grid-row: 2 / span 2;
+    }
+
+    .criteria li:nth-child(3) {
+      grid-row: 3 / span 2;
+    }
+
+    .criteria li:nth-child(4) {
+      grid-row: 4 / span 2;
+    }
+
+    .criteria li:nth-child(5) {
+      grid-row: 5 / span 2;
+    }
   }
 </style>

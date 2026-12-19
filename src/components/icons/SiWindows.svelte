@@ -1,12 +1,6 @@
 <script lang="ts">
-  // simple-icons dropped the Windows mark over trademark, so it lives here to
-  // complete the platform trio. Drawn to match the package's conventions
-  // exactly: 24x24 viewBox, currentColor fill, same prop names, so it drops into
-  // PlatformIcon.svelte beside SiApple and SiLinux with no special casing.
-  //
-  // The four panes of the Windows 11 logo, a plain 2x2 grid.
-  // Rest props so callers can pass aria-hidden, class, and friends, matching
-  // the API the simple-icons components exposed.
+  // simple-icons dropped the Windows mark over trademark. This is the Windows 11
+  // logo drawn to its conventions: 24x24 viewBox, currentColor fill.
   interface Props {
     color?: string
     size?: number

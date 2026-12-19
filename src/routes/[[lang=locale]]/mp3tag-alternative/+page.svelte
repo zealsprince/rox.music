@@ -65,7 +65,7 @@
 <section class="block band">
   <div class="shell narrow">
     <h2>{t('mp3tag-specs')}</h2>
-    <ul class="specs">
+    <ul class="ruled">
       <li><Rich key="mp3tag-spec-formats" /></li>
       <li><Rich key="mp3tag-spec-ratings" /></li>
       <li><Rich key="mp3tag-spec-genres" /></li>
@@ -98,62 +98,10 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-block: var(--space-md) var(--space-lg);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
-  .callout-wrap {
-    margin-top: var(--space-lg);
-  }
-
-  .specs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-md);
-    color: var(--text-secondary);
-    font-size: var(--step--1);
-  }
-
   /* :global, because the bold run comes out of a message through {@html} and
      Svelte's scoping class never lands on it. */
-  .specs :global(strong) {
+  .ruled :global(strong) {
     color: var(--text-bright);
     font-weight: 600;
-  }
-
-  .aside {
-    margin-top: var(--space-lg);
-    color: var(--text-bright);
-    font-style: italic;
-  }
-
-  .closer .prose {
-    margin-bottom: var(--space-lg);
   }
 </style>

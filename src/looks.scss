@@ -1,0 +1,891 @@
+// Each workspace's character past its colours, drawn from the workspace that
+// ships with rox (crates/rox/assets/workspaces/). Everything keys on the
+// `data-look` on <html>, which app.html sets before first paint, so none of
+// it needs the page script. The bar's swatches carry `data-look` too, which
+// is why every rule names `html`.
+//
+// A look paints. It doesn't move, resize or re-pad anything, and it brings no
+// typeface of its own, except the pixel faces on Phosphor and Critters and
+// Metro's Segoe. The section boxes, the line layer on each section's
+// `::before` and the figures' insides are left alone.
+
+@use "sass:string";
+
+// Both pixel display faces are sized down until every heading wraps on the
+// lines it takes in Default, measured at 1440, 1941 and 2556 wide.
+@font-face {
+  font-family: "Unifont";
+  src: url("/fonts/unifont-latin.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 87%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
+    U+2215;
+}
+
+@font-face {
+  font-family: "Unifont";
+  src: url("/fonts/unifont-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 87%;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+// Unifont is half an em wide, so at code and label sizes it reads a fifth
+// smaller than the Martian Mono it stands in for. This face evens that out.
+@font-face {
+  font-family: "Unifont Text";
+  src: url("/fonts/unifont-latin.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
+    U+2215;
+}
+
+@font-face {
+  font-family: "Unifont Text";
+  src: url("/fonts/unifont-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+// A terminal face for Phosphor. Departure Mono draws on an 11px grid.
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/departure-mono-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
+    U+2215;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/departure-mono-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Departure Display";
+  src: url("/fonts/departure-mono-latin.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 74%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
+    U+2215;
+}
+
+@font-face {
+  font-family: "Departure Display";
+  src: url("/fonts/departure-mono-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 74%;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+// `html` plus the attribute plus `:root` outweighs a component's scoped
+// `h2.s-hash` and the global tab rules without reaching for !important.
+@mixin look($id) {
+  html:root[data-look="#{$id}"] {
+    @content;
+  }
+}
+
+// Section headings and the inner pages' titles. The hero's h1 has its own fit.
+$heads: "main :is(h2, h3, h4), .intro h1";
+// Text links and buttons that stand on their own, outside the figures.
+$buttons: ".cta, .onward, .mast .get, #sources .routes a, #guides article a, #exchange .browse";
+
+// enhance/flair.ts marks a section that's out of the window, and anything a
+// look sets moving on it waits.
+html main > section[data-idle]::after,
+html main > section[data-idle] h2::after {
+  animation-play-state: paused;
+}
+
+// ── Foobar ──
+//
+// The plain desktop app. The tab ink is a raised bevel and the call to action
+// a push button that sinks when pressed.
+
+@include look(foobar) {
+  --hi: #ffffff;
+  --lo: #404040;
+
+  ::selection {
+    background: #316ac5;
+    color: #fff;
+  }
+
+  .tab-row[data-ink]::after {
+    background: linear-gradient(var(--hi) 0 1px, var(--tab-ink, var(--accent-text)) 1px 3px, var(--lo) 3px);
+  }
+
+  .cta {
+    box-shadow: inset 1px 1px #ffffff8c, inset -1px -1px #0000008c;
+
+    &:active {
+      box-shadow: inset 1px 1px #0000008c, inset -1px -1px #ffffff59;
+    }
+  }
+}
+
+// ── CaTRoX ──
+//
+// The foobar2000 skin: the open tab is marked with its amber rating dots, and
+// a link lights the way the playing row does.
+
+@include look(catrox) {
+  .tab-row[data-ink]::after {
+    background: radial-gradient(circle, var(--tab-ink, var(--accent-text)) 1.6px, transparent 2px) 0 50% / 8px 4px repeat-x;
+  }
+
+  .onward {
+    transition: background-color 0.15s;
+
+    &:is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--look) 26%, transparent);
+    }
+  }
+}
+
+// ── Llama ──
+//
+// The classic skinned player: its navy chrome, and the spectrum's colours on
+// the tabs, green for the row, yellow for the open one, and the ink running
+// green through yellow to red.
+
+@include look(llama) {
+  --ramp: linear-gradient(90deg, #009e00, #00d800 40%, #ffe000 70%, #ffb000 85%, #ff3b1f);
+
+  &.dark {
+    --bg-root: #12141c;
+    --bg-panel: #171b26;
+    --bg-elevated: #1c212e;
+    --bg-control: #2a3146;
+    --bg-control-active: #343d5a;
+    --bg-control-hover: #3a4464;
+    --bg-input: #0c0e14;
+    --bg-header: #1c212e;
+    --bg-toolbar: #1e2330;
+    --border: #3a4258;
+    --border-light: #46506a;
+    --text: #cfd4e4;
+    --text-secondary: #b6bdd2;
+    --text-dim: #a3abc4;
+    --text-muted: #969fba;
+    --text-faint: #8f98b3;
+    --tab: #00d800;
+    --tab-lit: #ffe000;
+  }
+
+  &.light {
+    --bg-root: #eef0f8;
+    --bg-panel: #e6eaf5;
+    --bg-elevated: #dfe4f2;
+    --bg-control: #c9d2e8;
+    --bg-control-active: #bac5e1;
+    --bg-control-hover: #b1bedc;
+    --bg-input: #f3f5fa;
+    --bg-header: #dfe4f2;
+    --bg-toolbar: #dae0f0;
+    --border: #a9b3d0;
+    --border-light: #9ba7c8;
+    --tab: #006b00;
+    --tab-lit: #6b4f00;
+  }
+
+  // Composition stays dark in the light theme, so it keeps the lit colours.
+  &.light #visuals {
+    --tab: #00d800;
+    --tab-lit: #ffe000;
+  }
+
+  ::selection {
+    background: #ffe000;
+    color: #12141c;
+  }
+
+  .tab-row {
+    [role="tab"] {
+      color: var(--tab);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--tab-lit);
+    }
+
+    &[data-ink]::after {
+      background: var(--ramp) calc(-1 * var(--ink-x, 0px)) 0 / 72vw 100%;
+    }
+  }
+
+  &.dark .tab-row [role="tab"] {
+    text-shadow: 0 0 6px color-mix(in srgb, var(--tab) 40%, transparent);
+  }
+
+  &.dark .tab-row [role="tab"][aria-selected="true"] {
+    text-shadow: 0 0 8px color-mix(in srgb, var(--tab-lit) 45%, transparent);
+  }
+}
+
+// ── Metro ──
+//
+// Flat tiles, big light type and pivots: content before chrome. No radius, no
+// shadow. Tabs are lowercase pivot headers, panes turn in from the side and
+// tiles tilt under a press.
+
+@include look(metro) {
+  --font-sans: "Segoe UI", "Selawik", "Golos Text", system-ui, sans-serif;
+  --font-display: "Segoe UI", "Martian Grotesk", system-ui, sans-serif;
+  --tiles: #0050ef, #d80073, #008a00, #a20025;
+
+  #{$heads} {
+    font-weight: 300;
+    font-variation-settings: "wdth" 100;
+    letter-spacing: -0.03em;
+  }
+
+  #guides h4,
+  #exchange h3 {
+    font-weight: 400;
+  }
+
+  .vertical {
+    font-weight: 200;
+    letter-spacing: -0.04em;
+    text-transform: lowercase;
+  }
+
+  // Pivot headers.
+  .tab-row {
+    gap: clamp(18px, 2vw, 40px);
+    border-bottom: 0;
+
+    [role="tab"] {
+      border: 0;
+      color: color-mix(in srgb, var(--text-bright) 52%, var(--bg-root));
+      font-weight: 300;
+      font-size: clamp(22px, 2.4vw, 46px);
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      transition: color 0.2s;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--text-bright);
+    }
+
+    &[data-ink]::after {
+      display: none;
+    }
+  }
+
+  // Composition stays dark in the light theme, where the page's bright text
+  // is near black. The open pivot takes the section's own ink there.
+  #visuals .tab-row [role="tab"][aria-selected="true"] {
+    color: inherit;
+  }
+
+  // The open pane turns in from the right.
+  @media (prefers-reduced-motion: no-preference) {
+    &.js .tab-pane.current:not(.leaving) {
+      animation: metro-turn 0.42s cubic-bezier(0.1, 0.9, 0.2, 1) both;
+    }
+  }
+
+  :is(#{$buttons}, .strip, .strip .name) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .onward,
+  #sources .routes a,
+  #guides article a {
+    transition: transform 0.12s, background-color 0.2s, color 0.2s;
+  }
+
+  .onward {
+    padding: 6px 14px;
+    border: 2px solid;
+
+    &:hover {
+      border-color: currentcolor;
+      background: var(--text-bright);
+      color: var(--bg-root);
+    }
+  }
+
+  :is(#sources, #exchange, .closer) .onward:hover {
+    background: var(--on-flood);
+    color: var(--flood);
+  }
+
+  #guides article a {
+    border: 0;
+    background: var(--bg-control);
+
+    .path {
+      color: var(--text-secondary);
+    }
+
+    &:is(:hover, :focus-visible) .path {
+      color: inherit;
+    }
+
+    &:is(:hover, :focus-visible) {
+      background: var(--accent);
+      color: var(--text-on-accent);
+    }
+  }
+
+  // Exchange's four formats as live tiles in the period's accents.
+  #exchange .collection a {
+    padding: clamp(12px, 1.1vw, 20px);
+    background: #0050ef;
+    color: #fff;
+    transition: transform 0.12s;
+
+    &:nth-child(2) {
+      background: #d80073;
+    }
+
+    &:nth-child(3) {
+      background: #008a00;
+    }
+
+    &:nth-child(4) {
+      background: #a20025;
+    }
+
+    h3 {
+      color: inherit;
+    }
+  }
+
+  :is(.onward, #sources .routes a, #guides article a, #exchange .collection a, .cta):active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes metro-turn {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+}
+
+// ── Phosphor ──
+//
+// A terminal that happens to play music: one P1 green, a pixel face for the
+// headings, tabs and labels, a block caret after each heading. The body keeps
+// the page's own sans: set in a monospace it wrapped sooner and made Guides
+// 300px taller at 1941 wide. The glass carries the workspace shader's scanlines, vignette and
+// slow sweep.
+
+$caret: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='22'%3E%3Crect x='.5' y='.5' width='11' height='21' fill='%2333ff33' stroke='%23000'/%3E%3C/svg%3E";
+$caret-light: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='22'%3E%3Crect x='.5' y='.5' width='11' height='21' fill='%23157a15' stroke='%23f1f5ec'/%3E%3C/svg%3E";
+
+@include look(phosphor) {
+  --font-display: "Departure Display", "Martian Mono", ui-monospace, monospace;
+  --font-mono: "Departure Mono", "Martian Mono", ui-monospace, monospace;
+  --glow: color-mix(in srgb, var(--look) 55%, transparent);
+
+  cursor: url($caret) 1 4, auto;
+
+  &.light {
+    --glow: transparent;
+
+    cursor: url($caret-light) 1 4, auto;
+  }
+
+  // A pixel face takes neither the variable axes nor the tight tracking.
+  :is(h1, h2, h3, h4, .vertical, .tab-row [role="tab"]):not(:lang(ja), :lang(zh-Hans)) {
+    font-variation-settings: normal;
+    letter-spacing: 0;
+  }
+
+  // It's wide, and a long Italian word in a heading outruns a phone. A
+  // monospaced space is a whole cell, which is what pushed headings onto an
+  // extra line, so the gap between words is pulled in.
+  :is(h1, h2, h3, h4) {
+    overflow-wrap: break-word;
+    word-spacing: -0.22em;
+  }
+
+  // The pixel face has no kana or hanzi, so these keep the page's display
+  // face and wrap as they do in Default.
+  :lang(ja),
+  :lang(zh-Hans) {
+    --font-display: "Martian Grotesk", var(--font-sans);
+  }
+
+  // Bloom on the lit type, dark only: on the light paper it only smears.
+  &.dark :is(h1, h2, h3, .vertical, .tab-row [role="tab"]) {
+    text-shadow: 0 0 0.35em var(--glow);
+  }
+
+  ::selection {
+    background: var(--look);
+    color: #000;
+  }
+
+  &.light ::selection {
+    background: var(--look-ink);
+    color: #f1f5ec;
+  }
+
+  // The caret after each section's heading, taking no room. It blinks in
+  // whole steps.
+  main :is(h2):not(.vertical)::after {
+    content: "";
+    display: inline-block;
+    width: 0.52em;
+    height: 0.86em;
+    margin: 0 -0.6em 0 0.08em;
+    background: currentcolor;
+    vertical-align: -0.08em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    main :is(h2):not(.vertical)::after {
+      animation: phosphor-blink 1.06s steps(1) infinite;
+    }
+  }
+
+  .tab-row[data-ink]::after {
+    transition-timing-function: steps(3);
+  }
+
+  .onward {
+    border-bottom-style: dashed;
+    transition: none;
+
+    &:is(:hover, :focus-visible) {
+      border-color: transparent;
+      background: var(--accent-text);
+      color: var(--bg-root);
+    }
+  }
+
+  :is(#sources, #exchange, .closer) .onward:is(:hover, :focus-visible) {
+    background: var(--on-flood);
+    color: var(--flood);
+  }
+
+  // The glass: scanlines on a 3px pitch and the rim's vignette, over the
+  // whole window as the workspace's shader is.
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    background:
+      repeating-linear-gradient(#000000 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, #000 100%);
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  &.light body::after {
+    background:
+      repeating-linear-gradient(#1e5c1e 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse 75% 70% at 50% 50%, transparent 60%, #1e5c1e 100%);
+    opacity: 0.08;
+  }
+
+  // The sweep: one soft row crossing the glass about every fourteen seconds,
+  // the workspace's own rate. It rests off screen.
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 90px;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--look) 7%, transparent) 85%, color-mix(in srgb, var(--look) 14%, transparent) 99%, transparent);
+    pointer-events: none;
+    transform: translateY(-100px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      animation: phosphor-sweep 13.7s linear infinite;
+    }
+  }
+
+  &.light body::before {
+    display: none;
+  }
+}
+
+@keyframes phosphor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes phosphor-sweep {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+// ── Critters ──
+//
+// The whole app as a 1-bit print: a bitmap face, a pixel cursor, buttons
+// that cast a dithered shadow and print solid under the pointer, a dithered
+// fade off the foot of each flooded section, and the workspace's own lace
+// corner in the footer.
+
+// An 8x8 Bayer ramp, 8 by 32 pixels, empty at the top row and solid by the
+// bottom, as a mask.
+$edge: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAgCAYAAAAv8DnQAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAR0lEQVR42rXPQQoAIAwDwfz/0+tdqjYlCiIUXUZJQqlF7CXjIuMCnQI3OI6hLFmG8swUiBmIGfaZb/ALt30E9guvr/YNny4s0LOHeV22pPgAAAAASUVORK5CYII=";
+// The workspace's frame.png, its light pixels as ink.
+$lace: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAABJUlEQVR42u1ZOxbDMAjT/S9Nh8x5dUDYgKUlQ/PsSsh8HOCBvTzf8O99W3x/9QnyerbyZ1lk4STrDYJ3PdcmUWd8FREZZFl2BSmicK4fgpHP6mqkETzrVPII2v3rPlERUuAlZUmR3oLo5hZMcEfJZ4vATpSoZH9WLikBFvmS9pYDDjgAnchjcxW4QoRWYkRtm9U5lugD2D16SwewLi1aIjoKt6wCWaPyyD5ghAO8lxwj7W+k36/IASNFiB6PliJEP4JgYhXw3uBEP6q0rAJGbrNLJkBWb19ShN0DzCgHQA7IG7lHOqDkcTgdmValcCRG3+iMsOepUdhujLTdbHOdeYkg8nKAyKsEqhSKvBKfHCAHiLxEUA6QA0RekAMkgsgLcoAgjMYPv7ttoXK574EAAAAASUVORK5CYII=";
+$arrow: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='36' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-8v2h2v4h2v4h-4v-4h-2v-4h-2v2h-2v2h-2v2h-2z' fill='%23000' stroke='%23fff' stroke-width='2' paint-order='stroke'/%3E%3C/svg%3E";
+// Two dither tones in the element's own ink, 2px dots.
+$p25: conic-gradient(from 90deg at 2px 2px, currentcolor 25%, transparent 0) 0 0 / 4px 4px;
+$p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+
+@include look(critters) {
+  // A 1-bit print has two inks: true black and the paper.
+  &.dark {
+    --bg-root: #000;
+    --bg-panel: #000;
+    --bg-header: #000;
+    --bg-elevated: #0c0c0c;
+  }
+
+  &.light {
+    --bg-root: #f2f0ea;
+    --bg-panel: #f2f0ea;
+    --bg-header: #e9e7df;
+  }
+
+  --font-display: "Unifont", "Martian Grotesk", var(--font-sans);
+  --font-mono: "Unifont Text", "Martian Mono", ui-monospace, monospace;
+
+  cursor: url($arrow) 1 1, auto;
+
+  // Pixel faces don't take a variable axis, a synthesized weight or tight
+  // tracking.
+  :is(#{$heads}, .vertical, .tab-row [role="tab"]):not(:lang(ja), :lang(zh-Hans)) {
+    font-weight: 400;
+    font-variation-settings: normal;
+    letter-spacing: 0;
+  }
+
+  :lang(ja),
+  :lang(zh-Hans) {
+    --font-display: "Martian Grotesk", var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--text-bright);
+    color: var(--bg-root);
+  }
+
+  // The tab ink prints as a half tone, a hovered tab gets a quarter tone.
+  .tab-row {
+    [role="tab"] {
+      transition: none;
+    }
+
+    [role="tab"]:hover {
+      background: $p25;
+      background-position: 0 100%;
+      background-size: 4px 4px;
+      background-repeat: repeat-x;
+      background-clip: border-box;
+    }
+
+    &[data-ink]::after {
+      background: $p50;
+      color: var(--tab-ink, var(--accent-text));
+      transition: none;
+    }
+  }
+
+  // Buttons: a hard 2px frame drawn outside the box, a quarter-tone shadow
+  // cast down and right of it, and the face printed solid under the pointer.
+  :is(#{$buttons}) {
+    box-shadow: 0 0 0 2px currentcolor;
+    transition: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 6px -7px -7px 6px;
+      background: $p25;
+      clip-path: polygon(calc(100% - 7px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 7px), calc(100% - 7px) calc(100% - 7px));
+      pointer-events: none;
+    }
+
+    &:is(:hover, :focus-visible) {
+      background: var(--btn-ink, var(--text-bright));
+      color: var(--btn-face, var(--bg-root));
+    }
+
+    &:is(:hover, :focus-visible) :is(span, .path) {
+      color: inherit;
+    }
+
+    &:is(:hover, :focus-visible)::before {
+      background: $p50;
+    }
+  }
+
+  // The shadow reaches 7px past a button, which past the window's edge would
+  // scroll the page sideways.
+  main > section {
+    overflow-x: clip;
+  }
+
+  // Each takes the shadow's anchor. Left static, the shadow sized itself to
+  // the nearest positioned ancestor, which for `.onward` was the section.
+  :is(#{$buttons}) {
+    position: relative;
+  }
+
+  :is(#sources, #exchange, .closer) {
+    --btn-face: var(--flood);
+    --btn-ink: var(--on-flood);
+  }
+
+  .cta:is(:hover, :focus-visible) {
+    background: var(--text-on-accent);
+    color: var(--accent);
+  }
+
+  // A flooded section dithers out into the page below it over its last
+  // 64px, which is padding.
+  :is(#sources, #exchange, .closer) {
+    isolation: isolate;
+  }
+
+  :is(#sources, #exchange, .closer)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    background: var(--bg-root);
+    mask: url("#{$edge}") 0 0 / 16px 64px repeat-x;
+    pointer-events: none;
+  }
+
+  // The workspace's lace, at three pixels to the texel, in the footer's
+  // far corner.
+  footer {
+    position: relative;
+    overflow: clip;
+  }
+
+  footer::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 192px;
+    height: 192px;
+    background: currentcolor;
+    mask: url($lace) 0 0 / 192px 192px;
+    image-rendering: pixelated;
+    opacity: 0.55;
+    pointer-events: none;
+    scale: -1 -1;
+  }
+}
+
+// ── Diffuse ──
+//
+// Just the playing album over a soft backdrop. Each section drifts with
+// blurred colour fields from the workspace's own palette, the figures sit on
+// rounded glass drawn outside their box, and everything eases long.
+
+@include look(diffuse) {
+  --field-a: #cf3047;
+  --field-b: #1a3287;
+  --field-c: #ffa29c;
+  --glass: color-mix(in srgb, var(--bg-panel) 55%, transparent);
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.2, 1);
+
+  &.light {
+    --field-a: #ffa8b5;
+    --field-b: #49c8c3;
+    --field-c: #87e0db;
+    --glass: color-mix(in srgb, #fff 45%, transparent);
+  }
+
+  &.dark #{$heads} {
+    text-shadow: 0 0 0.6em color-mix(in srgb, var(--field-c) 22%, transparent);
+  }
+
+  main > section {
+    overflow-x: clip;
+    isolation: isolate;
+  }
+
+  // The fields: three soft gradients on one layer, already as blurred as
+  // they'll ever be, so nothing asks for a filter.
+  main > section:not(:first-of-type)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 3% -6%;
+    background:
+      radial-gradient(38% 46% at 18% 30%, color-mix(in srgb, var(--field-a) 34%, transparent), transparent),
+      radial-gradient(44% 52% at 82% 70%, color-mix(in srgb, var(--field-b) 40%, transparent), transparent),
+      radial-gradient(30% 34% at 62% 18%, color-mix(in srgb, var(--field-c) 20%, transparent), transparent);
+    pointer-events: none;
+  }
+
+  main > section:nth-of-type(even)::after {
+    scale: -1 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(:first-of-type)::after {
+      animation: diffuse-drift 48s ease-in-out infinite alternate;
+    }
+  }
+
+  // Glass behind the figures, reaching out past their box so what they hold
+  // keeps its place and gets air on every side. The Composition frame keeps
+  // its own square edge and corner ticks.
+  :is(#library .chart, #integrations .tab-pane > figure.art, #integrations .tab-pane > .art > figure, #sound .desk) {
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: calc(-1 * var(--glass-air)) calc(-1 * var(--glass-air));
+      border-radius: calc(18px + var(--glass-air) / 2);
+      background: var(--glass);
+      box-shadow: inset 0 0 0 1px #ffffff1f, 0 18px 60px -20px color-mix(in srgb, var(--field-b) 45%, transparent);
+      pointer-events: none;
+    }
+  }
+
+  --glass-air: clamp(14px, 1.6vw, 28px);
+
+  :is(#library .chart, #integrations .tab-pane > figure.art, #sound .desk) {
+    position: relative;
+  }
+
+  .tab-row {
+    border-image: linear-gradient(90deg, var(--border-light), transparent) 1;
+
+    [role="tab"] {
+      transition: color 0.9s var(--ease-soft);
+    }
+
+    &[data-ink]::after {
+      border-radius: 2px;
+      box-shadow: 0 0 12px var(--tab-ink, var(--accent-text));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &[data-ink]::after {
+        transition: translate 0.9s var(--ease-soft), width 0.9s var(--ease-soft);
+      }
+    }
+  }
+
+  // The underline retracts instead of the link changing colour. It's drawn
+  // over the link's own border, which goes clear, so nothing moves.
+  .onward {
+    border-bottom-color: transparent;
+    background: linear-gradient(currentcolor 0 0) 0 100% / 100% 1px no-repeat;
+    background-origin: border-box;
+    transition: background-size 0.9s var(--ease-soft), opacity 0.9s var(--ease-soft);
+
+    &:hover {
+      background-size: 0% 1px;
+      background-position: 100% 100%;
+      opacity: 0.8;
+    }
+  }
+
+  #guides article a {
+    border-color: color-mix(in srgb, var(--text-bright) 16%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--bg-panel) 35%, transparent);
+    transition: background-color 0.9s var(--ease-soft), color 0.9s var(--ease-soft), border-color 0.9s var(--ease-soft);
+
+    &:is(:hover, :focus-visible) {
+      background: var(--accent);
+      color: var(--text-on-accent);
+    }
+  }
+
+  :is(.cta, .mast .get, .strip) {
+    border-radius: 999px;
+  }
+
+  .strip {
+    background: color-mix(in srgb, var(--bg-raised) 70%, transparent);
+    backdrop-filter: blur(18px) saturate(1.3);
+  }
+}
+
+@keyframes diffuse-drift {
+  50% {
+    transform: translate(2%, -3%) scale(1.04);
+  }
+
+  to {
+    transform: translate(-3%, 2%) scale(0.98);
+  }
+}
+
+// ── Evergreen ──
+//
+// The familiar streaming app: round pill buttons, and a round play button
+// that rises onto an Exchange sleeve under the pointer.
+
+$play: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%23000'/%3E%3C/svg%3E";
+
+@include look(evergreen) {
+  :is(.cta, .mast .get) {
+    border-radius: 999px;
+  }
+
+  // On the sleeve, which tilts with it, in its bottom right corner.
+  #exchange .collection .package::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    bottom: 7%;
+    width: clamp(36px, 22%, 56px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url($play) center / 46% no-repeat, var(--accent);
+    box-shadow: 0 8px 8px #0000004d;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+
+  @media (any-hover: hover) {
+    #exchange .collection a:hover .package::after {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  #exchange .collection a:focus-visible .package::after {
+    opacity: 1;
+    transform: none;
+  }
+}

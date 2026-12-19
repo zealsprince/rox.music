@@ -113,34 +113,6 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-top: var(--space-md);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
   /* :global, because the bold run comes out of a message through {@html} and
      Svelte's scoping class never lands on it. */
   .prose :global(strong) {
@@ -148,32 +120,7 @@
     font-weight: 600;
   }
 
-  .callout-wrap {
-    margin-top: var(--space-lg);
-  }
-
   .after-callout {
     margin-top: var(--space-lg);
-  }
-
-  .limits {
-    margin: 0;
-    padding-left: 1.1rem;
-    color: var(--text-secondary);
-    font-size: var(--step--1);
-  }
-
-  .limits li + li {
-    margin-top: var(--space-sm);
-  }
-
-  .aside {
-    margin-top: var(--space-lg);
-    color: var(--text-bright);
-    font-style: italic;
-  }
-
-  .closer .prose {
-    margin-bottom: var(--space-lg);
   }
 </style>

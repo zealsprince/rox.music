@@ -1,9 +1,6 @@
 <script lang="ts">
-  // The GitHub mark. Path lifted from simple-icons (CC0-1.0), which ships raw
-  // .svelte files behind an export map Vite cannot resolve for SSR. Three marks
-  // did not justify the dependency or the bundler workaround it needs.
-  // Rest props so callers can pass aria-hidden, class, and friends, matching
-  // the API the simple-icons components exposed.
+  // Path from simple-icons (CC0-1.0). The package ships raw .svelte files behind
+  // an export map Vite cannot resolve for SSR.
   interface Props {
     color?: string
     size?: number

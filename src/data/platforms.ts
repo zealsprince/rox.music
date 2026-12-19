@@ -1,21 +1,9 @@
-// Relative rather than `$types/release`: src/data/channels.ts derives the
-// download channels from this list and has to import under tsx as well as under
-// Vite, and the alias only exists in one of the two.
-import type { Platform } from '../types/release'
+// Relative, not `$types/release`: channels.ts imports this under tsx too, where
+// the alias doesn't exist.
+import type { Platform, Release, ReleaseAsset } from '../types/release'
 
-// The install steps mirror rox's README so the two never drift into telling
-// people different things. The artifact slugs have to match the `artifact`
-// values in rox's .github/workflows/release.yml matrix.
-//
-// Labels stay put: "Linux", "macOS" and "Windows" are names, and a page that
-// translated them would be naming something else. Steps and caveats are prose,
-// so they're keys.
-//
-// Every artifact a platform ships is a format on its card, reachable from the
-// chip strip in the card header: a visitor on a Flatpak distro who only sees a
-// tarball concludes there isn't one. The card shows one format at a time, so
-// the steps beside the button are the steps for the thing you are about to
-// download rather than a list to find yourself in.
+// The artifact slugs have to match the `artifact` values in rox's
+// .github/workflows/release.yml matrix.
 
 /** The Linux artifact slug, shared by the tarball and the AppImage. */
 const LINUX = 'linux-x86_64'
@@ -43,8 +31,7 @@ export const PLATFORMS: Platform[] = [
         key: 'download-btn-appimage',
         steps: ['install-linux-appimage'],
       },
-      // The bundle carries its own slug rather than the Linux one, because the
-      // Flatpak is built in a container of its own.
+      // Built by rox's flatpak.yml, which names the bundle with its own slug.
       {
         id: 'flatpak',
         suffix: 'flatpak-x86_64.flatpak',
@@ -58,8 +45,6 @@ export const PLATFORMS: Platform[] = [
     label: 'macOS',
     artifact: 'macos-aarch64',
     archive: 'dmg',
-    // The only platform shipping one artifact, so its card has no chip strip
-    // and these two are a real sequence rather than a pair of alternatives.
     steps: ['install-macos-1', 'install-macos-2'],
     footnote: null,
     cta: 'download-btn-dmg',
@@ -73,8 +58,6 @@ export const PLATFORMS: Platform[] = [
     steps: ['install-windows-portable'],
     footnote: null,
     cta: 'download-btn-portable',
-    // The installer leads: per-user install, Start menu entry, in-place
-    // upgrades. The zip stays for people who want portable mode.
     alts: [
       {
         id: 'alt',
@@ -90,3 +73,21 @@ export const PLATFORMS: Platform[] = [
 export const PLATFORM_BY_ID = Object.fromEntries(
   PLATFORMS.map(p => [p.id, p]),
 ) as Record<Platform['id'], Platform>
+
+/**
+ * What a one-click download hands each platform: the alt the download page
+ * leads with where the release carries it, which is the Windows installer,
+ * and the archive everywhere else.
+ */
+export function oneClickAssets(release: Release): ReleaseAsset[] {
+  return release.assets.map((archive) => {
+    const lead = PLATFORM_BY_ID[archive.platform].alts.find(alt => alt.lead)
+    if (!lead)
+      return archive
+
+    const asset = release.alts.find(alt =>
+      alt.platform === archive.platform && alt.name.endsWith(lead.suffix))
+
+    return asset ?? archive
+  })
+}

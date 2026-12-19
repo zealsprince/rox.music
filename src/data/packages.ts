@@ -1,6 +1,5 @@
 export interface PackageSource {
   id: string
-  /** Distro name. A name, not copy. */
   name: string
   /**
    * Message key. Value is the scope line beside the name, `.body` the prose
@@ -8,25 +7,14 @@ export interface PackageSource {
    * `.link` the label on the outbound link.
    */
   key: string
-  /** Shell lines, rendered as one block. The same in every language. */
   commands: string[]
   /** Whether this entry carries a `.caveat` attribute. */
   caveat: boolean
   href: string
 }
 
-// Verified against the real sources rather than written from memory:
-//
-//   AUR   rox-player 1.30.13-1, AGPL-3.0-only, source build (makedepends cargo,
-//         clang, gcc). rox-player-bin 1.30.13-1 repackages the linux-x86_64
-//         release tarball, so its installs land in the download counts.
-//         rox-player-git builds from a clone of main. Checked via the AUR
-//         RPC. Andrew co-maintains all three.
-//   Nix   `nix eval .#packages.x86_64-linux.default.name` on the rox repo
-//         returns rox-1.5.0, so the commands below hit a real derivation.
-//
-// Nothing here names a platform. The flake decides what it builds for, and
-// repeating that list on a marketing page only creates something to forget.
+// rox-player-bin on the AUR repackages the linux-x86_64 release tarball, so its
+// installs land in the download counts.
 export const PACKAGES: PackageSource[] = [
   {
     id: 'aur',

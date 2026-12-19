@@ -1,14 +1,13 @@
 <script lang="ts">
   import type { Release } from '$types/release'
   import Rich from '$components/Rich.svelte'
-  import { PLATFORM_BY_ID } from '$data/platforms'
+  import { oneClickAssets, PLATFORM_BY_ID } from '$data/platforms'
   import { SITE } from '$data/site'
   import { i18n } from '$lib/i18n/context'
   import { Download } from '@lucide/svelte'
 
   interface Props {
     release: Release
-    /** Centre the button and its lines, for a hero that is centred itself. */
     centered?: boolean
   }
 
@@ -16,16 +15,11 @@
 
   const { t } = i18n()
 
-  // Server-rendered this points at the releases page, which works for everyone
-  // including bots and people with JS off. enhance.js rewrites it to the direct
-  // asset once it knows the OS.
+  // enhance.js rewrites this to the direct asset once it knows the OS.
   const fallbackHref = SITE.releases
 
-  // enhance.js swaps the label once it knows the OS, and it has no locale of
-  // its own, so it gets the whole sentence with a hole where the platform name
-  // goes rather than two halves to glue together. "Download for Linux" and
-  // "Linux herunterladen" put the name in different places, and concatenation
-  // only ever knows one of them.
+  // enhance.js has no locale, so it gets the whole sentence with a slot for the
+  // platform name. Word order around the name differs per language.
   const detectedTemplate = t('download-cta-detected', { platform: '%s' })
 </script>
 
@@ -41,12 +35,10 @@
   </a>
 
   <!--
-    The per-platform hrefs enhance.js reads to rewrite the button above. Present
-    in the HTML so resolving one needs no fetch, hidden because the button is
-    the interface. Anchors rather than <link rel="prefetch">, which would have
-    the browser speculatively pull a whole download.
+    enhance.js reads these hrefs to rewrite the button above. Anchors because a
+    <link rel="prefetch"> would have the browser pull a whole download.
   -->
-  {#each release.assets as asset (asset.platform)}
+  {#each oneClickAssets(release) as asset (asset.platform)}
     <a
       hidden
       href={asset.url}
@@ -57,15 +49,13 @@
     </a>
   {/each}
 
-  <!--
-    The tarball above works everywhere, but on Arch or NixOS it is the wrong
-    answer: those two have a packaged rox that updates with the rest of the
-    system. Only shown once enhance.js has marked the visitor as Linux, so
-    nobody else reads a distro aside.
-  -->
   <p class="packaged"><Rich key="download-packaged" /></p>
 
-  <p class="meta"><Rich key="download-meta" args={{ version: release.version }} /></p>
+  <p class="meta">
+    <span>v{release.version}</span>
+    <span>{t('download-meta.platforms')}</span>
+    <span><Rich key="download-meta" /></span>
+  </p>
 </div>
 
 <style>
@@ -102,8 +92,22 @@
   }
 
   .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 0;
     color: var(--text-muted);
     font-size: var(--step--1);
+  }
+
+  /* A hairline between the parts, where the line used to carry dots. */
+  .meta span + span {
+    margin-left: 0.8em;
+    padding-left: 0.8em;
+    border-left: 1px solid var(--border);
+  }
+
+  .wrap.centered .meta {
+    justify-content: center;
   }
 
   .packaged {

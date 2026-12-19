@@ -1,8 +1,5 @@
 <!--
-  A real prerendered route, not the adapter's `fallback`. The fallback writes an
-  empty app shell, and with csr = false there is no client to fill it in, so
-  every 404 on the live site was a blank untitled page. This route prerenders to
-  build/404.html, which is exactly the file GitHub Pages serves for an unmatched
+  Prerenders to build/404.html, the file GitHub Pages serves for an unmatched
   path.
 -->
 <script lang="ts">
@@ -13,50 +10,49 @@
 </script>
 
 <!--
-  English only, and it stays that way. GitHub Pages serves one 404.html for
-  every unmatched path on the domain, /de/nonsense included, so a translated
-  copy would be a file nothing can ever route to. The links below are what
-  actually helps: they go to the real pages, where the picker is.
+  GitHub Pages serves one 404.html for every unmatched path, /de/nonsense
+  included, so a translated copy could never be routed to.
 -->
 <svelte:head>
   <title>{t('notfound-title')} - {SITE.name}</title>
   <meta name="description" content={t('notfound-title.description')} />
-  <!-- This route is reachable at /404 as well as through the Pages handler, so
-       it has to stay out of the index. `follow` still lets the links below pass
-       crawlers back into the real pages. -->
   <meta name="robots" content="noindex, follow" />
 </svelte:head>
 
-<section class="shell">
+<section class="shell intro">
   <p class="code">404</p>
   <h1>{t('notfound-h1')}</h1>
   <nav class="links" aria-label={t('notfound-nav')}>
     <a href={href('/download')}>{t('download-cta')}</a>
-    <a href={href('/workspaces')}>{t('nav-workspaces')}</a>
     <a href={href('/')}>{t('nav-home')}</a>
   </nav>
 </section>
 
 <style>
-  section {
-    padding-block: var(--space-2xl);
-    max-width: var(--measure);
+  /* One plate that fills the page down to the footer. This style only loads
+     on this page. */
+  :global(main) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro {
+    flex: 1 0 auto;
+    min-height: 62vh;
   }
 
   .code {
-    font-family: var(--font-mono);
-    font-size: var(--step-1);
+    margin-bottom: var(--space-sm);
     color: var(--accent-text);
-  }
-
-  h1 {
-    font-size: var(--step-3);
-    margin-block: var(--space-xs) var(--space-lg);
+    font: 500 var(--step-1) / 1 var(--font-mono);
+    letter-spacing: 0.08em;
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-md);
+    gap: var(--space-md) var(--space-lg);
+    margin-top: var(--space-xl);
+    font-size: var(--step-1);
   }
 </style>

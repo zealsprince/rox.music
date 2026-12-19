@@ -3,21 +3,8 @@ import { getContext, setContext } from 'svelte'
 import { translator } from './index'
 
 /**
- * The locale, and everything that depends on it, handed down through Svelte
- * context from the root layout.
- *
- * Context rather than props because every component needs it and only some of
- * them take props today: threading a locale through Header, Footer, Meta,
- * Screenshot and back out again would be six signatures widened to say one
- * thing. Context rather than a module-level global because a prerender renders
- * many locales in one process, and a global is how one page's language ends up
- * in another page's markup.
- *
- * Read it at component init, which is where `getContext` is legal:
- *
- * ```svelte
- * const { t, href } = i18n()
- * ```
+ * Set by the root layout. Never a module global: one prerender process renders
+ * many locales. Read it at component init, where `getContext` is legal.
  */
 export interface I18n extends Translator {
   /** This page's path in source form, no locale prefix: `/download`. */

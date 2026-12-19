@@ -25,8 +25,11 @@ vite.config.ts.timestamp-*
 # Build-time release data, refetched on every build
 /src/data/release.generated.json
 
-# Built from src/enhance.ts by the prebuild step
+# Built from src/enhance.ts, src/home.ts and src/milkdrop.ts by the prebuild step
 /static/js/enhance.js
+/static/js/home.js
+/static/js/milkdrop.js
+/static/js/radio.js
 
 # Build-time repo stats, refetched on every build
 /src/data/repo.generated.json

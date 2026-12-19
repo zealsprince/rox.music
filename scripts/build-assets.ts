@@ -1,8 +1,6 @@
 // Generates the app icons and social cards from the rox mark. Output is
-// committed, so this runs when the branding changes and never during a normal
-// build or in CI. Keeping it out of the build path also keeps text rendering
-// off the critical path: sharp draws SVG text with whatever fonts the machine
-// has, and a CI runner's font set is not this machine's.
+// committed and this stays out of CI: sharp draws SVG text with the host's
+// fonts, and a runner's font set differs.
 //
 //   npm run assets
 
@@ -14,7 +12,7 @@ import sharp from 'sharp'
 
 const STATIC = path.resolve('static')
 
-// The mark, in its measured bounding box. Same path as src/components/Logo.svelte.
+// Same path as src/components/Logo.svelte.
 const MARK
   = 'M257.04,474.529C122.391,341.297 61.981,140.351 211.128,59C210.725,59.398 '
     + '186.275,141.334 216.699,154.869C240.286,131.53 265.432,114.675 294.001,131.714'
@@ -25,7 +23,6 @@ const INK = '#121212'
 const AMBER = '#ffb300'
 const DIM = '#a0a0a0'
 
-/** The mark alone on the dark surface, square, for app icons. */
 function iconSvg(size: number): string {
   // The mark is 336 x 464.8. Fit it to 62% of the square by height and centre it.
   const scale = (size * 0.62) / 464.8
@@ -39,12 +36,7 @@ function iconSvg(size: number): string {
 </svg>`
 }
 
-/**
- * 1200x630 Open Graph card: mark and wordmark on one line, copy below, domain
- * at the foot. The mark is 336 x 464.8 in its own space, so its drawn width is
- * derived from the target height rather than guessed, and the wordmark starts
- * clear of it.
- */
+/** 1200x630 Open Graph card. */
 function cardSvg(heading: string, sub: string): string {
   const markHeight = 150
   const scale = markHeight / 464.8
@@ -80,11 +72,6 @@ const CARDS = [
     file: 'social/download.png',
     heading: 'rox',
     sub: 'Download for Linux, macOS and Windows.',
-  },
-  {
-    file: 'social/workspaces.png',
-    heading: 'rox',
-    sub: 'A whole look in one shareable file.',
   },
   {
     file: 'social/visualizer.png',

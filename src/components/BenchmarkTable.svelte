@@ -11,13 +11,8 @@
   import { i18n } from '$lib/i18n/context'
 
   interface Props {
-    /**
-     * Append the DeaDBeeF footnote. Only the homepage carries it: it's the page
-     * that presents the table as the argument, so it's the page that owes the
-     * reader the row that isn't there.
-     */
+    /** Append the DeaDBeeF footnote. */
     deadbeef?: boolean
-    /** Extra air above the method note, where the section around it wants it. */
     spaced?: boolean
   }
 
@@ -25,17 +20,9 @@
 
   const { t, info } = i18n()
 
-  // Numbers render through Intl against the page's language, so a German
-  // reader gets 2,3 s and 0,5 % rather than the shapes English uses.
   const num = info.htmlLang
 </script>
 
-<!--
-  One table, three pages. It used to be three copies of this markup and three
-  copies of the styles below, which was survivable while the cells were literal
-  strings and stopped being so the moment every number had to know what language
-  it was in.
--->
 <div class="table-scroll">
   <table>
     <caption class="visually-hidden">{t('benchmark-caption')}</caption>
@@ -65,8 +52,8 @@
                 ? t('benchmark-never-settles')
                 : secondsLabel(num, row.loadedSecs)}
             </span>
-            <!-- Presentation only: the number above it is the accessible
-                 value, so a screen reader gets one figure, not two. -->
+            <!-- Presentation only: the number above is the accessible value, so a
+                 screen reader reads one figure. -->
             <span class="track" aria-hidden="true">
               <span class="bar" style="--pct: {loadedPct(row)}%"></span>
             </span>
@@ -125,9 +112,6 @@
     font-weight: 500;
   }
 
-  /* Competitor names read as text, not as six amber links, so rox's own accented
-     row stays the thing the eye lands on. The outbound arrow is suppressed for
-     the same reason: a whole column of them is noise. */
   .player {
     color: inherit;
     text-decoration: underline;
@@ -145,10 +129,6 @@
     border-bottom: 0;
   }
 
-  /* A measure under each number rather than a block behind it: in flow, inside
-     the cell's own box, so nothing bleeds into the neighbouring column. Scaled
-     linearly against the worst result, because 180 MB against 2.8 GB is the
-     entire point of this section and a log axis would hide it. */
   .bar-cell .value {
     display: block;
   }
@@ -163,8 +143,6 @@
   .bar {
     display: block;
     height: 100%;
-    /* Grows leftward from the right edge, so it starts where the
-       right-aligned number it belongs to ends. */
     width: var(--pct);
     margin-left: auto;
     background: var(--gridline);
@@ -197,9 +175,8 @@
     margin-top: var(--space-md);
   }
 
-  /* :global, because these links come out of a message through {@html} and
-     Svelte's scoping class never lands on them. Any rule aimed at something
-     inside rich text needs this. */
+  /* :global, because these links come out of {@html} and Svelte's scoping
+     class never lands on them. */
   .method :global(a) {
     color: inherit;
     text-decoration: underline;

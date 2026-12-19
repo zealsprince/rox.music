@@ -3,10 +3,6 @@
 The marketing and download site for [rox](https://github.com/zealsprince/rox). SvelteKit
 prerendered to static HTML, served from GitHub Pages.
 
-Every route is prerendered with `csr = false`, so no framework JavaScript reaches the
-browser. The only script is `src/enhance.ts`, about a kilobyte, which handles the theme
-toggle and picks the download matching the visitor's OS. The pages work without it.
-
 ## Getting started
 
 Node.js, version in `.node-version`.
@@ -33,7 +29,9 @@ src/
   params/        # Route param matchers
   routes/        # SvelteKit routes, all under [[lang]]
   types/         # Shared types
-  enhance.ts     # The entire client runtime
+  enhance.ts     # Client script for every page, bundled to static/js/enhance.js
+  home.ts        # Client script for the home page, bundled to static/js/home.js
+  tokens.scss    # Colour per workspace and theme, type and spacing scales
 static/          # Copied to the site root verbatim
 ```
 
@@ -45,16 +43,13 @@ grid has, which sections a page has, which message key fills each one.
 The site ships in the same languages rox itself does, with the same source
 locale and the same Fluent catalogs: `src/locales/<id>/rox.ftl` here,
 `crates/rox-i18n/locales/<id>/rox.ftl` there. A string that exists in both
-should carry the same key. The decision behind the stack is
-[ADR 27](https://github.com/zealsprince/rox/blob/main/docs/02-architecture/decisions/27-adr-i18n.md)
-in the rox repo.
+should carry the same key.
 
 English lives at the site root and the rest sit behind a locale prefix, so
 `/download` and `/de/download` are the same page. Every route is under
 `[[lang=locale]]`, and the prerender crawler finds the translations through the
 language picker in the header, which is the only reason `/de` gets built at all.
-Slugs stay English: a translated path is a second URL to keep alive forever, and
-the one already indexed is worth more than the keyword.
+Slugs stay English.
 
 Adding a language is one row in `LOCALES` (`src/lib/i18n/registry.ts`) and one
 ftl file mirroring en-CA. Everything else follows: the picker, the hreflang
@@ -103,22 +98,17 @@ gh api 'repos/zealsprince/rox/releases?per_page=10' \
 ## Download counts
 
 The download page carries an all-time tally in the top right and a `Stats` disclosure
-under the platform cards. The landing page ends on the same breakdown. Each platform is a
-full-width strip, one segment per release with the oldest on the left, shaded against that
-platform's own best release; a segment's `title` carries the version, the date and the
-number. Built at prerender, so it works with JavaScript off, and `<details>` does the
-folding without any.
+under the platform cards. Each platform is a full-width strip, one segment per release
+with the oldest on the left, shaded against that platform's own best release; a segment's
+`title` carries the version, the date and the number. Built at prerender.
 
 `src/lib/server/downloads.ts` reads the counts off the GitHub releases API, with the same
 cache-then-fallback layering as the release loader. Nothing has to be stored for this: a
 release is already a point in time and its `download_count` is its own.
 
-A `Week` / `Release` button group switches between two views of the same counts. It's the
-radio-and-`:has()` switcher the workspaces page uses, so the state lives in the markup and
-no script runs. Two thresholds, not one: the control appears at four complete weeks, and
-week becomes the view the page opens on at twenty-six. Between them the weekly strip is
-there to be picked but doesn't lead, because a handful of recent weeks says less about the
-project than every release it has shipped.
+A `Week` / `Release` button group switches between two views of the same counts. The
+control appears at four complete weeks, and week becomes the view the page opens on at
+twenty-six.
 
 The weekly view is the one that needs storage, because `download_count` is a running total
 GitHub keeps no history for and a month not recorded can't be recovered later.
@@ -169,28 +159,15 @@ marked `kind: 'content'` in the source list and both read and written under
 
 UI icons come from `@lucide/svelte`. Brand marks live in `src/components/icons` as plain
 components: Apple, Tux and GitHub carry paths from simple-icons (CC0-1.0), and Windows is
-drawn here because simple-icons dropped it. They're local because the simple-icons Svelte
-package needs an `ssr.noExternal` workaround plus a barrel import of ~3000 icons, which
-four marks didn't justify. If the count grows past a handful, take the dependency.
+drawn here because simple-icons dropped it.
 
-Icons render to inline SVG at prerender. The cost is markup: roughly 300 bytes each,
-except Tux at 5.3 KB.
+Icons render to inline SVG at prerender.
 
 ## Social cards and app icons
 
 `npm run assets` draws the app icons and the Open Graph cards from the rox mark. Output
 is committed and it doesn't run during a build, because sharp renders SVG text with the
 host's fonts.
-
-## Fonts
-
-The site uses the system UI stack. If a webfont ever lands, self-host the woff2 under
-`static/fonts` with `font-display: swap` and a `preload`; no Google Fonts `@import`.
-
-## Colors
-
-`src/tokens.scss` mirrors rox's palette from `crates/rox-design/src/palette.rs`, role
-for role. Change a role in the app and change it here.
 
 ## License
 

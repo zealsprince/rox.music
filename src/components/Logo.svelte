@@ -1,7 +1,6 @@
 <script lang="ts">
-  // The rox mark, path lifted verbatim from crates/rox/assets/app/rox-music.svg
-  // with the nested Serif transforms flattened into the viewBox. Fill is
-  // currentColor so it takes whatever role the surrounding text is using.
+  // Path lifted from crates/rox/assets/app/rox-music.svg in the rox repo, with
+  // the nested Serif transforms flattened into the viewBox.
   interface Props {
     size?: string
   }
@@ -9,8 +8,7 @@
   const { size = '1.1em' }: Props = $props()
 </script>
 
-<!-- viewBox is the path's measured bounding box plus a 2-unit bleed, so the mark
-     fills the box with no baked-in padding. It is taller than it is wide. -->
+<!-- viewBox is the path's measured bounding box plus a 2-unit bleed. -->
 <svg
   height={size}
   viewBox="122 11.7 336 464.8"

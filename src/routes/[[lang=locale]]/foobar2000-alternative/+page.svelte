@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { PageData } from './$types'
   import DownloadButton from '$components/DownloadButton.svelte'
+  import LookShot from '$components/LookShot.svelte'
   import Meta from '$components/Meta.svelte'
   import Rich from '$components/Rich.svelte'
-  import Screenshot from '$components/Screenshot.svelte'
   import StructuredData from '$components/StructuredData.svelte'
   import { YEAR } from '$data/site'
   import { WORKSPACE_COUNT } from '$data/workspaces'
@@ -16,9 +16,6 @@
   const TITLE = t('fb-title', { year: YEAR })
   const DESCRIPTION = t('fb-title.description')
 
-  // Rows are claims about both players, so each one has to survive being read
-  // by someone who uses Foobar2000 daily. Where it still wins, the row says so.
-  // The key carries the area; `.fb` and `.rox` are the two cells.
   const ROWS = [
     { key: 'fb-row-linux', win: 'rox' },
     { key: 'fb-row-macos', win: 'even' },
@@ -76,20 +73,14 @@
     <p><Rich key="fb-does.p2" args={{ count: WORKSPACE_COUNT }} /></p>
   </div>
 
-  <!--
-    `sizes` tracks the reading column, not the wide shell: .shell.narrow caps at
-    --reading plus its own padding, which measures 787px. Past an 827px viewport
-    the column stops growing, so the image is a flat 787px from there up; below
-    it, the shell's padding is all that comes off the viewport. Measured in the
-    browser rather than derived, so re-check it if --reading moves.
-  -->
-  <div class="shot">
-    <Screenshot
-      id="catrox"
+  <figure class="capture">
+    <LookShot
+      look="catrox"
+      crop={{ x: 0, y: 0, w: 0.62, h: 0.96 }}
       alt={t('fb-shot-alt')}
-      sizes="(min-width: 827px) 787px, calc(100vw - 2.5rem)"
+      width="min(54vw, 1000px)"
     />
-  </div>
+  </figure>
 </section>
 
 <section class="block band">
@@ -125,16 +116,7 @@
   <div class="prose">
     <p>{t('fb-not.p1')}</p>
     <p>{t('fb-not.p2')}</p>
-    <!-- The counterweight to the three rows Foobar2000 wins. Not a walk-back:
-         the concessions above stay exactly as strong. Arriving late is a real
-         cost and it buys a real thing, and a comparison that only prices the
-         cost is as lopsided as one that only prices the win. -->
     <p>{t('fb-not.p3')}</p>
-    <!-- Deliberately last. Three paragraphs of concession have to land before a
-         line like this reads as a fact rather than as the sales pitch the
-         reader was bracing for. The two examples are picked because they have
-         no counterpart to name, so it stays a claim about what rox does rather
-         than a guess about what twenty years of components can't. -->
     <p class="aside">{t('fb-not.aside')}</p>
   </div>
 </section>
@@ -149,38 +131,6 @@
 </section>
 
 <style>
-  .intro {
-    padding-block: var(--space-xl) var(--space-lg);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .lede {
-    margin-block: var(--space-md) var(--space-lg);
-    font-size: var(--step-1);
-    color: var(--text-secondary);
-  }
-
-  .block {
-    padding-block: var(--space-xl);
-  }
-
-  .band {
-    background: var(--bg-panel);
-    border-block: var(--hairline) solid var(--border);
-  }
-
-  .block h2 {
-    font-size: var(--step-3);
-    margin-bottom: var(--space-md);
-  }
-
-  .shot {
-    margin-top: var(--space-lg);
-  }
-
   .table-scroll {
     margin-block: var(--space-lg) var(--space-sm);
     overflow-x: auto;
@@ -214,9 +164,6 @@
     white-space: nowrap;
   }
 
-  /* Dims the side that comes off worse on a row rather than accenting the
-     winner. Accenting rox in nine rows would read as a scorecard it wrote
-     about itself. */
   .loses {
     color: var(--text-faint);
   }
@@ -230,18 +177,6 @@
   .fine {
     color: var(--text-muted);
     font-size: var(--step--1);
-  }
-
-  /* Italic and brighter than the prose around it, so it reads as the line the
-     section was walking toward rather than as a fourth paragraph. */
-  .aside {
-    margin-top: var(--space-lg);
-    color: var(--text-bright);
-    font-style: italic;
-  }
-
-  .closer .prose {
-    margin-bottom: var(--space-lg);
   }
 
   .fine {
