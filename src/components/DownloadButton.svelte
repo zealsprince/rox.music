@@ -81,7 +81,7 @@
     font-size: var(--step-1);
     padding: 0.7em 1.4em;
     border: var(--hairline) solid var(--accent);
-    border-radius: var(--radius);
+    border-radius: var(--download-radius);
     transition: background 0.15s ease;
   }
 

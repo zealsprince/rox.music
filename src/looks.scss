@@ -96,7 +96,7 @@
 // Section headings and the inner pages' titles. The hero's h1 has its own fit.
 $heads: "main :is(h2, h3, h4), .intro h1";
 // Text links and buttons that stand on their own, outside the figures.
-$buttons: ".cta, .onward, .mast .get, #sources .routes a, #guides article a, #exchange .browse";
+$buttons: ".cta, #top .all, .onward, .mast .get, #sources .routes a, #guides article a, #exchange .browse";
 
 // enhance/flair.ts marks a section that's out of the window, and anything a
 // look sets moving on it waits.
@@ -111,6 +111,9 @@ html main > section[data-idle] h1::after {
 // a push button that sinks when pressed.
 
 @include look(foobar) {
+  --preview-radius: 2px;
+  --download-radius: 2px;
+
   --hi: #ffffff;
   --lo: #404040;
 
@@ -138,6 +141,9 @@ html main > section[data-idle] h1::after {
 // a link lights the way the playing row does.
 
 @include look(catrox) {
+  --preview-radius: 3px;
+  --download-radius: 3px;
+
   .tab-row[data-ink]::after {
     background: radial-gradient(circle, var(--tab-ink, var(--accent-text)) 1.6px, transparent 2px) 0 50% / 8px 4px repeat-x;
   }
@@ -158,6 +164,9 @@ html main > section[data-idle] h1::after {
 // green through yellow to red.
 
 @include look(llama) {
+  --preview-radius: clamp(5px, 0.6vw, 12px);
+  --download-radius: 3px;
+
   --ramp: linear-gradient(90deg, #009e00, #00d800 40%, #ffe000 70%, #ffb000 85%, #ff3b1f);
 
   &.dark {
@@ -197,12 +206,6 @@ html main > section[data-idle] h1::after {
     --tab-lit: #6b4f00;
   }
 
-  // Composition stays dark in the light theme, so it keeps the lit colours.
-  &.light #visuals {
-    --tab: #00d800;
-    --tab-lit: #ffe000;
-  }
-
   ::selection {
     background: #ffe000;
     color: #12141c;
@@ -238,6 +241,9 @@ html main > section[data-idle] h1::after {
 // tiles tilt under a press.
 
 @include look(metro) {
+  --preview-radius: 0px;
+  --download-radius: 0px;
+
   --font-sans: "Segoe UI", "Selawik", "Golos Text", system-ui, sans-serif;
   --font-display: "Segoe UI", "Martian Grotesk", system-ui, sans-serif;
   --tiles: #0050ef, #d80073, #008a00, #a20025;
@@ -281,12 +287,6 @@ html main > section[data-idle] h1::after {
     &[data-ink]::after {
       display: none;
     }
-  }
-
-  // Composition stays dark in the light theme, where the page's bright text
-  // is near black. The open pivot takes the section's own ink there.
-  #visuals .tab-row [role="tab"][aria-selected="true"] {
-    color: inherit;
   }
 
   // The open pane turns in from the right.
@@ -389,6 +389,9 @@ $caret: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12'
 $caret-light: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='22'%3E%3Crect x='.5' y='.5' width='11' height='21' fill='%23157a15' stroke='%23f1f5ec'/%3E%3C/svg%3E";
 
 @include look(phosphor) {
+  --preview-radius: 0px;
+  --download-radius: 0px;
+
   --font-display: "Departure Display", "Martian Mono", ui-monospace, monospace;
   --font-mono: "Departure Mono", "Martian Mono", ui-monospace, monospace;
   --glow: color-mix(in srgb, var(--look) 55%, transparent);
@@ -551,6 +554,9 @@ $p25: conic-gradient(from 90deg at 2px 2px, currentcolor 25%, transparent 0) 0 0
 $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 4px;
 
 @include look(critters) {
+  --preview-radius: 0px;
+  --download-radius: 0px;
+
   // A 1-bit print has two inks: true black and the paper.
   &.dark {
     --bg-root: #000;
@@ -660,6 +666,19 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
     color: var(--accent);
   }
 
+  // The full-width add-ons link meets the section's dither. A contained
+  // stroke gives it the same weight without a shadow hanging over the edge.
+  #exchange .browse {
+    margin-bottom: 38px;
+    padding-inline: clamp(14px, 1.7vw, 30px);
+    border-top: 0;
+    box-shadow: inset 0 0 0 2px currentcolor;
+
+    &::before {
+      display: none;
+    }
+  }
+
   // A flooded section dithers out into the page below it over its last
   // 64px, which is padding.
   :is(#sources, #exchange, .closer) {
@@ -709,6 +728,9 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
 // rounded glass drawn outside their box, and everything eases long.
 
 @include look(diffuse) {
+  --preview-radius: clamp(12px, 1.35vw, 29px);
+  --download-radius: 999px;
+
   --field-a: #cf3047;
   --field-b: #1a3287;
   --field-c: #ffa29c;
@@ -731,13 +753,64 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
     isolation: isolate;
   }
 
+  // Fade each section over its neighbour's extended background. Numbered
+  // sections share the overlap either side of a seam, articles meet directly.
+  main:has(> .seam, > .intro + .block) {
+    --blend: clamp(38px, 4.7vw, 104px);
+
+    > section + .block {
+      margin-top: calc(-2 * var(--blend));
+    }
+
+    > .seam + section,
+    > section + .block {
+      mask-image: linear-gradient(
+        transparent,
+        rgb(0 0 0 / 0.06) calc(0.35 * var(--blend)),
+        rgb(0 0 0 / 0.5) var(--blend),
+        rgb(0 0 0 / 0.94) calc(1.65 * var(--blend)),
+        black calc(2 * var(--blend))
+      );
+    }
+
+    > section {
+      overflow: clip;
+    }
+  }
+
+  main:has(> .seam) {
+    // Prevent the seam's two negative margins from collapsing together.
+    display: flex;
+    flex-direction: column;
+
+    > .seam {
+      margin-block: calc(-1 * var(--blend));
+    }
+  }
+
+  main > .intro {
+    background:
+      radial-gradient(ellipse at 78% 42%, color-mix(in srgb, var(--field-b) 24%, transparent), transparent 57%),
+      radial-gradient(ellipse at 12% 100%, color-mix(in srgb, var(--field-a) 22%, transparent), transparent 62%),
+      var(--bg-plate);
+  }
+
+  // A transparent block would let the previous section's edge show through.
+  main > .block:not(.band, .closer) {
+    background: var(--bg-root);
+  }
+
+  #visuals::after {
+    display: none;
+  }
+
   // The fields: three soft gradients on one layer, already as blurred as
   // they'll ever be, so nothing asks for a filter.
   main > section:not(:first-of-type)::after {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 3% -6%;
+    inset: -12% -6%;
     background:
       radial-gradient(38% 46% at 18% 30%, color-mix(in srgb, var(--field-a) 34%, transparent), transparent),
       radial-gradient(44% 52% at 82% 70%, color-mix(in srgb, var(--field-b) 40%, transparent), transparent),
@@ -756,8 +829,7 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
   }
 
   // Glass behind the figures, reaching out past their box so what they hold
-  // keeps its place and gets air on every side. The Composition frame keeps
-  // its own square edge and corner ticks.
+  // keeps its place and gets air on every side.
   :is(#library .chart, #integrations .tab-pane > figure.art, #integrations .tab-pane > .art > figure, #sound .desk) {
     isolation: isolate;
 
@@ -768,7 +840,7 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
       inset: calc(-1 * var(--glass-air)) calc(-1 * var(--glass-air));
       border-radius: calc(18px + var(--glass-air) / 2);
       background: var(--glass);
-      box-shadow: inset 0 0 0 1px #ffffff1f, 0 18px 60px -20px color-mix(in srgb, var(--field-b) 45%, transparent);
+      box-shadow: 0 0 14px 5px var(--glass), 0 18px 60px -20px color-mix(in srgb, var(--field-b) 45%, transparent);
       pointer-events: none;
     }
   }
@@ -825,7 +897,7 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
     }
   }
 
-  :is(.cta, .mast .get, .strip) {
+  :is(.mast .get, .strip) {
     border-radius: 999px;
   }
 
@@ -853,6 +925,9 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
 $play: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%23000'/%3E%3C/svg%3E";
 
 @include look(evergreen) {
+  --preview-radius: clamp(8px, 0.9vw, 19px);
+  --download-radius: 999px;
+
   :is(.cta, .mast .get) {
     border-radius: 999px;
   }

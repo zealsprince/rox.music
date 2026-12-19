@@ -26,6 +26,7 @@
   .callout {
     background: var(--bg-panel);
     border: var(--hairline) solid var(--border);
+    border-radius: var(--radius);
     border-left: 2px solid var(--accent);
     padding: var(--space-md);
   }

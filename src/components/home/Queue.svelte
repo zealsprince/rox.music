@@ -20,7 +20,7 @@
   ]
 </script>
 
-<section id="sources" class="reveal">
+<section id="sources">
   {#each RACKS as rack, side (side)}
     <div class="rack" class:right={side === 1} aria-hidden="true">
       <div class="belt">
@@ -55,7 +55,7 @@
 
     position: relative;
     overflow: hidden;
-    padding: clamp(78px, 8vw, 170px) 0;
+    padding: calc(clamp(78px, 8vw, 170px) + var(--blend, 0px)) 0;
     background: var(--flood);
     color: var(--on-flood);
   }
@@ -252,7 +252,7 @@
     section {
       display: flex;
       flex-direction: column;
-      padding: 58px var(--edge) 0;
+      padding: calc(58px + var(--blend, 0px)) var(--edge) var(--blend, 0px);
     }
 
     .copy {

@@ -82,12 +82,10 @@
           {#if tab.id === 'renderers'}
             <h2>{t('home-renderers.title')}</h2>
             <p>{t('home-renderers.body')}</p>
-            <p><Rich key="home-renderers.ember" /></p>
             {@render more(`${href('/plugins')}#renderers`, t('home-renderers.more'))}
           {:else if tab.id === 'canvas'}
             <h2>{t('home-canvas.title')}</h2>
             <p>{t('home-canvas.body')}</p>
-            <p>{t('home-canvas.built')}</p>
             {@render more(href('/music-visualizer'), t('home-visuals-more'))}
           {:else if tab.id === 'milkdrop'}
             <h2>{t('home-milkdrop.title')}</h2>
@@ -102,12 +100,11 @@
           {:else}
             <h2>{t('home-shaders.title')}</h2>
             <p>{t('home-shaders.body')}</p>
-            <p>{t('home-shaders.glass')}</p>
             {@render more(href('/music-visualizer'), t('home-visuals-more'))}
           {/if}
         </div>
 
-        <figure class="plate" data-kind={tab.kind}>
+        <figure class="plate" data-kind={tab.kind} class:milkdrop={tab.id === 'milkdrop'} class:theming={tab.id === 'theming'}>
           <figcaption aria-hidden="true">
             <span>{pad(i + 1)}/{pad(TABS.length)}</span>
             <span lang="en">{tab.mark}</span>
@@ -123,12 +120,15 @@
             {:else if tab.id === 'theming'}
               <ul class="looks" aria-label={t('home-theming.grid')}>
                 {#each WORKSPACES as look (look.id)}
-                  <li data-look-id={look.id}>
-                    <picture>
-                      <source srcset="{shots}{look.id}-dark-640.avif" type="image/avif" />
-                      <img src="{shots}{look.id}-dark-640.webp" alt="" width="640" height="396" loading="lazy" decoding="async" />
-                    </picture>
-                    <span lang="en">{look.name}</span>
+                  <li>
+                    <button type="button" disabled data-preview-look={look.id} aria-pressed={look.id === 'default'}>
+                      <picture>
+                        <source data-light media="(prefers-color-scheme: light)" srcset="{shots}{look.id}-light-640.webp" />
+                        <source srcset="{shots}{look.id}-dark-640.avif" type="image/avif" />
+                        <img src="{shots}{look.id}-dark-640.webp" alt="" width="640" height="396" loading="lazy" decoding="async" />
+                      </picture>
+                      <span lang="en">{look.name}</span>
+                    </button>
                   </li>
                 {/each}
               </ul>
@@ -143,46 +143,35 @@
 </section>
 
 <style>
-  /* Dark in both themes. The footage is the light source here. */
   section {
-    --rule: rgb(255 255 255 / 0.16);
+    --stage-paper: #050505;
+    --stage-surface: #000;
     --pad-r: max(7vw, var(--edge));
     --pad-b: clamp(56px, 5.5vw, 132px);
 
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: clamp(48px, 5vw, 120px) var(--pad-r) var(--pad-b) var(--edge);
-    background: #050505;
-    color: #f4f3ef;
+    padding: calc(clamp(48px, 5vw, 120px) + var(--blend, 0px)) var(--pad-r) calc(var(--pad-b) + var(--blend, 0px)) var(--edge);
+    background: var(--stage-paper);
+    color: var(--text-bright);
+  }
+
+  :global(html.light) section {
+    --stage-paper: #fff;
+    --stage-surface: #fff;
   }
 
   .vertical {
     position: absolute;
     top: 50%;
     right: 1vw;
-    color: var(--look);
+    color: var(--accent);
     translate: 0 -50%;
   }
 
-  /* The shared row takes its rule and idle tabs from the page's palette, which
-     is light on a light page. This section stays dark. */
   .tab-row {
-    --tab-ink: var(--look);
-
-    border-color: var(--rule);
-  }
-
-  .tab-row button {
-    color: #a9a7a3;
-  }
-
-  .tab-row button:hover {
-    color: #fff;
-  }
-
-  .tab-row button[aria-selected='true'] {
-    color: var(--look);
+    --tab-ink: var(--accent);
   }
 
   .slide {
@@ -230,7 +219,7 @@
   .story p {
     max-width: 42ch;
     margin-block: 1em;
-    color: #d7d5d3;
+    color: var(--text);
     font-size: clamp(15px, 1.08vw, 21px);
   }
 
@@ -238,7 +227,7 @@
      the link, not the pane. */
   .story .onward {
     position: relative;
-    color: var(--look);
+    color: var(--accent-text);
   }
 
   /* ── The plate ── */
@@ -252,7 +241,7 @@
   .plate {
     --bleed-t: 1.6vw;
     --bleed-r: calc(var(--pad-r) - var(--rail));
-    --bleed-b: var(--pad-b);
+    --bleed-b: calc(var(--pad-b) + var(--blend, 0px));
     --from: 27%;
     --safe-l: 26%;
     --fade-t: 3vw;
@@ -281,6 +270,11 @@
     }
   }
 
+  .plate.theming {
+    --from: 43.5%;
+    --safe-l: 4%;
+  }
+
   /* Labels can't sit under body text, so a diagram starts at the story's edge
      and only softens there. */
   .plate[data-kind='diagram'] {
@@ -298,7 +292,7 @@
     display: flex;
     justify-content: space-between;
     padding: 0 2px;
-    color: #8d8b87;
+    color: var(--text-muted);
     font: 500 clamp(10px, 0.72vw, 13px) var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -311,7 +305,7 @@
     inset: 0;
     isolation: isolate;
     overflow: hidden;
-    background: #000;
+    background: var(--stage-surface);
     mask-image:
       linear-gradient(
         to right,
@@ -337,10 +331,13 @@
     overflow: visible;
   }
 
-  /* The shader dissolves the capture into this same dark background. */
+  /* Feather the canvas itself so it blends with the section beneath it. */
   .frame:has(:global(.glass)) {
     background: transparent;
-    mask-image: none;
+    mask-image:
+      linear-gradient(to right, transparent, black 13% 89%, transparent),
+      linear-gradient(transparent, black 12% 76%, transparent);
+    mask-composite: intersect;
   }
 
   video {
@@ -362,26 +359,46 @@
     mix-blend-mode: luminosity;
   }
 
+  /* Reverse only the monochrome footage. The luminosity blend above
+     still takes its hue from the workspace after the inversion. */
+  :global(html.light) video.tinted {
+    filter: invert(1);
+  }
+
   /* ── Theming ── */
 
-  /* Runs off the section's right and bottom edges: the last column and row
-     are slices of their workspaces. */
+  .theming .frame {
+    background: transparent;
+    mask-image: none;
+  }
+
   .looks {
     position: absolute;
-    inset: var(--safe-t) 0 0 var(--safe-l);
+    inset: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2px;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 3px;
     margin: 0;
     padding: 0;
-    background: var(--rule);
     list-style: none;
   }
 
-  .looks li {
+  .looks button {
     position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
     overflow: hidden;
-    background: #000;
+    border: 0;
+    background: var(--bg-root);
+    color: var(--text-bright);
+    text-align: left;
+  }
+
+  .looks button:enabled {
+    cursor: pointer;
   }
 
   .looks img {
@@ -389,8 +406,34 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top left;
-    opacity: calc(0.7 + 0.3 * var(--lit, 0));
+    object-position: center;
+    opacity: 0.76;
+  }
+
+  .looks button:is(:hover, :focus-visible, [aria-pressed='true']) img {
+    opacity: 1;
+  }
+
+  .looks button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    pointer-events: none;
+  }
+
+  .looks button:enabled:hover::after {
+    border-color: color-mix(in srgb, var(--accent-text) 65%, var(--text-bright));
+  }
+
+  .looks button[aria-pressed='true']::after {
+    border: 2px solid var(--accent-text);
+  }
+
+  .looks button:focus-visible {
+    outline: 2px solid var(--text-bright);
+    outline-offset: -4px;
+    z-index: 1;
   }
 
   .looks span {
@@ -398,27 +441,27 @@
     top: 0;
     left: 0;
     padding: 3px 7px;
-    background: color-mix(in srgb, var(--look) calc(var(--lit, 0) * 100%), #050505);
-    color: color-mix(in srgb, #050505 calc(var(--lit, 0) * 100%), #d7d5d3);
+    background: var(--bg-root);
+    color: inherit;
     font: 500 clamp(9px, 0.66vw, 12px) var(--font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
-  /* The look this page is wearing, lit. */
-  :global(html[data-look='default']) li[data-look-id='default'],
-  :global(html[data-look='foobar']) li[data-look-id='foobar'],
-  :global(html[data-look='catrox']) li[data-look-id='catrox'],
-  :global(html[data-look='llama']) li[data-look-id='llama'],
-  :global(html[data-look='metro']) li[data-look-id='metro'],
-  :global(html[data-look='phosphor']) li[data-look-id='phosphor'],
-  :global(html[data-look='critters']) li[data-look-id='critters'],
-  :global(html[data-look='diffuse']) li[data-look-id='diffuse'],
-  :global(html[data-look='evergreen']) li[data-look-id='evergreen'] {
-    --lit: 1;
+  .looks button[aria-pressed='true'] span {
+    background: var(--accent);
+    color: var(--text-on-accent);
+  }
 
-    outline: 2px solid var(--look);
-    outline-offset: -2px;
+  @media (min-width: 951px) {
+    .plate.milkdrop {
+      --from: 39%;
+      --safe-l: 13%;
+      --bleed-b: min(2vw, var(--pad-b));
+    }
+  }
+
+  .milkdrop .frame {
+    background: transparent;
+    mask-image: none;
   }
 
   @media (max-width: 950px) {
@@ -438,7 +481,8 @@
 
     /* Edge to edge, in the flow, at 16:9. */
     .plate,
-    .plate[data-kind='diagram'] {
+    .plate[data-kind='diagram'],
+    .plate.theming {
       --bleed-t: 0px;
       --bleed-r: 0px;
       --bleed-b: 0px;

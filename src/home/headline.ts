@@ -13,7 +13,7 @@ interface Head {
 
 const root = document.documentElement
 
-/** The final segment takes the large type in the poster. */
+/** The final segment is the coloured phrase. */
 function fillHead(h1: HTMLElement, head: Segment[]): void {
   const fill = (span: Element, segments: Segment[]): void => {
     span.textContent = ''
@@ -31,25 +31,21 @@ function fillHead(h1: HTMLElement, head: Segment[]): void {
 
   fill(h1.children[0], head.slice(0, -1))
   fill(h1.children[1], head.slice(-1))
-  // The layered hero's outline copy of the lead-in.
-  fill(h1.children[2], head.slice(0, -1))
 }
 
 /**
- * Fit the final phrase into its share of the headline. The type scales
+ * Fit the title into its share of the width: the whole line on a desktop,
+ * the wider of the two stacked lines on a phone. The type and the gap scale
  * linearly, so one measurement gives the answer.
  */
 function fitHead(h1: HTMLElement): void {
   const section = h1.parentElement!
-  // Measure layout widths, independent of the title's animated scale. In
-  // the older variants the phrase fills a grid cell, so measure its text.
-  const end = h1.children[1] as HTMLElement
-  let width = end.offsetWidth
-  if (root.dataset.hero) {
-    const range = document.createRange()
-    range.selectNodeContents(end)
-    width = range.getBoundingClientRect().width
-  }
+  // Layout widths, so the title's animated scale doesn't count.
+  const [lead, end] = h1.children as HTMLCollectionOf<HTMLElement>
+  const style = getComputedStyle(h1)
+  const width = style.flexDirection === 'column'
+    ? Math.max(lead.offsetWidth, end.offsetWidth)
+    : lead.offsetWidth + end.offsetWidth + Number.parseFloat(style.columnGap)
 
   const current = Number.parseFloat(section.style.getPropertyValue('--shrink')) || 1
   const natural = width / current

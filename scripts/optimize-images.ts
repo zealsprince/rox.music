@@ -2,10 +2,10 @@
 //
 //   npm run images                  # reads ../rox
 //   ROX_REPO=/path/to/rox npm run images
-//   npm run images -- default tall-default   # only these ids, the rest of the manifest kept
+//   npm run images -- default plugins   # only these ids, the rest of the manifest kept
 //
-// `capture` and `tall` sources are the 2x site captures from the trailer
-// harness. They stay out of both repos, under ROX_CAPTURES.
+// `capture` sources are the 2x site captures from the trailer harness. They
+// stay out of both repos, under ROX_CAPTURES.
 //
 // Output is committed, so a normal build needs neither sharp nor the rox
 // checkout.
@@ -30,7 +30,7 @@ interface Source {
   widths?: number[]
 }
 
-type Kind = 'rox' | 'content' | 'capture' | 'tall'
+type Kind = 'rox' | 'content' | 'capture'
 
 const ROX = process.env.ROX_REPO ?? path.resolve('../rox')
 const CONTENT = path.resolve('static/content')
@@ -41,19 +41,15 @@ const PLACES: Record<Kind, { in: string, out: string, url: string }> = {
   rox: { in: ROX, out: path.resolve('static/screenshots'), url: '/screenshots' },
   content: { in: CONTENT, out: CONTENT, url: '/content' },
   capture: { in: path.join(CAPTURES, 'site-2x'), out: path.resolve('static/screenshots'), url: '/screenshots' },
-  tall: { in: path.join(CAPTURES, 'site-tall'), out: path.resolve('static/screenshots/tall'), url: '/screenshots/tall' },
 }
 
 const LOOKS = ['default', 'foobar', 'catrox', 'llama', 'metro', 'phosphor', 'critters', 'diffuse', 'evergreen']
 
-// Logical 1416x876 and 1416x1240, shot at 2x. Evergreen's look changed after
+// Logical 1416x876, shot at 2x. Evergreen's look changed after
 // its preview was shot, so its 2x capture keeps the old files and takes a new stem.
-const CAPTURE_SOURCES: Source[] = LOOKS.flatMap(look => [
-  look === 'evergreen'
-    ? { id: 'evergreen-2x', name: 'evergreen-2x', from: 'evergreen-dark.png', kind: 'capture' as const, widths: [640, 1024, 1416, 2832] }
-    : { id: look, from: `${look}-dark.png`, kind: 'capture' as const, widths: [640, 1024, 1416, 2832] },
-  { id: `tall-${look}`, name: look, from: `${look}-dark.png`, kind: 'tall' as const, widths: [708, 1416, 2832] },
-])
+const CAPTURE_SOURCES: Source[] = LOOKS.map(look => look === 'evergreen'
+  ? { id: 'evergreen-2x', name: 'evergreen-2x', from: 'evergreen-dark.png', kind: 'capture' as const, widths: [640, 1024, 1416, 2832] }
+  : { id: look, from: `${look}-dark.png`, kind: 'capture' as const, widths: [640, 1024, 1416, 2832] })
 
 const SOURCES: Source[] = [
   { id: 'hero', from: 'docs/screenshots/Preview_Dark.png' },

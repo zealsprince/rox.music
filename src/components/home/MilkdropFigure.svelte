@@ -1,7 +1,7 @@
 <script lang="ts">
   import { base } from '$app/paths'
   import { i18n } from '$lib/i18n/context'
-  import { SkipForward } from '@lucide/svelte'
+  import { Shuffle } from '@lucide/svelte'
 
   const { t } = i18n()
 </script>
@@ -18,10 +18,16 @@
 
   <span class="milk-name" aria-live="polite" data-milkdrop-name></span>
 
-  <button type="button" class="milk-next" data-milkdrop-next>
-    <SkipForward size={15} aria-hidden="true" />
-    <span>{t('home-milkdrop-fig.next')}</span>
-  </button>
+  <div class="milk-bar">
+    <div class="milk-buttons">
+      <button type="button" data-milkdrop-random>
+        <Shuffle size={15} aria-hidden="true" />
+        <span>{t('home-milkdrop-fig.random')}</span>
+      </button>
+    </div>
+
+    <div class="milk-dots" role="group" aria-label={t('home-milkdrop-fig.presets')} data-milkdrop-dots></div>
+  </div>
 </div>
 
 <style>
@@ -30,12 +36,13 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #000;
+    background: transparent;
   }
 
+  /* The picture is the safe rect from Visuals.svelte, with square edges. */
   .milk-view {
     position: absolute;
-    inset: 0;
+    inset: var(--safe-t, 0px) var(--safe-r, 0px) var(--safe-b, 0px) var(--safe-l, 0px);
   }
 
   .milk-still,
@@ -52,6 +59,11 @@
     object-fit: cover;
   }
 
+  /* Live presets already render in ink on light paper. */
+  :global(html.light) .milk-still {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
   /* No fade in. The still is the default look's, and fading over it would
      show its gold through any other look for half a second. The first
      frame is already a full picture. */
@@ -63,9 +75,9 @@
     opacity: 1;
   }
 
-  /* The name and the button only mean something once a preset runs. */
+  /* The name and the controls only mean something once a preset runs. */
   .milk-name,
-  .milk-next {
+  .milk-bar {
     position: absolute;
     z-index: 3;
     display: none;
@@ -75,7 +87,7 @@
     display: block;
   }
 
-  .milk:global(.running) .milk-next {
+  .milk:global(.running) .milk-bar {
     display: flex;
   }
 
@@ -89,8 +101,8 @@
     overflow: hidden;
     padding: 6px 11px;
     border-radius: 999px;
-    background: rgb(5 5 5 / 0.62);
-    color: #f4f3ef;
+    background: color-mix(in srgb, var(--stage-paper) 82%, transparent);
+    color: var(--text-bright);
     font: 500 clamp(11px, 0.78vw, 13px) / 1.2 var(--font-sans);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -104,34 +116,94 @@
     transition-duration: 0.2s;
   }
 
-  .milk-next {
+  /* The button on the left, dots on the right. Where both don't fit on one
+     line the dots take the line above. */
+  .milk-bar {
+    right: calc(var(--safe-r, 0px) + clamp(12px, 1.4vw, 22px));
     bottom: calc(var(--safe-b, 0px) + clamp(12px, 1.4vw, 22px));
     left: calc(var(--safe-l, 0px) + clamp(12px, 1.4vw, 22px));
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+
+  .milk-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .milk-buttons button {
+    display: flex;
     align-items: center;
     gap: 7px;
     padding: 7px 12px 7px 10px;
     border: 0;
     border-radius: 999px;
-    background: rgb(5 5 5 / 0.62);
-    color: #f4f3ef;
+    background: color-mix(in srgb, var(--stage-paper) 82%, transparent);
+    color: var(--text-bright);
     font: 500 clamp(12px, 0.8vw, 14px) / 1 var(--font-sans);
     cursor: pointer;
     backdrop-filter: blur(6px);
     transition: background-color 0.15s ease-out, color 0.15s ease-out;
   }
 
-  .milk-next:hover {
-    background: var(--look);
-    color: #111;
+  .milk-buttons button:hover {
+    background: var(--accent);
+    color: var(--text-on-accent);
   }
 
-  .milk-next:focus-visible {
+  .milk-buttons button:focus-visible,
+  .milk-dots :global(button:focus-visible) {
     outline: 2px solid var(--look);
     outline-offset: 2px;
   }
 
+  /* src/milkdrop.ts fills this with a button per preset. */
+  .milk-dots {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--stage-paper) 82%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .milk-dots :global(button) {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    place-items: center;
+  }
+
+  .milk-dots :global(button)::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-bright);
+    content: '';
+    opacity: 0.4;
+    transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  }
+
+  .milk-dots :global(button:hover)::before {
+    opacity: 1;
+  }
+
+  .milk-dots :global(button[aria-current])::before {
+    background: var(--accent);
+    opacity: 1;
+    transform: scale(1.5);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .milk-name {
+    .milk-name,
+    .milk-dots :global(button)::before {
       transition: none;
     }
   }

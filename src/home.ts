@@ -2,11 +2,11 @@
 // static/js/home.js and loaded by that page alone. The markup is complete
 // without it: every drawing here starts from what the server rendered.
 
+import type { Panel } from './lib/docks'
 import { wireCollection } from './home/collection'
 import { wireDepth } from './home/depth'
 import { wireGlass } from './home/glass'
 import { wireHeadline } from './home/headline'
-import { wireHero } from './home/hero'
 import { wireJackets } from './home/jackets'
 import { wireMilkdrop } from './home/milkdrop'
 import { wireRadio } from './home/radio'
@@ -14,7 +14,7 @@ import { wireRidges } from './home/ridges'
 import { wireSound } from './home/sound'
 import { wireTabs } from './home/tabs'
 import { wireTwoLines } from './home/twolines'
-import { HEIGHT, layout, STILL, WIDTH } from './lib/docks'
+import { EVERGREEN_SIDEBAR, HEIGHT, layout, STILL, WIDTH } from './lib/docks'
 
 const root = document.documentElement
 
@@ -33,9 +33,6 @@ function wireStage(): void {
     return
 
   const alts: Record<string, string> = JSON.parse(stage.dataset.alts ?? '{}')
-  const editLabel = edit.querySelector('span')!
-  const idleText = editLabel.textContent ?? ''
-  const doneText = edit.dataset.done ?? idleText
 
   // Each workspace remembers its own arrangement while the page is open.
   const swaps: Record<string, string[]> = {}
@@ -45,8 +42,8 @@ function wireStage(): void {
   let look = ''
   let light = false
   let source: HTMLImageElement = shot
-  let pinned = false
-  let hovering = false
+  let editing = false
+  let offered = false
 
   const wanted = (): { look: string, light: boolean } => ({
     look: root.dataset.look || 'default',
@@ -58,44 +55,64 @@ function wireStage(): void {
   // file first, so this has to agree with it.
   const sharp = new Set((shot.dataset.sharp ?? '').split(' '))
   const url = (id: string, isLight: boolean): string => {
-    const width = sharp.has(id) && shot.clientWidth * devicePixelRatio > WIDTH ? WIDTH * 2 : WIDTH
+    const width = sharp.has(id) && stage.clientWidth * devicePixelRatio > WIDTH ? WIDTH * 2 : WIDTH
 
     return `${shot.dataset.shots}${id}-${isLight ? 'light' : 'dark'}-${width}.webp`
   }
 
-  function paint(): void {
+  function paint(canvas: HTMLCanvasElement, panel: Panel): void {
+    const ctx = canvas.getContext('2d')
+    if (!ctx)
+      return
+
     // Cuts are measured on the 1416 capture. The larger one is that times two.
     const density = Math.max(1, Math.round(source.naturalWidth / WIDTH))
-
-    for (const [key, canvas] of canvases) {
-      const ctx = canvas.getContext('2d')
-      if (!ctx)
-        continue
-
-      // A tile holds as many pixels as its piece of the capture, so a change
-      // between the two capture sizes resizes it.
-      const [x, y] = key.split(':').map(Number)
-      const width = Number(canvas.dataset.w) * density
-      const height = Number(canvas.dataset.h) * density
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width
-        canvas.height = height
-      }
-
-      ctx.drawImage(source, x * density, y * density, width, height, 0, 0, width, height)
-
-      // Default's seek strip starts on a row of the panel above it. One
-      // repainted line gives the strip a clean top edge once it moves.
-      if (look === 'default' && y === 595) {
-        ctx.fillStyle = light ? '#b3b3b3' : '#333'
-        ctx.fillRect(0, 0, width, density)
-      }
+    const { x, y } = panel
+    const width = panel.w * density
+    const height = panel.h * density
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
     }
+    ctx.drawImage(source, x * density, y * density, width, height, 0, 0, width, height)
+
+    // Default's downsampled dividers pick up neighbouring artwork. Keep the
+    // last column of Art and the first row of the seek strip neutral.
+    if (look === 'default') {
+      ctx.fillStyle = light ? '#b3b3b3' : '#333'
+      if (x === 0 && y === 71)
+        ctx.fillRect(width - 1, 0, 1, height)
+      if (y === 595)
+        ctx.fillRect(0, 0, width, density)
+    }
+
+    if (look !== 'evergreen')
+      return
+
+    const sidebar = EVERGREEN_SIDEBAR
+    // The captured window frame would move into the middle after a swap.
+    // Extend the adjacent gutter colour over it on each movable side.
+    if (x === 0 && y === sidebar.top)
+      ctx.drawImage(source, 3 * density, y * density, density, height, 0, 0, density, height)
+    if (x !== sidebar.x)
+      return
+
+    // Evergreen's two right panels share a rounded background in the capture.
+    // When reversed, trade their empty edge strips too, so the rounded ends
+    // stay on the outside and the two straight edges meet in the middle.
+    if (panel.top !== y) {
+      const edge = 12 * density
+      const top = (y === sidebar.top ? sidebar.queue : sidebar.top) * density
+      const bottom = (y === sidebar.top ? sidebar.bottom : sidebar.queue) * density
+      ctx.drawImage(source, x * density, top, width, edge, 0, 0, width, edge)
+      ctx.drawImage(source, x * density, bottom - edge, width, edge, 0, height - edge, width, edge)
+    }
+    ctx.drawImage(source, (WIDTH - 3) * density, y * density, density, height, width - density, 0, density, height)
   }
 
   // Positions every canvas and handle for the current arrangement. Elements
   // are kept between calls, so a swap animates from where a panel was.
-  function arrange(): void {
+  function arrange(newCapture = false): void {
     const current = swaps[look] ?? []
     const { panels, handles: wantedHandles } = layout(look, current)
     const seen = new Set<string>()
@@ -109,8 +126,6 @@ function wireStage(): void {
         // Native-size tiles. Scaling one image under several clips samples
         // across the seams at fractional sizes and leaves hairlines.
         canvas = document.createElement('canvas')
-        canvas.dataset.w = String(panel.w)
-        canvas.dataset.h = String(panel.h)
         canvas.setAttribute('aria-hidden', 'true')
         canvas.style.width = `${panel.w / WIDTH * 100}%`
         canvas.style.height = `${panel.h / HEIGHT * 100}%`
@@ -118,11 +133,22 @@ function wireStage(): void {
         parts!.append(canvas)
       }
 
+      if (newCapture || (look === 'evergreen' && panel.x === EVERGREEN_SIDEBAR.x))
+        paint(canvas, panel)
+
       canvas.style.left = `${panel.left / WIDTH * 100}%`
       canvas.style.top = `${panel.top / HEIGHT * 100}%`
-      // Small, even gaps leave room for the swap controls in editing mode.
-      canvas.style.setProperty('--dx', `${(panel.left + panel.w / 2 - WIDTH / 2) / WIDTH * 5}cqw`)
-      canvas.style.setProperty('--dy', `${(panel.top + panel.h / 2 - HEIGHT / 2) / HEIGHT * 4}cqw`)
+      // Window corners follow a panel's destination, including after a swap.
+      const left = panel.left === 0
+      const right = panel.left + panel.w === WIDTH
+      const top = panel.top === 0
+      const bottom = panel.top + panel.h === HEIGHT
+      const corners = [top && left, top && right, bottom && right, bottom && left]
+      canvas.style.borderRadius = corners.map(outer => outer ? 'var(--window-radius)' : 'var(--inner-radius)').join(' ')
+
+      // Offsets as fractions of the stage width, before the whole player scales.
+      canvas.style.setProperty('--dx', String(((panel.left + panel.w / 2) / WIDTH - 0.5) * 0.024))
+      canvas.style.setProperty('--dy', String(((panel.top + panel.h / 2) / HEIGHT - 0.5) * 0.0192))
     }
 
     for (const [key, canvas] of canvases) {
@@ -167,132 +193,191 @@ function wireStage(): void {
 
     stage!.classList.toggle('original', current.length === 0)
     reset!.hidden = current.length === 0
-    editing()
+    setEditing(editing)
   }
 
-  function editing(): void {
-    const on = pinned || hovering
+  function setEditing(on: boolean): void {
+    editing = on
+    stage!.classList.remove('peek')
+    edit!.hidden = on
+    if (on)
+      stage!.classList.remove('hint')
     stage!.classList.toggle('active', on)
     parts!.classList.toggle('editing', on)
+    // Disable immediately, but leave the buttons rendered for their exit.
     for (const button of handles.values())
-      button.hidden = !on
+      button.disabled = !on
   }
 
-  // Cuts the decoded capture into canvases and hides the plain image.
-  function show(image: HTMLImageElement, next: { look: string, light: boolean }): void {
-    // A player that stays whole is the plain image, cropped by Opening's CSS.
-    // Its controls are hidden there too. Other workspaces keep their
-    // arrangements for when the reader comes back.
-    if (STILL[next.look]) {
-      for (const el of [...canvases.values(), ...handles.values()])
-        el.remove()
-      canvases.clear()
-      handles.clear()
-
-      look = next.look
-      light = next.light
-      shot!.src = image.src
-      shot!.alt = alts[look] ?? shot!.alt
-      parts!.hidden = true
-      stage!.classList.remove('cut')
-      pin(false)
+  // Offer the hint once, after the first editable capture is ready.
+  function hint(): void {
+    if (offered)
       return
+    offered = true
+    try {
+      if (localStorage.getItem('rox-panels-hint'))
+        return
+      localStorage.setItem('rox-panels-hint', '1')
     }
-
-    if (next.look !== look) {
-      for (const el of [...canvases.values(), ...handles.values()])
-        el.remove()
-      canvases.clear()
-      handles.clear()
+    catch {
+      // With storage blocked, keep it to once per page load.
     }
+    if (!editing) {
+      stage!.classList.add('hint')
+      window.setTimeout(() => stage!.classList.remove('hint'), 4000)
+    }
+  }
 
-    source = image
-    shot!.src = image.src
-    look = next.look
-    light = next.light
-    arrange()
-    paint()
-
-    shot!.alt = alts[look] ?? shot!.alt
+  // The assembled window only needs one image. Keep the full-resolution
+  // canvas copies out of the wipe, unless restoring a custom arrangement.
+  let prepareTimer = 0
+  function preparePanels(): void {
+    if (!look || STILL[look] || canvases.size)
+      return
+    arrange(true)
     parts!.hidden = false
     stage!.classList.add('cut')
   }
 
-  // The old panels stay up until the new capture has decoded, so a change of
-  // workspace never passes through an empty frame.
+  function show(image: HTMLImageElement, next: { look: string, light: boolean }): void {
+    clearTimeout(prepareTimer)
+    parts!.replaceChildren()
+    canvases.clear()
+    handles.clear()
+    source = image
+    look = next.look
+    light = next.light
+    shot!.src = image.src
+    shot!.alt = alts[look] ?? shot!.alt
+    parts!.hidden = true
+    reset!.hidden = true
+    stage!.classList.remove('cut', 'original', 'peek')
+
+    if (STILL[look]) {
+      stage!.classList.remove('hint')
+      setEditing(false)
+      return
+    }
+
+    if (editing || swaps[look]?.length)
+      preparePanels()
+    else
+      prepareTimer = window.setTimeout(preparePanels, 550)
+    hint()
+  }
+
+  // Start decoding on intent, before the browser captures the old view.
+  // Retain just the three latest requests, including in-flight
+  // decodes, so stepping back doesn't reload a full-size capture.
+  const captures = new Map<string, Promise<HTMLImageElement | null>>()
+  function capture(path: string): Promise<HTMLImageElement | null> {
+    const cached = captures.get(path)
+    if (cached)
+      return cached
+
+    const image = new Image()
+    image.decoding = 'async'
+    image.src = path
+    const ready = image.decode().then(() => image).catch(() => {
+      if (captures.get(path) === ready)
+        captures.delete(path)
+      return null
+    })
+    captures.set(path, ready)
+    if (captures.size > 3)
+      captures.delete(captures.keys().next().value!)
+    return ready
+  }
+
   let request = 0
+  let near = true
   function load(): void {
     // Returning to the current shot must also cancel a pending switch.
     const ticket = ++request
     const next = wanted()
-    if (next.look === look && next.light === light)
+    if (!near || (next.look === look && next.light === light))
       return
 
-    const image = new Image()
-    image.decoding = 'async'
-    image.src = url(next.look, next.light)
-    image.decode().then(() => {
-      if (ticket === request)
+    clearTimeout(prepareTimer)
+    void capture(url(next.look, next.light)).then((image) => {
+      if (image && ticket === request)
         show(image, next)
-    }).catch(() => {
-      // A capture that won't load leaves the last workspace on screen.
     })
   }
 
-  // Keep the original hover target while the picture shrinks inside it.
-  // Otherwise the player can move out from under a stationary pointer.
-  const target = root.dataset.hero ? stage : stage.parentElement!
-  stage.addEventListener('pointermove', (event) => {
-    if (hovering || event.pointerType !== 'mouse')
-      return
-
-    hovering = true
-    editing()
+  document.addEventListener('rox:prepare', (event) => {
+    const id = (event as CustomEvent<string>).detail
+    if (near && id !== look)
+      void capture(url(id, wanted().light))
   })
-  for (const type of ['pointerleave', 'pointercancel']) {
-    target.addEventListener(type, () => {
-      hovering = false
-      editing()
-    })
-  }
 
-  function pin(value: boolean): void {
-    pinned = value
-    edit!.setAttribute('aria-pressed', String(pinned))
-    editLabel.textContent = pinned ? doneText : idleText
-    editing()
-  }
+  // Switching looks down the page shouldn't fetch or cut an unseen player.
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting !== near) {
+      near = entry.isIntersecting
+      if (!near)
+        clearTimeout(prepareTimer)
+      load()
+    }
+  }, { rootMargin: '400px 0px' }).observe(stage)
 
-  // Touch readers can tap the artwork itself as well as the edit button.
-  // A tap on a swap handle must never toggle the surrounding stage.
+  stage.addEventListener('pointerenter', preparePanels)
+  // Only preview a split on deliberate mouse motion. Closing the editor
+  // with the pointer still on the picture leaves it fully assembled.
+  stage.addEventListener('pointermove', (event) => {
+    if (!editing && event.pointerType === 'mouse') {
+      preparePanels()
+      if (canvases.size)
+        stage.classList.add('peek')
+    }
+  })
+  for (const type of ['pointerleave', 'pointercancel'])
+    stage.addEventListener(type, () => stage.classList.remove('peek'))
+
+  // Clicking the artwork toggles the editor. A swap stays inside it.
   stage.addEventListener('click', (event) => {
-    if (root.dataset.hero || hovering || (event.target as Element).closest('button'))
+    if ((event.target as Element).closest('button') || STILL[look])
       return
-    pin(!pinned)
+    preparePanels()
+    setEditing(!editing)
+    // Keep Escape scoped to the preview even after a pointer click.
+    stage.focus({ preventScroll: true })
   })
 
   edit.addEventListener('click', (event) => {
-    pin(!pinned)
+    preparePanels()
+    setEditing(true)
 
     // A keyboard press has no pointer detail. Focus goes to the first handle
     // so the next Tab isn't a hunt for it.
-    if (pinned && event.detail === 0)
+    if (event.detail === 0 && handles.size)
       parts.querySelector('button')?.focus()
+    else
+      stage.focus({ preventScroll: true })
   })
 
+  // Run before other controls handle the click, without consuming it.
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node
+    if (editing && !stage.contains(target) && !edit.contains(target) && !reset.contains(target))
+      setEditing(false)
+  }, true)
+
   stage.parentElement!.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !pinned)
+    if (event.key !== 'Escape' || !editing)
       return
 
-    hovering = false
-    pin(false)
+    setEditing(false)
     edit.focus()
   })
 
   reset.addEventListener('click', () => {
     swaps[look] = []
     arrange()
-    edit.focus()
+    if (editing)
+      parts.querySelector('button')?.focus({ preventScroll: true })
+    else
+      edit.focus({ preventScroll: true })
   })
 
   document.addEventListener('rox:appearance', load)
@@ -366,7 +451,6 @@ function wireFootage(): void {
 
 wireHeadline()
 wireRidges()
-wireHero()
 wireStage()
 wireCollection()
 wireTabs()

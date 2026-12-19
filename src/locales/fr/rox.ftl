@@ -45,6 +45,7 @@ bar-group = Apparence de la page
 bar-workspace = Espace de travail
 bar-previous = Espace de travail précédent
 bar-next = Espace de travail suivant
+bar-shuffle = Choisir un espace de travail au hasard
 
 # Read by a screen reader after the workspace's name on the button in the bar
 # that opens the large view of all nine.
@@ -148,46 +149,45 @@ app-feature-subsonic = Synchronisation des bibliothèques Subsonic et OpenSubson
 
 # _..._ marque le passage dans la couleur de l'apparence. Le garder court : il
 # tient sur une ligne, en très grand.
-home-hero = Un lecteur de musique _à démonter._
-    .lede = rox est un lecteur libre et open source pour ta musique, d'où qu'elle vienne. Mets la file d'attente sur un second écran, range la bibliothèque dans un tiroir, ou laisse les basses faire bouger la pochette. Partage toute ta configuration en un seul fichier.
+home-hero = Le lecteur de musique _que tu veux utiliser._
+    .lede = rox est un lecteur de musique libre et gratuit. Mélange tes fichiers locaux et la musique de ton serveur dans une seule file d’attente. Agence les panneaux à ta façon et partage le tout comme espace de travail.
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
-home-hero-foobar = Le lecteur de musique _qui prend le relais._
+home-hero-foobar = Le lecteur de musique _où tu te sens chez toi._
     .lede = rox est un lecteur libre et open source qui reprend la forme que Foobar2000 a imposée. Une quarantaine de types de panneaux à disposer toi-même, une édition de tags à laquelle tu peux confier une vraie collection, et toute une apparence dans un seul fichier, sous Linux, macOS et Windows.
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = Un lecteur de musique _à ton image._
+home-hero-catrox = Le lecteur de musique _à ton image._
     .lede = rox est un lecteur libre et open source que tu construis avec des panneaux. Pars de l'espace de travail CaTRoX, réorganise une quarantaine de types de panneaux, change la palette, les polices et les shaders. Puis passe toute l'apparence à quelqu'un en un seul fichier.
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = Le lecteur de musique _que tu attendais._
+home-hero-llama = Le lecteur de musique _que tu as toujours eu._
     .lede = rox est un lecteur libre et open source, et son espace de travail Llama, c'est Winamp tel que tu t'en souviens. Réduis-le à une bande de 510 sur 216 avec son propre spectre, ou lance tes préréglages Milkdrop dans un panneau ou derrière toute la fenêtre.
 
 # Metro: one player across Linux, macOS and Windows.
-home-hero-metro = Un lecteur de musique _qui unifie tes OS._
+home-hero-metro = Le lecteur de musique _pour tous tes bureaux._
     .lede = rox est un lecteur libre et open source avec une version native pour Linux, macOS et Windows. Chacune gère les touches multimédias et la sortie exclusive de son système, et une apparence construite sur l'une s'ouvre à l'identique sur les deux autres.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
-home-hero-phosphor = Un lecteur de musique _conçu pour 20XX._
+home-hero-phosphor = Le lecteur de musique _conçu pour 20XX._
     .lede = rox est un lecteur libre et open source écrit en Rust, sans moteur de navigateur dedans. Un socket local permet à un script ou à une barre d'état de le piloter, et il affiche une fenêtre sur 50 000 pistes en moins d'une seconde.
 
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = Un lecteur de musique _sur qui compter._
+home-hero-evergreen = Le lecteur de musique _sur qui compter._
     .lede = rox est un lecteur libre et open source sans compte, sans télémétrie et sans rapport de plantage. Les modifications de tags vont dans une copie vérifiée avant de remplacer ton fichier, et une mise à jour dont la somme de contrôle ne correspond pas est refusée.
 
 # Critters runs shaders driven by the music over the whole window.
-home-hero-critters = Un lecteur de musique _qui a du rythme._
+home-hero-critters = Le lecteur de musique _qui a du rythme._
     .lede = rox est un lecteur libre et open source avec le visualiseur intégré. Tire un temps, une bande ou une attaque de la musique et envoie-les dans des shaders sur un panneau, derrière les panneaux ou sur toute la fenêtre. Les préréglages Milkdrop y tournent aussi.
 
 # Diffuse shows only the playing album.
-home-hero-diffuse = Un lecteur de musique _qui s'efface._
+home-hero-diffuse = Le lecteur de musique _qui s'efface._
     .lede = rox est un lecteur libre et open source qui peut se réduire à l'album en cours. La bibliothèque attend dans un tiroir, rien ne tourne en arrière-plan une fois fermé, et lire tes propres fichiers ne touche jamais au réseau.
 
 # La capture d'écran à côté du texte d'accroche se sépare en panneaux, et les
 # boutons ronds sur les jointures échangent deux voisins.
 home-stage = Un espace de travail rox à démonter
 home-stage-edit = Déplacer les panneaux
-    .done = Terminé
 home-stage-reset = Réinitialiser les panneaux
 home-stage-swap =
     .x = Échanger gauche et droite
@@ -455,15 +455,13 @@ home-visuals-more = Explorer les visuels et les signaux
 
 home-renderers = Moteurs de rendu
     .title = Moteur de rendu au rythme.
-    .body = Un moteur de rendu est un programme extérieur à rox qui dessine l'image d'un panneau Moteur de rendu, d'une cible de rendu sur un canevas ou du fond de la fenêtre. rox lui envoie les signaux de la musique et affiche les images qu'il renvoie, si bien qu'il peut dessiner une scène 3D sans qu'aucun de son code ne tourne dans rox.
-    .ember = Ember en est un. Il simule un gaz incandescent sur le GPU et le fait bouger avec le spectre et le rythme, en quatorze scènes. Voici Rings qui réagit à _Kosmonaut_ de Meganeko, teinté de l'apparence que porte cette page.
+    .body = Utilise un programme externe pour créer des visuels qui réagissent à la musique. Affiche le résultat dans un panneau, sur un canevas ou derrière le lecteur.
     .alt = La scène Rings d'Ember réagissant à Kosmonaut de Meganeko
     .more = Comment les moteurs de rendu s'installent et tournent
 
 home-canvas = Canevas
     .title = Une scène pour le morceau.
-    .body = Un panneau Canevas place des éléments en profondeur sous une seule caméra : des grilles qui contiennent des panneaux ordinaires, des images, du texte, des shaders et des cibles de rendu. Les images, le texte, les cibles de rendu et les shaders simples prennent une vraie perspective, et une route déplace n'importe quel élément selon un signal ou un cycle de temps.
-    .built = Le dessin utilise la caméra par défaut de rox : une grille de panneaux, une image, un shader, une cible de rendu et une ligne de texte, chacun à sa propre profondeur. Une route sur un sinus de 4 secondes fait tourner l'image.
+    .body = Place des panneaux, des images, du texte et des shaders à différentes profondeurs sur un canevas. Anime-les au fil du temps ou en réponse à la musique.
     .alt = Cinq éléments de Canevas à des profondeurs différentes sous une seule caméra, au-dessus d'un sol qui s'éloigne : une grille de panneaux, une image, un shader, une cible de rendu et le texte %title%. Une route de temps fait tourner l'image.
 
 # Labels inside the Canvas figure. Each is the app's own name for the thing.
@@ -487,13 +485,13 @@ home-milkdrop = Milkdrop
     .alt = Un préréglage Milkdrop dessinant des volutes de lumière dorée sur un fond sombre, dans des couleurs qui suivent l'espace de travail que porte la page
 
 home-milkdrop-fig =
-    .next = Préréglage suivant
+    .random = Préréglage au hasard
+    .presets = Préréglages
 
 home-shaders = Shaders
     .title = Un shader sur tout panneau.
-    .body = Un shader rox est une seule étape de fragment WGSL. Il s'exécute sur le corps d'un seul panneau, comme un panneau Shader à lui, sur toute la fenêtre, ou en fond sous chaque panneau. Le shader d'un panneau peut lire ce que son panneau a dessiné, si bien qu'une ombre ou une lueur suit le contenu.
-    .glass = Déplace la lentille sur le lecteur, puis change d’espace de travail. Chacun a son propre shader, des ondulations d’Evergreen à l’écran cathodique bombé de Phosphor.
-    .alt = Une lentille mobile applique le shader de l’espace de travail choisi à un gros plan du lecteur
+    .body = Utilise WGSL pour modifier le rendu d’un panneau ou de toute la fenêtre. Un shader peut lire les pixels d’un panneau pour ajouter un halo ou un effet de verre.
+    .alt = Une lentille mobile déforme un gros plan de l’espace de travail sélectionné
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = Thèmes

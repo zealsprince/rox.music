@@ -4,7 +4,7 @@
   import WorkspacePeek from '$components/WorkspacePeek.svelte'
   import { WORKSPACES } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
-  import { ChevronLeft, ChevronRight, Maximize2, Moon, Sun } from '@lucide/svelte'
+  import { ChevronLeft, ChevronRight, Maximize2, Moon, Shuffle, Sun } from '@lucide/svelte'
 
   const { t } = i18n()
 
@@ -64,6 +64,10 @@
     {/each}
   </div>
 
+  <button class="shuffle" type="button" aria-label={t('bar-shuffle')} title={t('bar-shuffle')} data-look-shuffle>
+    <Shuffle size={18} aria-hidden="true" />
+  </button>
+
   <button class="mode theme-toggle" type="button" title={t('theme-toggle')}>
     <span class="visually-hidden">{t('theme-toggle.label')}</span>
     <Sun class="sun" size={20} aria-hidden="true" />
@@ -105,7 +109,8 @@
   }
 
   .caps {
-    margin: 0 13px;
+    flex: 0 0 106px;
+    text-align: center;
     color: var(--text);
   }
 
@@ -127,12 +132,24 @@
      workspace colour on hover. */
   .name {
     gap: 7px;
-    width: 13ch;
+    flex: 0 0 118px;
+    min-width: 0;
     height: 32px;
     padding: 0 8px;
     border: 1px solid var(--border);
     font: 520 13px var(--font-mono);
     letter-spacing: -0.04em;
+  }
+
+  .name [data-look-name] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .step,
+  .shuffle {
+    flex: 0 0 36px;
   }
 
   .name :global(svg) {
@@ -149,8 +166,9 @@
   }
 
   .picks {
-    flex: 1;
-    margin-inline: 12px 16px;
+    flex: 1 1 0;
+    min-width: 0;
+    margin-inline: 12px 4px;
   }
 
   .picks button {
@@ -187,8 +205,12 @@
     height: 28px;
   }
 
+  .shuffle {
+    margin-right: 6px;
+  }
+
   .mode {
-    width: 50px;
+    flex: 0 0 50px;
     padding-left: 8px;
     border-left: 1px solid var(--border);
   }
@@ -202,13 +224,13 @@
     display: block;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 660px) {
     .caps {
       display: none;
     }
 
     .mode {
-      width: 42px;
+      flex-basis: 42px;
     }
   }
 
@@ -224,23 +246,27 @@
     }
 
     .name {
-      width: 11ch;
+      flex-basis: 95px;
       font-size: 11px;
     }
 
     .mode {
-      width: 36px;
+      flex-basis: 36px;
       padding-left: 5px;
     }
 
     .picks {
-      margin-inline: 5px 8px;
+      margin-inline: 5px 0;
+    }
+
+    .shuffle {
+      margin-right: 2px;
     }
   }
 
   @media (max-width: 365px) {
     .name {
-      width: auto;
+      flex-basis: 34px;
       padding: 0 9px;
     }
 

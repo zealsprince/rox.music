@@ -192,7 +192,7 @@
   Five panels, each a real artefact from rox beside a short story. Without the
   script the tab row is hidden and the five run one under another.
 -->
-<section id="integrations" class="reveal" aria-label={t('home-int')}>
+<section id="integrations" aria-label={t('home-int')}>
   <div class="tab-row" role="tablist" aria-label={t('home-int.tabs')} data-tabs>
     {#each TABS as tab, i (tab.id)}
       <button
@@ -360,7 +360,7 @@
   section {
     position: relative;
     overflow: hidden;
-    padding: clamp(62px, 6vw, 142px) var(--edge) clamp(68px, 7vw, 162px);
+    padding: calc(clamp(62px, 6vw, 142px) + var(--blend, 0px)) var(--edge) calc(clamp(68px, 7vw, 162px) + var(--blend, 0px));
     background: var(--bg-root);
     color: var(--text-bright);
   }
@@ -737,7 +737,7 @@
 
   @media (max-width: 850px) {
     section {
-      padding: 50px var(--edge);
+      padding: calc(50px + var(--blend, 0px)) var(--edge);
     }
 
     .file {

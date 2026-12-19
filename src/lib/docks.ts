@@ -20,15 +20,19 @@ function y(at: number, swap: string, first?: Split, last?: Split): Split {
   return { axis: 'y', at, swap, first, last }
 }
 
+// The hero also uses these cuts to keep the rounded ends of the sidebar
+// in place when Now Playing and Next Up trade positions.
+export const EVERGREEN_SIDEBAR = { x: 1096, top: 48, queue: 433, bottom: 790 }
+
 const DOCKS: Record<string, Split> = {
-  default: y(71, '', undefined, y(835, '', y(595, 'waveform', x(534, 'library'), x(1215, 'cover')))),
+  default: y(71, '', undefined, y(835, '', y(595, 'waveform', x(533, 'library'), x(1215, 'cover')))),
   foobar: y(70, '', undefined, y(837, '', x(311, 'library', y(545, 'cover', x(139, 'filter'))))),
   catrox: y(70, '', undefined, y(836, '', x(594, 'queue', y(509, 'metadata')))),
   llama: y(42, '', undefined, y(197, 'transport', y(118, 'spectrum', x(78, 'cover')))),
   metro: y(81, '', undefined, y(836, '', x(1054, 'artist', undefined, y(440, 'biography')))),
   phosphor: y(40, '', undefined, y(836, '', y(672, 'meter', x(374, 'tracks'), y(712, 'seek')))),
   critters: y(42, '', undefined, x(290, '', undefined, x(1127, '', y(433, 'queue', y(326, 'transport'))))),
-  evergreen: y(48, '', undefined, y(790, '', x(215, 'navigation', undefined, x(1096, 'playing', undefined, y(410, 'queue'))))),
+  evergreen: y(EVERGREEN_SIDEBAR.top, '', undefined, y(EVERGREEN_SIDEBAR.bottom, '', x(215, 'navigation', undefined, x(EVERGREEN_SIDEBAR.x, 'playing', undefined, y(EVERGREEN_SIDEBAR.queue, 'queue'))))),
 }
 
 /** A part of a capture, in its native pixels. */
@@ -43,13 +47,9 @@ export interface Rect {
 // capture it shows. Diffuse's backdrop is one gradient across the window, so a
 // trade would break it, and the hero leaves out its menu bar and the thin
 // strip at its right edge. Each part keeps its capture's aspect ratio, so the
-// player's box is the same size as every other workspace's. `tall` is for the
-// split variant's taller capture.
-export const STILL: Record<string, { wide: Rect, tall: Rect }> = {
-  diffuse: {
-    wide: { x: 15, y: 30, w: 1368, h: 846 },
-    tall: { x: 8, y: 30, w: 1383, h: 1210 },
-  },
+// player's box is the same size as every other workspace's.
+export const STILL: Record<string, Rect> = {
+  diffuse: { x: 15, y: 30, w: 1368, h: 846 },
 }
 
 // Parallel handles on a short strip sit a quarter of the way along, so they
@@ -76,7 +76,6 @@ export interface Handle {
 
 export const WIDTH = 1416
 export const HEIGHT = 876
-export const TALL_HEIGHT = 1240
 
 export function layout(id: string, swaps: string[]): { panels: Panel[], handles: Handle[] } {
   const panels: Panel[] = []

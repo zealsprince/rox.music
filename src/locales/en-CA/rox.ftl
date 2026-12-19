@@ -41,6 +41,7 @@ bar-group = Page appearance
 bar-workspace = Workspace
 bar-previous = Previous workspace
 bar-next = Next workspace
+bar-shuffle = Shuffle workspaces
 # Read by a screen reader after the workspace's name on the button in the bar
 # that opens the large view of all nine.
 bar-browse = Browse the workspaces
@@ -126,8 +127,8 @@ app-feature-subsonic = Subsonic and OpenSubsonic library sync
 
 # _..._ marks the phrase set in the look's colour. Keep it short: it sits on
 # one line at a very large size.
-home-hero = A music player you can _take apart._
-    .lede = rox is a free, open source player for your music from anywhere. Put the queue on a second screen, tuck the library in a drawer, or let the bass move the cover art. Share the whole setup in one file.
+home-hero = The music player you _want to use._
+    .lede = rox is a free, open-source music player. Queue local files and music from your server together. Arrange the player with dockable panels and share the setup as a workspace.
 
 # The headline and lede above, rewritten for each workspace the bar at the
 # foot of the page switches the site to, and for the people that workspace is
@@ -136,35 +137,34 @@ home-hero = A music player you can _take apart._
 # since it shares the space beside the screenshot.
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
-home-hero-foobar = The music player _to carry the torch._
+home-hero-foobar = The music player _that feels like home._
     .lede = rox is a free, open source player in the shape Foobar2000 made. Around forty panel types you arrange yourself, tag editing you can trust with a real collection, and a whole look in one file, on Linux, macOS and Windows.
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = A music player _to make your own._
+home-hero-catrox = The music player _to make your own._
     .lede = rox is a free, open source player you build out of panels. Start from the CaTRoX workspace, rearrange around forty panel types, and change the palette, fonts and shaders. Then hand the whole look to someone as one file.
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = The music player _you've waited for._
+home-hero-llama = The music player _you always had._
     .lede = rox is a free, open source player, and its Llama workspace is Winamp the way you remember it. Shrink it to a 510 by 216 strip with its own spectrum, or run your Milkdrop presets in a panel or behind the whole window.
 # Metro: one player across Linux, macOS and Windows.
-home-hero-metro = A music player _that unifies your OSs._
+home-hero-metro = The music player _for all your desktops._
     .lede = rox is a free, open source player with one native build each for Linux, macOS and Windows. Each one takes its system's media keys and exclusive output, and a look you build on one opens the same on the other two.
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
-home-hero-phosphor = A music player _built for 20XX._
+home-hero-phosphor = The music player _built for 20XX._
     .lede = rox is a free, open source player written in Rust, with no browser engine inside. A local socket lets a script or a status bar drive it, and it gets a window up on 50,000 tracks in under a second.
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = A music player _you can rely on._
+home-hero-evergreen = The music player _you can rely on._
     .lede = rox is a free, open source player with no account, no telemetry and no crash reporting. Tag edits go to a copy that's verified before it replaces your file, and an update that doesn't match its checksum is refused.
 # Critters runs shaders driven by the music over the whole window.
-home-hero-critters = A music player _with a pulse._
+home-hero-critters = The music player _with a pulse._
     .lede = rox is a free, open source player with the visualizer built in. Pull a beat, a band or an onset off the music and route it into shaders on a panel, behind the panels or over the whole window. Milkdrop presets run there too.
 # Diffuse shows only the playing album.
-home-hero-diffuse = A music player _that steps aside._
+home-hero-diffuse = The music player _that steps aside._
     .lede = rox is a free, open source player that can be just the album that's playing. The library waits in a drawer, nothing runs in the background once it's closed, and playing your own files never touches the network.
 
 # The screenshot beside the pitch splits into its panels, and the round
 # buttons on the seams trade two neighbours.
 home-stage = A rox workspace you can pull apart
 home-stage-edit = Move panels
-    .done = Done
 home-stage-reset = Reset panels
 home-stage-swap =
     .x = Swap left and right
@@ -405,15 +405,13 @@ home-visuals-more = Explore visuals and signals
 
 home-renderers = Renderers
     .title = Hand the beat to a renderer.
-    .body = A renderer is a program outside rox that draws the picture for a Renderer panel, a render target on a canvas, or the window's backdrop. rox sends it the music's signals and shows the frames it writes back, so it can draw a 3D scene without any of its code running inside rox.
-    .ember = Ember is one. It simulates glowing gas on the GPU and moves it with the spectrum and the beat, in fourteen scenes. Here's Rings reacting to Meganeko's _Kosmonaut_, tinted to the look this page is wearing.
+    .body = Use an external program to draw visuals that respond to the music. Show its output in a panel, on a canvas or behind the player.
     .alt = Ember's Rings scene responding to Kosmonaut by Meganeko
     .more = How renderers install and run
 
 home-canvas = Canvas
     .title = Build a stage for the song.
-    .body = A Canvas panel places items in depth under one camera: grids that hold ordinary panels, images, text, shaders and render targets. Images, text, render targets and simple shaders take real perspective, and a route moves any item on a signal or on a time cycle.
-    .built = The drawing uses rox's default camera: a grid of panels, an image, a shader, a render target and a line of text, each at its own depth. A route on a 4-second sine turns the image.
+    .body = Place panels, images, text and shaders at different depths in a Canvas. Animate them over time or in response to the music.
     .alt = Five Canvas items at different depths under one camera over a receding floor: a grid of panels, an image, a shader, a render target and the text %title%. A time route turns the image.
 
 # Labels inside the Canvas figure. Each is the app's own name for the thing.
@@ -436,15 +434,15 @@ home-milkdrop = Milkdrop
     .packs = Drop a pack such as Cream of the Crop into the presets folder and hit Rescan. Album Color shifts a preset's hues toward the cover.
     .alt = A Milkdrop preset drawing curls of gold light over a dark ground, in colours that follow the workspace the page is wearing
 
-# The button in the Milkdrop figure. rox's own words, from milkdrop-next.
+# The Milkdrop figure's controls. rox's own words, from milkdrop-random and milkdrop-presets.
 home-milkdrop-fig =
-    .next = Next Preset
+    .random = Random Preset
+    .presets = Presets
 
 home-shaders = Shaders
     .title = Put a shader on any panel.
-    .body = A rox shader is one WGSL fragment stage. It runs over a single panel's body, as a Shader panel of its own, across the whole window, or as a backdrop under every panel. A panel shader can read what its panel drew, so a shadow or a glow follows the content.
-    .glass = Move the lens across the player, then switch workspaces. Each one has its own shader, from the ripples in Evergreen to the curved CRT in Phosphor.
-    .alt = A movable lens applies the selected workspace’s shader to a close-up of the player
+    .body = Use WGSL to change how a panel or the whole window is drawn. A shader can sample the pixels of a panel to add effects like glow or glass.
+    .alt = A movable lens distorts a close-up of the selected workspace
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = Theming

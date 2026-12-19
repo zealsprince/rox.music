@@ -1,7 +1,7 @@
 import type { Finish } from './grade'
 
-// What each workspace on the site shows. Preset names are the files' own,
-// author first, less the underscore some put in front to sort first.
+// What each workspace on the site shows: the presets rox ships, two to a
+// workspace. Names are the files' own in rox, author first.
 
 export interface Preset {
   file: string
@@ -20,59 +20,60 @@ export interface Treatment {
 const p = (file: string, name: string): Preset => ({ file, name })
 
 export const LOOKS: Record<string, Treatment> = {
-  // rox's defaults: the preset's own colours on the theme's ground.
+  // rox's Default paints in the playing cover's colours. With no cover that's
+  // the palette.
   default: {
-    presets: [p('liquid-arrows', 'Martin - liquid arrows'), p('swing-out-on-the-spiral', 'flexi - swing out on the spiral')],
-    palette: false,
+    presets: [p('crystal-palace', 'Serge + martin - crystal palace007c - NoWavesNoShapes - rox edit'), p('liquidity', 'Stahlregen & Flexi + Geiss - Liquidity (Dynamic Swirls) - mess nz - rox edit')],
+    palette: true,
     finish: 'none',
   },
   foobar: {
-    presets: [p('skylight', 'Eo.S. + Zylot - skylight (Stained Glass Majesty mix)'), p('reflections-on-black-tiles', 'martin - reflections on black tiles')],
+    presets: [p('othello', 'suksma - n19 - othello - rox edit'), p('penultimate-neural-slipstream', 'Bmelgren - Penultimate Neural Slipstream 2 - rox edit')],
     palette: true,
     finish: 'none',
   },
   catrox: {
-    presets: [p('red-liquid-fire', 'Cope - The Neverending Explosion of Red Liquid Fire'), p('mindblob-mix', 'Flexi - mindblob mix')],
+    presets: [p('badtriplands-9005', 'GLAM MIX -  Badtriplands 9005 - rox edit'), p('mashup-73', '$$$ Preset Pack Collection Mashup 73 - rox edit')],
     palette: true,
     finish: 'none',
   },
   // The classic skin gets loud, saturated presets in their own colours.
   llama: {
-    presets: [p('jelly-showoff-parade', 'Flexi + stahlregen - jelly showoff parade'), p('mig-049', 'Mig_049')],
+    presets: [p('stonecraft', 'Stahlregen & fiShbRaiN + flexi + Geiss + shifter - Stonecraft (dark tides mix)_2 - adm cork (v.) evil (v.) (not a verb list) - rox edit'), p('milkdrop2077-16825', 'MilkDrop2077.16825 - rox edit')],
     palette: false,
     finish: 'none',
   },
   // Metro's magenta is the second stripe in its texture in tokens.scss.
   metro: {
-    presets: [p('patternton', 'flexi - patternton, district of media, capitol of the united abstractions of fractopia'), p('royal-mashup-197', '$$$ Royal - Mashup (197)')],
+    presets: [p('cog-automaton', 'GLAM MIX -  Cog Automaton - rox edit'), p('chasers-09-sentinel', 'Eo.S. + Phat - chasers 09 sentinel - couldn\'t not - rox edit')],
     palette: true,
     finish: 'poster',
     highlight: '#f33a97',
   },
   phosphor: {
-    presets: [p('true-visionary', 'Zylot - True Visionary (Final Mix)'), p('cubetrace', 'Eo.S. + Phat - cubetrace - v2')],
+    presets: [p('milkdrop2077-22149', 'MilkDrop2077.22149 - rox edit'), p('milkdrop2077-1615', 'MilkDrop2077.1615 - rox edit')],
     palette: true,
     finish: 'scan',
     highlight: 'var(--look)',
   },
   critters: {
-    presets: [p('reaction-diffusion-2', 'Geiss - Reaction Diffusion 2'), p('thumb-drum', 'Geiss - Thumb Drum')],
+    presets: [p('game-of-life-3', 'Geiss - Game of Life 3 - rox edit'), p('470', '470 - rox edit')],
     palette: false,
     finish: 'dither',
   },
   diffuse: {
-    presets: [p('songflower', 'Aderrasi - Songflower (Moss Posy)'), p('hurricane-nightmare', 'Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)')],
+    presets: [p('alien-fish-pond', 'Flexi - alien fish pond [night mix] - rox edit'), p('sentinel-linearity', 'BDRV Eo.S. + Phat - sentinel linearity BDRV et  AL  rmx - rox edit')],
     palette: true,
     finish: 'soft',
   },
   evergreen: {
-    presets: [p('mother-of-pearl', 'cope + martin - mother-of-pearl'), p('another-kind-of-groove', 'martin - another kind of groove')],
+    presets: [p('gone-wrong', 'flexi - gone wrong [visitation 34] - rox edit'), p('003', '003 - rox edit')],
     palette: true,
     finish: 'none',
   },
 }
 
-// Next Preset walks the look's own presets first, then every other look's.
+// The dots run the look's own presets first, then every other look's.
 export function rotation(look: string): Preset[] {
   const own = (LOOKS[look] ?? LOOKS.default).presets
   const rest = Object.values(LOOKS).flatMap(entry => entry.presets).filter(preset => !own.includes(preset))

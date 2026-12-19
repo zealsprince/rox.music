@@ -173,7 +173,8 @@
 }
 
 :root {
-  --radius: 0;
+  --radius: var(--preview-radius, 8px);
+  --download-radius: 5px;
   --hairline: 1px;
 
   --font-sans: 'Golos Text', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;

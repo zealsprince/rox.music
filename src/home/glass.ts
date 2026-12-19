@@ -1,3 +1,5 @@
+import { program } from './program'
+
 // Each workspace gets a lens, sampled from its own capture.
 const MAX_DPR = 2
 
@@ -164,11 +166,13 @@ void main() {
   float haze = smoothstep(0.42, 1.0, distanceToEdge);
   float fall = (1.0 - smoothstep(0.48, 1.11, distanceToEdge)) * (1.0 - smoothstep(0.83, 1.0, edge));
   fall = max(fall, (1.0 - smoothstep(0.85, 1.0, edge)) * (1.0 - smoothstep(1.0, 1.17, r)));
-  vec3 bg = vec3(5.0 / 255.0);
+  vec3 bg = lightMode ? vec3(1.0) : vec3(5.0 / 255.0);
   vec2 flutter = vec2(sin(q.y * 7.0 + clock * 0.31), cos(q.x * 6.0 - clock * 0.27));
   vec3 scene = sampleAt(px + radius * 0.14 * flutter * haze * haze, haze * 5.0);
-  scene = mix(scene, scene * 0.33 + look * 0.06, haze);
-  scene *= 0.94 - 0.48 * (1.0 - smoothstep(1.0, 1.21, r));
+  vec3 mist = lightMode ? mix(bg, look, 0.1) : scene * 0.33 + look * 0.06;
+  scene = mix(scene, mist, haze);
+  float rim = 1.0 - smoothstep(1.0, 1.21, r);
+  scene *= lightMode ? 1.0 - 0.16 * rim : 0.94 - 0.48 * rim;
 
   if (r <= 1.0 + aa) {
     vec3 c = optic(p, r, aa);
@@ -193,39 +197,6 @@ void main() {
 interface Pane {
   x: number
   y: number
-}
-
-function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
-  const shader = gl.createShader(type)
-  if (!shader)
-    return null
-
-  gl.shaderSource(shader, source)
-  gl.compileShader(shader)
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.warn('glass:', gl.getShaderInfoLog(shader))
-    return null
-  }
-
-  return shader
-}
-
-function program(gl: WebGL2RenderingContext): WebGLProgram | null {
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX)
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)
-  const linked = gl.createProgram()
-  if (!vertex || !fragment || !linked)
-    return null
-
-  gl.attachShader(linked, vertex)
-  gl.attachShader(linked, fragment)
-  gl.linkProgram(linked)
-  if (!gl.getProgramParameter(linked, gl.LINK_STATUS)) {
-    console.warn('glass:', gl.getProgramInfoLog(linked))
-    return null
-  }
-
-  return linked
 }
 
 // Any CSS colour to 0..1 RGB, by letting a canvas parse it.
@@ -274,7 +245,7 @@ export function wireGlass(): void {
   function init(): void {
     initialized = true
     const ctx = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' })
-    const linked = ctx && program(ctx)
+    const linked = ctx && program(ctx, VERTEX, FRAGMENT)
     if (!ctx || !linked)
       return
 

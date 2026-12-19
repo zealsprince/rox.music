@@ -74,7 +74,7 @@ function wireTabList(list: HTMLElement): void {
 
   // ── Panels ──
 
-  function leave(i: number, dir: number): void {
+  function leave(i: number, dir: number, diffuse: boolean): void {
     const panel = panels[i]
     if (!panel)
       return
@@ -87,23 +87,38 @@ function wireTabList(list: HTMLElement): void {
     // The words and figure that were still arriving keep going under the
     // fade, so a quick second click doesn't snap them into place first.
     panel.classList.add('leaving')
-    const exit = keep(panel, panel.animate(
-      [
-        { opacity: 1, transform: 'none' },
-        { opacity: 0.25, offset: 0.45 },
-        { opacity: 0, transform: `translateX(${dir * -28}px)` },
-      ],
-      { duration: 140, easing: EASE_AWAY, fill: 'forwards' },
-    ))
+    const exit = keep(panel, diffuse
+      ? panel.animate(
+          { opacity: [getComputedStyle(panel).opacity, '0'] },
+          { duration: 260, easing: 'ease-out', fill: 'forwards' },
+        )
+      : panel.animate(
+          [
+            { opacity: 1, transform: 'none' },
+            { opacity: 0.25, offset: 0.45 },
+            { opacity: 0, transform: `translateX(${dir * -28}px)` },
+          ],
+          { duration: 140, easing: EASE_AWAY, fill: 'forwards' },
+        ))
 
     exit.finished.then(() => stop(i)).catch(() => {
       // Cancelled: the reader came straight back to this panel.
     })
   }
 
-  function enter(panel: HTMLElement, dir: number): void {
+  function enter(panel: HTMLElement, dir: number, diffuse: boolean, opacity: string): void {
     if (still.matches)
       return
+
+    // Diffuse's glass and shadows extend beyond the figure. Fade the whole
+    // panel so those edges remain visible throughout the transition.
+    if (diffuse) {
+      keep(panel, panel.animate(
+        { opacity: [opacity, '1'] },
+        { duration: 380, easing: 'ease-in-out' },
+      ))
+      return
+    }
 
     // The story's lines come in one after another from the side the reader
     // moved toward. The figure follows a beat behind, wiped in from the same
@@ -143,6 +158,9 @@ function wireTabList(list: HTMLElement): void {
     }
 
     const dir = Math.sign(next - prev)
+    const diffuse = document.documentElement.dataset.look === 'diffuse'
+    const incoming = panels[next]
+    const opacity = diffuse && incoming?.classList.contains('leaving') ? getComputedStyle(incoming).opacity : '0'
     index = next
 
     tabs.forEach((tab, i) => {
@@ -170,11 +188,10 @@ function wireTabList(list: HTMLElement): void {
       })
     }
     else {
-      leave(prev, dir)
+      leave(prev, dir, diffuse)
 
-      const panel = panels[next]
-      if (panel)
-        enter(panel, dir)
+      if (incoming)
+        enter(incoming, dir, diffuse, opacity)
 
       tell(next, true)
     }

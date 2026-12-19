@@ -44,6 +44,7 @@ bar-group = 页面外观
 bar-workspace = 工作区
 bar-previous = 上一个工作区
 bar-next = 下一个工作区
+bar-shuffle = 随机选择工作区
 
 # Read by a screen reader after the workspace's name on the button in the bar
 # that opens the large view of all nine.
@@ -144,45 +145,44 @@ app-feature-subsonic = Subsonic 和 OpenSubsonic 曲库同步
 ## 首页
 
 # _..._ 标出用外观颜色排出来的那一段。要短：它单独占一行，字号非常大。
-home-hero = 一个音乐播放器，_任你拆开。_
-    .lede = rox 是一款自由开源的播放器，你的音乐放在哪里，它都能播。把队列放到第二块屏幕上，把媒体库收进抽屉，或者让低音带着封面动起来。整套配置用一个文件就能分享。
+home-hero = 音乐播放器，_你想用的那一个。_
+    .lede = rox 是一款免费、开源的音乐播放器。本地文件和服务器里的音乐可以放进同一个队列。按自己的习惯排列可停靠的面板，再把这套配置当作工作区分享。
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
-home-hero-foobar = 一个音乐播放器，_接过那面旗。_
+home-hero-foobar = 音乐播放器，_像回到家一样。_
     .lede = rox 是一款自由开源的播放器，形状就是 Foobar2000 定下的那个样子。四十来种面板随你排布，标签编辑可以放心交给真正的大收藏，整套外观存成一个文件，Linux、macOS 和 Windows 都能用。
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = 一个音乐播放器，_照你的样子造。_
+home-hero-catrox = 音乐播放器，_照你的样子造。_
     .lede = rox 是一款自由开源的播放器，由面板搭成。从 CaTRoX 工作区起步，在四十来种面板里重新排布，改调色板、字体和着色器，再把整套外观作为一个文件交给别人。
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = 一个音乐播放器，_你一直在等的。_
+home-hero-llama = 音乐播放器，_一直在你身边。_
     .lede = rox 是一款自由开源的播放器，它的 Llama 工作区就是你记忆里的 Winamp。可以缩成 510 × 216 的窄条，带它自己的频谱，也可以把 Milkdrop 预设放进面板，或者铺在整个窗口后面。
 
 # Metro: one player across Linux, macOS and Windows.
-home-hero-metro = 一个音乐播放器，_跨系统一个样。_
+home-hero-metro = 音乐播放器，_为你的每一台电脑。_
     .lede = rox 是一款自由开源的播放器，Linux、macOS 和 Windows 各有一个原生版本。每个版本都接管所在系统的媒体键和独占输出，在一个系统上做的外观，到另外两个上打开一模一样。
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
-home-hero-phosphor = 一个音乐播放器，_为 20XX 年而生。_
+home-hero-phosphor = 音乐播放器，_为 20XX 年而生。_
     .lede = rox 是一款自由开源的播放器，用 Rust 写成，里面没有浏览器引擎。脚本或状态栏可以通过本地套接字控制它，五万首曲目的媒体库，它不到一秒就能出窗口。
 
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = 一个音乐播放器，_靠得住。_
+home-hero-evergreen = 音乐播放器，_靠得住。_
     .lede = rox 是一款自由开源的播放器，没有账号，没有遥测，也没有崩溃报告。标签改动先写进副本，验证无误才替换你的文件，校验和对不上的更新会被拒绝。
 
 # Critters runs shaders driven by the music over the whole window.
-home-hero-critters = 一个音乐播放器，_有脉搏。_
+home-hero-critters = 音乐播放器，_有脉搏。_
     .lede = rox 是一款自由开源的播放器，可视化效果是内置的。从音乐里取出一拍、一个频段或一个起音，接进面板上、面板背后或整个窗口上的着色器。Milkdrop 预设在那里也能跑。
 
 # Diffuse shows only the playing album.
-home-hero-diffuse = 一个音乐播放器，_懂得退后。_
+home-hero-diffuse = 音乐播放器，_懂得退后。_
     .lede = rox 是一款自由开源的播放器，可以只剩正在播放的那张专辑。媒体库收在抽屉里，关掉之后后台什么都不跑，播放你自己的文件也从不联网。
 
 # 简介旁边的截图会拆成一个个面板，接缝上的圆形按钮让相邻的两个面板互换位置。
 home-stage = 一个可以拆开的 rox 工作区
 home-stage-edit = 移动面板
-    .done = 完成
 home-stage-reset = 重置面板
 home-stage-swap =
     .x = 左右互换
@@ -448,15 +448,13 @@ home-visuals-more = 探索可视化效果和信号
 
 home-renderers = 渲染器
     .title = 把节拍交给渲染器。
-    .body = 渲染器是 rox 之外的一个程序，为“渲染器”面板、画布上的渲染目标或窗口背景画出画面。rox 把音乐的信号发给它，显示它写回来的帧，所以它可以画 3D 场景，而它的代码一行都不用跑在 rox 里面。
-    .ember = Ember 就是一个。它在 GPU 上模拟发光的气体，用频谱和节拍驱动它，共有十四个场景。这里是 Rings 对 Meganeko 的 _Kosmonaut_ 做出的反应，染成了本页现在穿的这套外观。
+    .body = 用外部程序绘制随音乐变化的画面，把它显示在面板、画布或播放器背景中。
     .alt = Ember 的 Rings 场景随 Meganeko 的 Kosmonaut 变化
     .more = 渲染器怎么安装和运行
 
 home-canvas = 画布
     .title = 为这首歌搭个舞台。
-    .body = “画布”面板把各种项目放进同一个镜头下的纵深里：装着普通面板的网格、图片、文本、着色器和渲染目标。图片、文本、渲染目标和简单的着色器有真实的透视，一条路由可以让任何项目随信号或时间周期运动。
-    .built = 这幅图用的是 rox 默认的镜头：一个面板网格、一张图片、一个着色器、一个渲染目标和一行文本，各在自己的深度上。一条 4 秒正弦的时间路由让图片转动。
+    .body = 在画布的不同深度摆放面板、图片、文字和着色器，让它们随时间或音乐变化。
     .alt = 同一个镜头下、向远处延伸的地面上，五个深度各不相同的画布项目：一个面板网格、一张图片、一个着色器、一个渲染目标，以及文本 %title%。时间路由让图片转动。
 
 # Labels inside the Canvas figure. Each is the app's own name for the thing.
@@ -480,13 +478,13 @@ home-milkdrop = Milkdrop
     .alt = 一个 Milkdrop 预设在深色底上画出金色光线的卷曲，颜色跟着本页现在穿的工作区走
 
 home-milkdrop-fig =
-    .next = 下一个预设
+    .random = 随机预设
+    .presets = 预设
 
 home-shaders = 着色器
     .title = 给任何面板上个着色器。
-    .body = rox 着色器就是一个 WGSL 片段阶段。它可以跑在单个面板的内容上，作为独立的“着色器”面板，铺满整个窗口，或者作为每个面板底下的背景。面板着色器能读到面板画了什么，所以阴影或光晕会跟着内容走。
-    .glass = 在播放器上移动镜片，再切换工作区。每个工作区都有自己的着色器，比如 Evergreen 的水波纹和 Phosphor 的弧面显像管效果。
-    .alt = 移动镜片，将当前工作区的着色器效果应用到播放器的局部放大图上
+    .body = 用 WGSL 改变单个面板或整个窗口的绘制效果。着色器可以读取面板的像素，叠加辉光或玻璃效果。
+    .alt = 可移动的镜片让所选工作区的局部画面产生变形
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = 主题

@@ -120,12 +120,22 @@
 
 <style>
   .depth {
+    --stage-cell: #0d0d0d;
+
     position: absolute;
     inset: 0;
     overflow: hidden;
     container-type: size;
-    background: #000;
-    color: var(--look);
+    background: var(--stage-surface);
+    color: var(--accent-text);
+  }
+
+  :global(html.light) .depth {
+    --stage-cell: var(--bg-root);
+  }
+
+  :global(html.light) .sweep {
+    mix-blend-mode: multiply;
   }
 
   /* ── The scene ── */
@@ -165,8 +175,8 @@
     gap: 0.7em;
     margin-bottom: calc(10 * var(--u) * var(--k));
     padding: 0.25em 0.6em;
-    background: var(--look);
-    color: #000;
+    background: var(--accent);
+    color: var(--text-on-accent);
     font: 600 calc(max(24 * var(--u), 6.5px) * var(--k)) / 1 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -183,8 +193,8 @@
     width: calc(7000 * var(--u));
     height: calc(7000 * var(--u));
     background:
-      repeating-linear-gradient(90deg, color-mix(in srgb, var(--look) 42%, transparent) 0 1px, transparent 1px calc(240 * var(--u))),
-      repeating-linear-gradient(0deg, color-mix(in srgb, var(--look) 42%, transparent) 0 1px, transparent 1px calc(240 * var(--u)));
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent-text) 42%, transparent) 0 1px, transparent 1px calc(240 * var(--u))),
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent-text) 42%, transparent) 0 1px, transparent 1px calc(240 * var(--u)));
     background-position: center;
     mask-image: linear-gradient(to bottom, transparent, #000 70%, #000 82%, transparent);
     transform: translate(-50%, -50%) translate3d(0, calc(540 * var(--u)), calc(-2900 * var(--u))) rotateX(90deg);
@@ -193,7 +203,7 @@
   .outline {
     width: calc(1920 * var(--u));
     height: calc(1080 * var(--u));
-    border: 1px solid var(--look);
+    border: 1px solid var(--accent-text);
     opacity: calc(0.12 + 0.4 * var(--fade));
     transform: translate(-50%, -50%) translateZ(calc(var(--z) * var(--u)));
   }
@@ -207,8 +217,8 @@
     gap: calc(10 * var(--u));
     height: 100%;
     padding: calc(10 * var(--u));
-    border: 1px solid color-mix(in srgb, var(--look) 70%, transparent);
-    background: #070707;
+    border: 1px solid color-mix(in srgb, var(--accent-text) 70%, transparent);
+    background: var(--stage-paper);
   }
 
   .cell {
@@ -216,8 +226,8 @@
     flex-direction: column;
     gap: calc(14 * var(--u));
     padding: calc(22 * var(--u));
-    border: 1px solid color-mix(in srgb, var(--look) 30%, transparent);
-    background: #0d0d0d;
+    border: 1px solid color-mix(in srgb, var(--accent-text) 30%, transparent);
+    background: var(--stage-cell);
   }
 
   .cell.head,
@@ -226,17 +236,17 @@
   }
 
   .cell.head {
-    background: color-mix(in srgb, var(--look) 16%, #0d0d0d);
+    background: color-mix(in srgb, var(--accent-text) 16%, var(--stage-cell));
   }
 
   .cell i {
     display: block;
     height: calc(14 * var(--u));
-    background: color-mix(in srgb, var(--look) 26%, transparent);
+    background: color-mix(in srgb, var(--accent-text) 26%, transparent);
   }
 
   .side i:nth-child(2) {
-    background: var(--look);
+    background: var(--accent);
   }
 
   .main i:nth-child(odd) {
@@ -248,7 +258,7 @@
   }
 
   .foot i {
-    background: linear-gradient(90deg, var(--look) 38%, color-mix(in srgb, var(--look) 22%, transparent) 38%);
+    background: linear-gradient(90deg, var(--accent-text) 38%, color-mix(in srgb, var(--accent-text) 22%, transparent) 38%);
   }
 
   .turn {
@@ -262,7 +272,7 @@
   .picture {
     position: absolute;
     inset: 0;
-    background: var(--look);
+    background: var(--accent);
     clip-path: polygon(0 0, 100% 0, 100% 84%, 84% 100%, 0 100%);
   }
 
@@ -271,7 +281,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, #000 0 34%, transparent 37%) 0 0 / calc(26 * var(--u)) calc(26 * var(--u));
+    background: radial-gradient(circle, var(--text-on-accent) 0 34%, transparent 37%) 0 0 / calc(26 * var(--u)) calc(26 * var(--u));
     mask-image: linear-gradient(20deg, #000 10%, transparent 70%);
   }
 
@@ -279,14 +289,14 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--look) 50%, transparent);
-    background: repeating-radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--look) 55%, transparent) 0 calc(3 * var(--u)), transparent calc(3 * var(--u)) calc(36 * var(--u)));
+    border: 1px solid color-mix(in srgb, var(--accent-text) 50%, transparent);
+    background: repeating-radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent-text) 55%, transparent) 0 calc(3 * var(--u)), transparent calc(3 * var(--u)) calc(36 * var(--u)));
   }
 
   .sweep {
     position: absolute;
     inset: -20%;
-    background: conic-gradient(from 0deg, transparent 0 62%, color-mix(in srgb, var(--look) 70%, transparent) 88%, var(--look) 90%, transparent 90.4%);
+    background: conic-gradient(from 0deg, transparent 0 62%, color-mix(in srgb, var(--accent-text) 70%, transparent) 88%, var(--accent-text) 90%, transparent 90.4%);
     mix-blend-mode: screen;
     animation: sweep 24s linear infinite;
   }
@@ -298,21 +308,21 @@
     gap: calc(6 * var(--u));
     align-items: flex-end;
     padding: calc(18 * var(--u));
-    border: 1px solid var(--look);
-    background: color-mix(in srgb, var(--look) 8%, #000);
+    border: 1px solid var(--accent-text);
+    background: color-mix(in srgb, var(--accent-text) 8%, var(--stage-surface));
   }
 
   .bars i {
     flex: 1;
     height: calc(var(--bar) * 100%);
-    background: var(--look);
+    background: var(--accent);
     transform-origin: 50% 100%;
     animation: bar var(--t) ease-in-out var(--d) infinite alternate;
   }
 
   .text .line {
     display: block;
-    color: var(--look);
+    color: var(--accent);
     font: 720 calc(170 * var(--u)) / 1 var(--font-display);
     font-variation-settings: 'wdth' 82;
     letter-spacing: -0.04em;
@@ -344,7 +354,7 @@
     grid-row: span 2;
     width: 3.4em;
     fill: none;
-    stroke: var(--look);
+    stroke: var(--accent-text);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
@@ -355,14 +365,14 @@
   }
 
   .camera span:last-child {
-    color: #d7d5d3;
+    color: var(--text);
   }
 
   .stage {
     position: absolute;
     top: 6cqh;
     right: 3.2cqw;
-    color: #d7d5d3;
+    color: var(--text);
   }
 
   /* The camera's axis, where every depth converges. */
@@ -374,8 +384,8 @@
     height: 2.4cqw;
     translate: -50% -50%;
     background:
-      linear-gradient(#f4f3ef, #f4f3ef) center / 100% 1px no-repeat,
-      linear-gradient(#f4f3ef, #f4f3ef) center / 1px 100% no-repeat;
+      linear-gradient(var(--text-bright), var(--text-bright)) center / 100% 1px no-repeat,
+      linear-gradient(var(--text-bright), var(--text-bright)) center / 1px 100% no-repeat;
     opacity: 0.7;
   }
 
@@ -388,8 +398,8 @@
     gap: 0.5em 1em;
     align-items: center;
     padding: 0.8em 1em;
-    border-right: 1px solid var(--look);
-    background: rgb(0 0 0 / 0.72);
+    border-right: 1px solid var(--accent-text);
+    background: color-mix(in srgb, var(--stage-surface) 85%, transparent);
   }
 
   .route {
@@ -398,23 +408,23 @@
 
   .kind {
     padding: 0.15em 0.5em;
-    background: var(--look);
-    color: #000;
+    background: var(--accent);
+    color: var(--text-on-accent);
   }
 
   .what {
-    color: #d7d5d3;
+    color: var(--text);
   }
 
   .to {
-    color: var(--look);
+    color: var(--accent-text);
   }
 
   .trace {
     position: relative;
     height: 1.6em;
     overflow: hidden;
-    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+    border-bottom: 1px solid var(--border);
   }
 
   .trace svg {
@@ -424,7 +434,7 @@
     width: 200%;
     height: 100%;
     fill: none;
-    stroke: var(--look);
+    stroke: var(--accent-text);
     stroke-width: 1.2;
     vector-effect: non-scaling-stroke;
     animation: trace 4s linear infinite;
@@ -437,7 +447,7 @@
     bottom: 0;
     left: 50%;
     width: 1px;
-    background: #f4f3ef;
+    background: var(--text-bright);
   }
 
   /* ── Motion ── */

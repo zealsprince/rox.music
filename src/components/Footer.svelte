@@ -94,7 +94,7 @@
   }
 
   .brand :global(svg) {
-    color: var(--accent-text);
+    color: var(--accent);
     transform: translateY(0.07em);
   }
 

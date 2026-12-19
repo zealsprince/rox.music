@@ -71,7 +71,7 @@
 
 <style>
   section {
-    padding: clamp(64px, 7vw, 150px) var(--edge);
+    padding: calc(clamp(64px, 7vw, 150px) + var(--blend, 0px)) var(--edge) clamp(64px, 7vw, 150px);
     background: var(--bg-tint);
     color: var(--text-bright);
   }

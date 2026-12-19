@@ -81,7 +81,7 @@
   }
 
   .brand :global(svg) {
-    color: var(--accent-text);
+    color: var(--accent);
     transform: translateY(0.07em);
   }
 
@@ -113,7 +113,7 @@
   .get {
     padding: 0.46em 1em;
     border: 1px solid currentcolor;
-    border-radius: 5px;
+    border-radius: var(--download-radius);
     background: var(--bg-soft);
   }
 

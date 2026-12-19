@@ -44,7 +44,7 @@
   Six silent demonstrations. Without the script the tab row is hidden and the
   six run one under another, each with its opening drawing.
 -->
-<section id="sound" class="reveal" aria-label={t('home-sound')}>
+<section id="sound" aria-label={t('home-sound')}>
   <span class="vertical" aria-hidden="true">{t('home-sound')}</span>
 
   <div class="tab-row" role="tablist" aria-label={t('home-sound.tabs')} data-tabs>
@@ -383,7 +383,7 @@
   section {
     position: relative;
     overflow: hidden;
-    padding: clamp(62px, 6vw, 142px) var(--edge) clamp(68px, 7vw, 162px) max(12vw, var(--edge));
+    padding: calc(clamp(62px, 6vw, 142px) + var(--blend, 0px)) var(--edge) calc(clamp(68px, 7vw, 162px) + var(--blend, 0px)) max(12vw, var(--edge));
     background: linear-gradient(115deg, var(--bg-tint), var(--bg-root));
     color: var(--text-bright);
   }
@@ -392,7 +392,7 @@
     position: absolute;
     top: 50%;
     left: 1vw;
-    color: var(--accent-text);
+    color: var(--accent);
     translate: 0 -50%;
   }
 
@@ -978,7 +978,7 @@
 
   @media (max-width: 850px) {
     section {
-      padding: 50px var(--edge);
+      padding: calc(50px + var(--blend, 0px)) var(--edge);
     }
 
     /* The tab row names the section here. */

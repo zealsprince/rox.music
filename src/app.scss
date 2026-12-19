@@ -164,6 +164,7 @@ pre {
 }
 
 code {
+  border-radius: min(var(--radius), 5px);
   background: var(--bg-control);
   padding: 0.1em 0.35em;
   border: var(--hairline) solid var(--border);
@@ -171,6 +172,7 @@ code {
 
 pre {
   margin: 0;
+  border-radius: min(var(--radius), 14px);
   background: var(--bg-panel);
   border: var(--hairline) solid var(--border);
   padding: var(--space-md);
@@ -242,7 +244,14 @@ main > section.shell {
 }
 
 .block {
-  padding-block: clamp(56px, 6.4vw, 136px);
+  --block-pad: clamp(56px, 6.4vw, 136px);
+
+  padding-block: calc(var(--block-pad) + var(--blend, 0px));
+
+  &:last-of-type {
+    padding-bottom: var(--block-pad);
+  }
+
   font-size: clamp(16px, 1.12vw, 20px);
 
   h2 {
@@ -486,7 +495,7 @@ $figure: ":has(> :is(.capture, .side))";
   isolation: isolate;
   overflow: clip;
   margin: calc(-1 * var(--mast) - 1px) 0 0;
-  padding: calc(var(--mast) + clamp(52px, 6vw, 128px)) var(--edge) clamp(56px, 6vw, 128px);
+  padding: calc(var(--mast) + clamp(52px, 6vw, 128px)) var(--edge) calc(clamp(56px, 6vw, 128px) + var(--blend, 0px));
   background: var(--bg-plate);
 
   &::after {
@@ -606,7 +615,7 @@ html.light .intro {
   gap: 0.7em;
   width: fit-content;
   padding: 0.83em 1.45em;
-  border-radius: 5px;
+  border-radius: var(--download-radius, 5px);
   background: var(--accent);
   color: var(--text-on-accent);
   font: 650 clamp(17px, 1.28vw, 23px) / 1.25 var(--font-sans);
@@ -664,7 +673,7 @@ html.light .intro {
   }
 
   ::view-transition-new(root) {
-    animation: rox-wipe 0.48s cubic-bezier(0.2, 0.65, 0.24, 1) both;
+    animation: rox-wipe 0.38s cubic-bezier(0.25, 0.6, 0.25, 1) both;
     mix-blend-mode: normal;
   }
 
@@ -675,27 +684,6 @@ html.light .intro {
 
     to {
       clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
-    }
-  }
-
-  // A section's top edge arrives slanted and levels out as it scrolls in. The
-  // slant is a share of the window's width, so a tall section on a phone
-  // doesn't lose its first screen to it.
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rox-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 26%;
-    }
-
-    @keyframes rox-enter {
-      from {
-        clip-path: polygon(0 0, 100% 7vw, 100% 100%, 0 100%);
-      }
-
-      to {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-      }
     }
   }
 }

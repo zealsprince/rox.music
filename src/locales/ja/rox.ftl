@@ -47,6 +47,7 @@ bar-group = ページの見た目
 bar-workspace = ワークスペース
 bar-previous = 前のワークスペース
 bar-next = 次のワークスペース
+bar-shuffle = ワークスペースをランダムに選択
 
 # Read by a screen reader after the workspace's name on the button in the bar
 # that opens the large view of all nine.
@@ -136,11 +137,11 @@ app-feature-subsonic = Subsonic と OpenSubsonic のライブラリ同期
 
 # _..._ は見た目の色で表示するフレーズ。とても大きな文字で 1 行に収まる
 # ので、短く保つこと。
-home-hero = _分解できる_音楽プレイヤー。
-    .lede = rox は、どこにある音楽も再生できる、フリーかつオープンソースのプレイヤーです。キューを 2 台目の画面に置いたり、ライブラリをドロワーにしまったり、低音に合わせてカバーアートを動かしたり。その構成すべてを 1 つのファイルで共有できます。
+home-hero = _使いたくなる_音楽プレイヤー。
+    .lede = rox は無料のオープンソース音楽プレーヤーです。ローカルファイルとサーバー上の曲を同じキューで再生できます。ドッキングできるパネルを並べて、設定をワークスペースとして共有できます。
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
-home-hero-foobar = _バトンを継ぐ_音楽プレイヤー。
+home-hero-foobar = _居心地のいい_音楽プレイヤー。
     .lede = rox は、Foobar2000 が築いた形を受け継ぐ、フリーかつオープンソースのプレイヤーです。自分で並べられる 40 種類ほどのパネル、本物のコレクションを任せられるタグ編集、そして見た目全部を収めた 1 つのファイル。Linux、macOS、Windows で動きます。
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
@@ -148,11 +149,11 @@ home-hero-catrox = _自分で作る_音楽プレイヤー。
     .lede = rox は、パネルを組み立てて使うフリーかつオープンソースのプレイヤーです。CaTRoX ワークスペースから始めて、40 種類ほどのパネルを並べ替え、パレットもフォントもシェーダーも変えられます。その見た目全部を、1 つのファイルとして誰かに渡せます。
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = _待っていた_音楽プレイヤー。
+home-hero-llama = _ずっとそこにあった_音楽プレイヤー。
     .lede = rox はフリーかつオープンソースのプレイヤーで、Llama ワークスペースは記憶の中の Winamp そのものです。専用のスペクトラム付きで 510 x 216 の細長い窓に縮めることも、Milkdrop のプリセットをパネルの中やウィンドウ全体の背後で流すこともできます。
 
 # Metro: one player across Linux, macOS and Windows.
-home-hero-metro = _OS をまたぐ_音楽プレイヤー。
+home-hero-metro = _どのデスクトップでも使える_音楽プレイヤー。
     .lede = rox は、Linux、macOS、Windows それぞれにネイティブビルドを用意したフリーかつオープンソースのプレイヤーです。どれもその OS のメディアキーと排他出力に対応し、1 つの OS で作った見た目は、ほかの 2 つでも同じように開きます。
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
@@ -175,7 +176,6 @@ home-hero-diffuse = _一歩引く_音楽プレイヤー。
 # ボタンで隣り合う 2 つを入れ替える。
 home-stage = 分解できる rox のワークスペース
 home-stage-edit = パネルを動かす
-    .done = 完了
 home-stage-reset = パネルを元に戻す
 home-stage-swap =
     .x = 左右を入れ替え
@@ -441,15 +441,13 @@ home-visuals-more = ビジュアルとシグナルを見る
 
 home-renderers = レンダラー
     .title = ビートの描画をレンダラーに任せる。
-    .body = レンダラーは rox の外にあるプログラムで、レンダラーパネル、キャンバス上のレンダーターゲット、ウィンドウの背景のために絵を描きます。rox が音楽のシグナルを渡し、返ってきたフレームを表示するので、3D シーンを描くのに、そのコードを rox の中で動かす必要はありません。
-    .ember = Ember もその 1 つです。光るガスを GPU でシミュレートし、スペクトラムとビートで動かします。シーンは 14 種類。ここで見せているのは、このページの見た目の色に染めた、Meganeko の _Kosmonaut_ に反応する Rings です。
+    .body = 外部プログラムで音楽に反応する映像を描画できます。映像はパネルやキャンバス、プレーヤーの背景に表示できます。
     .alt = Meganeko の Kosmonaut に反応する、Ember の Rings シーン
     .more = レンダラーのインストールと実行
 
 home-canvas = キャンバス
     .title = 曲のための舞台を組む。
-    .body = キャンバスパネルは、1 つのカメラのもとで、奥行きのある空間に要素を並べます。ふつうのパネルを収めるグリッド、画像、テキスト、シェーダー、レンダーターゲットです。画像、テキスト、レンダーターゲット、簡単なシェーダーには本物のパースがかかり、ルートを使えば、シグナルや時間のサイクルに合わせてどの要素も動かせます。
-    .built = この図は rox の既定のカメラを使っています。パネルのグリッド、画像、シェーダー、レンダーターゲット、1 行のテキストが、それぞれ違う奥行きにあります。4 秒周期のサインのルートで画像が回ります。
+    .body = キャンバスの奥行きに合わせて、パネル、画像、テキスト、シェーダーを配置できます。時間や音楽に合わせて動かせます。
     .alt = 1 つのカメラのもと、奥へ続く床の上に、奥行きの違う 5 つのキャンバス要素。パネルのグリッド、画像、シェーダー、レンダーターゲット、そしてテキスト %title%。時間のルートで画像が回る。
 
 # Labels inside the Canvas figure. Each is the app's own name for the thing.
@@ -473,13 +471,13 @@ home-milkdrop = Milkdrop
     .alt = 暗い地に金色の光が渦を巻く Milkdrop のプリセット。色は、ページが着ているワークスペースに合わせて変わる
 
 home-milkdrop-fig =
-    .next = 次のプリセット
+    .random = ランダムなプリセット
+    .presets = プリセット
 
 home-shaders = シェーダー
     .title = どのパネルにもシェーダーを。
-    .body = rox のシェーダーは、WGSL のフラグメントステージ 1 つです。1 つのパネルの本体の上で動かすことも、シェーダーパネルとして単独で置くことも、ウィンドウ全体にかけることも、すべてのパネルの下に敷く背景にすることもできます。パネルのシェーダーはそのパネルが描いたものを読めるので、影や光がコンテンツに追従します。
-    .glass = プレーヤーの上でレンズを動かし、ワークスペースを切り替えてみてください。Evergreen の波紋や Phosphor のブラウン管の曲面など、ワークスペースごとに異なるシェーダーを試せます。
-    .alt = プレーヤーの拡大図に重ねたレンズを動かすと、選択中のワークスペースのシェーダーがかかる
+    .body = WGSL でパネルやウィンドウ全体の描画を変えられます。パネルのピクセルを読み取って、発光やガラスの効果も加えられます。
+    .alt = 選択したワークスペースの拡大表示が、動かせるレンズでゆがむ
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = テーマ

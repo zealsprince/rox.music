@@ -215,94 +215,6 @@
     ],
     "path": "/content/setup-canvas"
   },
-  "tall-default": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/default-dark",
-    "lightPath": "/screenshots/tall/default-light"
-  },
-  "tall-foobar": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/foobar-dark",
-    "lightPath": "/screenshots/tall/foobar-light"
-  },
-  "tall-catrox": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/catrox-dark",
-    "lightPath": "/screenshots/tall/catrox-light"
-  },
-  "tall-llama": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/llama-dark",
-    "lightPath": "/screenshots/tall/llama-light"
-  },
-  "tall-metro": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/metro-dark",
-    "lightPath": "/screenshots/tall/metro-light"
-  },
-  "tall-phosphor": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/phosphor-dark",
-    "lightPath": "/screenshots/tall/phosphor-light"
-  },
-  "tall-critters": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/critters-dark",
-    "lightPath": "/screenshots/tall/critters-light"
-  },
-  "tall-diffuse": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/diffuse-dark",
-    "lightPath": "/screenshots/tall/diffuse-light"
-  },
   "evergreen-2x": {
     "width": 2832,
     "height": 1752,
@@ -314,17 +226,6 @@
     ],
     "path": "/screenshots/evergreen-2x-dark",
     "lightPath": "/screenshots/evergreen-2x-light"
-  },
-  "tall-evergreen": {
-    "width": 2832,
-    "height": 2480,
-    "widths": [
-      708,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/tall/evergreen-dark",
-    "lightPath": "/screenshots/tall/evergreen-light"
   },
   "setup-health-tiles": {
     "width": 708,

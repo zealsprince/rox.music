@@ -19,7 +19,7 @@
   const STROKES = Array.from({ length: 23 }, (_, n) => n)
 </script>
 
-<section id="exchange" class="reveal">
+<section id="exchange">
   <div class="lead">
     <h2><Rich key="home-exchange" /></h2>
     <p>{t('home-exchange.body')}</p>
@@ -73,7 +73,7 @@
     --ease-jacket: cubic-bezier(0.45, 0, 0.2, 1);
 
     overflow: hidden;
-    padding: clamp(58px, 7vw, 160px) var(--edge) 0;
+    padding: calc(clamp(58px, 7vw, 160px) + var(--blend, 0px)) var(--edge) calc(2 * var(--blend, 0px));
     background: var(--flood);
     color: var(--on-flood);
   }

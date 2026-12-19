@@ -26,7 +26,7 @@
   <span class="value">{value}</span><span class="unit">{unit}</span>
 {/snippet}
 
-<section id="library" class="reveal">
+<section id="library">
   <div class="copy">
     <h2>{t('home-library', { tracks: TRACKS, window: secondsLabel(num, rox.windowUpSecs!) })}</h2>
     <p>
@@ -97,7 +97,7 @@
     grid-template-columns: 39fr 55fr;
     align-items: center;
     gap: 6%;
-    padding: clamp(68px, 7vw, 155px) var(--edge);
+    padding: calc(clamp(68px, 7vw, 155px) + var(--blend, 0px)) var(--edge);
     background: var(--bg-root);
     color: var(--text-bright);
   }
@@ -276,7 +276,7 @@
     section {
       grid-template-columns: 100%;
       gap: 30px;
-      padding-block: 54px;
+      padding-block: calc(68px + var(--blend, 0px)) calc(54px + var(--blend, 0px));
     }
 
     h2 {

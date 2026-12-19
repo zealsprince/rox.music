@@ -87,6 +87,7 @@
 
   img {
     border: var(--hairline) solid var(--border);
+    border-radius: var(--radius);
     background: var(--bg-panel);
   }
 

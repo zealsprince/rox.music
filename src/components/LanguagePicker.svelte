@@ -52,7 +52,7 @@
     gap: 0.35rem;
     padding: 0.2rem 0.35rem;
     border: var(--hairline) solid transparent;
-    border-radius: var(--radius);
+    border-radius: var(--download-radius);
     color: var(--text-secondary);
     cursor: pointer;
     list-style: none;
@@ -82,7 +82,7 @@
     list-style: none;
     background: var(--bg-panel);
     border: var(--hairline) solid var(--border);
-    border-radius: var(--radius);
+    border-radius: min(var(--radius), 18px);
     box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
   }
 
@@ -91,7 +91,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.35rem 0.5rem;
-    border-radius: var(--radius);
+    border-radius: clamp(0px, var(--radius) - 4px, 14px);
     color: var(--text-secondary);
     white-space: nowrap;
   }

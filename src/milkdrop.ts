@@ -63,9 +63,10 @@ function colourReader(root: HTMLElement): (css: string) => Rgb {
 function mount(root: HTMLElement): Engine | null {
   const view = root.querySelector<HTMLElement>('[data-milkdrop-view]')
   const label = root.querySelector<HTMLElement>('[data-milkdrop-name]')
-  const next = root.querySelector<HTMLButtonElement>('[data-milkdrop-next]')
+  const random = root.querySelector<HTMLButtonElement>('[data-milkdrop-random]')
+  const dots = root.querySelector<HTMLElement>('[data-milkdrop-dots]')
   const base = root.dataset.presets
-  if (!view || !label || !next || !base)
+  if (!view || !label || !random || !dots || !base)
     return null
 
   // Butterchurn draws into a canvas that never joins the page. The grade reads
@@ -167,6 +168,34 @@ function mount(root: HTMLElement): Engine | null {
     }
   }
 
+  // One dot per preset in the rotation, the look's own first.
+  function layDots(): void {
+    dots!.replaceChildren(...list.map((preset, at) => {
+      const dot = document.createElement('button')
+      dot.type = 'button'
+      dot.title = preset.name
+      dot.setAttribute('aria-label', preset.name)
+      dot.addEventListener('click', () => pick(at))
+
+      return dot
+    }))
+  }
+
+  function mark(): void {
+    Array.from(dots!.children).forEach((dot, at) => {
+      if (at === index)
+        dot.setAttribute('aria-current', 'true')
+      else
+        dot.removeAttribute('aria-current')
+    })
+  }
+
+  function pick(at: number): void {
+    index = at
+    mark()
+    show(BLEND_SECONDS)
+  }
+
   function readTone(): Tone {
     const light = html.classList.contains('light')
     const treatment = LOOKS[look] ?? LOOKS.default
@@ -193,6 +222,8 @@ function mount(root: HTMLElement): Engine | null {
       look = wanted
       list = rotation(look)
       index = 0
+      layDots()
+      mark()
       show(loaded ? BLEND_SECONDS : 0)
     }
 
@@ -246,9 +277,10 @@ function mount(root: HTMLElement): Engine | null {
       frame = requestAnimationFrame(tick)
   }
 
-  next.addEventListener('click', () => {
-    index = (index + 1) % list.length
-    show(BLEND_SECONDS)
+  // Any preset but the one showing.
+  random.addEventListener('click', () => {
+    const step = 1 + Math.floor(Math.random() * (list.length - 1))
+    pick((index + step) % list.length)
   })
 
   document.addEventListener('rox:appearance', follow)

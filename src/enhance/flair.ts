@@ -40,7 +40,7 @@ function wireAnchor(): void {
   }
 
   const restore = (): void => {
-    if (!anchor?.isConnected)
+    if (!scrollY || !anchor?.isConnected)
       return
 
     const drift = layoutTop(anchor) - scrollY - top

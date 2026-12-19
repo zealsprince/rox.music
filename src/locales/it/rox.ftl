@@ -48,6 +48,7 @@ bar-group = Aspetto della pagina
 bar-workspace = Spazio di lavoro
 bar-previous = Spazio di lavoro precedente
 bar-next = Spazio di lavoro successivo
+bar-shuffle = Scegli uno spazio di lavoro a caso
 
 # Read by a screen reader after the workspace's name on the button in the bar
 # that opens the large view of all nine.
@@ -156,46 +157,45 @@ app-feature-subsonic = Sincronizzazione delle librerie Subsonic e OpenSubsonic
 
 # _..._ segna la frase nel colore del look. Tenerla corta: sta su una riga sua,
 # a dimensione molto grande.
-home-hero = Un lettore musicale _da smontare._
-    .lede = rox è un lettore libero e open source per la tua musica, ovunque si trovi. Metti la coda su un secondo schermo, nascondi la libreria in un cassetto o lascia che i bassi muovano la copertina. Condividi tutta la configurazione in un solo file.
+home-hero = Il lettore musicale _che vuoi usare._
+    .lede = rox è un lettore musicale gratuito e open source. Metti i file locali e la musica del tuo server nella stessa coda. Disponi i pannelli agganciabili come vuoi e condividi la configurazione come spazio di lavoro.
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
-home-hero-foobar = Il lettore musicale _erede del classico._
+home-hero-foobar = Il lettore musicale _che sa di casa._
     .lede = rox è un lettore libero e open source nella forma che Foobar2000 ha reso famosa. Una quarantina di tipi di pannello che disponi tu, un editing dei tag a cui puoi affidare una collezione vera e un look intero in un solo file, su Linux, macOS e Windows.
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = Un lettore musicale _da fare tuo._
+home-hero-catrox = Il lettore musicale _da fare tuo._
     .lede = rox è un lettore libero e open source che costruisci con i pannelli. Parti dallo spazio di lavoro CaTRoX, riorganizza una quarantina di tipi di pannello e cambia palette, font e shader. Poi passa tutto il look a qualcuno come un solo file.
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = Il lettore musicale _che aspettavi._
+home-hero-llama = Il lettore musicale _che hai sempre avuto._
     .lede = rox è un lettore libero e open source, e il suo spazio di lavoro Llama è Winamp com'è nel tuo ricordo. Riducilo a una striscia di 510 per 216 con il suo spettro, oppure fai girare i tuoi preset Milkdrop in un pannello o dietro tutta la finestra.
 
 # Metro: one player across Linux, macOS and Windows.
-home-hero-metro = Un lettore musicale _uguale ovunque._
+home-hero-metro = Il lettore musicale _per tutti i tuoi desktop._
     .lede = rox è un lettore libero e open source con una build nativa per Linux, macOS e Windows. Ognuna usa i tasti multimediali e l'uscita esclusiva del suo sistema, e un look costruito su una si apre uguale sulle altre due.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
-home-hero-phosphor = Un lettore musicale _fatto per il 20XX._
+home-hero-phosphor = Il lettore musicale _fatto per il 20XX._
     .lede = rox è un lettore libero e open source scritto in Rust, senza un motore da browser dentro. Un socket locale permette a uno script o a una barra di stato di pilotarlo, e la finestra si apre con 50.000 tracce in meno di un secondo.
 
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = Un lettore musicale _su cui contare._
+home-hero-evergreen = Il lettore musicale _su cui contare._
     .lede = rox è un lettore libero e open source senza account, senza telemetria e senza segnalazione dei crash. Le modifiche ai tag vanno su una copia verificata prima che sostituisca il tuo file, e un aggiornamento che non corrisponde al suo checksum viene rifiutato.
 
 # Critters runs shaders driven by the music over the whole window.
-home-hero-critters = Un lettore musicale _con il suo battito._
+home-hero-critters = Il lettore musicale _con il suo battito._
     .lede = rox è un lettore libero e open source con il visualizzatore incluso. Prendi dalla musica un battito, una banda o un attacco e mandalo agli shader di un pannello, dietro i pannelli o sopra tutta la finestra. Ci girano anche i preset Milkdrop.
 
 # Diffuse shows only the playing album.
-home-hero-diffuse = Un lettore musicale _che si fa da parte._
+home-hero-diffuse = Il lettore musicale _che si fa da parte._
     .lede = rox è un lettore libero e open source che può ridursi al solo album in riproduzione. La libreria aspetta in un cassetto, a finestra chiusa non gira niente in background, e suonare i tuoi file non tocca mai la rete.
 
 # Lo screenshot accanto al testo di presentazione si divide nei suoi pannelli, e
 # i pulsanti rotondi sulle giunture scambiano due vicini.
 home-stage = Uno spazio di lavoro rox da smontare
 home-stage-edit = Sposta i pannelli
-    .done = Fatto
 home-stage-reset = Ripristina i pannelli
 home-stage-swap =
     .x = Scambia sinistra e destra
@@ -463,15 +463,13 @@ home-visuals-more = Esplora visual e segnali
 
 home-renderers = Renderer
     .title = Dai il ritmo a un renderer.
-    .body = Un renderer è un programma esterno a rox che disegna l'immagine per un pannello Renderer, per una destinazione di rendering su una tela o per lo sfondo della finestra. rox gli manda i segnali della musica e mostra i frame che restituisce, così può disegnare una scena 3D senza che nessun suo codice giri dentro rox.
-    .ember = Ember ne è uno. Simula gas incandescente sulla GPU e lo muove con lo spettro e il battito, in quattordici scene. Qui Rings reagisce a _Kosmonaut_ di Meganeko, con la tinta del look che questa pagina sta indossando.
+    .body = Usa un programma esterno per generare immagini che reagiscono alla musica. Mostra il risultato in un pannello, su una tela o dietro il lettore.
     .alt = La scena Rings di Ember che reagisce a Kosmonaut di Meganeko
     .more = Come si installano e si avviano i renderer
 
 home-canvas = Tela
     .title = Un palco per il brano.
-    .body = Un pannello Tela dispone degli elementi in profondità sotto un'unica camera: griglie che contengono pannelli normali, immagini, testo, shader e target di rendering. Immagini, testo, target di rendering e shader semplici hanno una vera prospettiva, e una route sposta qualsiasi elemento in base a un segnale o a un ciclo di tempo.
-    .built = Il disegno usa la camera predefinita di rox: una griglia di pannelli, un'immagine, uno shader, un target di rendering e una riga di testo, ognuno alla sua profondità. Una route su un seno di 4 secondi fa ruotare l'immagine.
+    .body = Disponi pannelli, immagini, testo e shader a profondità diverse su una tela. Animali nel tempo o in risposta alla musica.
     .alt = Cinque elementi della Tela a profondità diverse sotto un'unica camera, sopra un pavimento che si perde in lontananza: una griglia di pannelli, un'immagine, uno shader, un target di rendering e il testo %title%. Una route nel tempo fa ruotare l'immagine.
 
 # Labels inside the Canvas figure. Each is the app's own name for the thing.
@@ -495,13 +493,13 @@ home-milkdrop = Milkdrop
     .alt = Un preset Milkdrop che disegna riccioli di luce dorata su uno sfondo scuro, in colori che seguono lo spazio di lavoro che la pagina sta indossando
 
 home-milkdrop-fig =
-    .next = Preset successivo
+    .random = Preset a caso
+    .presets = Preset
 
 home-shaders = Shader
     .title = Shader su ogni pannello.
-    .body = Uno shader di rox è un solo fragment stage WGSL. Gira sul corpo di un singolo pannello, come pannello Shader a sé, su tutta la finestra, o come sfondo sotto ogni pannello. Lo shader di un pannello può leggere ciò che il pannello ha disegnato, così un'ombra o un bagliore seguono il contenuto.
-    .glass = Sposta la lente sul lettore, poi cambia spazio di lavoro. Ognuno ha il suo shader, dalle increspature di Evergreen allo schermo curvo a tubo catodico di Phosphor.
-    .alt = Una lente mobile applica lo shader dello spazio di lavoro scelto a un primo piano del lettore
+    .body = Con WGSL puoi cambiare l’aspetto di un pannello o dell’intera finestra. Uno shader può leggere i pixel di un pannello e aggiungere un bagliore o un effetto vetro.
+    .alt = Una lente mobile distorce un dettaglio dello spazio di lavoro selezionato
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = Temi

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="540">
+      <feGaussianBlur stdDeviation="30 18"/>
+    </filter>
+    <filter id="haze" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="540">
+      <feGaussianBlur stdDeviation="42 30"/>
+    </filter>
+  </defs>
+  <g fill="white">
+    <path filter="url(#haze)" opacity=".65"
+          d="M144 163L582 100 853 81 847 355 539 440 127 445Z"/>
+    <path filter="url(#soft)"
+          d="M113 207L461 86 399 149 817 56 741 115 892 89
+             782 227 878 189 823 317 550 402 693 401 204 480
+             332 401 78 444 217 276 118 314 245 185Z"/>
+  </g>
+</svg>

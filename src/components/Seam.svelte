@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type Plate = 'plain' | 'flood' | 'dark'
+  export type Plate = 'plain' | 'flood'
 </script>
 
 <script lang="ts">
@@ -14,13 +14,12 @@
   const { n, above, below, at, scale }: Props = $props()
 
   const ink: Record<Plate, string> = {
-    plain: 'var(--accent-text)',
+    plain: 'var(--accent)',
     flood: 'var(--on-flood)',
-    dark: 'var(--look)',
   }
 </script>
 
-<div class="seam" aria-hidden="true" class:scale style:--at={at}>
+<div class="seam" aria-hidden="true" class:scale class:first={n === 1} style:--at={at}>
   <span style:--above={ink[above]} style:--below={ink[below]}>{String(n).padStart(2, '0')}</span>
 </div>
 
@@ -46,6 +45,17 @@
     font-variation-settings: 'wdth' 75;
     letter-spacing: -0.08em;
     transform: skewX(-10deg);
+  }
+
+  .first span {
+    translate: 0 4px;
+    background: none;
+    color: var(--below);
+  }
+
+  :global(html[data-look='diffuse']) .seam span {
+    background: none;
+    color: var(--accent-text);
   }
 
   /* A short fader scale flanks the number at the entrance to Audio. */

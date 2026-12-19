@@ -27,7 +27,7 @@
     ['sources', 'flood'],
     ['integrations', 'plain'],
     ['sound', 'plain'],
-    ['visuals', 'dark'],
+    ['visuals', 'plain'],
     ['exchange', 'flood'],
     ['guides', 'plain'],
   ] as const satisfies readonly [string, Plate][]

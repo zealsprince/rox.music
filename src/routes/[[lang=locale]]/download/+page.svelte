@@ -338,6 +338,7 @@ rox --portable</code></pre>
     background: var(--bg-panel);
     border: var(--hairline) solid var(--border);
     padding: var(--space-md);
+    border-radius: var(--radius);
     /* Tabbing to a one-pixel radio parked in the top corner of the document
        scrolls the viewport up there, so each card holds its own. */
     position: relative;
@@ -381,7 +382,7 @@ rox --portable</code></pre>
     color: var(--text-on-accent);
     font-weight: 600;
     padding: 0.6em 1em;
-    border-radius: var(--radius);
+    border-radius: var(--download-radius);
   }
 
   .get:hover {
@@ -535,6 +536,14 @@ rox --portable</code></pre>
     color: var(--text-secondary);
     font-size: var(--step--1);
     cursor: pointer;
+  }
+
+  .tabs label:first-of-type {
+    border-radius: var(--download-radius) 0 0 var(--download-radius);
+  }
+
+  .tabs label:last-of-type {
+    border-radius: 0 var(--download-radius) var(--download-radius) 0;
   }
 
   .tabs label:not(:first-of-type) {

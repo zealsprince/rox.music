@@ -103,9 +103,10 @@ function store(key: string, value: string): void {
  * has them, which app.scss draws as a diagonal wipe. home.js listens for the
  * event to swap its capture.
  */
-function changeAppearance(change: () => void): void {
+function changeAppearance(change: () => void | false): void {
   const run = (): void => {
-    change()
+    if (change() === false)
+      return
     document.dispatchEvent(new CustomEvent('rox:appearance'))
   }
 
@@ -149,11 +150,15 @@ function wireLooks(): ((id: string) => void) | null {
   const root = document.documentElement
   const name = document.querySelector<HTMLElement>('[data-look-name]')
   const ids = picks.map(pick => pick.dataset.look ?? '')
+  const previews = document.querySelectorAll<HTMLButtonElement>('[data-preview-look]')
 
   const mark = (): void => {
     // A stored id from a workspace that no longer ships falls back to the first.
     if (!ids.includes(root.dataset.look ?? ''))
       root.dataset.look = ids[0]
+
+    for (const preview of previews)
+      preview.setAttribute('aria-pressed', String(preview.dataset.previewLook === root.dataset.look))
 
     for (const pick of picks) {
       const on = pick.dataset.look === root.dataset.look
@@ -163,26 +168,73 @@ function wireLooks(): ((id: string) => void) | null {
     }
   }
 
+  let selected = ids.includes(root.dataset.look ?? '') ? root.dataset.look! : ids[0]
+
+  const prepare = (id: string): void => {
+    document.dispatchEvent(new CustomEvent('rox:prepare', { detail: id }))
+  }
+
   const choose = (id: string): void => {
-    if (id === root.dataset.look)
+    if (id === selected)
       return
 
+    // Arrow presses may arrive while the previous view transition is
+    // waiting to apply. Step from the most recent choice in that case.
+    selected = id
+    prepare(id)
     changeAppearance(() => {
+      if (id !== selected)
+        return false
+
       root.dataset.look = id
       store(LOOK_KEY, id)
       mark()
     })
   }
 
-  for (const pick of picks)
-    pick.addEventListener('click', () => choose(pick.dataset.look ?? ids[0]))
-
-  for (const step of document.querySelectorAll<HTMLButtonElement>('[data-look-step]')) {
-    step.addEventListener('click', () => {
-      const at = ids.indexOf(root.dataset.look ?? ids[0])
-      choose(ids[(at + Number(step.dataset.lookStep) + ids.length) % ids.length])
+  // A brief dwell avoids downloading every capture when crossing the bar.
+  let timer = 0
+  function wireChoice(button: HTMLButtonElement, target: () => string): void {
+    const cancel = (): void => clearTimeout(timer)
+    button.addEventListener('pointerenter', () => {
+      cancel()
+      timer = window.setTimeout(() => prepare(target()), 85)
+    })
+    button.addEventListener('pointerleave', cancel)
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible'))
+        prepare(target())
+    })
+    button.addEventListener('click', () => {
+      cancel()
+      choose(target())
     })
   }
+
+  for (const pick of picks)
+    wireChoice(pick, () => pick.dataset.look ?? ids[0])
+
+  for (const preview of previews) {
+    preview.disabled = false
+    preview.addEventListener('click', () => {
+      const id = preview.dataset.previewLook ?? ''
+      if (ids.includes(id))
+        choose(id)
+    })
+  }
+
+  for (const step of document.querySelectorAll<HTMLButtonElement>('[data-look-step]')) {
+    wireChoice(step, () => {
+      const at = ids.indexOf(selected)
+      return ids[(at + Number(step.dataset.lookStep) + ids.length) % ids.length]
+    })
+  }
+
+  document.querySelector('[data-look-shuffle]')?.addEventListener('click', () => {
+    // A nonzero step gives each other workspace an equal chance.
+    const step = 1 + Math.floor(Math.random() * (ids.length - 1))
+    choose(ids[(ids.indexOf(selected) + step) % ids.length])
+  })
 
   mark()
   return choose
