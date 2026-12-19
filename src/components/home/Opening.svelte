@@ -50,7 +50,7 @@
 
   // Five compositions under review, picked with
   // ?hero=split|center|layer|stack|wild. Without the parameter the page is the
-  // layout it had before them. Runs ahead of the section so its CSS applies
+  // centred poster composition. Runs ahead of the section so its CSS applies
   // from the first paint.
   const variant = `<script>(function(){var m=/[?&]hero=(split|center|layer|stack|wild)(&|$)/.exec(location.search);`
     + `if(m)document.documentElement.dataset.hero=m[1]})()<\/script>`
@@ -93,9 +93,7 @@
   /** A run of headline text, and whether it's the coloured phrase. */
   type Segment = [text: string, em: 0 | 1]
 
-  // The catalog marks the coloured phrase with underscores. The last segment
-  // sits on the headline's last line, beside the player, and everything
-  // before it runs across the top. In Japanese the coloured phrase comes first.
+  // Underscores mark the coloured phrase. In Japanese it comes first.
   function segments(text: string): Segment[] {
     return text.split('_')
       .map((part, i): Segment => [part, (i % 2) as 0 | 1])
@@ -145,9 +143,8 @@
 <section class="opening" id="top">
   <div class="art" aria-hidden="true" data-ridges></div>
 
-  <!-- Two spans so the grid can put the last segment beside the player. The
-       third is the layered variant's outline of the first, laid over the
-       player, and hidden everywhere else. -->
+  <!-- The two parts of the poster title size independently. The third span
+       repeats the first in outline only in the layered variant. -->
   <h1 data-heads={JSON.stringify(heads)}>
     <span class="lead-in">{#each lead as [text, em], i (i)}{#if em}<em>{text}</em>{:else}{text}{/if}{/each}</span>
     <span class="end">{#if end[1]}<em>{end[0]}</em>{:else}{end[0]}{/if}</span>
@@ -597,6 +594,7 @@
   }
 
   .editors {
+    position: relative;
     gap: 6px;
     margin-top: clamp(18px, 2vw, 40px);
     /* Holds its height before the script shows the buttons. */
@@ -618,13 +616,6 @@
   .editors button[hidden],
   :global(html:not(.js)) .editors button {
     display: none;
-  }
-
-  /* A mouse spreads the panels by hovering, so the button is for touch. */
-  @media (hover: hover) and (pointer: fine) {
-    .edit {
-      display: none !important;
-    }
   }
 
   .editors button:hover,
@@ -1151,6 +1142,351 @@
       max-width: none;
       margin-top: clamp(14px, 1.4vw, 30px);
       font-size: clamp(17px, 1.16vw, 22px);
+    }
+  }
+
+  /* The bottom of the full-size player disappears behind the title. The
+     first two rows are also the space the whole player fits into on hover.
+     Neither state moves the download links or the section after this one. */
+  :global(html:not([data-hero])) .opening {
+    --head: min(9.6vw, 17svh, 193px);
+    --room: 0.605;
+    --gap-copy: clamp(18px, 1.8vw, 36px);
+    --air: clamp(22px, 3.5svh, 54px);
+    --settle: cubic-bezier(0.2, 0.78, 0.18, 1);
+
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(min(24vw, 32svh, 560px), 1fr) auto auto;
+    justify-items: center;
+    min-height: min(100svh, calc(var(--mast) + 48vw + 240px), 1350px);
+    padding-block: calc(var(--mast) + var(--air)) calc(var(--bar) + var(--air));
+  }
+
+  :global(html:not([data-hero])) .art {
+    grid-area: 1 / 1 / 3;
+    inset: calc(-1 * var(--mast) - var(--air)) calc(-1 * var(--edge)) -6%;
+    justify-self: stretch;
+    align-self: stretch;
+    mask-image: linear-gradient(transparent, black 22% 78%, transparent);
+  }
+
+  :global(html:not([data-hero])) .art::before {
+    background:
+      radial-gradient(ellipse 43% 52% at 31% 57%, var(--glow), transparent),
+      radial-gradient(ellipse 46% 51% at 71% 46%, var(--glow), transparent),
+      var(--mountains) center / cover no-repeat;
+  }
+
+  :global(html[data-look='default']:not([data-hero])) .art::after {
+    background: radial-gradient(ellipse 56% 60% at 50% 48%, #ffbd00cf, #ff9d0059 64%, transparent);
+    mask-image: none;
+  }
+
+  :global(html:not([data-hero])) h1 {
+    grid-area: 2 / 1;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.4%;
+    width: 100%;
+    min-height: calc(0.94 * var(--head));
+    line-height: 0.94;
+    transform-origin: left bottom;
+    transition: transform 0.5s var(--settle), opacity 0.3s;
+  }
+
+  :global(html:not([data-hero])) .lead-in {
+    max-width: 35%;
+    text-align: right;
+    text-wrap: balance;
+    font-size: calc(0.43 * var(--head));
+    font-weight: 690;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.055em;
+  }
+
+  :global(html:not([data-hero])) .end {
+    flex: none;
+    font-weight: 895;
+    letter-spacing: -0.055em;
+  }
+
+  :global(html:not([data-hero])) .end :global(em) {
+    font-variation-settings: 'wdth' 104;
+    transform: skewX(-12deg);
+  }
+
+  :global(html[data-look='phosphor']:not([data-hero])) .end :global(em) {
+    transform: none;
+  }
+
+  :global(html:is([data-look='phosphor'], [data-look='critters']):not([data-hero])) h1 span {
+    letter-spacing: 0;
+  }
+
+  /* Japanese emphasises the first phrase. Let that phrase turn, and
+     reserve the full right column for the unbroken player name. */
+  :global(html:not([data-hero])) .lead-in:lang(ja) :global(em) {
+    white-space: normal;
+    word-break: normal;
+    max-width: 100%;
+    line-height: 1.08;
+  }
+
+  @media (min-width: 951px) {
+    :global(html:not([data-hero])) .lead-in:is(:lang(ru), :lang(uk), :lang(zh), :lang(ja)) {
+      font-size: calc(0.355 * var(--head));
+    }
+  }
+
+  /* Without the fitter the title can use as many lines as it needs. */
+  :global(html:not(.js)) h1 {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  :global(html:not(.js)) .end,
+  :global(html:not(.js)) .end :global(em) {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  :global(html:not([data-hero])) .showcase {
+    position: relative;
+    grid-area: 1 / 1 / 3;
+    align-self: stretch;
+    width: min(100%, 80vw, 1560px);
+    margin: 0;
+    container-type: size;
+    --fitted: min(94%, (100cqh - 24px) * 1416 / 876);
+  }
+
+  :global(html:not([data-hero])) .stage {
+    width: min(100%, (100cqh + var(--head) * 1.25) * 1416 / 876);
+    margin: 0 auto;
+    filter: drop-shadow(0 12px 30px #0004);
+    transition: width 0.52s var(--settle);
+  }
+
+  :global(html:not([data-hero])) .stage:global(.active) {
+    width: var(--fitted);
+  }
+
+  /* Use the original capture at rest to avoid seams at fractional sizes.
+     Once the reader swaps a pair, keep their arrangement instead. */
+  :global(html:not([data-hero])) .stage:global(.original:not(.active)) .shot {
+    opacity: 1;
+    transition: opacity 0s 0.52s;
+  }
+
+  :global(html:not([data-hero])) .stage:global(.original:not(.active)) .parts {
+    visibility: hidden;
+    transition: visibility 0s 0.52s;
+  }
+
+  :global(html:not([data-hero])) .parts:global(.editing) :global(canvas) {
+    transform: translate(calc(var(--dx) * 0.48), calc(var(--dy) * 0.48)) scale(0.985, 0.975);
+  }
+
+  :global(html:not([data-hero])) .parts :global(button) {
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-hero])) .parts:global(.editing) :global(button) {
+      animation: settle-handle 0.24s 0.16s var(--settle) backwards;
+    }
+  }
+
+  @keyframes settle-handle {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.62);
+    }
+  }
+
+  /* Anchor the blur to the type so the sharp part of the artwork survives
+     changes in the length of the copy. The colour wash also works without
+     backdrop-filter and keeps the downloads on solid ground. */
+  :global(html:not([data-hero])) .opening::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    grid-area: 2 / 1 / -1;
+    inset: calc(-1 * var(--head)) calc(-1 * var(--edge)) calc(-1 * (var(--bar) + var(--air)));
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--bg-plate) 72%, transparent) var(--head),
+      var(--bg-plate) calc(2 * var(--head))
+    );
+    backdrop-filter: blur(clamp(12px, 1.55vw, 32px));
+    mask-image: linear-gradient(transparent, black calc(1.1 * var(--head)));
+    pointer-events: none;
+    transition: opacity 0.42s var(--settle);
+  }
+
+  :global(html:not([data-hero])) .opening:has(.stage:global(.active))::before {
+    opacity: 0;
+  }
+
+  :global(html:not([data-hero])) .opening:has(.stage:global(.active)) h1 {
+    pointer-events: none;
+  }
+
+  :global(html:not([data-hero])) .pitch {
+    position: relative;
+    z-index: 2;
+    grid-area: 3 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+    align-items: center;
+    gap: 12px 5%;
+    width: 100%;
+    margin-top: var(--gap-copy);
+  }
+
+  :global(html:not([data-hero])) .pitch p {
+    grid-row: span 2;
+    max-width: 66ch;
+    margin: 0;
+    font-size: clamp(16px, 1.18vw, 23px);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  :global(html:not([data-hero])) .actions {
+    justify-content: end;
+    align-self: end;
+  }
+
+  :global(html:not([data-hero])) .platforms {
+    justify-content: end;
+    align-self: start;
+    margin: 0;
+  }
+
+  :global(html:not([data-hero])) .editors {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    margin: 0;
+  }
+
+  @media (min-width: 951px) {
+    :global(html:not([data-hero])) .pitch p {
+      transition: opacity 0.24s ease 0.16s;
+    }
+
+    :global(html:not([data-hero])) .opening:has(.stage:global(.active)) .pitch p {
+      opacity: 0;
+      transition-delay: 0s;
+    }
+
+    /* The smaller title settles into the space left by the paragraph. */
+    :global(html:not([data-hero])) .opening:has(.stage:global(.active)) h1 {
+      transform: translateY(calc(var(--gap-copy) + 0.46 * var(--head))) scale(0.44);
+    }
+
+    :global(html:not([data-hero])) .showcase:has(.stage:global(.active)) .editors {
+      top: auto;
+      bottom: 12px;
+      right: calc(50% + var(--fitted) / 2 + 18px);
+      flex-direction: column;
+      max-width: calc(50vw - var(--fitted) / 2 - 26px);
+    }
+
+    :global(html:not([data-hero])) .editors button {
+      max-width: 100%;
+      height: auto;
+      min-height: 40px;
+      padding: 6px 10px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Stay in keyboard order on a desktop even when a mouse is attached. */
+    .edit:global(:not(:focus-visible, [aria-pressed='true'])) {
+      clip-path: inset(50%);
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 950px) {
+    :global(html:not([data-hero])) .opening {
+      --head: min(14vw, 110px);
+      --room: 0.96;
+      --air: clamp(16px, 4vw, 32px);
+      grid-template-rows: 44vw auto auto;
+      min-height: 0;
+    }
+
+    :global(html:not([data-hero])) h1 {
+      flex-direction: column;
+      gap: 0.06em;
+      transform-origin: center bottom;
+    }
+
+    :global(html:not([data-hero])) .lead-in {
+      max-width: 100%;
+      text-align: center;
+      font-size: min(7.25vw, 56px);
+    }
+
+    :global(html:not([data-hero])) .showcase {
+      width: 96vw;
+      --fitted: min(92%, (100cqh - 54px) * 1416 / 876);
+    }
+
+    :global(html:not([data-hero])) .opening:has(.stage:global(.active)) h1 {
+      transform: translateY(18px) scale(0.8);
+      opacity: 0;
+    }
+
+    :global(html:not([data-hero])) .pitch {
+      grid-template-columns: 100%;
+      justify-items: center;
+    }
+
+    :global(html:not([data-hero])) .actions,
+    :global(html:not([data-hero])) .platforms {
+      justify-content: center;
+    }
+
+    :global(html:not([data-hero])) .pitch p {
+      grid-row: 1;
+      margin-bottom: 7px;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    :global(html:not([data-hero])) .showcase:has(.stage:global(.active)) .editors {
+      inset: auto 0 0;
+    }
+
+    /* At rest the small edit button sits on the player. Keep its full
+       accessible name and show the text again when the controls open. */
+    :global(html:not([data-hero])) .editors button {
+      min-width: 42px;
+      padding-inline: 12px;
+    }
+
+    :global(html:not([data-hero])) .edit:global([aria-pressed='false']):not(:focus-visible) span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+
+    :global(html:not([data-hero])) .actions a {
+      padding-inline: 1em;
+      font-size: 16px;
     }
   }
 </style>

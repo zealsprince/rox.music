@@ -476,8 +476,8 @@ home-milkdrop-fig =
 home-shaders = Shader
     .title = Shader für jedes Panel.
     .body = Ein rox-Shader ist eine einzelne WGSL-Fragment-Stufe. Er läuft über dem Inhalt eines einzelnen Panels, als eigenes Shader-Panel, über dem ganzen Fenster oder als Hintergrund unter jedem Panel. Ein Panel-Shader kann lesen, was sein Panel gezeichnet hat, so folgen Schatten oder Glühen dem Inhalt.
-    .glass = Die Glasscheibe hier ist eine Illustration: ein einzelner Fragment-Shader, der in deinem Browser läuft und das Stück Diffuse darunter verbiegt und mattiert. Diffuse selbst trägt einen Glas-Shader an den Rändern seines Covers.
-    .alt = Eine Illustration einer matten Glasscheibe über einem Ausschnitt der Diffuse-Arbeitsfläche, die Albumcover, Titeldetails und Fortschrittslinie darunter verbiegt
+    .glass = Zieh die Linse über den Player und wechsle dann die Arbeitsfläche. Jede hat ihren eigenen Shader, von den Wellen in Evergreen bis zum gewölbten Röhrenbildschirm in Phosphor.
+    .alt = Eine bewegliche Linse zeigt den Shader der gewählten Arbeitsfläche auf einem Ausschnitt des Players
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = Look

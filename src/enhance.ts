@@ -3,7 +3,6 @@
 
 import { wireFlair } from './enhance/flair'
 import { wireLookShots } from './enhance/lookshots'
-import { wirePlates } from './enhance/plates'
 import { wireWorkspaceViews } from './enhance/workspaces'
 
 type Theme = 'dark' | 'light'
@@ -110,7 +109,11 @@ function changeAppearance(change: () => void): void {
     document.dispatchEvent(new CustomEvent('rox:appearance'))
   }
 
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // An active WebGL lens blends its own frames. A snapshot of the page
+  // would cover that blend with a frozen frame during the diagonal wipe.
+  const lens = document.querySelector('.tab-pane.current [data-glass].lit')?.getBoundingClientRect()
+  const blending = lens && lens.top < innerHeight && lens.bottom > 0
+  if (blending || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
     run()
   else
     document.startViewTransition(run)
@@ -246,7 +249,6 @@ function main(): void {
   if (choose)
     wireWorkspaceViews(choose)
   markPlatform()
-  wirePlates()
   wireLookShots()
   wireFlair()
   openHashTab()

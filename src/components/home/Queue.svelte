@@ -9,7 +9,8 @@
   // Sixteen made-up sleeves, as static/home/covers/<n>.jpg. The originals are
   // generated art, kept outside the repo.
   // They are scenery beside the copy and stand for no queue the page describes.
-  const RACKS = [0, 8].map(offset => Array.from({ length: 8 }, (_, i) => offset + i))
+  // Four passes give the moving rack enough overhang on tall, narrow layouts.
+  const RACKS = [0, 8].map(offset => Array.from({ length: 4 * 8 }, (_, i) => offset + i % 8))
 
   // Where the section sends you next, each shown with the address it opens.
   const ROUTES = [
@@ -22,9 +23,11 @@
 <section id="sources" class="reveal">
   {#each RACKS as rack, side (side)}
     <div class="rack" class:right={side === 1} aria-hidden="true">
-      {#each rack as sleeve (sleeve)}
-        <img src="{base}/home/covers/{sleeve}.jpg" alt="" loading="lazy" decoding="async" width="480" height="480" />
-      {/each}
+      <div class="belt">
+        {#each rack as sleeve, index (index)}
+          <img src="{base}/home/covers/{sleeve}.jpg" alt="" loading="lazy" decoding="async" width="480" height="480" />
+        {/each}
+      </div>
     </div>
   {/each}
 
@@ -137,19 +140,61 @@
   }
 
   .rack {
+    --lean: -12deg;
+    --dx: 0%;
+    --dy: 12.5%;
+    --gap: 12px;
+
     position: absolute;
     top: 50%;
-    right: 77%;
-    display: grid;
-    grid-template-columns: repeat(2, var(--cover));
-    gap: 12px;
-    transform: translateY(-52%) rotate(-14deg);
+    right: 79%;
+    transform: translateY(-50%) rotate(var(--lean));
   }
 
   .rack.right {
     right: auto;
-    left: 77%;
-    transform: translateY(-48%) rotate(-14deg);
+    left: 79%;
+  }
+
+  /* Include the last gap in the travel so one pass lands exactly on
+     the next. The belt moves in the rack's own tilted coordinates. */
+  .belt {
+    display: grid;
+    grid-template-columns: repeat(2, var(--cover));
+    gap: var(--gap);
+    padding-bottom: var(--gap);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .belt {
+      animation: queue 48s linear infinite paused;
+    }
+
+    .right .belt {
+      animation-duration: 59s;
+      animation-direction: reverse;
+      animation-delay: -22s;
+    }
+
+    section:global(.playing) .belt {
+      animation-play-state: running;
+    }
+
+    @media (hover: hover) {
+      section:global(.playing) .belt:hover {
+        animation-play-state: paused;
+      }
+    }
+  }
+
+  @keyframes queue {
+    from {
+      transform: translate(var(--dx), var(--dy));
+    }
+
+    to {
+      transform: translate(calc(-1 * var(--dx)), calc(-1 * var(--dy)));
+    }
   }
 
   .rack img {
@@ -175,15 +220,19 @@
     }
 
     .rack {
-      right: 82%;
+      right: 84%;
     }
 
     .rack.right {
-      left: 82%;
+      left: 84%;
     }
   }
 
   @media (max-width: 1100px) {
+    .rack {
+      --lean: -5deg;
+    }
+
     .routes {
       grid-template-columns: 100%;
     }
@@ -216,16 +265,27 @@
 
     /* One rack, laid flat along the foot of the section. */
     .rack.right {
+      --dx: 12.5%;
+      --dy: 0%;
+      --gap: 6px;
+
       position: relative;
       top: auto;
       left: 0;
-      display: grid;
-      grid-template-columns: repeat(8, var(--cover));
-      gap: 6px;
+      display: block;
+      width: max-content;
       order: 1;
       align-self: center;
-      margin: 52px 0 -8px;
+      /* Clear the low end of the tilted sleeves and the next section number. */
+      margin: calc(6.2vw + 24px) 0;
       transform: rotate(-7deg);
+    }
+
+    .belt {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: var(--cover);
+      padding: 0 var(--gap) 0 0;
     }
   }
 </style>

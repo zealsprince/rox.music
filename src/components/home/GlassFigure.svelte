@@ -5,81 +5,76 @@
   const { t } = i18n()
 </script>
 
-<!--
-  Fills the Shaders tab's frame in Visuals.svelte. The still is a frame
-  captured from the live figure, so the plate reads the same without the
-  script or without WebGL 2. src/home/glass.ts draws over it.
--->
-<div class="glass" role="img" aria-label={t('home-shaders.alt')} data-glass data-cover="{base}/home/covers/3.jpg">
-  <img class="glass-still" src="{base}/home/glass-still.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
-  <div class="glass-hand" aria-hidden="true" data-glass-hand>
-    <span lang="en">screen</span>
-  </div>
+<!-- With scripts, the selected capture is loaded when this tab opens. -->
+<div class="glass" role="img" aria-label={t('home-shaders.alt')} data-glass data-shots="{base}/screenshots/">
+  <noscript>
+    <img src="{base}/screenshots/default-dark-1416.webp" alt="" loading="lazy" decoding="async" draggable="false" />
+  </noscript>
+  <span aria-hidden="true" data-glass-hand></span>
 </div>
 
 <style>
   .glass {
-    position: relative;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 0;
     overflow: hidden;
-    background: #111214;
+    user-select: none;
+    container-type: size;
   }
 
-  .glass-still,
+  .glass :global(img),
   .glass :global(canvas) {
     position: absolute;
     inset: 0;
-    display: block;
     width: 100%;
     height: 100%;
     max-width: none;
-  }
-
-  .glass-still {
     object-fit: cover;
   }
 
-  .glass :global(canvas) {
-    opacity: 0;
-    transition: opacity 0.4s ease-out;
+  /* With WebGL the lens keeps its own silhouette as the crop dissolves.
+     Use a broader elliptical fade for the CSS-only magnifier. */
+  .glass:global(:not(.lit)) {
+    mask-image: radial-gradient(ellipse 50% 50%, #000 42%, #0009 76%, transparent);
   }
 
-  .glass :global(canvas.lit) {
-    opacity: 1;
+  :global([data-look='phosphor']) span,
+  :global([data-look='metro']) span {
+    border-radius: 24%;
   }
 
-  /*
-    Sits over the pane while the shader runs. It carries the label and takes
-    the touch drag, so a finger anywhere else on the frame still scrolls.
-  */
-  .glass-hand {
+  span {
     position: absolute;
-    top: 0;
-    left: 0;
-    display: none;
+    top: 50%;
+    left: 50%;
+    width: 78cqmin;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .glass:global(.ready) span {
     cursor: grab;
     touch-action: none;
-    user-select: none;
+    pointer-events: auto;
   }
 
-  .glass-hand:active {
+  .glass:global(.ready) span:active {
     cursor: grabbing;
   }
 
-  .glass:global(.running) .glass-hand {
-    display: block;
+  :global(html.js) .glass:global(:not(.ready)) span {
+    visibility: hidden;
   }
 
-  .glass-hand span {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    padding-bottom: 5px;
-    border-bottom: 1px solid currentColor;
-    color: var(--look);
-    font: 500 clamp(9px, 0.62vw, 12px) / 1 var(--font-mono);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
+  .glass:global(:not(.lit)) span {
+    backdrop-filter: saturate(1.5) brightness(1.15);
+    box-shadow:
+      inset 0 0 0 1px var(--look),
+      inset 0 0 0 1.5cqmin #fff2,
+      inset 0 0 0 2cqmin #0004,
+      inset 0 0 7cqmin var(--look),
+      0 2cqmin 4cqmin #0005;
   }
 </style>

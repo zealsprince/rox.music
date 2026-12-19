@@ -492,8 +492,8 @@ home-milkdrop-fig =
 home-shaders = Shaders
     .title = Un shader sur tout panneau.
     .body = Un shader rox est une seule étape de fragment WGSL. Il s'exécute sur le corps d'un seul panneau, comme un panneau Shader à lui, sur toute la fenêtre, ou en fond sous chaque panneau. Le shader d'un panneau peut lire ce que son panneau a dessiné, si bien qu'une ombre ou une lueur suit le contenu.
-    .glass = La vitre ici est une illustration : un seul fragment shader, exécuté dans ton navigateur, qui déforme et dépolit le morceau de Diffuse placé dessous. Diffuse lui-même porte un shader de verre sur les bords de sa pochette.
-    .alt = Illustration d'une vitre dépolie posée sur un morceau de l'espace de travail Diffuse, qui déforme la pochette, les détails de la piste et la ligne de navigation en dessous
+    .glass = Déplace la lentille sur le lecteur, puis change d’espace de travail. Chacun a son propre shader, des ondulations d’Evergreen à l’écran cathodique bombé de Phosphor.
+    .alt = Une lentille mobile applique le shader de l’espace de travail choisi à un gros plan du lecteur
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = Thèmes

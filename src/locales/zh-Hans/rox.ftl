@@ -485,8 +485,8 @@ home-milkdrop-fig =
 home-shaders = 着色器
     .title = 给任何面板上个着色器。
     .body = rox 着色器就是一个 WGSL 片段阶段。它可以跑在单个面板的内容上，作为独立的“着色器”面板，铺满整个窗口，或者作为每个面板底下的背景。面板着色器能读到面板画了什么，所以阴影或光晕会跟着内容走。
-    .glass = 这里的玻璃片只是示意：一个片段着色器，在你的浏览器里运行，把下面那块 Diffuse 弯曲并磨砂。Diffuse 本身也在封面边缘用了玻璃着色器。
-    .alt = 示意图：一块磨砂玻璃盖在 Diffuse 工作区的一角上，把下面的专辑封面、曲目信息和进度条扭曲了
+    .glass = 在播放器上移动镜片，再切换工作区。每个工作区都有自己的着色器，比如 Evergreen 的水波纹和 Phosphor 的弧面显像管效果。
+    .alt = 移动镜片，将当前工作区的着色器效果应用到播放器的局部放大图上
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = 主题

@@ -6,8 +6,7 @@
 //
 // A look paints. It doesn't move, resize or re-pad anything, and it brings no
 // typeface of its own, except the pixel faces on Phosphor and Critters and
-// Metro's Segoe. The section boxes, the line layer on each section's
-// `::before` and the figures' insides are left alone.
+// Metro's Segoe. The section boxes and figures' insides are left alone.
 
 @use "sass:string";
 
@@ -102,7 +101,7 @@ $buttons: ".cta, .onward, .mast .get, #sources .routes a, #guides article a, #ex
 // enhance/flair.ts marks a section that's out of the window, and anything a
 // look sets moving on it waits.
 html main > section[data-idle]::after,
-html main > section[data-idle] h2::after {
+html main > section[data-idle] h1::after {
   animation-play-state: paused;
 }
 
@@ -381,7 +380,7 @@ html main > section[data-idle] h2::after {
 // ── Phosphor ──
 //
 // A terminal that happens to play music: one P1 green, a pixel face for the
-// headings, tabs and labels, a block caret after each heading. The body keeps
+// headings, tabs and labels, a block caret after the page title. The body keeps
 // the page's own sans: set in a monospace it wrapped sooner and made Guides
 // 300px taller at 1941 wide. The glass carries the workspace shader's scanlines, vignette and
 // slow sweep.
@@ -438,9 +437,8 @@ $caret-light: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' widt
     color: #f1f5ec;
   }
 
-  // The caret after each section's heading, taking no room. It blinks in
-  // whole steps.
-  main :is(h2):not(.vertical)::after {
+  // One cursor for the page. The home headline has its own composition.
+  main .intro h1::after {
     content: "";
     display: inline-block;
     width: 0.52em;
@@ -451,7 +449,7 @@ $caret-light: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' widt
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    main :is(h2):not(.vertical)::after {
+    main .intro h1::after {
       animation: phosphor-blink 1.06s steps(1) infinite;
     }
   }

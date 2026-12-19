@@ -1,5 +1,4 @@
 @use "./tokens.scss";
-@use "sass:math";
 @use "./vars.scss" as *;
 
 // Latin and Cyrillic subsets. Japanese and Chinese fall through to the system
@@ -217,179 +216,8 @@ pre {
   }
 }
 
-// ── Line layer ──
-//
-// Every top-level section in `main` is a plate. Each plate draws its own
-// stretch of two hairline rails in the side margins, in its own ink
-// (`currentColor`), so the rails run down the whole page and change colour at
-// every seam. At a seam the lower plate draws the lower halves of the marks
-// there and the plate above draws the upper halves, each in its own ink:
-//   - a crop line across each margin
-//   - a ring on the left rail and a slash through the right one
-//   - on the inner pages, a comb across the content and an accent bar whose
-//     place steps across the page from seam to seam
-// The home page draws its seams as real elements instead (Seam.svelte), so
-// they can carry type, and its plates leave the comb and bar out.
-//
-// It's all one `::before` per plate, so a section must leave its own
-// `::before` to the layer.
-
-$plate: "main section:not(section section)";
-$line: var(--line);
-$slash: linear-gradient(
-  to bottom right,
-  transparent calc(50% - 0.65px),
-  $line calc(50% - 0.65px) calc(50% + 0.65px),
-  transparent calc(50% + 0.65px)
-);
-$ring: radial-gradient(circle, transparent 4.5px, $line 4.5px 5.5px, transparent 5.5px);
-
-// A bar an eighth of the content wide, `$at` of the way across.
-@function bar($at) {
-  @return linear-gradient(
-    to right,
-    transparent calc(#{$at} * 87.5%),
-    var(--accent) 0 calc(#{$at} * 87.5% + 12.5%),
-    transparent 0
-  );
-}
-
-$comb: repeating-linear-gradient(to right, $line 0 1px, transparent 1px 8px);
-$comb-long: repeating-linear-gradient(to right, $line 0 1px, transparent 1px 64px);
-
-main {
-  counter-reset: plate;
-}
-
-:where(#{$plate}) {
+:where(main section:not(section section)) {
   position: relative;
-  counter-increment: plate;
-}
-
-:where(#{$plate})::before {
-  // Where the plate's top seam is drawn. The first plate runs up under the
-  // header, so its marks sit on the header's rule instead.
-  --seam: 0px;
-  --line: color-mix(in srgb, currentcolor 58%, transparent);
-  // The halves that belong to the seam below. The last plate has none.
-  --below: var(--slash) var(--slash);
-  --below-ring: 12px 12px;
-  // Width of the comb and bar on the top and bottom seams.
-  --top-w: calc(100% - var(--edge) * 2);
-  --bottom-w: calc(100% - var(--edge) * 2);
-  // Where the bar sits on the top seam and the bottom one, set per plate below.
-  --at: 0;
-  --at-next: 0;
-
-  content: "";
-  // A plate's number duplicates nothing a reader needs, so it carries empty
-  // alt text. enhance.js fills in the total.
-  content: counter(plate, decimal-leading-zero) var(--plates, "") / "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  padding: calc(var(--seam) + 22px) 0 0 calc(var(--rail) + 10px);
-  writing-mode: vertical-lr;
-  color: color-mix(in srgb, currentcolor 74%, transparent);
-  font: 500 clamp(9px, 0.6vw, 12px) / 1 var(--font-mono);
-  letter-spacing: 0.16em;
-  white-space: pre;
-
-  // How far a tick may run in from the right rail before it meets the content.
-  --reach: min(22px, var(--edge) - var(--rail) - 4px);
-
-  background:
-    // The rails, and a heavier stroke down the left one where each plate
-    // starts, beside its number.
-    linear-gradient(currentcolor 0 0) left calc(var(--rail) - 2px) top var(--seam) / 5px 64px,
-    linear-gradient($line 0 0) left var(--rail) top 0 / 1px 100%,
-    linear-gradient($line 0 0) right var(--rail) top 0 / 1px 100%,
-    // A scale down the inside of the right rail: a tick every 12px, a long one
-    // every 96px, counted from the seam, and longer ones at each quarter of
-    // the plate.
-    repeating-linear-gradient($line 0 1px, transparent 1px 12px) right calc(var(--rail) + 1px) top var(--seam) / 4px
-      100%,
-    repeating-linear-gradient($line 0 1px, transparent 1px 96px) right calc(var(--rail) + 1px) top var(--seam) /
-      min(11px, var(--reach)) 100%,
-    linear-gradient(currentcolor 0 0) right calc(var(--rail) + 1px) top 25% / var(--reach) 1px,
-    linear-gradient(currentcolor 0 0) right calc(var(--rail) + 1px) top 50% / var(--reach) 1px,
-    linear-gradient(currentcolor 0 0) right calc(var(--rail) + 1px) top 75% / var(--reach) 1px,
-    // Crop lines across both margins, stopping short of the content.
-    linear-gradient($line 0 0) left calc(var(--rail) - 7px) top var(--seam) / calc(var(--edge) - var(--rail) - 5px)
-      1px,
-    linear-gradient($line 0 0) right calc(var(--rail) - 7px) top var(--seam) / calc(var(--edge) - var(--rail) - 5px)
-      1px,
-    // This plate's halves of the marks on its top seam.
-    $ring left calc(var(--rail) - 5.5px) top calc(var(--seam) - 6px) / 12px 12px,
-    $slash right var(--rail) top var(--seam) / var(--slash) var(--slash),
-    bar(var(--at)) left var(--edge) top var(--seam) / var(--top-w) 4px,
-    $comb-long left var(--edge) top var(--seam) / var(--top-w) 9px,
-    $comb left var(--edge) top var(--seam) / var(--top-w) 4px,
-    // And of the marks on its bottom seam.
-    $ring left calc(var(--rail) - 5.5px) bottom -6px / var(--below-ring),
-    $slash right calc(var(--rail) - var(--slash)) bottom 0 / var(--below),
-    bar(var(--at-next)) left var(--edge) bottom 0 / var(--bottom-w) 4px,
-    $comb-long left var(--edge) bottom 0 / var(--bottom-w) 9px,
-    $comb left var(--edge) bottom 0 / var(--bottom-w) 4px;
-  background-repeat: no-repeat;
-  // The padding places the label, and mustn't move the lines.
-  background-origin: border-box;
-
-  @media (max-width: 950px) {
-    padding: calc(var(--seam) + 16px) 0 0 var(--edge);
-    writing-mode: horizontal-tb;
-  }
-}
-
-:where(#{$plate})[id]::before {
-  content: "";
-  content: counter(plate, decimal-leading-zero) var(--plates, "") "   #" attr(id) / "";
-}
-
-// The bar on the seam above plate n sits at a step that climbs across the
-// content and back over ten seams. The plate above draws its other half.
-@for $n from 2 through 24 {
-  $k: ($n - 2) % 10;
-  $at: math.div(if($k <= 5, $k, 10 - $k), 5);
-
-  :where(main > section:nth-of-type(#{$n}))::before {
-    --at: #{$at};
-  }
-
-  :where(main > section:nth-of-type(#{$n - 1}))::before {
-    --at-next: #{$at};
-  }
-}
-
-:where(main > section:first-of-type)::before {
-  --seam: var(--mast);
-  --top-w: 0px;
-}
-
-// The home page's hero opens the page and carries no number. Its seams count
-// from the section after it, and so does the margin label.
-main > #top {
-  counter-increment: none;
-}
-
-main > #top::before {
-  content: "#top" / "";
-}
-
-:where(main > section:last-of-type)::before {
-  --below: 0 0;
-  --below-ring: 0 0;
-  --bottom-w: 0px;
-}
-
-:where(main:has(> .seam) section:not(section section))::before {
-  --top-w: 0px;
-  --bottom-w: 0px;
-
-  // Set flat, the number would sit on the seam's own label.
-  @media (max-width: 950px) {
-    font-size: 0;
-  }
 }
 
 // ── Article pages ──
@@ -640,8 +468,7 @@ $figure: ":has(> :is(.capture, .side))";
   }
 }
 
-// Two plain sections in a row share a plate. A hairline across the content
-// marks the seam, and the line layer's crop lines finish it in the margins.
+// Only adjacent sections of the same colour need a rule.
 .block:not(.band, .closer) + .block:not(.band, .closer) {
   background: linear-gradient(var(--border) 0 0) top center / calc(100% - var(--edge) * 2) 1px no-repeat;
 }
@@ -662,7 +489,6 @@ $figure: ":has(> :is(.capture, .side))";
   padding: calc(var(--mast) + clamp(52px, 6vw, 128px)) var(--edge) clamp(56px, 6vw, 128px);
   background: var(--bg-plate);
 
-  // On `::after`, since the line layer has the plate's `::before`.
   &::after {
     content: "";
     position: absolute;

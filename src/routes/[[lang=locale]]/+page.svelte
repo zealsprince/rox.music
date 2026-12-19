@@ -20,33 +20,26 @@
 
   const { t } = i18n()
 
-  // The plates below, in page order, with what each is filled with. A seam
-  // takes its numbers and inks from here, so a section added, moved or
-  // refilled gets its line here too. `marks` are real units or extensions
-  // shown in that section. The hero has no number: the count starts after it.
-  const PLATES: { id: string, plate: Plate, marks?: string }[] = [
-    { id: 'top', plate: 'plain' },
-    { id: 'library', plate: 'plain', marks: 's  MB' },
-    { id: 'sources', plate: 'flood' },
-    { id: 'integrations', plate: 'plain', marks: '.roxp' },
-    { id: 'sound', plate: 'plain', marks: 'Hz  dB' },
-    { id: 'visuals', plate: 'dark' },
-    { id: 'exchange', plate: 'flood', marks: '.roxw  .roxo  .roxp  .roxr' },
-    { id: 'guides', plate: 'plain' },
-  ]
+  // Each track number straddles the two colours at the cut.
+  const sections = [
+    ['top', 'plain'],
+    ['library', 'plain'],
+    ['sources', 'flood'],
+    ['integrations', 'plain'],
+    ['sound', 'plain'],
+    ['visuals', 'dark'],
+    ['exchange', 'flood'],
+    ['guides', 'plain'],
+  ] as const satisfies readonly [string, Plate][]
 
-  // The seam above plate `id`. Its mark steps from the left edge of the
-  // content to the right, one step per seam, so the bars make a staircase.
-  function seam(id: string) {
-    const index = PLATES.findIndex(plate => plate.id === id)
+  function seam(id: typeof sections[number][0]) {
+    const n = sections.findIndex(([key]) => key === id)
     return {
-      n: index,
-      of: PLATES.length - 1,
-      id,
-      above: PLATES[index - 1].plate,
-      below: PLATES[index].plate,
-      at: (index - 1) / (PLATES.length - 2),
-      marks: PLATES[index].marks,
+      n,
+      above: sections[n - 1][1],
+      below: sections[n][1],
+      scale: id === 'sound',
+      at: (n - 1) / (sections.length - 2),
     }
   }
 </script>

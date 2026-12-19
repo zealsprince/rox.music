@@ -203,13 +203,8 @@
   // Room the fixed appearance bar takes at the foot of the window.
   --bar: calc(80px + env(safe-area-inset-bottom, 0px));
 
-  // The line layer's two rails stand in the side margins, this far in from the
-  // window's edge: about two fifths of the margin, never more than 56px off
-  // the content.
+  // Keep the composition artwork clear of the vertical title.
   --rail: max(var(--edge) - 56px, var(--edge) * 0.42);
-  // Half the length of the slash that crosses the right rail at every seam. It
-  // can't reach past the window's edge.
-  --slash: min(26px, var(--rail));
   // Columns of the article grid.
   --gap: clamp(16px, 1.7vw, 34px);
 

@@ -122,10 +122,8 @@
     padding-right: 0;
   }
 
-  /* A tick scale hangs off the rule above each column. */
   h3 {
     padding: 16px 0 24px;
-    background: repeating-linear-gradient(90deg, var(--border-light) 0 1px, transparent 1px 12px) top / 100% 7px no-repeat;
     color: var(--accent-text);
     font: 500 12px / 1.4 var(--font-mono);
     letter-spacing: 0.06em;

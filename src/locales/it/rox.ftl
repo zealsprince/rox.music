@@ -500,8 +500,8 @@ home-milkdrop-fig =
 home-shaders = Shader
     .title = Shader su ogni pannello.
     .body = Uno shader di rox è un solo fragment stage WGSL. Gira sul corpo di un singolo pannello, come pannello Shader a sé, su tutta la finestra, o come sfondo sotto ogni pannello. Lo shader di un pannello può leggere ciò che il pannello ha disegnato, così un'ombra o un bagliore seguono il contenuto.
-    .glass = Il vetro qui è un'illustrazione: un solo fragment shader, eseguito nel tuo browser, che deforma e sfoca il pezzo di Diffuse sottostante. Diffuse stesso porta uno shader di vetro sui bordi della sua copertina.
-    .alt = Un'illustrazione di una lastra di vetro smerigliato sopra un pezzo dello spazio di lavoro Diffuse, che deforma la copertina dell'album, i dettagli del brano e la barra di scorrimento sotto di sé
+    .glass = Sposta la lente sul lettore, poi cambia spazio di lavoro. Ognuno ha il suo shader, dalle increspature di Evergreen allo schermo curvo a tubo catodico di Phosphor.
+    .alt = Una lente mobile applica lo shader dello spazio di lavoro scelto a un primo piano del lettore
 
 # { workspace-count } renders the number of shipped workspaces as a word.
 home-theming = Temi

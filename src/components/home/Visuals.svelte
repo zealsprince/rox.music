@@ -133,7 +133,6 @@
                 {/each}
               </ul>
             {:else}
-              <img class="ambient" src="{base}/home/glass-still.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
               <GlassFigure />
             {/if}
           </div>
@@ -246,8 +245,8 @@
 
   /*
     The figure is the section's picture. It runs out of its column to the
-    right rail and the section's bottom edge, under the line layer and the
-    story. The safe rect is where the old frame was:
+    vertical title and the section's bottom edge, behind the story.
+    The safe rect is where the old frame was:
     what has to be read stays inside it, and only picture runs past it.
   */
   .plate {
@@ -330,58 +329,18 @@
     mask-composite: intersect;
   }
 
-  .frame:has(.looks)::before {
-    display: none;
-  }
-
-  /* Registration ticks at the corners of the safe rect. */
-  .frame::before {
-    content: '';
-    position: absolute;
-    z-index: 2;
-    inset: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 8px) calc(var(--safe-b) + 8px) calc(var(--safe-l) + 8px);
-    pointer-events: none;
-    background:
-      linear-gradient(var(--look), var(--look)) 0 0 / 12px 1px no-repeat,
-      linear-gradient(var(--look), var(--look)) 0 0 / 1px 12px no-repeat,
-      linear-gradient(var(--look), var(--look)) 100% 0 / 12px 1px no-repeat,
-      linear-gradient(var(--look), var(--look)) 100% 0 / 1px 12px no-repeat,
-      linear-gradient(var(--look), var(--look)) 0 100% / 12px 1px no-repeat,
-      linear-gradient(var(--look), var(--look)) 0 100% / 1px 12px no-repeat;
-  }
-
-  /* The diagrams keep their drawing in the safe rect. The Canvas floor and
-     the glass figure's light still reach past it. */
-  .frame :global(.depth),
-  .frame :global(.glass) {
+  .frame :global(.depth) {
     position: absolute;
     inset: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
     width: auto;
     height: auto;
-  }
-
-  .frame :global(.depth) {
     overflow: visible;
   }
 
-  /* Its wash softens into the light below instead of ending on a line. */
-  .frame :global(.glass) {
-    mask-image:
-      linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
-      linear-gradient(transparent, #000 6%, #000 90%, transparent);
-    mask-composite: intersect;
-  }
-
-  /* The shader still, blown up and dimmed, as the light the glass figure
-     throws past its own edges. */
-  .ambient {
-    position: absolute;
-    inset: -10%;
-    width: 120%;
-    max-width: none;
-    height: 120%;
-    object-fit: cover;
-    filter: blur(48px) saturate(0.8) brightness(0.55);
+  /* The shader dissolves the capture into this same dark background. */
+  .frame:has(:global(.glass)) {
+    background: transparent;
+    mask-image: none;
   }
 
   video {

@@ -74,7 +74,7 @@
               {:else}
                 {@render figure(secondsLabel(num, row.loadedSecs))}
               {/if}
-              <i style:--value="{loadedPct(row)}%" aria-hidden="true"></i>
+              <i class:unsettled={row.loadedSecs === null} style:--value="{loadedPct(row)}%" aria-hidden="true"></i>
             </td>
             <td>
               {@render figure(memoryLabel(num, row))}
@@ -195,8 +195,37 @@
     display: block;
     height: 4px;
     margin-top: 0.46em;
-    background: linear-gradient(90deg, currentcolor var(--value), var(--border) var(--value));
+    background: var(--border);
     opacity: 0.56;
+  }
+
+  i::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, currentcolor var(--value), transparent var(--value));
+  }
+
+  /* No end time was recorded for this row. */
+  .unsettled::before {
+    background: repeating-linear-gradient(-45deg, currentcolor 0 1px, transparent 1px 4px);
+  }
+
+  /* Uncover every bar at the same speed. At 20x playback the longest
+     load takes 1.6s, and each shorter one stops at its measured time. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) table:not(:global(.measured)) i::before {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    table:global(.measured) i::before {
+      clip-path: inset(0);
+      transition: clip-path 1.6s linear;
+    }
+
+    table:global(.measured) td:nth-child(4) i::before {
+      transition-delay: 0.18s;
+    }
   }
 
   .self {

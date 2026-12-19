@@ -2,6 +2,7 @@
 // static/js/home.js and loaded by that page alone. The markup is complete
 // without it: every drawing here starts from what the server rendered.
 
+import { wireCollection } from './home/collection'
 import { wireDepth } from './home/depth'
 import { wireGlass } from './home/glass'
 import { wireHeadline } from './home/headline'
@@ -119,7 +120,7 @@ function wireStage(): void {
 
       canvas.style.left = `${panel.left / WIDTH * 100}%`
       canvas.style.top = `${panel.top / HEIGHT * 100}%`
-      // How far a panel drifts from the centre when the player spreads.
+      // Small, even gaps leave room for the swap controls in editing mode.
       canvas.style.setProperty('--dx', `${(panel.left + panel.w / 2 - WIDTH / 2) / WIDTH * 5}cqw`)
       canvas.style.setProperty('--dy', `${(panel.top + panel.h / 2 - HEIGHT / 2) / HEIGHT * 4}cqw`)
     }
@@ -164,12 +165,14 @@ function wireStage(): void {
       }
     }
 
+    stage!.classList.toggle('original', current.length === 0)
     reset!.hidden = current.length === 0
     editing()
   }
 
   function editing(): void {
     const on = pinned || hovering
+    stage!.classList.toggle('active', on)
     parts!.classList.toggle('editing', on)
     for (const button of handles.values())
       button.hidden = !on
@@ -192,6 +195,7 @@ function wireStage(): void {
       shot!.alt = alts[look] ?? shot!.alt
       parts!.hidden = true
       stage!.classList.remove('cut')
+      pin(false)
       return
     }
 
@@ -203,6 +207,7 @@ function wireStage(): void {
     }
 
     source = image
+    shot!.src = image.src
     look = next.look
     light = next.light
     arrange()
@@ -217,11 +222,12 @@ function wireStage(): void {
   // workspace never passes through an empty frame.
   let request = 0
   function load(): void {
+    // Returning to the current shot must also cancel a pending switch.
+    const ticket = ++request
     const next = wanted()
     if (next.look === look && next.light === light)
       return
 
-    const ticket = ++request
     const image = new Image()
     image.decoding = 'async'
     image.src = url(next.look, next.light)
@@ -233,27 +239,54 @@ function wireStage(): void {
     })
   }
 
-  stage.addEventListener('pointerenter', (event) => {
-    hovering = event.pointerType === 'mouse'
+  // Keep the original hover target while the picture shrinks inside it.
+  // Otherwise the player can move out from under a stationary pointer.
+  const target = root.dataset.hero ? stage : stage.parentElement!
+  stage.addEventListener('pointermove', (event) => {
+    if (hovering || event.pointerType !== 'mouse')
+      return
+
+    hovering = true
     editing()
   })
   for (const type of ['pointerleave', 'pointercancel']) {
-    stage.addEventListener(type, () => {
+    target.addEventListener(type, () => {
       hovering = false
       editing()
     })
   }
 
-  edit.addEventListener('click', (event) => {
-    pinned = !pinned
-    edit.setAttribute('aria-pressed', String(pinned))
+  function pin(value: boolean): void {
+    pinned = value
+    edit!.setAttribute('aria-pressed', String(pinned))
     editLabel.textContent = pinned ? doneText : idleText
     editing()
+  }
+
+  // Touch readers can tap the artwork itself as well as the edit button.
+  // A tap on a swap handle must never toggle the surrounding stage.
+  stage.addEventListener('click', (event) => {
+    if (root.dataset.hero || hovering || (event.target as Element).closest('button'))
+      return
+    pin(!pinned)
+  })
+
+  edit.addEventListener('click', (event) => {
+    pin(!pinned)
 
     // A keyboard press has no pointer detail. Focus goes to the first handle
     // so the next Tab isn't a hunt for it.
     if (pinned && event.detail === 0)
       parts.querySelector('button')?.focus()
+  })
+
+  stage.parentElement!.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !pinned)
+      return
+
+    hovering = false
+    pin(false)
+    edit.focus()
   })
 
   reset.addEventListener('click', () => {
@@ -335,6 +368,7 @@ wireHeadline()
 wireRidges()
 wireHero()
 wireStage()
+wireCollection()
 wireTabs()
 wireSound()
 wireFootage()
