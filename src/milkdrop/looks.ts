@@ -1,4 +1,5 @@
 import type { Finish } from './grade'
+import { WORKSPACES } from '../data/workspaces'
 
 // What each workspace on the site shows: the presets rox ships, two to a
 // workspace. Names are the files' own in rox, author first.
@@ -73,9 +74,12 @@ export const LOOKS: Record<string, Treatment> = {
   },
 }
 
-// The dots run the look's own presets first, then every other look's.
-export function rotation(look: string): Preset[] {
-  const own = (LOOKS[look] ?? LOOKS.default).presets
-  const rest = Object.values(LOOKS).flatMap(entry => entry.presets).filter(preset => !own.includes(preset))
-  return [...own, ...rest]
+// Every look's presets in the order the appearance bar lists the looks, so the
+// dots never reshuffle when the look changes.
+export const ROTATION: Preset[] = WORKSPACES.flatMap(({ id }) => LOOKS[id]?.presets ?? [])
+
+// Where a look's own presets start in the rotation.
+export function start(look: string): number {
+  const first = (LOOKS[look] ?? LOOKS.default).presets[0]
+  return Math.max(0, ROTATION.indexOf(first))
 }

@@ -5,6 +5,9 @@
 // the tab is pointed at, focused or opened. It runs only while the tab is
 // open, the frame is on screen and the page is visible, and never under
 // reduced motion or without WebGL 2.
+//
+// The still only shows where the engine won't run. Anywhere it fails after
+// that, the figure gets the fallback class and the still comes back.
 
 interface Engine {
   run: (on: boolean) => void
@@ -40,19 +43,31 @@ export function wireMilkdrop(): void {
     engine?.run(running())
   }
 
+  function giveUp(): void {
+    root!.classList.add('fallback')
+  }
+
   function load(): void {
-    if (requested || still.matches || !webgl2())
+    if (requested || still.matches)
       return
 
     requested = true
+    if (!webgl2()) {
+      giveUp()
+      return
+    }
+
     const script = document.createElement('script')
     script.src = url!
     script.async = true
     script.addEventListener('load', () => {
       const mount = (window as unknown as { roxMilkdrop?: Mount }).roxMilkdrop
       engine = mount?.(root!) ?? null
+      if (!engine)
+        giveUp()
       update()
     })
+    script.addEventListener('error', giveUp)
     document.head.append(script)
   }
 

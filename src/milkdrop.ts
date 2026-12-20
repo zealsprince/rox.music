@@ -11,7 +11,7 @@ import type { Tone } from './milkdrop/grade'
 import type { Preset } from './milkdrop/looks'
 import bundled from 'butterchurn'
 import { createGrade } from './milkdrop/grade'
-import { LOOKS, rotation } from './milkdrop/looks'
+import { LOOKS, ROTATION, start } from './milkdrop/looks'
 import { createSignal } from './milkdrop/signal'
 
 // The engine's own resolution. The frame scales it up, and a Milkdrop frame is
@@ -23,6 +23,11 @@ const MAX_DPR = 1.5
 const NAME_SECONDS = 4
 
 const BLEND_SECONDS = 1.6
+
+// How long a preset plays before the next one takes over. Counted in played
+// time, so it holds while the figure is paused.
+const AUTO_SECONDS = 10
+
 const WARM_FRAMES = 45
 
 // Butterchurn's webpack build marks its exports as an ES module only once it
@@ -98,8 +103,15 @@ function mount(root: HTMLElement): Engine | null {
 
   let look = ''
   let tone: Tone | null = null
-  let list: Preset[] = []
+  const list = ROTATION
   let index = 0
+  // Clicking the dot that's playing holds it. Random shuffles the rotation and
+  // a dot puts it back in order, and either one starts it up again.
+  let held = false
+  let shuffle = false
+  let upcoming = 0
+  let left = AUTO_SECONDS
+  let current: HTMLElement | null = null
   let loaded = ''
   let request = 0
 
@@ -161,27 +173,39 @@ function mount(root: HTMLElement): Engine | null {
       name(preset.name)
 
       // The next one is likely wanted soon, and it's a few kilobytes.
-      fetchPreset(list[(index + 1) % list.length]).catch(() => {})
+      fetchPreset(list[upcoming]).catch(() => {})
     }
     catch (error) {
       console.warn('milkdrop:', error)
     }
   }
 
-  // One dot per preset in the rotation, the look's own first.
+  // One dot per preset, in the appearance bar's order of looks.
   function layDots(): void {
     dots!.replaceChildren(...list.map((preset, at) => {
       const dot = document.createElement('button')
       dot.type = 'button'
       dot.title = preset.name
       dot.setAttribute('aria-label', preset.name)
-      dot.addEventListener('click', () => pick(at))
+      dot.addEventListener('click', () => {
+        if (at === index) {
+          hold(!held)
+          return
+        }
+
+        shuffle = false
+        hold(false)
+        pick(at)
+      })
 
       return dot
     }))
   }
 
   function mark(): void {
+    current?.style.removeProperty('--progress')
+    current = dots!.children[index] as HTMLElement | undefined ?? null
+
     Array.from(dots!.children).forEach((dot, at) => {
       if (at === index)
         dot.setAttribute('aria-current', 'true')
@@ -190,10 +214,37 @@ function mount(root: HTMLElement): Engine | null {
     })
   }
 
-  function pick(at: number): void {
+  // Any preset but the one at `at`.
+  function other(at: number): number {
+    return (at + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length
+  }
+
+  function hold(on: boolean): void {
+    held = on
+    dots!.classList.toggle('auto', !held)
+  }
+
+  function pick(at: number, blend = BLEND_SECONDS): void {
     index = at
+    upcoming = shuffle ? other(at) : (at + 1) % list.length
+    left = AUTO_SECONDS
     mark()
-    show(BLEND_SECONDS)
+    show(blend)
+  }
+
+  // Runs the countdown on the current dot and moves on when it's out. The
+  // clock only starts once the picked preset is actually on screen.
+  function countdown(dt: number): void {
+    if (held || loaded !== list[index].file)
+      return
+
+    left -= dt
+    if (left <= 0) {
+      pick(upcoming)
+      return
+    }
+
+    current?.style.setProperty('--progress', (1 - left / AUTO_SECONDS).toFixed(3))
   }
 
   function readTone(): Tone {
@@ -220,11 +271,8 @@ function mount(root: HTMLElement): Engine | null {
     const wanted = html.dataset.look || 'default'
     if (wanted !== look) {
       look = wanted
-      list = rotation(look)
-      index = 0
-      layDots()
-      mark()
-      show(loaded ? BLEND_SECONDS : 0)
+      hold(false)
+      pick(start(look), loaded ? BLEND_SECONDS : 0)
     }
 
     tone = readTone()
@@ -271,16 +319,17 @@ function mount(root: HTMLElement): Engine | null {
     if (loaded) {
       visualizer.render({ audioLevels: signal.write(song), elapsedTime: dt || 1 / 60 })
       draw()
+      countdown(dt)
     }
 
     if (on)
       frame = requestAnimationFrame(tick)
   }
 
-  // Any preset but the one showing.
   random.addEventListener('click', () => {
-    const step = 1 + Math.floor(Math.random() * (list.length - 1))
-    pick((index + step) % list.length)
+    shuffle = true
+    hold(false)
+    pick(other(index))
   })
 
   document.addEventListener('rox:appearance', follow)
@@ -292,9 +341,12 @@ function mount(root: HTMLElement): Engine | null {
     frame = 0
     shown.remove()
     root.classList.remove('running')
+    root.classList.add('fallback')
   })
 
   resize()
+  layDots()
+  dots.classList.add('auto')
   follow()
 
   return {

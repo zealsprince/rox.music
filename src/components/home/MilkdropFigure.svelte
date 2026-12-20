@@ -7,9 +7,9 @@
 </script>
 
 <!--
-  Fills the Milkdrop tab's frame in Visuals.svelte. The still is a frame from
-  the live figure. src/home/milkdrop.ts fetches the engine when the tab is
-  about to open and draws over it, in the colours of the page's look.
+  Fills the Milkdrop tab's frame in Visuals.svelte. src/home/milkdrop.ts
+  fetches the engine when the tab is about to open and draws in the colours
+  of the page's look. The still is for where the engine never runs.
 -->
 <div class="milk" data-milkdrop data-engine="{base}/js/milkdrop.js" data-presets="{base}/milkdrop/">
   <div class="milk-view" role="img" aria-label={t('home-milkdrop.alt')} data-milkdrop-view>
@@ -60,6 +60,30 @@
 
   .milk-still {
     object-fit: cover;
+  }
+
+  /* The still is one preset in one look's colours, so it would flash the
+     wrong picture before the engine's first frame. Keep it for visits the
+     engine skips: no script, reduced motion, or a failed start. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .milk:not(:global(.fallback)) .milk-still {
+      display: none;
+    }
+
+    /* While the engine loads, the empty frame breathes instead. */
+    :global(html.js) .milk:not(:global(.running)):not(:global(.fallback)) .milk-view {
+      animation: milk-wait 1.8s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes milk-wait {
+    from {
+      background: color-mix(in srgb, var(--stage-paper) 30%, transparent);
+    }
+
+    to {
+      background: color-mix(in srgb, var(--stage-paper) 70%, transparent);
+    }
   }
 
   /* Live presets already render in ink on light paper. */
@@ -173,6 +197,8 @@
   }
 
   .milk-dots :global(button) {
+    --progress: 0;
+
     display: grid;
     width: 18px;
     height: 18px;
@@ -202,6 +228,23 @@
     background: var(--accent);
     opacity: 1;
     transform: scale(1.5);
+  }
+
+  /* Both marks share the button's one cell, the ring around the dot. */
+  .milk-dots :global(button)::before,
+  .milk-dots :global(button)::after {
+    grid-area: 1 / 1;
+  }
+
+  /* While the rotation runs, a ring fills around the current dot until the
+     next preset takes over. src/milkdrop.ts sets --progress. */
+  .milk-dots:global(.auto) :global(button[aria-current])::after {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) calc(var(--progress) * 1turn), color-mix(in srgb, var(--text-bright) 18%, transparent) 0);
+    content: '';
+    mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), black calc(100% - 1px));
   }
 
   @media (prefers-reduced-motion: reduce) {
