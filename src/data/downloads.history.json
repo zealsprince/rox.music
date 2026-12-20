@@ -1385,6 +1385,32 @@
         "windows-archive": 1485,
         "windows-alt": 896
       }
+    },
+    {
+      "date": "2026-12-18",
+      "total": 5289,
+      "channels": {
+        "linux-archive": 1141,
+        "linux-alt": 466,
+        "linux-appimage": 421,
+        "linux-flatpak": 268,
+        "macos-archive": 579,
+        "windows-archive": 1503,
+        "windows-alt": 911
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "total": 5375,
+      "channels": {
+        "linux-archive": 1155,
+        "linux-alt": 469,
+        "linux-appimage": 427,
+        "linux-flatpak": 273,
+        "macos-archive": 591,
+        "windows-archive": 1525,
+        "windows-alt": 935
+      }
     }
   ]
 }
