@@ -668,8 +668,10 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
 
   // The full-width add-ons link meets the section's dither. A contained
   // stroke gives it the same weight without a shadow hanging over the edge.
+  // It ends where the dither starts, and its hover takes the page's colour,
+  // the same as the number's notch under it.
   #exchange .browse {
-    margin-bottom: 38px;
+    margin-bottom: 64px;
     padding-inline: clamp(14px, 1.7vw, 30px);
     border-top: 0;
     box-shadow: inset 0 0 0 2px currentcolor;
@@ -677,6 +679,12 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
     &::before {
       display: none;
     }
+  }
+
+  // The button rule's selector list carries `#sources .routes a`, so the hover
+  // here names the element to outrank it.
+  #exchange a.browse:is(:hover, :focus-visible) {
+    background: var(--bg-root);
   }
 
   // A flooded section dithers out into the page below it over its last

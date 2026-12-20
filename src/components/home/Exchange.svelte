@@ -299,8 +299,11 @@
     text-decoration-color: currentcolor;
   }
 
+  /* The next seam's number rises half its height into this section. The box
+     stops short of it, or its hover fill would cover the digits' top half. */
   .browse {
     justify-content: space-between;
+    margin-bottom: calc(clamp(20px, 2.85vw, 58px) + 10px);
     padding: 1em 0;
     border-top: 2px solid;
     color: inherit;
