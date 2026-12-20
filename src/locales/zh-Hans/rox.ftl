@@ -191,7 +191,7 @@ home-stage-swap =
 
 # $tracks 是基准测试媒体库的规模。$window、$loaded 和 $memory 是旁边表格里 rox
 # 的数据，已经带好单位。
-home-library = 最快的播放器，也是你需要的最后一个。
+home-library = 再大的库也一样快。
     .body = 面对 { $tracks } 首曲目，窗口 { $window } 就出现。媒体库放在外置 SSD 上时，CPU 占用在 { $loaded } 后平静下来，整个播放器占 { $memory }。
     .scan = 在那块盘上，第一次扫描大约要三分钟。rox 读取每个文件的标签和时长，然后监视你的文件夹有没有变化。
 home-library-more = 媒体库扫描器的内部

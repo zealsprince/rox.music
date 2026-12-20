@@ -205,7 +205,7 @@ home-stage-swap =
 # $tracks è la dimensione della libreria del benchmark. $window, $loaded e
 # $memory sono i valori di rox presi dalla tabella accanto, già formattati con
 # le unità.
-home-library = Il lettore più veloce, e l'ultimo di cui avrai bisogno.
+home-library = Veloce a ogni scala.
     .body = Su { $tracks } tracce la finestra si apre in { $window }. Con la libreria su un SSD esterno, la CPU si assesta dopo { $loaded } e l'intero lettore usa { $memory }.
     .scan = La prima scansione richiede circa tre minuti su quel disco. rox legge i tag e la durata di ogni file, poi tiene d'occhio le tue cartelle per cogliere i cambiamenti.
 home-library-more = Dentro lo scanner della libreria

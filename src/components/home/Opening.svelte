@@ -707,14 +707,17 @@
 
   /* Solid a third of the way in. Fading for the whole rise leaves the player
      see-through for most of a second. */
+  /* A filter and `top` rather than opacity and translate. With those, Firefox
+     on a cold load blurred the band under the title only after the player had
+     finished coming in. */
   @keyframes player-in {
     from {
-      opacity: 0;
-      translate: 0 18px;
+      top: calc(var(--tuck, 0px) + 18px);
+      filter: opacity(0);
     }
 
     35% {
-      opacity: 1;
+      filter: opacity(1);
     }
   }
 

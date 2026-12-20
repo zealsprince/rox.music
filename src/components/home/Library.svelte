@@ -91,14 +91,17 @@
       </tbody>
     </table>
 
-    <details class="method">
-      <summary>
+    <div class="method">
+      <input id="method-open" class="visually-hidden" type="checkbox" />
+      <label for="method-open">
         <Info size={15} aria-hidden="true" />
         {t('benchmark-how')}
-      </summary>
-      <p><Rich key="benchmark-method" /> {t('benchmark-no-reading')}</p>
-      <p><Rich key="benchmark-method.deadbeef" /></p>
-    </details>
+      </label>
+      <div class="notes">
+        <p><Rich key="benchmark-method" /> {t('benchmark-no-reading')}</p>
+        <p><Rich key="benchmark-method.deadbeef" /></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -267,41 +270,93 @@
   }
 
   /* How the table was measured stays folded under it, so the section reads
-     as the claim and its proof. */
+     as the claim and its proof. A tap opens it, and with a mouse it floats
+     over the table as a card while the label is hovered or focused. */
   .method {
     margin-top: 1.3em;
     font-size: clamp(13px, 0.94vw, 16px);
   }
 
-  summary {
+  label {
     display: inline-flex;
     align-items: center;
     gap: 0.45em;
     color: var(--text-muted);
     cursor: pointer;
-    list-style: none;
     transition: color 0.15s;
   }
 
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary:hover,
-  .method[open] summary {
+  label:hover,
+  #method-open:checked + label,
+  #method-open:focus-visible + label {
     color: var(--text);
   }
 
-  .method p {
+  #method-open:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .notes {
+    display: none;
+  }
+
+  #method-open:checked ~ .notes {
+    display: block;
+  }
+
+  .notes p {
     max-width: 92ch;
     margin-top: 0.75em;
     color: var(--text);
   }
 
-  .method p :global(a) {
+  .notes p :global(a) {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .method {
+      position: relative;
+    }
+
+    /* Reaches up to the card, so the pointer can cross onto its link. */
+    label {
+      margin-top: -14px;
+      padding-top: 14px;
+    }
+
+    .notes,
+    #method-open:checked ~ .notes {
+      display: block;
+      position: absolute;
+      z-index: 5;
+      bottom: calc(100% - 4px);
+      left: 0;
+      right: 0;
+      padding: 0.9em 1.1em 1.05em;
+      border: 1px solid var(--border);
+      border-radius: var(--preview-radius, 10px);
+      background: var(--bg-elevated);
+      box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 6px;
+      transition: opacity 0.15s, translate 0.15s, visibility 0s 0.15s;
+    }
+
+    .method:is(:hover, :focus-within) .notes {
+      opacity: 1;
+      visibility: visible;
+      translate: 0;
+      transition: opacity 0.15s, translate 0.15s;
+    }
+
+    .notes p:first-of-type {
+      margin-top: 0;
+    }
   }
 
   @media (max-width: 950px) {

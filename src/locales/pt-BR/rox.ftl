@@ -193,7 +193,7 @@ home-stage-swap =
 
 # $tracks é o tamanho da biblioteca do benchmark. $window, $loaded e $memory
 # são os números do rox na tabela ao lado, já formatados com as unidades.
-home-library = O player mais rápido, e o último de que você vai precisar.
+home-library = Rápido em qualquer tamanho.
     .body = Com { $tracks } faixas, a janela abre em { $window }. Com a biblioteca num SSD externo, a CPU estabiliza depois de { $loaded } e o player inteiro usa { $memory }.
     .scan = A primeira varredura leva uns três minutos nesse disco. O rox lê as tags e a duração de cada arquivo, e depois fica de olho nas suas pastas para ver o que muda.
 home-library-more = Por dentro do scanner da biblioteca

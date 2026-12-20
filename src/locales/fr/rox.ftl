@@ -197,7 +197,7 @@ home-stage-swap =
 # $tracks est la taille de la bibliothèque du banc d'essai. $window, $loaded et
 # $memory sont les chiffres de rox tirés du tableau à côté, déjà formatés avec
 # leurs unités.
-home-library = Le lecteur le plus rapide, et le dernier dont tu auras besoin.
+home-library = Rapide à toute échelle.
     .body = Sur { $tracks } pistes, la fenêtre s'ouvre en { $window }. Avec la bibliothèque sur un SSD externe, le processeur se calme au bout de { $loaded } et le lecteur entier occupe { $memory }.
     .scan = Le premier scan prend environ trois minutes sur ce disque. rox lit les tags et la durée de chaque fichier, puis surveille tes dossiers pour suivre les changements.
 home-library-more = Le scanner de bibliothèque en détail

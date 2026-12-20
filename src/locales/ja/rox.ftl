@@ -184,7 +184,7 @@ home-stage-swap =
 
 # $tracks はベンチマーク用ライブラリの曲数。$window、$loaded、$memory は
 # 隣の表にある rox の数値で、単位付きで整形済み。
-home-library = いちばん速いプレイヤー。そして、最後のプレイヤー。
+home-library = どんな規模でも速い。
     .body = { $tracks } 曲のライブラリでも、ウィンドウは { $window } で開きます。ライブラリを外付け SSD に置いた状態で、CPU 使用率は { $loaded } で落ち着き、プレイヤー全体のメモリ使用量は { $memory } です。
     .scan = そのドライブでは、最初のスキャンに 3 分ほどかかります。rox はすべてのファイルのタグと長さを読み、その後はフォルダーの変更を見張ります。
 home-library-more = ライブラリスキャナーの中身
