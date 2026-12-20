@@ -205,8 +205,8 @@ home-stage-swap =
 # $tracks è la dimensione della libreria del benchmark. $window, $loaded e
 # $memory sono i valori di rox presi dalla tabella accanto, già formattati con
 # le unità.
-home-library = { $tracks } tracce. Aperto in { $window }.
-    .body = È il tempo che passa dall'avvio alla finestra visibile. Con la libreria su un SSD esterno, la CPU si assesta dopo { $loaded } e l'intero lettore usa { $memory }.
+home-library = Il lettore più veloce, e l'ultimo di cui avrai bisogno.
+    .body = Su { $tracks } tracce la finestra si apre in { $window }. Con la libreria su un SSD esterno, la CPU si assesta dopo { $loaded } e l'intero lettore usa { $memory }.
     .scan = La prima scansione richiede circa tre minuti su quel disco. rox legge i tag e la durata di ogni file, poi tiene d'occhio le tue cartelle per cogliere i cambiamenti.
 home-library-more = Dentro lo scanner della libreria
 
@@ -574,6 +574,7 @@ benchmark-memory = Memoria
 benchmark-idle-cpu = CPU a riposo
 benchmark-never-settles = non si stabilizza mai
 benchmark-no-reading = Un trattino vuol dire che manca la misura.
+benchmark-how = Come sono state misurate
 
 benchmark-method = Ho misurato tutto io stesso, su una sola macchina (Ryzen 9 5950X, Linux/Wayland), con la stessa libreria da 50.000 tracce su un SSD esterno, ogni lettore attraverso lo stesso banco di prova con la libreria caricata. La memoria è il PSS sull'intero albero dei processi. «Caricato» è quando la CPU si stabilizza dopo l'avvio; a riposo è un lettore in pausa con la finestra visibile.
     .deadbeef = [DeaDBeeF](@deadbeef) si sarebbe fermato a 44 MB e avrebbe vinto sulla memoria, ma non ha mai avuto una riga: il suo parser MP3 va in segmentation fault a metà dell'importazione di questa libreria, a ogni tentativo. rox indicizza tutte le 50.000 tracce, compresi i file troncati che lo fanno inciampare.

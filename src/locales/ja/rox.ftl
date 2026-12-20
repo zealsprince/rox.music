@@ -184,8 +184,8 @@ home-stage-swap =
 
 # $tracks はベンチマーク用ライブラリの曲数。$window、$loaded、$memory は
 # 隣の表にある rox の数値で、単位付きで整形済み。
-home-library = { $tracks } 曲を { $window } で開く。
-    .body = 起動からウィンドウが見えるまでの時間です。ライブラリを外付け SSD に置いた状態で、CPU 使用率は { $loaded } で落ち着き、プレイヤー全体のメモリ使用量は { $memory } です。
+home-library = いちばん速いプレイヤー。そして、最後のプレイヤー。
+    .body = { $tracks } 曲のライブラリでも、ウィンドウは { $window } で開きます。ライブラリを外付け SSD に置いた状態で、CPU 使用率は { $loaded } で落ち着き、プレイヤー全体のメモリ使用量は { $memory } です。
     .scan = そのドライブでは、最初のスキャンに 3 分ほどかかります。rox はすべてのファイルのタグと長さを読み、その後はフォルダーの変更を見張ります。
 home-library-more = ライブラリスキャナーの中身
 
@@ -552,6 +552,7 @@ benchmark-memory = メモリ
 benchmark-idle-cpu = アイドル時 CPU
 benchmark-never-settles = 落ち着かない
 benchmark-no-reading = ダッシュは計測値がないことを表します。
+benchmark-how = 測定方法
 
 benchmark-method = どれも自分で計測しました。同じマシン (Ryzen 9 5950X、Linux/Wayland) で、外付け SSD 上の同じ 5 万曲のライブラリを使い、どのプレイヤーも同じ手順でライブラリを読み込ませています。メモリはプロセスツリー全体の PSS。「読み込み完了」は起動後に CPU が落ち着いた時点、アイドルはウィンドウを出したまま一時停止した状態です。
     .deadbeef = [DeaDBeeF](@deadbeef) は 44 MB でメモリ部門を取っていたはずですが、行に載りませんでした。MP3 パーサーがこのライブラリのインポート途中で毎回 segfault するからです。rox は 5 万曲すべてを、そこでつまずく途中で切れたファイルも含めてライブラリに取り込みます。

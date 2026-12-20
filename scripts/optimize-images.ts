@@ -24,8 +24,6 @@ interface Source {
   from: string
   /** Defaults to `rox`. */
   kind?: Kind
-  /** File stem when it differs from the id. */
-  name?: string
   /** Exact widths to write, in place of the SCREENSHOT_WIDTHS ladder. */
   widths?: number[]
 }
@@ -33,13 +31,12 @@ interface Source {
 type Kind = 'rox' | 'content' | 'capture'
 
 const ROX = process.env.ROX_REPO ?? path.resolve('../rox')
-const CONTENT = path.resolve('static/content')
 const CAPTURES = process.env.ROX_CAPTURES ?? path.join(os.homedir(), '.cache/rox-trailer/captures')
 const MANIFEST = path.resolve('src/data/screenshots.generated.json')
 
 const PLACES: Record<Kind, { in: string, out: string, url: string }> = {
   rox: { in: ROX, out: path.resolve('static/screenshots'), url: '/screenshots' },
-  content: { in: CONTENT, out: CONTENT, url: '/content' },
+  content: { in: path.resolve('assets/content'), out: path.resolve('static/content'), url: '/content' },
   capture: { in: path.join(CAPTURES, 'site-2x'), out: path.resolve('static/screenshots'), url: '/screenshots' },
 }
 
@@ -138,8 +135,7 @@ async function encode(
     throw new Error(`could not read dimensions of ${input}`)
 
   const themed = kind !== 'content'
-  const name = source.name ?? source.id
-  const stem = themed ? `${name}-dark` : name
+  const stem = themed ? `${source.id}-dark` : source.id
   const primary = await encodeVariant(raw, meta.width, place.out, stem, source.widths)
 
   let lightStem: string | undefined
@@ -156,7 +152,7 @@ async function encode(
           + `dark is ${meta.width}x${meta.height}. Shoot the pair at one window size.`,
         )
       }
-      lightStem = `${name}-light`
+      lightStem = `${source.id}-light`
       const light = await encodeVariant(lightRaw, meta.width, place.out, lightStem, source.widths)
       lightBytes = light.bytes
       lightBefore = lightRaw.length

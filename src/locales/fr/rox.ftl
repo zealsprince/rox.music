@@ -197,8 +197,8 @@ home-stage-swap =
 # $tracks est la taille de la bibliothèque du banc d'essai. $window, $loaded et
 # $memory sont les chiffres de rox tirés du tableau à côté, déjà formatés avec
 # leurs unités.
-home-library = { $tracks } pistes. Ouvert en { $window }.
-    .body = C'est le temps entre le lancement et l'apparition de la fenêtre. Avec la bibliothèque sur un SSD externe, le processeur se calme au bout de { $loaded } et le lecteur entier occupe { $memory }.
+home-library = Le lecteur le plus rapide, et le dernier dont tu auras besoin.
+    .body = Sur { $tracks } pistes, la fenêtre s'ouvre en { $window }. Avec la bibliothèque sur un SSD externe, le processeur se calme au bout de { $loaded } et le lecteur entier occupe { $memory }.
     .scan = Le premier scan prend environ trois minutes sur ce disque. rox lit les tags et la durée de chaque fichier, puis surveille tes dossiers pour suivre les changements.
 home-library-more = Le scanner de bibliothèque en détail
 
@@ -566,6 +566,7 @@ benchmark-memory = Mémoire
 benchmark-idle-cpu = CPU au repos
 benchmark-never-settles = ne se stabilise jamais
 benchmark-no-reading = Un tiret signifie qu'il n'y a pas de mesure.
+benchmark-how = Comment ces mesures ont été prises
 
 benchmark-method = J'ai mesuré tout cela moi-même, sur une seule machine (Ryzen 9 5950X, Linux/Wayland), avec la même bibliothèque de 50 000 pistes sur un SSD externe, chaque lecteur passé dans le même banc d'essai avec sa bibliothèque chargée. La mémoire est le PSS sur l'ensemble de l'arbre de processus. « Chargé » signifie que le CPU s'est stabilisé après le lancement ; le repos, c'est un lecteur en pause avec la fenêtre visible.
     .deadbeef = [DeaDBeeF](@deadbeef) se serait posé à 44 Mo et aurait gagné sur la mémoire, mais il n'a jamais eu de ligne : son analyseur MP3 part en segfault en plein import de cette bibliothèque, à chaque tentative. rox indexe les 50 000 pistes, y compris les fichiers tronqués sur lesquels il bute.

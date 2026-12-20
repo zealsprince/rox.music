@@ -19,7 +19,7 @@
   }
 </script>
 
-<div class="seam" aria-hidden="true" class:scale class:first={n === 1} style:--at={at}>
+<div class="seam" aria-hidden="true" class:scale class:first={n === 1} style:--at={at} data-above={above}>
   <div class="mark">
     <span style:--above={ink[above]} style:--below={ink[below]}>{String(n).padStart(2, '0')}</span>
   </div>

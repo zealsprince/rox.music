@@ -25,9 +25,6 @@ export const BENCHMARKS: Benchmark[] = [
   { player: 'Tauon', url: 'https://tauonmusicbox.rocks/', windowUpSecs: 8.7, loadedSecs: 12, memoryMb: 2800, idleCpu: 0, self: false },
 ]
 
-/** DeaDBeeF has no row: its MP3 parser segfaults partway through importing this library. */
-export const BENCHMARK_FOOTNOTE_URL = 'https://github.com/DeaDBeeF-Player/deadbeef'
-
 const MAX_MEMORY = Math.max(...BENCHMARKS.map(b => b.memoryMb))
 const MAX_LOADED = Math.max(...BENCHMARKS.map(b => b.loadedSecs ?? 0))
 

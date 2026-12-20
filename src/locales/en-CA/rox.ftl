@@ -173,8 +173,8 @@ home-stage-swap =
 
 # $tracks is the size of the benchmark library. $window, $loaded and $memory
 # are rox's figures from the table beside this, already formatted with units.
-home-library = { $tracks } tracks. Open in { $window }.
-    .body = That's the time from launch to a visible window. With the library on an external SSD, CPU use settles after { $loaded } and the whole player uses { $memory }.
+home-library = The fastest player, and the last one you'll need.
+    .body = It opens a window on { $tracks } tracks in { $window }. With the library on an external SSD, CPU use settles after { $loaded } and the whole player uses { $memory }.
     .scan = The first scan takes about three minutes on that drive. rox reads the tags and duration of every file, then watches your folders for changes.
 home-library-more = Inside the library scanner
 
@@ -516,6 +516,7 @@ benchmark-memory = Memory
 benchmark-idle-cpu = Idle CPU
 benchmark-never-settles = never settles
 benchmark-no-reading = A dash means no reading.
+benchmark-how = How these were measured
 
 benchmark-method = I measured all of these myself, on one machine (Ryzen 9 5950X, Linux/Wayland) with the same 50k-track library on an external SSD, every player through the same harness with its library loaded. Memory is PSS across the full process tree. "Loaded" is when CPU settles after launch; idle is a paused player with the window visible.
     .deadbeef = [DeaDBeeF](@deadbeef) would have sat at 44 MB and won on memory, but it never got a row: its MP3 parser segfaults partway through importing this library, every attempt. rox indexes all 50,000 tracks, including the truncated files that trip it.

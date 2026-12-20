@@ -182,8 +182,8 @@ home-stage-swap =
 
 # $tracks ist die Größe der Benchmark-Bibliothek. $window, $loaded und $memory
 # sind die Werte von rox aus der Tabelle daneben, schon mit Einheiten formatiert.
-home-library = { $tracks } Titel. In { $window } offen.
-    .body = So lange dauert es vom Start bis zum sichtbaren Fenster. Liegt die Bibliothek auf einer externen SSD, kommt die CPU nach { $loaded } zur Ruhe, und der ganze Player belegt { $memory }.
+home-library = Der schnellste Player. Und der letzte, den du brauchst.
+    .body = Mit { $tracks } Titeln steht das Fenster nach { $window }. Liegt die Bibliothek auf einer externen SSD, kommt die CPU nach { $loaded } zur Ruhe, und der ganze Player belegt { $memory }.
     .scan = Der erste Scan dauert auf diesem Laufwerk etwa drei Minuten. rox liest die Tags und die Dauer jeder Datei und beobachtet danach deine Ordner auf Änderungen.
 home-library-more = Ein Blick in den Bibliotheksscanner
 
@@ -550,6 +550,7 @@ benchmark-memory = Speicher
 benchmark-idle-cpu = CPU im Leerlauf
 benchmark-never-settles = beruhigt sich nie
 benchmark-no-reading = Ein Strich heißt: kein Messwert.
+benchmark-how = Wie gemessen wurde
 
 benchmark-method = Alle Werte habe ich selbst gemessen, auf einer Maschine (Ryzen 9 5950X, Linux/Wayland), mit derselben Sammlung aus 50.000 Titeln auf einer externen SSD, jeder Player über dieselbe Testumgebung mit geladener Bibliothek. Speicher ist PSS über den gesamten Prozessbaum. „Geladen“ heißt, dass sich die CPU nach dem Start beruhigt hat; Leerlauf ist ein pausierter Player mit sichtbarem Fenster.
     .deadbeef = [DeaDBeeF](@deadbeef) wäre bei 44 MB gelandet und hätte beim Speicher gewonnen, bekam aber keine Zeile: sein MP3-Parser stürzt beim Import dieser Sammlung jedes Mal mittendrin ab. rox indiziert alle 50.000 Titel, auch die abgeschnittenen Dateien, über die er stolpert.

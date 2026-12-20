@@ -191,8 +191,8 @@ home-stage-swap =
 
 # $tracks 是基准测试媒体库的规模。$window、$loaded 和 $memory 是旁边表格里 rox
 # 的数据，已经带好单位。
-home-library = { $tracks } 首曲目，{ $window } 出窗口。
-    .body = 这是从启动到窗口出现的时间。媒体库放在外置 SSD 上时，CPU 占用在 { $loaded } 后平静下来，整个播放器占 { $memory }。
+home-library = 最快的播放器，也是你需要的最后一个。
+    .body = 面对 { $tracks } 首曲目，窗口 { $window } 就出现。媒体库放在外置 SSD 上时，CPU 占用在 { $loaded } 后平静下来，整个播放器占 { $memory }。
     .scan = 在那块盘上，第一次扫描大约要三分钟。rox 读取每个文件的标签和时长，然后监视你的文件夹有没有变化。
 home-library-more = 媒体库扫描器的内部
 
@@ -558,6 +558,7 @@ benchmark-memory = 内存
 benchmark-idle-cpu = 空闲 CPU
 benchmark-never-settles = 一直静不下来
 benchmark-no-reading = 横线表示没有读数。
+benchmark-how = 测量方法
 
 benchmark-method = 这些数字都是我自己在同一台机器上测的（Ryzen 9 5950X，Linux/Wayland），同一个放在外置 SSD 上的五万首曲目媒体库，每个播放器都过同一套测试流程，并且都已经把媒体库加载好。内存是整棵进程树的 PSS。“完全加载”指启动后 CPU 平静下来的那一刻；空闲指窗口可见、播放器暂停的状态。
     .deadbeef = [DeaDBeeF](@deadbeef) 本来会停在 44 MB 拿下内存这一项，但它没能占到一行：它的 MP3 解析器每次导入这个媒体库都会在半路段错误。rox 把全部五万首都索引下来了，包括那些绊倒它的截断文件。

@@ -151,9 +151,11 @@ npm run images                        # expects ../rox
 ROX_REPO=/path/to/rox npm run images
 ```
 
-Images with no home in the rox repo, like screenshots of other people's software, are
-marked `kind: 'content'` in the source list and both read and written under
-`static/content` instead.
+The workspace previews are `kind: 'capture'`, read from the 2x captures under
+`~/.cache/rox-trailer/captures/site-2x` (`ROX_CAPTURES` moves it). Images with no home in
+the rox repo, like screenshots of other people's software, are `kind: 'content'`: their
+originals live in `assets/content`, outside the deployed `static`, and their encodes are
+written to `static/content`.
 
 ## Icons
 

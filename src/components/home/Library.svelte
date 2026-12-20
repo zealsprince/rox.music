@@ -2,7 +2,7 @@
   import Rich from '$components/Rich.svelte'
   import { BENCHMARKS, cpuLabel, loadedPct, memoryLabel, memoryPct, secondsLabel } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
-  import { ArrowUpRight } from '@lucide/svelte'
+  import { ArrowUpRight, Info } from '@lucide/svelte'
 
   const { t, href, info } = i18n()
 
@@ -28,9 +28,14 @@
 
 <section id="library">
   <div class="copy">
-    <h2>{t('home-library', { tracks: TRACKS, window: secondsLabel(num, rox.windowUpSecs!) })}</h2>
+    <h2>{t('home-library')}</h2>
     <p>
-      {t('home-library.body', { loaded: secondsLabel(num, rox.loadedSecs!), memory: memoryLabel(num, rox) })}
+      {t('home-library.body', {
+        tracks: TRACKS,
+        window: secondsLabel(num, rox.windowUpSecs!),
+        loaded: secondsLabel(num, rox.loadedSecs!),
+        memory: memoryLabel(num, rox),
+      })}
     </p>
     <p>{t('home-library.scan')}</p>
     <a class="onward plain" href={href('/best-music-player')}>
@@ -86,8 +91,14 @@
       </tbody>
     </table>
 
-    <p><Rich key="benchmark-method" /> {t('benchmark-no-reading')}</p>
-    <p><Rich key="benchmark-method.deadbeef" /></p>
+    <details class="method">
+      <summary>
+        <Info size={15} aria-hidden="true" />
+        {t('benchmark-how')}
+      </summary>
+      <p><Rich key="benchmark-method" /> {t('benchmark-no-reading')}</p>
+      <p><Rich key="benchmark-method.deadbeef" /></p>
+    </details>
   </div>
 </section>
 
@@ -255,18 +266,39 @@
     font-weight: 300;
   }
 
-  .chart p {
-    max-width: 92ch;
-    margin-top: 0.75em;
-    color: var(--text);
+  /* How the table was measured stays folded under it, so the section reads
+     as the claim and its proof. */
+  .method {
+    margin-top: 1.3em;
     font-size: clamp(13px, 0.94vw, 16px);
   }
 
-  .chart p:first-of-type {
-    margin-top: 1.55em;
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    color: var(--text-muted);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.15s;
   }
 
-  .chart p :global(a) {
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover,
+  .method[open] summary {
+    color: var(--text);
+  }
+
+  .method p {
+    max-width: 92ch;
+    margin-top: 0.75em;
+    color: var(--text);
+  }
+
+  .method p :global(a) {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;

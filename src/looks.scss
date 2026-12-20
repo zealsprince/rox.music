@@ -698,6 +698,19 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
     pointer-events: none;
   }
 
+  // A number under a flooded section would straddle its dither, which breaks
+  // the digits up. It sits on a notch of the page cut into the dither instead,
+  // in the page's own ink.
+  .seam[data-above="flood"] .mark {
+    padding-inline: 6px;
+    background: var(--bg-root);
+  }
+
+  .seam[data-above="flood"] span {
+    background: none;
+    color: var(--accent);
+  }
+
   // The workspace's lace, at three pixels to the texel, in the footer's
   // far corner.
   footer {

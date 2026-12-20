@@ -187,8 +187,8 @@ home-stage-swap =
 
 # $tracks es el tamaño de la biblioteca del benchmark. $window, $loaded y
 # $memory son las cifras de rox en la tabla de al lado, ya con sus unidades.
-home-library = { $tracks } pistas. Abre en { $window }.
-    .body = Es lo que tarda desde el arranque hasta que se ve la ventana. Con la biblioteca en un SSD externo, la CPU se estabiliza a los { $loaded } y el reproductor entero usa { $memory }.
+home-library = El reproductor más rápido, y el último que vas a necesitar.
+    .body = Con { $tracks } pistas, la ventana aparece en { $window }. Con la biblioteca en un SSD externo, la CPU se estabiliza a los { $loaded } y el reproductor entero usa { $memory }.
     .scan = El primer escaneo tarda unos tres minutos en ese disco. rox lee las etiquetas y la duración de cada archivo, y después vigila tus carpetas por si cambian.
 home-library-more = Por dentro del escáner de la biblioteca
 
@@ -556,6 +556,7 @@ benchmark-memory = Memoria
 benchmark-idle-cpu = CPU en reposo
 benchmark-never-settles = nunca se estabiliza
 benchmark-no-reading = Un guion significa que no hay medición.
+benchmark-how = Cómo se midió
 
 benchmark-method = Todo esto lo medí yo en una sola máquina (Ryzen 9 5950X, Linux/Wayland). Misma biblioteca de 50.000 pistas en un SSD externo, mismo montaje para cada reproductor, y la biblioteca cargada en todos. La memoria es PSS de todo el árbol de procesos. "Cargado" es cuando la CPU se estabiliza tras el arranque; en reposo es un reproductor en pausa con la ventana visible.
     .deadbeef = [DeaDBeeF](@deadbeef) se habría quedado en 44 MB y habría ganado en memoria, pero no llegó a tener fila: su analizador de MP3 revienta a medio importar esta biblioteca, en todos los intentos. rox indexa las 50.000 pistas, y también los archivos truncados con los que tropieza.

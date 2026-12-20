@@ -28,8 +28,6 @@ export const CHANNELS: Channel[] = PLATFORMS.flatMap(platform => [
   })),
 ])
 
-export const CHANNEL_IDS = CHANNELS.map(channel => channel.id)
-
 export function channelsFor(platform: PlatformId): Channel[] {
   return CHANNELS.filter(channel => channel.platform === platform)
 }
