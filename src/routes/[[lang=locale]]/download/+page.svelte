@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Platform, Release } from '$types/release'
   import type { PageData } from './$types'
-  import Callout from '$components/Callout.svelte'
   import DownloadStats from '$components/DownloadStats.svelte'
   import Meta from '$components/Meta.svelte'
   import PlatformIcon from '$components/PlatformIcon.svelte'
@@ -9,9 +8,7 @@
   import StructuredData from '$components/StructuredData.svelte'
   import { PACKAGES } from '$data/packages'
   import { PLATFORMS } from '$data/platforms'
-  import { BRIDGE_NOTES, BRIDGE_VERSION } from '$data/upgrade'
   import { i18n } from '$lib/i18n/context'
-  import { parseVersion } from '$lib/version'
   import { Download } from '@lucide/svelte'
 
   const { data }: { data: PageData } = $props()
@@ -51,12 +48,6 @@
       dateStyle: 'long',
       timeZone: 'UTC',
     }).format(new Date(iso))
-
-  // A release on a later major than the bridge converts the data folder it opens,
-  // and v1 can't read the converted copy.
-  const majorOf = (version: string): number => parseVersion(version)?.core[0] ?? 0
-  const crosses = (release: Release): boolean =>
-    majorOf(release.version) > majorOf(BRIDGE_VERSION)
 
   // The candidate only exists while it outranks the stable build, so this is
   // usually a list of one.
@@ -108,20 +99,6 @@
       </p>
     {/each}
   </div>
-  {#each channels as channel (channel.id)}
-    {#if crosses(channel.release)}
-      <div class="upgrade" data-channel={channel.id}>
-        <Callout label={t('download-upgrade')}>
-          <p>
-            <Rich
-              key="download-upgrade.body"
-              args={{ version: BRIDGE_VERSION, notes: BRIDGE_NOTES }}
-            />
-          </p>
-        </Callout>
-      </div>
-    {/if}
-  {/each}
 
   <div class="panels" class:single={!data.candidate}>
     {#each channels as channel (channel.id)}
@@ -304,13 +281,9 @@ rox --portable</code></pre>
     align-items: baseline;
   }
 
-  .intro:has(#channel-candidate:checked) :is(.version p, .upgrade)[data-channel='stable'],
-  .intro:has(#channel-stable:checked) :is(.version p, .upgrade)[data-channel='candidate'] {
+  .intro:has(#channel-candidate:checked) .version p[data-channel='stable'],
+  .intro:has(#channel-stable:checked) .version p[data-channel='candidate'] {
     display: none;
-  }
-
-  .upgrade {
-    margin-top: var(--space-md);
   }
 
   .version strong {
