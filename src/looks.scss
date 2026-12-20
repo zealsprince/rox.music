@@ -248,6 +248,12 @@ html main > section[data-idle] h1::after {
   --font-display: "Segoe UI", "Martian Grotesk", system-ui, sans-serif;
   --tiles: #0050ef, #d80073, #008a00, #a20025;
 
+  // The wordmark is the logo, so it stays in its own face. Set in Segoe UI
+  // with the mast's tracking it came out a quarter narrower.
+  .mast .brand {
+    font-family: "Martian Grotesk", var(--font-display);
+  }
+
   #{$heads} {
     font-weight: 300;
     font-variation-settings: "wdth" 100;
