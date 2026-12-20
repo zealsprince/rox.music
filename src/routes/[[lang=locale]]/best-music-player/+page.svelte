@@ -51,7 +51,7 @@
 
 <section class="shell narrow block">
   <h2>{t('best-criteria')}</h2>
-  <ol class="criteria">
+  <ol class="criteria wide">
     {#each CRITERIA as key (key)}
       <li>
         <h3>{t(key)}</h3>
@@ -97,7 +97,6 @@
   /* The five criteria climb down the full width in a ladder, each one starting
      halfway down the one before on the other side. */
   .block .criteria {
-    grid-column: 1 / -1;
     display: grid;
     gap: var(--space-lg) var(--gap);
     margin: 0;

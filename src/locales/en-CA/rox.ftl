@@ -139,10 +139,10 @@ home-hero = The music player you _want to use._
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
 home-hero-foobar = The music player _that feels like home._
-    .lede = rox is a free, open source player in the shape Foobar2000 made. Around forty panel types you arrange yourself, tag editing you can trust with a real collection, and a whole look in one file, on Linux, macOS and Windows.
+    .lede = rox is a free, open source player in the shape Foobar2000 made. Around fifty panel types you arrange yourself, tag editing you can trust with a real collection, and a whole look in one file, on Linux, macOS and Windows.
 # CaTRoX recreates a foobar2000 skin, ready to use as it comes.
 home-hero-catrox = The music player _that just works._
-    .lede = rox is a free, open source player you build out of panels. Start from the CaTRoX workspace, rearrange around forty panel types, and change the palette, fonts and shaders. Then hand the whole look to someone as one file.
+    .lede = rox is a free, open source player you build out of panels. Start from the CaTRoX workspace, rearrange around fifty panel types, and change the palette, fonts and shaders. Then hand the whole look to someone as one file.
 # Llama is shaped like Winamp. For people who miss it.
 home-hero-llama = The music player _you always had._
     .lede = rox is a free, open source player, and its Llama workspace is Winamp the way you remember it. Shrink it to a 510 by 216 strip with its own spectrum, or run your Milkdrop presets in a panel or behind the whole window.
@@ -432,7 +432,7 @@ home-canvas-fig =
 home-milkdrop = Milkdrop
     .title = Classic presets, docked.
     .body = A Milkdrop panel renders presets through libprojectM, and it docks, tabs and pops out like any other panel. The same engine runs as a backdrop behind every window, over the blurred cover art.
-    .packs = Drop a pack such as Cream of the Crop into the presets folder and hit Rescan. Album Color shifts a preset's hues toward the cover.
+    .packs = rox ships eighteen presets of its own. Drop a pack such as Cream of the Crop into the presets folder and hit Rescan. Album Color shifts a preset's hues toward the cover.
     .alt = A Milkdrop preset drawing curls of gold light over a dark ground, in colours that follow the workspace the page is wearing
 
 # The Milkdrop figure's controls. rox's own words, from milkdrop-random and milkdrop-presets.
@@ -732,7 +732,7 @@ linux = rox - a native music player for Linux
 linux-why = The problem it was written for
 linux-why-1 = The good Linux players each give up something. Tauon's tagging is shallow. Strawberry isn't composable. Quod Libet isn't something anyone would theme. The stack that does panels, deep tagging and a theming story all at once has been stuck on Windows for twenty years.
 linux-why-2 = Running that stack through Wine works until it doesn't. A skin like CaTRoX is held together by stacked workarounds and, in places, Internet Explorer rendering inside panels. Through a translation layer it becomes obvious how much is luck, and every OS update is a chance to find out.
-linux-why-3 = rox is that shape written natively: around forty panel types you arrange yourself, tag editing you can trust with a real collection, and themes that travel as a single file.
+linux-why-3 = rox is that shape written natively: around fifty panel types you arrange yourself, tag editing you can trust with a real collection, and themes that travel as a single file.
 
 linux-install = Installing it
 linux-install-1 = On Arch, the AUR has `rox-player`, which builds the latest release from source, `rox-player-bin`, which installs it prebuilt, and `rox-player-git`, which builds the tip of main. The author co-maintains all three. Any helper works, or clone and run `makepkg -si` yourself.
@@ -795,12 +795,12 @@ macos = rox - a native music player for macOS
     .description = A native macOS music player for large local libraries. Apple Silicon, signed and notarized, menus in the system bar, CoreAudio exclusive output, and deep tag editing.
     .h1 = A native music player for macOS
     .lede = Foobar2000 has a real Mac build now. What it doesn't have on the Mac is the reason people configured it on Windows.
-    .aside = Menus where macOS puts them, around forty panel types to arrange however you like, and { workspace-count } complete looks a click away on the welcome window. If configuring the player is the part you actually enjoy, that's what's here.
+    .aside = Menus where macOS puts them, around fifty panel types to arrange however you like, and { workspace-count } complete looks a click away on the welcome window. If configuring the player is the part you actually enjoy, that's what's here.
     .siblings = Same player on [Linux](/linux) and [Windows](/windows).
 
 macos-gap = The gap on the Mac specifically
 macos-gap-1 = Foobar2000 v2 ships an official macOS version, and this page isn't going to pretend it doesn't. The catch is that the component and skin ecosystem, the thing that made a Windows install worth a weekend of configuring, is Windows-side. On a Mac you get the player without the ecosystem that justified choosing it.
-macos-gap-2 = rox puts the composition and theming back: around forty panel types arranged how you want, duplicated with their own configs, popped out into real windows, and a whole look stored as one shareable file. One of the { workspace-count } shipped workspaces is a CaTRoX recreation, which is a fair statement of what it's aiming at.
+macos-gap-2 = rox puts the composition and theming back: around fifty panel types arranged how you want, duplicated with their own configs, popped out into real windows, and a whole look stored as one shareable file. One of the { workspace-count } shipped workspaces is a CaTRoX recreation, which is a fair statement of what it's aiming at.
 
 macos-install = Installing it
 macos-install-1 = Open the DMG and drag rox into Applications. Releases are code-signed with an Apple Developer ID and notarized, so Gatekeeper lets it open without a right-click-open dance or a trip to the security pane.
@@ -883,7 +883,7 @@ musicbee-gap-ffmpeg = **Conversion needs ffmpeg.** rox converts between formats,
 
 musicbee-transfers = What transfers, and what's better
     .p1 = The library holds up at the size MusicBee users tend to have. A parallel scanner reads full tags, true durations and each file's own codec, sample rate and bit depth rather than skimming headers, and files with unreadable tags get indexed by filename instead of silently disappearing. Tag editing is a real editor with batch edits, a per-file grid, and a [write path that copies and verifies](/mp3tag-alternative) rather than modifying originals in place.
-    .p2 = The interface is the bigger difference. MusicBee gives you a good layout and some skinning; rox gives you around forty panel types you arrange yourself, duplicate with their own configs, and pop out into real OS windows. A whole look is one file carrying layout, palette and appearance, which means the arrangement you settle on is something you can hand to someone else, or move to your other machine, rather than something that lives on one install.
+    .p2 = The interface is the bigger difference. MusicBee gives you a good layout and some skinning; rox gives you around fifty panel types you arrange yourself, duplicate with their own configs, and pop out into real OS windows. A whole look is one file carrying layout, palette and appearance, which means the arrangement you settle on is something you can hand to someone else, or move to your other machine, rather than something that lives on one install.
     .p3 = Auto-playlists transfer. A smart playlist in rox is a saved query written in the same syntax the search box uses, with an optional sort and cap, and it re-runs every time the panel refreshes rather than holding a stale snapshot. The editor previews what the query takes as you type it, so you find out you wrote the wrong rule before you save it under a name.
     .p4 = Queue automation is here too: rox refills the queue when it runs dry, from your browse order, from the tracks you keep never getting to, or from what the current track sounds like. That last one comes from analyzing your files on your own machine, so it works on a library nothing on the internet has heard of.
 
@@ -926,7 +926,7 @@ catrox-shot-alt = The CaTRoX workspace in rox: a circular CD render of the cover
 catrox-limits = What you don't get back
     .aside = What you get instead is a layout that opens on Linux and macOS without Wine anywhere near it, survives an OS update, and travels as one file. After a decade of maintaining the original, that trade is the entire reason rox exists.
 
-catrox-limit-panels = Not every CaTRoX panel has an equivalent. rox has forty-odd panel types of its own and they aren't the same forty.
+catrox-limit-panels = Not every CaTRoX panel has an equivalent. rox has around fifty panel types of its own and they aren't the same fifty.
 catrox-limit-youtube = No YouTube playback. CaTRoX and NekoRoX both had it through components; rox plays what's on your disk.
 catrox-limit-plugins = Plugins add sources, lyrics, tag lookups and artist info, and renderers draw pictures, but neither can process audio or add a new kind of panel. Anything you'd have solved with that kind of foobar2000 component has to already exist in rox or not exist at all.
 catrox-limit-fidelity = It's a recreation working from the outside. Details differ, and a pixel-exact match was never the goal.
@@ -964,10 +964,10 @@ cue-scanning = Scanning, and changing your mind
 
 cue-ratings = Ratings that don't stamp the whole disc
     .p1 = rox normally writes ratings into the files themselves, which is the right call when a file is a track. On a cue rip it isn't: the image belongs to all eleven tracks, so a per-track write would stamp every one of them with the same stars.
-    .p2 = The writer refuses the file half for these rows and the database keeps the value. Same for tag edits. You get per-track ratings on a rip, and your image comes out of it byte-identical.
+    .p2 = The writer refuses the file half for these rows and the database keeps the value. Tag edits go into the sheet itself: title, artist and composer on the track's own lines, the album fields for the whole sheet. You get per-track ratings on a rip, and your image comes out of it byte-identical.
 
 cue-outstanding = Out, for now
-    .body = Waveform peaks and the acoustic analysis pass still read the whole image rather than the span. Lyrics are per file, so a rip shares one sheet. Per-span ReplayGain measurement, cue sheet editing in the app, and embedded FLAC CUESHEET blocks are all unhandled. Each is additive on top of how spans are identified, and none of them changes it.
+    .body = Waveform peaks and the acoustic analysis pass still read the whole image rather than the span. Lyrics are per file, so a rip shares one sheet. Per-span ReplayGain measurement and embedded FLAC CUESHEET blocks are both unhandled. Each is additive on top of how spans are identified, and none of them changes it.
 
 cue-later = The parts you'd only notice later
     .aside = The measure of this isn't whether a rip plays. It's whether, a month later, anything in the library still behaves differently because it came out of an image.
@@ -999,7 +999,7 @@ fb-leaves = Where it leaves you
     .p3 = And on Windows itself, nothing is wrong. That's worth saying plainly: if you're on Windows and your Foobar2000 setup works, rox is not an emergency.
 
 fb-does = What rox does about it
-    .p1 = Native on all three platforms, one binary each, written in Rust on [gpui](@gpui). Around forty panel types you arrange yourself, duplicate with independent configs, and pop out into real OS windows. The library scanner reads full tags, true durations and each file's own codec, sample rate and bit depth rather than skimming headers, and it holds up at 50,000 tracks.
+    .p1 = Native on all three platforms, one binary each, written in Rust on [gpui](@gpui). Around fifty panel types you arrange yourself, duplicate with independent configs, and pop out into real OS windows. The library scanner reads full tags, true durations and each file's own codec, sample rate and bit depth rather than skimming headers, and it holds up at 50,000 tracks.
     .p2 = The theming answer is the part that changed most. A workspace is a single file carrying layout, palette and appearance together. You edit it, you break it, you hand it to someone else and they get exactly what you had. One of the { workspace-count } in the box is a [CaTRoX recreation](/catrox), which is the honest statement of intent.
 
 fb-shot-alt = The CaTRoX workspace in rox: the foobar2000 skin recreated natively, with a circular CD render of the cover, a metadata field list down the left and album-grouped tracks with rating dots.
@@ -1023,7 +1023,7 @@ fb-row-windows = Native on Windows
 
 fb-row-panels = Panels you compose
     .fb = Yes, through Columns UI and friends.
-    .rox = Forty-odd panel types, built in, no components to install.
+    .rox = Around fifty panel types, built in, no components to install.
 
 fb-row-sharing = Sharing a look
     .fb = A skin is components, configs and scripts. Famously fiddly.
@@ -1115,7 +1115,7 @@ viz-panels = The ordinary panels, first
     .p2 = Pausing freezes the bars where they were, rather than letting them fall to the floor. That sounds small until you're trying to look at the exact moment you paused on.
 
 viz-milkdrop = Milkdrop, in a panel and behind everything
-    .p1 = A Milkdrop panel renders presets through libprojectM on its own thread and draws the result through the same shader chain as everything else, so it docks, tabs and pops out like any other panel, and a surface shader goes over it the same way. Drop a preset pack into the folder named on the Presets page, Cream of the Crop or the original MilkDrop set, and hit Rescan. Textures shipped inside a pack are found on their own.
+    .p1 = A Milkdrop panel renders presets through libprojectM on its own thread and draws the result through the same shader chain as everything else, so it docks, tabs and pops out like any other panel, and a surface shader goes over it the same way. rox ships eighteen presets of its own. Drop a preset pack into the folder named on the Presets page, Cream of the Crop or the original MilkDrop set, and hit Rescan. Textures shipped inside a pack are found on their own.
     .p2 = Choose Preset opens a browser in its own window: a folder tree or a grid of thumbnails, a filter, a favourites switch, and keyboard navigation. Clicking a preset loads it behind the window right away, so what you see is the real render rather than a preview. Rotation sets what Next, Previous and the timed switch cycle through, and Lock holds one preset across tracks.
     .p3 = The same engine runs as a backdrop behind every window, composited over the blurred cover art at a strength you set. A preset can keep its own colours, flip for the light theme, paint in the palette, or take the playing cover's colour with its own detail kept, and an album tint shifts the hues toward the art. A stopped queue fades it out and the render thread stops, so an idle visual costs nothing.
 
@@ -1123,7 +1123,7 @@ viz-shaders = Shaders, on every surface rox has
     .p1 = A rox shader is one WGSL fragment stage. It can run over a single panel's body, as a Shader panel of its own, as an overlay across the whole window, as a backdrop over the cover art and under every panel, or as an item on a canvas. Overlay and backdrop each take a switch that extends them to every window rox has open. Same language, same uniform block, same routing in all of them.
     .p2 = Every shader gets the clock, the resolution, the pointer, and eight meta floats describing the moment: volume, where the playhead sits in the track, whether audio is actually moving, the track's length, and how dark the current palette renders, so one shader can dress itself for light and dark instead of shipping for the theme it was written against.
     .p3 = A panel shader can also read what the panel actually drew. A mask binding hands it the panel's own painting replayed onto transparency, and panels publish the shape of their content, so a shadow or a glow follows a letterboxed cover rather than the empty bars either side of it.
-    .p4 = Past one stage, a `// @pass` comment splits the text into a chain of up to eight, each one able to read the passes before it by name. That's what a blur pyramid or a two-stage bloom needs. A `// @asset` line names an image to sample, and `// @asset art: @cover` binds the playing track's own cover, rebinding when the track turns over. Nine examples ship with the app, each one demonstrating a different part of that contract rather than nine variations on a plasma.
+    .p4 = Past one stage, a `// @pass` comment splits the text into a chain of up to eight, each one able to read the passes before it by name. That's what a blur pyramid or a two-stage bloom needs. A `// @asset` line names an image to sample, and `// @asset art: @cover` binds the playing track's own cover, rebinding when the track turns over. Ten examples ship with the app, each one demonstrating a different part of that contract rather than ten variations on a plasma.
     .p5 = Point the panel at a file on disk and rox watches it. Save in your editor and the window has it. A save that doesn't compile leaves the last good version on screen with the error in the panel, because losing the picture is a bad way to find out you typed a semicolon wrong.
 
 viz-signals = Signals are the part that's different
@@ -1356,7 +1356,7 @@ plg-sandbox = The sandbox
     .p4 = A plugin can ask to run unconfined instead, with your permissions. Its card says so in its strongest banner and its row reads Unconfined. That's meant for what the sandbox can't hold, like a helper that needs the keyring or a device.
     .p5 = On Linux, a kernel too old for part of the sandbox still enforces the rest, and the card names each thing it can't stop, including reaching hosts off the list when the kernel can't give the plugin a network of its own. A kernel without Landlock can't sandbox at all, and there the card says the plugin will run with your permissions. On Windows rox can't sandbox when its data folder is on a FAT, exFAT or network drive, and the card says the same there.
 plg-elsewhere = On macOS and Windows
-    .body = The sandbox holds a plugin to what its card lists on Linux, macOS and Windows alike, and on none of them can it reach a host it doesn't name. Windows has two gaps, and the card names both: the sandbox there can't stop a plugin reading the registry or anything on a FAT or exFAT drive. rox doesn't ship plugins for any service, and the three in its repository are examples.
+    .body = The sandbox holds a plugin to what its card lists on Linux, macOS and Windows alike, and on none of them can it reach a host it doesn't name. Windows has two gaps, and the card names both: the sandbox there can't stop a plugin reading the registry or anything on a FAT or exFAT drive. rox doesn't ship plugins for any service, and the four in its repository are examples.
 
 plg-renderers = Renderers
     .p1 = A renderer is a program that draws a picture inside rox. The idea comes from Spout on Windows and Syphon on macOS, which VJ software uses to pass live video from one program to another: one program draws the frames and another shows them. rox carries those frames over a channel of its own, so a renderer is written for rox. It gets shared memory to draw frames into, the music's signals and the playing position, and rox shows what it draws. It ships as a `.roxr` file, lists on its own Renderers page in Settings, and has a switch of its own that Enable Plugins doesn't reach. It adds nothing to your library and never touches the audio.
@@ -1371,7 +1371,7 @@ plg-addons = Add-ons
 
 plg-write = Write your own
     .p1 = A plugin speaks JSON-RPC, one message per line over standard input and output, so any language that reads and writes lines will do. The [plugin guide](@plugin-guide) covers the manifest, the sandbox, every method, the timeouts and how audio reaches the player. The Plugin Guide button on the Plugins page opens it for the version you're running.
-    .p2 = Three examples are in the [repository](@plugin-examples), all in Python with nothing beyond the standard library, and each runs in the sandbox asking only for what it uses. tones generates sine tones and chords and asks for nothing, and it's the one for learning the protocol. Internet Archive uses every optional part of it against a real catalogue, with home shelves, views, columns, radio and links, and lists the hosts it reaches. Lyrics Folder has no tracks of its own and answers lyrics for any track in your library from a folder of `.lrc` files, the one folder you set in its settings.
+    .p2 = Four examples are in the [repository](@plugin-examples), all in Python with nothing beyond the standard library, and each runs in the sandbox asking only for what it uses. tones generates sine tones and chords and asks for nothing, and it's the one for learning the protocol. Internet Archive uses every optional part of it against a real catalogue, with home shelves, views, columns, radio and links, and lists the hosts it reaches. Lyrics Folder has no tracks of its own and answers lyrics for any track in your library from a folder of `.lrc` files, the one folder you set in its settings. Tone Lists is a source with playlists you can create, rename and edit, kept in a file that stands in for a service.
     .p3 = Write a plugin as a folder in the plugins folder. Developer mode on its row approves your own edits until rox quits and restarts the plugin each time you save, though a change to what the manifest declares still switches it off. Pack, beside it, writes the folder to a `.roxp` to share.
     .p4 = `rox --check` reads a package the way installing it does and prints its sandbox tier, what it asks for and its card as text, without opening a window. Each newer part of the protocol is opt-in. rox lists the ones it supports when the plugin starts, so a plugin never has to send something an older rox would refuse.
 
@@ -1453,7 +1453,7 @@ setup-tag = A tagging desk
 
 setup-listen = A listening room
     .p1 = The Default workspace has a Cinema layout behind a button of its own. It swaps the panels for a 1920 by 1080 canvas holding Milkdrop, the synced lyrics and the cover, with the library in a drawer that opens when the pointer reaches the bottom edge. The same button goes back.
-    .p2 = Milkdrop plays `.milk` presets and rox ships none. Its preset window names three packs worth having, and Preset Folders takes any folder you already keep them in. Diffuse is the quieter room: the playing album over a wash of its own cover, with the library in a drawer on the right.
+    .p2 = Milkdrop plays `.milk` presets, and rox ships eighteen of its own. Its preset window names three packs worth having, and Preset Folders takes any folder you already keep them in. Diffuse is the quieter room: the playing album over a wash of its own cover, with the library in a drawer on the right.
     .alt = The Cinema layout. A Milkdrop preset fills the window behind the playing album's cover, with the seek bar, spectrum and waveform underneath.
 
 setup-mini = A corner of the screen

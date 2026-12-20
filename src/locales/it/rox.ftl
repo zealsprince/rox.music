@@ -163,11 +163,11 @@ home-hero = Il lettore musicale _che vuoi usare._
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
 home-hero-foobar = Il lettore musicale _che sa di casa._
-    .lede = rox è un lettore libero e open source nella forma che Foobar2000 ha reso famosa. Una quarantina di tipi di pannello che disponi tu, un editing dei tag a cui puoi affidare una collezione vera e un look intero in un solo file, su Linux, macOS e Windows.
+    .lede = rox è un lettore libero e open source nella forma che Foobar2000 ha reso famosa. Una cinquantina di tipi di pannello che disponi tu, un editing dei tag a cui puoi affidare una collezione vera e un look intero in un solo file, su Linux, macOS e Windows.
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
 home-hero-catrox = Il lettore musicale _che funziona e basta._
-    .lede = rox è un lettore libero e open source che costruisci con i pannelli. Parti dallo spazio di lavoro CaTRoX, riorganizza una quarantina di tipi di pannello e cambia palette, font e shader. Poi passa tutto il look a qualcuno come un solo file.
+    .lede = rox è un lettore libero e open source che costruisci con i pannelli. Parti dallo spazio di lavoro CaTRoX, riorganizza una cinquantina di tipi di pannello e cambia palette, font e shader. Poi passa tutto il look a qualcuno come un solo file.
 
 # Llama is shaped like Winamp. For people who miss it.
 home-hero-llama = Il lettore musicale _che hai sempre avuto._
@@ -490,7 +490,7 @@ home-canvas-fig =
 home-milkdrop = Milkdrop
     .title = Preset classici, ancorati.
     .body = Un pannello Milkdrop renderizza i preset tramite libprojectM, e si aggancia, si divide in schede e si stacca come ogni altro pannello. Lo stesso motore gira come sfondo dietro ogni finestra, sopra la copertina sfocata.
-    .packs = Metti un pacchetto come Cream of the Crop nella cartella dei preset e premi Riscansiona. L'opzione Colore dell'album sposta le tinte di un preset verso la copertina.
+    .packs = rox include diciotto preset. Metti un pacchetto come Cream of the Crop nella cartella dei preset e premi Riscansiona. L'opzione Colore dell'album sposta le tinte di un preset verso la copertina.
     .alt = Un preset Milkdrop che disegna riccioli di luce dorata su uno sfondo scuro, in colori che seguono lo spazio di lavoro che la pagina sta indossando
 
 home-milkdrop-fig =
@@ -788,7 +788,7 @@ linux = rox - un lettore musicale nativo per Linux
 linux-why = Il problema per cui è stato scritto
 linux-why-1 = I buoni lettori Linux rinunciano ognuno a qualcosa. Il tagging di Tauon resta in superficie. Strawberry non lo componi a pannelli. Quod Libet non è un lettore per cui qualcuno si metterebbe a fare temi. Lo stack che fa insieme pannelli, tagging approfondito e un modo di fare i temi è bloccato su Windows da vent'anni.
 linux-why-2 = Far girare quello stack sotto Wine funziona finché non funziona più. Una skin come CaTRoX sta insieme grazie a soluzioni di fortuna impilate e, in alcuni punti, a Internet Explorer che renderizza dentro i pannelli. Attraverso uno strato di traduzione diventa evidente quanta parte sia fortuna, e ogni aggiornamento del sistema è un'occasione per scoprirlo.
-linux-why-3 = rox è quella forma scritta in modo nativo: una quarantina di tipi di pannello che disponi tu, un editing dei tag a cui puoi affidare una collezione vera, e temi che viaggiano come un singolo file.
+linux-why-3 = rox è quella forma scritta in modo nativo: una cinquantina di tipi di pannello che disponi tu, un editing dei tag a cui puoi affidare una collezione vera, e temi che viaggiano come un singolo file.
 
 linux-install = Installarlo
 linux-install-1 = Su Arch l'AUR ha `rox-player`, che compila l'ultima release dai sorgenti, `rox-player-bin`, che la installa precompilata, e `rox-player-git`, che compila la punta di main. L'autore li co-mantiene tutti e tre. Va bene qualsiasi helper, oppure cloni e lanci `makepkg -si` a mano.
@@ -851,12 +851,12 @@ macos = rox - un lettore musicale nativo per macOS
     .description = Un lettore musicale macOS nativo per grandi librerie locali. Apple Silicon, firmato e notarizzato, menu nella barra di sistema, uscita esclusiva CoreAudio, ed editing dei tag approfondito.
     .h1 = Un lettore musicale nativo per macOS
     .lede = Foobar2000 ora ha una vera build per Mac. Quello che sul Mac non ha è il motivo per cui la gente lo configurava su Windows.
-    .aside = Menu dove macOS li mette, una quarantina di tipi di pannello da disporre come vuoi, e { workspace-count } look completi a un clic dalla finestra di benvenuto. Se configurare il lettore è la parte che ti piace davvero, qui c'è di che divertirsi.
+    .aside = Menu dove macOS li mette, una cinquantina di tipi di pannello da disporre come vuoi, e { workspace-count } look completi a un clic dalla finestra di benvenuto. Se configurare il lettore è la parte che ti piace davvero, qui c'è di che divertirsi.
     .siblings = Lo stesso lettore su [Linux](/linux) e [Windows](/windows).
 
 macos-gap = Cosa manca sul Mac, nello specifico
 macos-gap-1 = Foobar2000 v2 ha una versione macOS ufficiale, e questa pagina non farà finta di niente. Il punto è che l'ecosistema di componenti e skin, quello che rendeva un'installazione Windows degna di un fine settimana di configurazione, è rimasto su Windows. Su un Mac ottieni il lettore senza l'ecosistema che ne giustificava la scelta.
-macos-gap-2 = rox riporta dentro la composizione e i temi: una quarantina di tipi di pannello disposti come vuoi, duplicati con le loro configurazioni, staccati in finestre vere, e un look intero salvato come un file condivisibile. Uno degli spazi di lavoro inclusi, { workspace-count } in tutto, è una ricreazione di CaTRoX, il che dice onestamente a cosa punta.
+macos-gap-2 = rox riporta dentro la composizione e i temi: una cinquantina di tipi di pannello disposti come vuoi, duplicati con le loro configurazioni, staccati in finestre vere, e un look intero salvato come un file condivisibile. Uno degli spazi di lavoro inclusi, { workspace-count } in tutto, è una ricreazione di CaTRoX, il che dice onestamente a cosa punta.
 
 macos-install = Installarlo
 macos-install-1 = Apri il DMG e trascina rox in Applicazioni. I rilasci sono firmati con un Apple Developer ID e notarizzati, quindi Gatekeeper lo lascia aprire senza il balletto del clic destro e Apri né un giro nel pannello di sicurezza.
@@ -939,7 +939,7 @@ musicbee-gap-ffmpeg = **La conversione richiede ffmpeg.** rox converte tra forma
 
 musicbee-transfers = Cosa si trasferisce, e cosa è meglio
     .p1 = La libreria regge alle dimensioni che gli utenti di MusicBee tendono ad avere. Uno scanner parallelo legge tag completi, durate reali e il codec, la frequenza e la profondità di bit di ogni file invece di scorrere le intestazioni, e i file con tag illeggibili vengono indicizzati per nome file invece di sparire in silenzio. L'editing dei tag è un editor vero, con modifiche in blocco, una griglia per file, e un [percorso di scrittura che copia e verifica](/mp3tag-alternative) invece di modificare gli originali sul posto.
-    .p2 = L'interfaccia è la differenza più grossa. MusicBee ti dà un buon layout e un po' di personalizzazione; rox ti dà una quarantina di tipi di pannello che disponi tu, duplichi con configurazioni proprie e stacchi in vere finestre di sistema. Un look intero è un file con layout, palette e aspetto, il che significa che l'assetto su cui ti fermi lo puoi passare a qualcun altro, o portare sull'altra macchina, invece di lasciarlo vivere su una sola installazione.
+    .p2 = L'interfaccia è la differenza più grossa. MusicBee ti dà un buon layout e un po' di personalizzazione; rox ti dà una cinquantina di tipi di pannello che disponi tu, duplichi con configurazioni proprie e stacchi in vere finestre di sistema. Un look intero è un file con layout, palette e aspetto, il che significa che l'assetto su cui ti fermi lo puoi passare a qualcun altro, o portare sull'altra macchina, invece di lasciarlo vivere su una sola installazione.
     .p3 = Le playlist automatiche si trasferiscono. Una playlist intelligente in rox è una query salvata scritta nella stessa sintassi del campo di ricerca, con ordinamento e limite facoltativi, e si riesegue a ogni aggiornamento del pannello invece di conservare un'istantanea vecchia. L'editor ti mostra man mano cosa pesca la query mentre la scrivi, così scopri di aver scritto la regola sbagliata prima di salvarla con un nome.
     .p4 = C'è anche l'automazione della coda: rox la ricarica quando si svuota, dal tuo ordine di navigazione, dalle tracce a cui non arrivi mai, o da come suona la traccia in corso. Quest'ultima cosa nasce dall'analisi dei tuoi file sulla tua macchina, quindi funziona su una libreria di cui su internet nessuno ha mai sentito parlare.
 
@@ -982,7 +982,7 @@ catrox-shot-alt = Lo spazio di lavoro CaTRoX in rox: una resa circolare della co
 catrox-limits = Cosa non recuperi
     .aside = Quello che ottieni in cambio è un layout che si apre su Linux e macOS senza Wine nei paraggi, sopravvive a un aggiornamento di sistema e viaggia come un file. Dopo un decennio passato a mantenere l'originale, quello scambio è l'intera ragione per cui rox esiste.
 
-catrox-limit-panels = Non ogni pannello di CaTRoX ha un equivalente. rox ha una quarantina di tipi di pannello suoi e non sono gli stessi quaranta.
+catrox-limit-panels = Non ogni pannello di CaTRoX ha un equivalente. rox ha una cinquantina di tipi di pannello suoi e non sono gli stessi cinquanta.
 catrox-limit-youtube = Nessuna riproduzione da YouTube. CaTRoX e NekoRoX ce l'avevano entrambi tramite componenti; rox riproduce quello che sta sul tuo disco.
 catrox-limit-plugins = I plugin aggiungono sorgenti, testi, ricerca dei tag e informazioni sugli artisti, e i renderer disegnano immagini, ma nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello. Quello che avresti risolto con quel genere di componente foobar2000 deve già esistere in rox, oppure non esiste affatto.
 catrox-limit-fidelity = È una ricreazione fatta dall'esterno. I dettagli differiscono, e una corrispondenza al pixel non è mai stata l'obiettivo.
@@ -1021,10 +1021,10 @@ cue-scanning = La scansione, e il diritto di cambiare idea
 
 cue-ratings = Voti che non timbrano tutto il disco
     .p1 = rox normalmente scrive i voti nei file stessi, che è la scelta giusta finché un file è una traccia. Su un rip cue non lo è: l'immagine appartiene a tutte e undici le tracce, quindi una scrittura per traccia timbrerebbe ognuna con le stesse stelle.
-    .p2 = Per queste righe lo scrittore rifiuta la parte su file e il database tiene il valore. Lo stesso per le modifiche ai tag. Ottieni voti per traccia su un rip, e la tua immagine ne esce identica byte per byte.
+    .p2 = Per queste righe lo scrittore rifiuta la parte su file e il database tiene il valore. Le modifiche ai tag invece finiscono nel cue sheet stesso: titolo, artista e compositore sulle righe della traccia, i campi dell'album per tutto il foglio. Ottieni voti per traccia su un rip, e la tua immagine ne esce identica byte per byte.
 
 cue-outstanding = Per ora restano fuori
-    .body = I picchi della forma d'onda e il passaggio di analisi acustica leggono ancora l'immagine intera invece del segmento. I testi sono per file, quindi tutto il rip ne condivide uno. La misura ReplayGain per segmento, la modifica dei cue sheet nell'app e i blocchi CUESHEET incorporati nel FLAC non sono gestiti. Ognuno si aggiunge sopra al modo in cui i segmenti vengono identificati, e nessuno lo cambia.
+    .body = I picchi della forma d'onda e il passaggio di analisi acustica leggono ancora l'immagine intera invece del segmento. I testi sono per file, quindi tutto il rip ne condivide uno. La misura ReplayGain per segmento e i blocchi CUESHEET incorporati nel FLAC non sono gestiti. Ognuno si aggiunge sopra al modo in cui i segmenti vengono identificati, e nessuno lo cambia.
 
 cue-later = Le parti che noteresti solo dopo
     .aside = La misura di tutto questo non è se un rip si riproduce. È se, un mese dopo, qualcosa nella libreria si comporta ancora diversamente perché veniva da un'immagine.
@@ -1056,7 +1056,7 @@ fb-leaves = Dove ti lascia a piedi
     .p3 = E su Windows stesso non c'è niente che non vada. Vale la pena dirlo chiaramente: se sei su Windows e il tuo Foobar2000 funziona, rox non è un'emergenza.
 
 fb-does = Cosa fa rox al riguardo
-    .p1 = Nativo su tutte e tre le piattaforme, un binario ciascuna, scritto in Rust su [gpui](@gpui). Una quarantina di tipi di pannello che disponi tu, duplichi con configurazioni indipendenti e stacchi in vere finestre di sistema. Lo scanner della libreria legge tag completi, durate reali e il codec, la frequenza e la profondità di bit di ogni file invece di scorrere le intestazioni, e regge a 50.000 tracce.
+    .p1 = Nativo su tutte e tre le piattaforme, un binario ciascuna, scritto in Rust su [gpui](@gpui). Una cinquantina di tipi di pannello che disponi tu, duplichi con configurazioni indipendenti e stacchi in vere finestre di sistema. Lo scanner della libreria legge tag completi, durate reali e il codec, la frequenza e la profondità di bit di ogni file invece di scorrere le intestazioni, e regge a 50.000 tracce.
     .p2 = La risposta sul fronte dei temi è la parte che è cambiata di più. Uno spazio di lavoro è un singolo file che tiene insieme layout, palette e aspetto. Lo modifichi, lo rompi, lo passi a qualcuno e quella persona ottiene esattamente quello che avevi tu. Uno degli spazi di lavoro inclusi, { workspace-count } in tutto, è una [ricreazione di CaTRoX](/catrox), ed è l'onesta dichiarazione d'intenti.
 
 fb-shot-alt = Lo spazio di lavoro CaTRoX in rox: la skin foobar2000 ricreata in modo nativo, con una resa circolare della copertina a CD, un elenco di campi di metadati a sinistra e tracce raggruppate per album con pallini di valutazione.
@@ -1080,7 +1080,7 @@ fb-row-windows = Nativo su Windows
 
 fb-row-panels = Pannelli da comporre
     .fb = Sì, tramite Columns UI e affini.
-    .rox = Una quarantina di tipi di pannello, integrati, nessun componente da installare.
+    .rox = Una cinquantina di tipi di pannello, integrati, nessun componente da installare.
 
 fb-row-sharing = Condividere un look
     .fb = Una skin è un mucchio di componenti, configurazioni e script. Notoriamente macchinosa.
@@ -1172,7 +1172,7 @@ viz-panels = Prima i pannelli normali
     .p2 = Mettere in pausa congela le barre dov'erano, invece di lasciarle cadere a terra. Sembra una piccolezza finché non provi a guardare l'istante esatto in cui hai messo in pausa.
 
 viz-milkdrop = Milkdrop, in un pannello e dietro a tutto
-    .p1 = Un pannello Milkdrop renderizza i preset tramite libprojectM su un thread proprio e disegna il risultato attraverso la stessa catena di shader di tutto il resto: si aggancia, va in scheda e si stacca come qualsiasi altro pannello, e uno shader di superficie ci passa sopra allo stesso modo. Metti un pacchetto di preset nella cartella indicata nella pagina Preset, Cream of the Crop o il set MilkDrop originale, e premi Riscansiona. Le texture incluse in un pacchetto vengono trovate da sole.
+    .p1 = Un pannello Milkdrop renderizza i preset tramite libprojectM su un thread proprio e disegna il risultato attraverso la stessa catena di shader di tutto il resto: si aggancia, va in scheda e si stacca come qualsiasi altro pannello, e uno shader di superficie ci passa sopra allo stesso modo. rox include diciotto preset. Metti un pacchetto di preset nella cartella indicata nella pagina Preset, Cream of the Crop o il set MilkDrop originale, e premi Riscansiona. Le texture incluse in un pacchetto vengono trovate da sole.
     .p2 = Scegli preset apre un browser in una finestra propria: un albero di cartelle o una griglia di miniature, un filtro, un interruttore per i preferiti e la navigazione da tastiera. Cliccare un preset lo carica subito dietro la finestra, quindi quello che vedi è il render vero e non un'anteprima. La rotazione stabilisce cosa scorrono Avanti, Indietro e il cambio a tempo, e il blocco tiene fermo un preset da una traccia all'altra.
     .p3 = Lo stesso motore gira come sfondo dietro ogni finestra, composto sopra la copertina sfocata con l'intensità che imposti tu. Un preset può tenere i propri colori, invertirsi per il tema chiaro, dipingere nella palette o prendere il colore della copertina in riproduzione tenendo il proprio dettaglio, e una tinta album sposta le tonalità verso la copertina. Una coda ferma lo fa svanire e il thread di render si ferma, quindi un visual inattivo non costa nulla.
 
@@ -1180,7 +1180,7 @@ viz-shaders = Shader, su ogni superficie che rox ha
     .p1 = Uno shader di rox è un singolo stadio di frammento WGSL. Può girare sul corpo di un singolo pannello, come pannello Shader a sé, come sovrapposizione sull'intera finestra, come sfondo sopra la copertina e sotto tutti i pannelli, o come elemento su una tela. La sovrapposizione e lo sfondo hanno ciascuno un interruttore che li estende a ogni finestra aperta di rox. Stesso linguaggio, stesso blocco di uniform, stesse route in tutti i casi.
     .p2 = Ogni shader riceve l'orologio, la risoluzione, il puntatore, e otto float meta che descrivono l'istante: il volume, dove sta la testina nella traccia, se l'audio si sta davvero muovendo, la durata della traccia, e quanto scura risulta la palette attuale, così che un singolo shader possa vestirsi per il chiaro e per lo scuro invece di nascere legato al tema per cui è stato scritto.
     .p3 = Uno shader di pannello può anche leggere cosa ha davvero disegnato il pannello. Un binding di maschera gli passa il disegno del pannello riprodotto su trasparenza, e i pannelli pubblicano la forma del loro contenuto, così un'ombra o un bagliore segue una copertina in letterbox invece delle bande vuote ai suoi lati.
-    .p4 = Oltre uno stadio, un commento `// @pass` divide il testo in una catena fino a otto, ognuno in grado di leggere per nome i passaggi precedenti. È quello che serve a una piramide di sfocatura o a un bloom a due stadi. Una riga `// @asset` nomina un'immagine da campionare, e `// @asset art: @cover` collega la copertina della traccia in riproduzione, ricollegandosi quando la traccia cambia. Con l'applicazione arrivano nove esempi, ognuno dei quali dimostra una parte diversa di questo contratto invece di nove variazioni su un plasma.
+    .p4 = Oltre uno stadio, un commento `// @pass` divide il testo in una catena fino a otto, ognuno in grado di leggere per nome i passaggi precedenti. È quello che serve a una piramide di sfocatura o a un bloom a due stadi. Una riga `// @asset` nomina un'immagine da campionare, e `// @asset art: @cover` collega la copertina della traccia in riproduzione, ricollegandosi quando la traccia cambia. Con l'applicazione arrivano dieci esempi, ognuno dei quali dimostra una parte diversa di questo contratto invece di dieci variazioni su un plasma.
     .p5 = Punta il pannello su un file sul disco e rox lo sorveglia. Salva nel tuo editor e la finestra ce l'ha. Un salvataggio che non compila lascia sullo schermo l'ultima versione buona con l'errore nel pannello, perché perdere l'immagine è un brutto modo di scoprire di aver sbagliato a scrivere un punto e virgola.
 
 viz-signals = I segnali sono la parte che cambia tutto
@@ -1414,7 +1414,7 @@ plg-sandbox = La sandbox
     .p5 = Su Linux, un kernel troppo vecchio per una parte della sandbox fa comunque rispettare il resto, e la scheda nomina ogni cosa che non può impedire, compreso raggiungere host fuori dalla lista quando il kernel non può dare al plugin una rete sua. Un kernel senza Landlock non può isolare niente, e lì la scheda dice che il plugin girerà con i tuoi permessi. Su Windows rox non può isolare niente se la sua cartella dati è su un'unità FAT, exFAT o di rete, e anche lì la scheda lo dice.
 
 plg-elsewhere = Su macOS e Windows
-    .body = La sandbox tiene un plugin a quello che elenca la sua scheda su Linux, macOS e Windows allo stesso modo, e su nessuno dei tre raggiunge un host che non nomina. Windows ha due lacune, e la scheda le nomina entrambe: lì la sandbox non può impedire a un plugin di leggere il registro o qualsiasi cosa su un'unità FAT o exFAT. rox non include plugin per nessun servizio, e i tre nel suo repository sono esempi.
+    .body = La sandbox tiene un plugin a quello che elenca la sua scheda su Linux, macOS e Windows allo stesso modo, e su nessuno dei tre raggiunge un host che non nomina. Windows ha due lacune, e la scheda le nomina entrambe: lì la sandbox non può impedire a un plugin di leggere il registro o qualsiasi cosa su un'unità FAT o exFAT. rox non include plugin per nessun servizio, e i quattro nel suo repository sono esempi.
 
 plg-renderers = Renderer
     .p1 = Un renderer è un programma che disegna un'immagine dentro rox. L'idea viene da Spout su Windows e da Syphon su macOS, che i software per VJ usano per passare video dal vivo da un programma all'altro: un programma disegna i fotogrammi e un altro li mostra. rox porta quei fotogrammi su un canale tutto suo, quindi un renderer si scrive per rox. Riceve memoria condivisa in cui disegnare fotogrammi, i segnali della musica e la posizione di riproduzione, e rox mostra quello che disegna. Arriva come file `.roxr`, compare nella sua pagina Renderer nelle impostazioni, e ha un interruttore suo che Attiva i plugin non raggiunge. Non aggiunge niente alla tua libreria e non tocca mai l'audio.
@@ -1429,7 +1429,7 @@ plg-addons = Componenti aggiuntivi
 
 plg-write = Scrivi il tuo
     .p1 = Un plugin parla JSON-RPC, un messaggio per riga su standard input e output, quindi va bene qualsiasi linguaggio che legga e scriva righe. La [guida ai plugin](@plugin-guide) copre il manifest, la sandbox, ogni metodo, i timeout e come l'audio arriva al lettore. Il pulsante Guida ai plugin nella pagina Plugin la apre per la versione che stai usando.
-    .p2 = Tre esempi sono nel [repository](@plugin-examples), tutti in Python senza nulla oltre la libreria standard, e ognuno gira nella sandbox chiedendo solo quello che usa. tones genera toni sinusoidali e accordi, non chiede niente, ed è quello per imparare il protocollo. Internet Archive usa ogni parte opzionale del protocollo contro un catalogo vero, con scaffali home, viste, colonne, radio e link, ed elenca gli host che raggiunge. Lyrics Folder non ha brani suoi e fornisce i testi di qualsiasi brano della tua libreria da una cartella di file `.lrc`, quella che imposti nelle sue impostazioni.
+    .p2 = Quattro esempi sono nel [repository](@plugin-examples), tutti in Python senza nulla oltre la libreria standard, e ognuno gira nella sandbox chiedendo solo quello che usa. tones genera toni sinusoidali e accordi, non chiede niente, ed è quello per imparare il protocollo. Internet Archive usa ogni parte opzionale del protocollo contro un catalogo vero, con scaffali home, viste, colonne, radio e link, ed elenca gli host che raggiunge. Lyrics Folder non ha brani suoi e fornisce i testi di qualsiasi brano della tua libreria da una cartella di file `.lrc`, quella che imposti nelle sue impostazioni. Tone Lists è una sorgente con playlist che puoi creare, rinominare e modificare, salvate in un file che fa le veci di un servizio.
     .p3 = Scrivi un plugin come cartella dentro la cartella dei plugin. La modalità sviluppatore sulla sua riga approva le tue modifiche finché non chiudi rox e riavvia il plugin a ogni salvataggio, anche se una modifica a ciò che il manifest dichiara lo spegne comunque. Il pulsante per impacchettare, accanto, scrive la cartella in un `.roxp` da condividere.
     .p4 = `rox --check` legge un pacchetto come fa l'installazione e stampa il suo livello di sandbox, le sue richieste e la sua scheda come testo, senza aprire finestre. Ogni parte più recente del protocollo è opt-in. rox elenca quelle che supporta all'avvio del plugin, quindi un plugin non deve mai mandare qualcosa che un rox più vecchio rifiuterebbe.
 
@@ -1511,7 +1511,7 @@ setup-tag = Una postazione per i tag
 
 setup-listen = Una sala d'ascolto
     .p1 = Lo spazio di lavoro Default ha un layout Cinema dietro un pulsante tutto suo. Sostituisce i pannelli con una tela da 1920 per 1080 che contiene Milkdrop, il testo sincronizzato e la copertina, con la libreria in un cassetto che si apre quando il puntatore arriva al bordo inferiore. Lo stesso pulsante torna indietro.
-    .p2 = Milkdrop riproduce preset `.milk` e rox non ne include nessuno. La sua finestra dei preset indica tre pacchetti che vale la pena avere, e Cartelle dei preset accetta qualsiasi cartella in cui li tieni già. Diffuse è la stanza più tranquilla: l'album in riproduzione su una sfumatura della sua stessa copertina, con la libreria in un cassetto a destra.
+    .p2 = Milkdrop riproduce preset `.milk` e rox ne include diciotto. La sua finestra dei preset indica tre pacchetti che vale la pena avere, e Cartelle dei preset accetta qualsiasi cartella in cui li tieni già. Diffuse è la stanza più tranquilla: l'album in riproduzione su una sfumatura della sua stessa copertina, con la libreria in un cassetto a destra.
     .alt = Il layout Cinema. Un preset Milkdrop riempie la finestra dietro la copertina dell'album in riproduzione, con la barra di scorrimento, lo spettro e la forma d'onda sotto.
 
 setup-mini = Un angolo dello schermo
