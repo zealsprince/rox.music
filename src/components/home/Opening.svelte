@@ -36,9 +36,19 @@
   // A frame drawn wider than the capture in device pixels gets the capture at
   // twice the size, where the workspace has one. `url` in src/home.ts makes
   // the same choice, and a different answer there costs a second download.
+  // The player waits on the title rather than a clock of its own. Firefox on
+  // a cold load can start the title's rise well after the capture arrives, and
+  // the player then came in over an empty hero. `TITLE_HALF` is how far into
+  // its `rise-in` (delay included) the title reads, at about half strength.
+  const TITLE_HALF = 760
   const pick = `<script>(function(){var r=document.documentElement,i=document.currentScript.previousElementSibling,`
     + `l=r.dataset.look||'default',n=l+'-'+(r.classList.contains('light')?'light':'dark');`
-    + `i.src=i.dataset.shots+n+'-'+(i.clientWidth*devicePixelRatio>${WIDTH}&&(' '+i.dataset.sharp+' ').indexOf(' '+l+' ')>=0?${WIDTH * 2}:${WIDTH})+'.webp';i.onload=function(){i.classList.add('ready')};if(i.complete&&i.naturalWidth)i.classList.add('ready')})()<\/script>`
+    + `function go(){i.classList.add('ready')}`
+    + `function done(){var h=document.querySelector('.opening h1');`
+    + `if(!h&&document.readyState==='loading'){document.addEventListener('DOMContentLoaded',done);return}`
+    + `var a=h&&h.getAnimations?h.getAnimations()[0]:null;`
+    + `if(!a||a.playState!=='running'){go();return}setTimeout(go,Math.max(0,${TITLE_HALF}-(a.currentTime||0)))}`
+    + `i.src=i.dataset.shots+n+'-'+(i.clientWidth*devicePixelRatio>${WIDTH}&&(' '+i.dataset.sharp+' ').indexOf(' '+l+' ')>=0?${WIDTH * 2}:${WIDTH})+'.webp';i.onload=done;if(i.complete&&i.naturalWidth)done()})()<\/script>`
 
   // ── Players that stay whole ──
 
