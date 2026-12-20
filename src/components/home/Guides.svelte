@@ -166,11 +166,13 @@
     line-height: 1.55;
   }
 
-  /* The destination: what the page covers, then where it lives. */
+  /* The destination: what the page covers, then where it lives. Every box
+     fills the shared row, so a label that wraps doesn't make its box the odd
+     one out, and the path stays on the bottom edge. */
   article a {
     display: grid;
     grid-template-columns: 1fr auto;
-    align-self: start;
+    align-content: space-between;
     gap: 6px 12px;
     padding: 12px 14px 13px;
     border: 1px solid var(--border-light);
