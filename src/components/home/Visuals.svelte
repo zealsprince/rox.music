@@ -145,7 +145,7 @@
 <style>
   section {
     --stage-paper: #050505;
-    --stage-surface: #000;
+    --stage-surface: var(--stage-paper);
     --pad-r: max(7vw, var(--edge));
     --pad-b: clamp(56px, 5.5vw, 132px);
 
