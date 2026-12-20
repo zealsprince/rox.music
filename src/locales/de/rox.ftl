@@ -81,6 +81,7 @@ footer-source = Quellcode
 footer-irc = IRC
 footer-irc-direct = Direkt
 footer-irc-web = Webchat
+footer-discord = Discord
 footer-bug = Fehler melden
 footer-translate = Mitübersetzen
 
@@ -143,7 +144,7 @@ home-hero-foobar = Der Musikplayer, _der sich wie zu Hause anfühlt._
     .lede = rox ist ein freier, quelloffener Player in der Form, die Foobar2000 geprägt hat. Rund vierzig Panel-Typen, die du selbst anordnest, Tag-Bearbeitung, der du eine echte Sammlung anvertrauen kannst, und ein ganzer Look in einer Datei, unter Linux, macOS und Windows.
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = Der Musikplayer _zum Selbstbauen._
+home-hero-catrox = Der Musikplayer, _der einfach funktioniert._
     .lede = rox ist ein freier, quelloffener Player, den du aus Panels baust. Fang mit der CaTRoX-Arbeitsfläche an, ordne rund vierzig Panel-Typen neu an und ändere Palette, Schriften und Shader. Dann gibst du den ganzen Look als eine Datei weiter.
 
 # Llama is shaped like Winamp. For people who miss it.
@@ -159,7 +160,7 @@ home-hero-phosphor = Der Musikplayer, _gebaut für 20XX._
     .lede = rox ist ein freier, quelloffener Player, geschrieben in Rust, ohne Browser-Engine darin. Über einen lokalen Socket steuern ihn ein Skript oder eine Statusleiste, und bei 50.000 Titeln steht das Fenster in unter einer Sekunde.
 
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = Der Musikplayer, _auf den Verlass ist._
+home-hero-evergreen = Der Musikplayer, _den du schon kennst._
     .lede = rox ist ein freier, quelloffener Player ohne Konto, ohne Telemetrie und ohne Absturzberichte. Tag-Änderungen gehen in eine Kopie, die geprüft wird, bevor sie deine Datei ersetzt, und ein Update, dessen Prüfsumme nicht stimmt, wird abgelehnt.
 
 # Critters runs shaders driven by the music over the whole window.
@@ -167,7 +168,7 @@ home-hero-critters = Der Musikplayer _mit Puls._
     .lede = rox ist ein freier, quelloffener Player mit eingebautem Visualizer. Zieh einen Beat, ein Band oder einen Onset aus der Musik und leite ihn in Shader auf einem Panel, hinter den Panels oder über dem ganzen Fenster. Auch Milkdrop-Presets laufen dort.
 
 # Diffuse shows only the playing album.
-home-hero-diffuse = Der Musikplayer, _der zurücktritt._
+home-hero-diffuse = Der Musikplayer, _der im Fokus bleibt._
     .lede = rox ist ein freier, quelloffener Player, der auch nur das Album sein kann, das gerade läuft. Die Bibliothek wartet in einer Schublade, nach dem Schließen läuft nichts im Hintergrund, und deine eigenen Dateien abzuspielen berührt nie das Netzwerk.
 
 # Der Screenshot neben dem Pitch zerfällt in seine Panels, und die runden
@@ -195,7 +196,7 @@ home-queue-addons = Add-ons finden
 # Five tabs, each pairing a short story with a real file, command or settings
 # dialog from rox. The value of home-int names the section for screen readers.
 # Names in code (plugin.json, rox-mcp, rox ctl, file paths) stay as they are.
-home-int = Integrationen
+home-int = Integration
     .tabs = Wege, rox anzubinden
 
 home-int-plugins = Plugins

@@ -38,7 +38,7 @@
   // the same choice, and a different answer there costs a second download.
   const pick = `<script>(function(){var r=document.documentElement,i=document.currentScript.previousElementSibling,`
     + `l=r.dataset.look||'default',n=l+'-'+(r.classList.contains('light')?'light':'dark');`
-    + `i.src=i.dataset.shots+n+'-'+(i.clientWidth*devicePixelRatio>${WIDTH}&&(' '+i.dataset.sharp+' ').indexOf(' '+l+' ')>=0?${WIDTH * 2}:${WIDTH})+'.webp';i.onload=function(){i.classList.add('ready')};if(i.complete&&i.naturalWidth)i.classList.add('ready');setTimeout(function(){document.documentElement.classList.add('hero-settled')},500)})()<\/script>`
+    + `i.src=i.dataset.shots+n+'-'+(i.clientWidth*devicePixelRatio>${WIDTH}&&(' '+i.dataset.sharp+' ').indexOf(' '+l+' ')>=0?${WIDTH * 2}:${WIDTH})+'.webp';i.onload=function(){i.classList.add('ready')};if(i.complete&&i.naturalWidth)i.classList.add('ready')})()<\/script>`
 
   // ── Players that stay whole ──
 
@@ -56,15 +56,21 @@
       + `max-width:none;height:auto;translate:${x}% ${y}%}`
   }
 
-  // The controls go too, so there's nothing to tab to.
+  // The controls go too, so there's nothing to tab to. A part that runs past
+  // the capture's foot fades the capture out, so the frame ends on the hero's
+  // own background and not on a hard edge.
   function stillRules(look: string, part: Rect): string {
     const scope = `html[data-look='${look}']`
-
-    return [
+    const rules = [
       `${scope} #top .stage{overflow:clip;border-radius:var(--preview-radius,8px)}`,
       `${scope} #top .editors button{display:none}`,
       cropRule(scope, part),
-    ].join('')
+    ]
+
+    if (part.y + part.h > HEIGHT)
+      rules.push(`${scope} #top .stage>img[data-stage-shot]{mask-image:linear-gradient(#000 85%,transparent)}`)
+
+    return rules.join('')
   }
 
   // The tag name is spliced in: a literal style tag in here ends the script
@@ -265,23 +271,27 @@
     backdrop-filter: blur(clamp(12px, 1.55vw, 32px));
     mask-image: linear-gradient(transparent, black calc(1.1 * var(--head)));
     pointer-events: none;
-    opacity: 0;
     transition: opacity 0.65s ease;
   }
 
-  :global(html.hero-settled) .opening::before {
-    opacity: 1;
+  /* The intro runs as one-shot animations: the wash, then the capture, then
+     the copy. A transition set for the intro would replace the ones the
+     editing state relies on. */
+  :global(html.js) .opening::before {
+    animation: fade-in 0.45s ease backwards;
   }
 
-  :global(html:not(.hero-settled)) .opening .pitch p {
-    opacity: 0;
-    transform: translateY(16px);
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
   }
 
-  :global(html.hero-settled) .opening .pitch p {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.65s ease, transform 0.65s ease;
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
   }
 
   .opening:has(.stage:global(.active))::before {
@@ -399,15 +409,8 @@
     transition: transform 0.5s var(--settle), opacity 0.3s var(--settle);
   }
 
-  :global(html.js:not(.hero-settled)) .opening :is(h1, .pitch, .editors) {
-    translate: 0 18px;
-    opacity: 0;
-  }
-
-  :global(html.hero-settled) .opening :is(h1, .pitch, .editors) {
-    translate: 0 0;
-    opacity: 1;
-    transition: translate 0.65s ease, opacity 0.65s ease;
+  :global(html.js) .opening :is(h1, .pitch, .editors) {
+    animation: rise-in 0.65s ease 0.5s backwards;
   }
 
   /* app.scss gives everything a 0.01ms transition under reduced motion, so a
@@ -582,7 +585,22 @@
     aspect-ratio: 1416 / 876;
     border-radius: var(--window-radius);
     transform-origin: center top;
-    transition: transform var(--settle-time) var(--settle);
+    transition: transform var(--settle-time) var(--settle), top var(--settle-time) var(--settle);
+  }
+
+  /* A tall, narrow window leaves the player shorter than the space above
+     the copy, so it drops until its foot reaches the title's. Editing scales
+     it from the top, so it rises back first. */
+  @media (min-width: 951px) {
+    .stage {
+      --tuck: max(0px, 100cqh - var(--rest) * 876 / 1416);
+
+      top: var(--tuck);
+    }
+
+    .stage:global(.active) {
+      top: 0;
+    }
   }
 
   /* Retire the single window shadow before gaps open between panels. */
@@ -618,7 +636,7 @@
   /* Centre the hint in the visible part of the player above the title. */
   .cue {
     position: absolute;
-    top: min(50%, (100cqh - 0.94 * var(--head)) / 2);
+    top: min(50%, (100cqh - 0.94 * var(--head) - var(--tuck, 0px)) / 2);
     left: 50%;
     translate: -50% -50%;
     display: flex;
@@ -676,39 +694,47 @@
     border-radius: inherit;
   }
 
-  :global(html.js) .shot[data-stage-shot] {
+  /* The whole player waits for its capture, then comes in as one piece behind
+     the wash. On the image alone, the frame's shadow shows first and the
+     capture slides into it. */
+  :global(html.js) .stage:has(> .shot[data-stage-shot]:global(:not(.ready))) {
     opacity: 0;
-    transform: translateY(18px);
   }
 
-  :global(html.js) .shot[data-stage-shot]:global(.ready) {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.65s ease, transform 0.65s ease;
+  :global(html.js) .stage:has(> .shot[data-stage-shot]:global(.ready)) {
+    animation: player-in 0.65s ease 0.3s backwards;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    :global(html.js) .shot[data-stage-shot]:global(.ready) {
-      transform: none;
-      transition: none;
+  /* Solid a third of the way in. Fading for the whole rise leaves the player
+     see-through for most of a second. */
+  @keyframes player-in {
+    from {
+      opacity: 0;
+      translate: 0 18px;
     }
 
-    :global(html.js:not(.hero-settled)) .opening :is(h1, .pitch, .editors) {
-      translate: 0 0;
+    35% {
       opacity: 1;
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .opening::before,
+    :global(html.js) .opening :is(h1, .pitch, .editors),
+    :global(html.js) .stage:has(> .shot[data-stage-shot]:global(.ready)) {
+      animation: none;
+    }
+  }
+
   .stage:global(.cut) .shot {
-    display: none;
+    opacity: 0;
   }
 
   /* At rest the panels are hidden, so the capture has to come back. It
-     waits for the panels to settle, so no gap shows it early. */
+     waits until they've settled, or it would show through the gaps. */
   .stage:global(.cut.original:not(.active, .peek)) .shot {
-    display: block;
-    transition: display 0s var(--settle-time);
-    transition-behavior: allow-discrete;
+    opacity: 1;
+    transition: opacity 0s var(--settle-time);
   }
 
   /* The scripted image has no src until the inline script runs. Without

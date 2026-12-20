@@ -15,6 +15,7 @@ export const SITE = {
   // handle the bare scheme inconsistently.
   chatDirect: 'ircs://irc.hivecom.net:6697/rox',
   chat: 'https://hivecom.net/chat?channel=rox',
+  discord: 'https://discord.gg/QAynRTUHG5',
 } as const
 
 /**

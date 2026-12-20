@@ -45,16 +45,14 @@ const PLACES: Record<Kind, { in: string, out: string, url: string }> = {
 
 const LOOKS = ['default', 'foobar', 'catrox', 'llama', 'metro', 'phosphor', 'critters', 'diffuse', 'evergreen']
 
-// Logical 1416x876, shot at 2x. Evergreen's look changed after
-// its preview was shot, so its 2x capture keeps the old files and takes a new stem.
-const CAPTURE_SOURCES: Source[] = LOOKS.map(look => look === 'evergreen'
-  ? { id: 'evergreen-2x', name: 'evergreen-2x', from: 'evergreen-dark.png', kind: 'capture' as const, widths: [640, 1024, 1416, 2832] }
-  : { id: look, from: `${look}-dark.png`, kind: 'capture' as const, widths: [640, 1024, 1416, 2832] })
+// Logical 1416x876, shot at 2x.
+const CAPTURE_SOURCES: Source[] = LOOKS.map(look => (
+  { id: look, from: `${look}-dark.png`, kind: 'capture' as const, widths: [640, 1024, 1416, 2832] }
+))
 
 const SOURCES: Source[] = [
   { id: 'hero', from: 'docs/screenshots/Preview_Dark.png' },
   { id: 'plugins', from: 'docs/screenshots/Plugins_Dark.png' },
-  { id: 'evergreen', from: 'crates/rox/assets/workspaces/Evergreen_Dark.png' },
   { id: 'nekorox', from: 'nekorox.png', kind: 'content' },
   { id: 'alpharox', from: 'alpharox.png', kind: 'content' },
   { id: 'stream-station', from: 'stream-station.png', kind: 'content' },

@@ -70,6 +70,7 @@ footer-source = Source
 footer-irc = IRC
 footer-irc-direct = Direct
 footer-irc-web = Webchat
+footer-discord = Discord
 footer-bug = Report a bug
 footer-translate = Help translate
 
@@ -139,8 +140,8 @@ home-hero = The music player you _want to use._
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
 home-hero-foobar = The music player _that feels like home._
     .lede = rox is a free, open source player in the shape Foobar2000 made. Around forty panel types you arrange yourself, tag editing you can trust with a real collection, and a whole look in one file, on Linux, macOS and Windows.
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = The music player _to make your own._
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = The music player _that just works._
     .lede = rox is a free, open source player you build out of panels. Start from the CaTRoX workspace, rearrange around forty panel types, and change the palette, fonts and shaders. Then hand the whole look to someone as one file.
 # Llama is shaped like Winamp. For people who miss it.
 home-hero-llama = The music player _you always had._
@@ -151,14 +152,14 @@ home-hero-metro = The music player _for all your desktops._
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = The music player _built for 20XX._
     .lede = rox is a free, open source player written in Rust, with no browser engine inside. A local socket lets a script or a status bar drive it, and it gets a window up on 50,000 tracks in under a second.
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = The music player _you can rely on._
+# Evergreen looks like the streaming app people already use.
+home-hero-evergreen = The music player _you already know._
     .lede = rox is a free, open source player with no account, no telemetry and no crash reporting. Tag edits go to a copy that's verified before it replaces your file, and an update that doesn't match its checksum is refused.
 # Critters runs shaders driven by the music over the whole window.
 home-hero-critters = The music player _with a pulse._
     .lede = rox is a free, open source player with the visualizer built in. Pull a beat, a band or an onset off the music and route it into shaders on a panel, behind the panels or over the whole window. Milkdrop presets run there too.
 # Diffuse shows only the playing album.
-home-hero-diffuse = The music player _that steps aside._
+home-hero-diffuse = The music player _that stays in focus._
     .lede = rox is a free, open source player that can be just the album that's playing. The library waits in a drawer, nothing runs in the background once it's closed, and playing your own files never touches the network.
 
 # The screenshot beside the pitch splits into its panels, and the round
@@ -186,7 +187,7 @@ home-queue-addons = Find add-ons
 # Five tabs, each pairing a short story with a real file, command or settings
 # dialog from rox. The value of home-int names the section for screen readers.
 # Names in code (plugin.json, rox-mcp, rox ctl, file paths) stay as they are.
-home-int = Integrations
+home-int = Integration
     .tabs = Ways to connect rox
 
 home-int-plugins = Plugins

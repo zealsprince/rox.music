@@ -85,6 +85,7 @@ footer-source = 源码
 footer-irc = IRC
 footer-irc-direct = 直连
 footer-irc-web = 网页聊天
+footer-discord = Discord
 footer-bug = 报告问题
 footer-translate = 一起来翻译
 
@@ -153,7 +154,7 @@ home-hero-foobar = 音乐播放器，_像回到家一样。_
     .lede = rox 是一款自由开源的播放器，形状就是 Foobar2000 定下的那个样子。四十来种面板随你排布，标签编辑可以放心交给真正的大收藏，整套外观存成一个文件，Linux、macOS 和 Windows 都能用。
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = 音乐播放器，_照你的样子造。_
+home-hero-catrox = 音乐播放器，_开箱即用。_
     .lede = rox 是一款自由开源的播放器，由面板搭成。从 CaTRoX 工作区起步，在四十来种面板里重新排布，改调色板、字体和着色器，再把整套外观作为一个文件交给别人。
 
 # Llama is shaped like Winamp. For people who miss it.
@@ -169,7 +170,7 @@ home-hero-phosphor = 音乐播放器，_为 20XX 年而生。_
     .lede = rox 是一款自由开源的播放器，用 Rust 写成，里面没有浏览器引擎。脚本或状态栏可以通过本地套接字控制它，五万首曲目的媒体库，它不到一秒就能出窗口。
 
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = 音乐播放器，_靠得住。_
+home-hero-evergreen = 音乐播放器，_你早就熟悉。_
     .lede = rox 是一款自由开源的播放器，没有账号，没有遥测，也没有崩溃报告。标签改动先写进副本，验证无误才替换你的文件，校验和对不上的更新会被拒绝。
 
 # Critters runs shaders driven by the music over the whole window.
@@ -177,7 +178,7 @@ home-hero-critters = 音乐播放器，_有脉搏。_
     .lede = rox 是一款自由开源的播放器，可视化效果是内置的。从音乐里取出一拍、一个频段或一个起音，接进面板上、面板背后或整个窗口上的着色器。Milkdrop 预设在那里也能跑。
 
 # Diffuse shows only the playing album.
-home-hero-diffuse = 音乐播放器，_懂得退后。_
+home-hero-diffuse = 音乐播放器，_始终聚焦。_
     .lede = rox 是一款自由开源的播放器，可以只剩正在播放的那张专辑。媒体库收在抽屉里，关掉之后后台什么都不跑，播放你自己的文件也从不联网。
 
 # 简介旁边的截图会拆成一个个面板，接缝上的圆形按钮让相邻的两个面板互换位置。

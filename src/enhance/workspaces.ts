@@ -252,7 +252,20 @@ function wireLightbox(looks: Look[], shots: string, choose: (id: string) => void
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
       show(at + (event.key === 'ArrowLeft' ? -1 : 1))
+      return
     }
+
+    // Enter applies the workspace on show. The dialog opens with focus on its
+    // close button, so leaving Enter to the focused button would close it. The
+    // step buttons keep their own Enter.
+    if (event.key !== 'Enter' || event.isComposing || (event.target as Element).closest('[data-lightbox-step]'))
+      return
+
+    event.preventDefault()
+    if (apply.disabled)
+      dialog.close()
+    else
+      apply.click()
   })
 
   // closedby="any" does this where it's supported. The sheet fills the dialog,

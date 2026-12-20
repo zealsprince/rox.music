@@ -193,6 +193,8 @@
   script the tab row is hidden and the five run one under another.
 -->
 <section id="integrations" aria-label={t('home-int')}>
+  <span class="vertical" aria-hidden="true">{t('home-int')}</span>
+
   <div class="tab-row" role="tablist" aria-label={t('home-int.tabs')} data-tabs>
     {#each TABS as tab, i (tab.id)}
       <button
@@ -360,9 +362,17 @@
   section {
     position: relative;
     overflow: hidden;
-    padding: calc(clamp(62px, 6vw, 142px) + var(--blend, 0px)) var(--edge) calc(clamp(68px, 7vw, 162px) + var(--blend, 0px));
+    padding: calc(clamp(62px, 6vw, 142px) + var(--blend, 0px)) var(--edge) calc(clamp(68px, 7vw, 162px) + var(--blend, 0px)) max(12vw, var(--edge));
     background: var(--bg-root);
     color: var(--text-bright);
+  }
+
+  .vertical {
+    position: absolute;
+    top: 50%;
+    left: 1vw;
+    color: var(--accent);
+    translate: 0 -50%;
   }
 
   /* ── Panels ── */
@@ -738,6 +748,11 @@
   @media (max-width: 850px) {
     section {
       padding: calc(50px + var(--blend, 0px)) var(--edge);
+    }
+
+    /* The tab row names the section here. */
+    .vertical {
+      display: none;
     }
 
     .file {

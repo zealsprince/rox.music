@@ -25,9 +25,9 @@
     ['top', 'plain'],
     ['library', 'plain'],
     ['sources', 'flood'],
-    ['integrations', 'plain'],
     ['sound', 'plain'],
     ['visuals', 'plain'],
+    ['integrations', 'plain'],
     ['exchange', 'flood'],
     ['guides', 'plain'],
   ] as const satisfies readonly [string, Plate][]
@@ -38,7 +38,7 @@
       n,
       above: sections[n - 1][1],
       below: sections[n][1],
-      scale: id === 'sound',
+      scale: id === 'visuals' || id === 'integrations',
       at: (n - 1) / (sections.length - 2),
     }
   }
@@ -64,12 +64,12 @@
 <Library />
 <Seam {...seam('sources')} />
 <Queue />
-<Seam {...seam('integrations')} />
-<Integrations />
 <Seam {...seam('sound')} />
 <Sound />
 <Seam {...seam('visuals')} />
 <Visuals />
+<Seam {...seam('integrations')} />
+<Integrations />
 <Seam {...seam('exchange')} />
 <Exchange />
 <Seam {...seam('guides')} />

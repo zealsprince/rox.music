@@ -85,6 +85,7 @@ footer-source = Código
 footer-irc = IRC
 footer-irc-direct = Directo
 footer-irc-web = Chat web
+footer-discord = Discord
 footer-bug = Informar de un fallo
 footer-translate = Ayuda a traducir
 
@@ -148,7 +149,7 @@ home-hero-foobar = El reproductor _donde te sientes en casa._
     .lede = rox es un reproductor libre y de código abierto con la forma que dio Foobar2000. Unos cuarenta tipos de panel que colocas tú, edición de etiquetas en la que puedes confiar con una colección de verdad y un aspecto entero en un solo archivo, en Linux, macOS y Windows.
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = El reproductor que _haces tuyo._
+home-hero-catrox = El reproductor _que simplemente funciona._
     .lede = rox es un reproductor libre y de código abierto que armas con paneles. Parte del espacio de trabajo CaTRoX, reorganiza unos cuarenta tipos de panel y cambia la paleta, las fuentes y los shaders. Luego pásale a alguien todo el aspecto en un solo archivo.
 
 # Llama is shaped like Winamp. For people who miss it.
@@ -164,7 +165,7 @@ home-hero-phosphor = El reproductor _hecho para 20XX._
     .lede = rox es un reproductor libre y de código abierto escrito en Rust, sin motor de navegador dentro. Un socket local deja que un script o una barra de estado lo maneje, y abre una ventana con 50.000 pistas en menos de un segundo.
 
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = El reproductor _en el que confiar._
+home-hero-evergreen = El reproductor _que ya conoces._
     .lede = rox es un reproductor libre y de código abierto sin cuenta, sin telemetría y sin informes de fallos. Las ediciones de etiquetas van a una copia que se verifica antes de reemplazar tu archivo, y una actualización cuyo checksum no coincide se rechaza.
 
 # Critters runs shaders driven by the music over the whole window.
@@ -172,7 +173,7 @@ home-hero-critters = El reproductor _con pulso._
     .lede = rox es un reproductor libre y de código abierto con el visualizador incluido. Saca un pulso, una banda o un ataque de la música y llévalo a shaders en un panel, detrás de los paneles o sobre toda la ventana. Los presets de Milkdrop también se ejecutan ahí.
 
 # Diffuse shows only the playing album.
-home-hero-diffuse = El reproductor _que se aparta._
+home-hero-diffuse = El reproductor _que no pierde el foco._
     .lede = rox es un reproductor libre y de código abierto que puede ser solo el álbum que suena. La biblioteca espera en un cajón, nada se ejecuta en segundo plano una vez cerrado, y reproducir tus propios archivos nunca toca la red.
 
 # La captura junto a la presentación se separa en sus paneles, y los botones
@@ -200,7 +201,7 @@ home-queue-addons = Buscar complementos
 # Five tabs, each pairing a short story with a real file, command or settings
 # dialog from rox. The value of home-int names the section for screen readers.
 # Names in code (plugin.json, rox-mcp, rox ctl, file paths) stay as they are.
-home-int = Integraciones
+home-int = Integración
     .tabs = Formas de conectar rox
 
 home-int-plugins = Plugins

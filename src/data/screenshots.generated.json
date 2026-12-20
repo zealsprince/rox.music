@@ -116,12 +116,13 @@
     "lightPath": "/screenshots/diffuse-light"
   },
   "evergreen": {
-    "width": 1416,
-    "height": 876,
+    "width": 2832,
+    "height": 1752,
     "widths": [
       640,
       1024,
-      1416
+      1416,
+      2832
     ],
     "path": "/screenshots/evergreen-dark",
     "lightPath": "/screenshots/evergreen-light"
@@ -214,18 +215,6 @@
       2560
     ],
     "path": "/content/setup-canvas"
-  },
-  "evergreen-2x": {
-    "width": 2832,
-    "height": 1752,
-    "widths": [
-      640,
-      1024,
-      1416,
-      2832
-    ],
-    "path": "/screenshots/evergreen-2x-dark",
-    "lightPath": "/screenshots/evergreen-2x-light"
   },
   "setup-health-tiles": {
     "width": 708,

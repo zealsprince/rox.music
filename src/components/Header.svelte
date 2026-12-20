@@ -1,6 +1,8 @@
 <script lang="ts">
   import { SITE } from '$data/site'
   import { i18n } from '$lib/i18n/context'
+  import { Hash } from '@lucide/svelte'
+  import SiDiscord from './icons/SiDiscord.svelte'
   import SiGithub from './icons/SiGithub.svelte'
   import LanguagePicker from './LanguagePicker.svelte'
   import Logo from './Logo.svelte'
@@ -27,6 +29,15 @@
   <nav aria-label={t('nav-main')}>
     <a href={SITE.addons} rel="noreferrer">{t('nav-addons')}</a>
   </nav>
+
+  <div class="chat">
+    <a class="plain" href={SITE.discord} rel="noreferrer" aria-label={t('footer-discord')} title={t('footer-discord')}>
+      <SiDiscord size={19} title="" aria-hidden="true" />
+    </a>
+    <a class="plain" href={SITE.chat} rel="noreferrer" aria-label={t('footer-irc')} title={t('footer-irc')}>
+      <Hash size={19} strokeWidth={2.2} aria-hidden="true" />
+    </a>
+  </div>
 
   <a class="source plain" href={SITE.repo} rel="noreferrer" aria-label={t('nav-github.stars', { stars })}>
     <SiGithub size={19} title="" aria-hidden="true" />
@@ -89,6 +100,11 @@
     margin-left: auto;
   }
 
+  .chat {
+    display: flex;
+    gap: clamp(12px, 1.1vw, 20px);
+  }
+
   .source {
     gap: 0.55em !important;
   }
@@ -130,10 +146,11 @@
     }
   }
 
-  /* The one link is also in the footer, and a phone has no room for it beside
-     a translated Download. */
+  /* These links are also in the footer, and a phone has no room for them
+     beside a translated Download. */
   @media (max-width: 560px) {
-    nav {
+    nav,
+    .chat {
       display: none;
     }
 

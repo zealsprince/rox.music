@@ -39,10 +39,13 @@
     background: transparent;
   }
 
-  /* The picture is the safe rect from Visuals.svelte, with square edges. */
+  /* The picture is the safe rect from Visuals.svelte, cornered like the
+     workspace's other pictures. */
   .milk-view {
     position: absolute;
     inset: var(--safe-t, 0px) var(--safe-r, 0px) var(--safe-b, 0px) var(--safe-l, 0px);
+    overflow: clip;
+    border-radius: var(--radius);
   }
 
   .milk-still,
@@ -100,7 +103,7 @@
     max-width: calc(100% - var(--safe-l, 0px) - var(--safe-r, 0px) - 2 * clamp(12px, 1.4vw, 22px));
     overflow: hidden;
     padding: 6px 11px;
-    border-radius: 999px;
+    border-radius: var(--download-radius);
     background: color-mix(in srgb, var(--stage-paper) 82%, transparent);
     color: var(--text-bright);
     font: 500 clamp(11px, 0.78vw, 13px) / 1.2 var(--font-sans);
@@ -139,7 +142,7 @@
     gap: 7px;
     padding: 7px 12px 7px 10px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--download-radius);
     background: color-mix(in srgb, var(--stage-paper) 82%, transparent);
     color: var(--text-bright);
     font: 500 clamp(12px, 0.8vw, 14px) / 1 var(--font-sans);
@@ -164,7 +167,7 @@
     display: flex;
     flex-wrap: wrap;
     padding: 3px 6px;
-    border-radius: 999px;
+    border-radius: var(--download-radius);
     background: color-mix(in srgb, var(--stage-paper) 82%, transparent);
     backdrop-filter: blur(6px);
   }

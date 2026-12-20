@@ -22,17 +22,17 @@ function y(at: number, swap: string, first?: Split, last?: Split): Split {
 
 // The hero also uses these cuts to keep the rounded ends of the sidebar
 // in place when Now Playing and Next Up trade positions.
-export const EVERGREEN_SIDEBAR = { x: 1096, top: 48, queue: 433, bottom: 790 }
+export const EVERGREEN_SIDEBAR = { x: 1096, top: 47, queue: 476, bottom: 782 }
 
 const DOCKS: Record<string, Split> = {
-  default: y(71, '', undefined, y(835, '', y(595, 'waveform', x(533, 'library'), x(1215, 'cover')))),
+  default: y(71, '', undefined, y(836, '', y(596, 'waveform', x(533, 'library'), x(1215, 'cover')))),
   foobar: y(70, '', undefined, y(837, '', x(311, 'library', y(545, 'cover', x(139, 'filter'))))),
   catrox: y(70, '', undefined, y(836, '', x(594, 'queue', y(509, 'metadata')))),
-  llama: y(42, '', undefined, y(197, 'transport', y(118, 'spectrum', x(78, 'cover')))),
-  metro: y(81, '', undefined, y(836, '', x(1054, 'artist', undefined, y(440, 'biography')))),
+  llama: y(41, '', undefined, y(197, 'transport', y(117, 'spectrum', x(77, 'cover')))),
+  metro: y(80, '', undefined, y(836, '', x(1054, 'artist', undefined, y(439, 'biography')))),
   phosphor: y(40, '', undefined, y(836, '', y(672, 'meter', x(374, 'tracks'), y(712, 'seek')))),
-  critters: y(42, '', undefined, x(290, '', undefined, x(1127, '', y(433, 'queue', y(326, 'transport'))))),
-  evergreen: y(EVERGREEN_SIDEBAR.top, '', undefined, y(EVERGREEN_SIDEBAR.bottom, '', x(215, 'navigation', undefined, x(EVERGREEN_SIDEBAR.x, 'playing', undefined, y(EVERGREEN_SIDEBAR.queue, 'queue'))))),
+  critters: y(41, '', undefined, x(290, '', undefined, x(1127, '', y(433, 'queue', y(325, 'transport'))))),
+  evergreen: y(EVERGREEN_SIDEBAR.top, '', undefined, y(EVERGREEN_SIDEBAR.bottom, '', x(238, 'navigation', undefined, x(EVERGREEN_SIDEBAR.x, 'playing', undefined, y(EVERGREEN_SIDEBAR.queue, 'queue'))))),
 }
 
 /** A part of a capture, in its native pixels. */
@@ -47,9 +47,11 @@ export interface Rect {
 // capture it shows. Diffuse's backdrop is one gradient across the window, so a
 // trade would break it, and the hero leaves out its menu bar and the thin
 // strip at its right edge. Each part keeps its capture's aspect ratio, so the
-// player's box is the same size as every other workspace's.
+// player's box is the same size as every other workspace's. A part may run past
+// the capture's foot, which the title covers. Diffuse's does, so the empty band
+// above its cover doesn't open the hero.
 export const STILL: Record<string, Rect> = {
-  diffuse: { x: 15, y: 30, w: 1368, h: 846 },
+  diffuse: { x: 15, y: 110, w: 1368, h: 846 },
 }
 
 // Parallel handles on a short strip sit a quarter of the way along, so they

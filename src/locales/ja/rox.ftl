@@ -88,6 +88,7 @@ footer-source = ソース
 footer-irc = IRC
 footer-irc-direct = 直接つなぐ
 footer-irc-web = Web チャット
+footer-discord = Discord
 footer-bug = 不具合を報告
 footer-translate = 翻訳に協力
 
@@ -145,7 +146,7 @@ home-hero-foobar = _居心地のいい_音楽プレイヤー。
     .lede = rox は、Foobar2000 が築いた形を受け継ぐ、フリーかつオープンソースのプレイヤーです。自分で並べられる 40 種類ほどのパネル、本物のコレクションを任せられるタグ編集、そして見た目全部を収めた 1 つのファイル。Linux、macOS、Windows で動きます。
 
 # CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = _自分で作る_音楽プレイヤー。
+home-hero-catrox = _ちゃんと動く_音楽プレイヤー。
     .lede = rox は、パネルを組み立てて使うフリーかつオープンソースのプレイヤーです。CaTRoX ワークスペースから始めて、40 種類ほどのパネルを並べ替え、パレットもフォントもシェーダーも変えられます。その見た目全部を、1 つのファイルとして誰かに渡せます。
 
 # Llama is shaped like Winamp. For people who miss it.
@@ -161,7 +162,7 @@ home-hero-phosphor = _20XX 年のための_音楽プレイヤー。
     .lede = rox は Rust で書かれた、ブラウザエンジンを内蔵しないフリーかつオープンソースのプレイヤーです。ローカルソケット越しにスクリプトやステータスバーから操作でき、5 万曲あっても 1 秒かからずウィンドウが立ち上がります。
 
 # Evergreen: for people who want a player that behaves.
-home-hero-evergreen = _信頼できる_音楽プレイヤー。
+home-hero-evergreen = _見慣れた_音楽プレイヤー。
     .lede = rox は、アカウントもテレメトリもクラッシュレポートもないフリーかつオープンソースのプレイヤーです。タグの編集はコピーに対して行い、検証してからファイルを置き換えます。チェックサムが合わないアップデートは受け付けません。
 
 # Critters runs shaders driven by the music over the whole window.
@@ -169,7 +170,7 @@ home-hero-critters = _脈打つ_音楽プレイヤー。
     .lede = rox は、ビジュアライザーを内蔵したフリーかつオープンソースのプレイヤーです。ビート、帯域、オンセットを音楽から取り出し、パネルの上、パネルの背後、ウィンドウ全体のシェーダーに送れます。Milkdrop のプリセットもそこで動きます。
 
 # Diffuse shows only the playing album.
-home-hero-diffuse = _一歩引く_音楽プレイヤー。
+home-hero-diffuse = _ブレない_音楽プレイヤー。
     .lede = rox は、再生中のアルバムだけを見せることもできるフリーかつオープンソースのプレイヤーです。ライブラリはドロワーで待機し、閉じたあとはバックグラウンドで何も動かず、手元のファイルの再生でネットワークに触れることもありません。
 
 # 紹介文の横のスクリーンショットはパネルごとに分かれ、継ぎ目にある丸い

@@ -137,6 +137,7 @@
     height: 32px;
     padding: 0 8px;
     border: 1px solid var(--border);
+    border-radius: var(--download-radius);
     font: 520 13px var(--font-mono);
     letter-spacing: -0.04em;
   }

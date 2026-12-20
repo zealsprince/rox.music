@@ -20,7 +20,9 @@
 </script>
 
 <div class="seam" aria-hidden="true" class:scale class:first={n === 1} style:--at={at}>
-  <span style:--above={ink[above]} style:--below={ink[below]}>{String(n).padStart(2, '0')}</span>
+  <div class="mark">
+    <span style:--above={ink[above]} style:--below={ink[below]}>{String(n).padStart(2, '0')}</span>
+  </div>
 </div>
 
 <style>
@@ -33,10 +35,15 @@
     user-select: none;
   }
 
-  span {
+  /* The number slides across the page from seam to seam. */
+  .mark {
     position: absolute;
     left: calc(var(--at) * 100%);
     translate: calc(var(--at) * -100%) -50%;
+  }
+
+  span {
+    display: block;
     padding-inline: 0.09em 0.14em;
     background: linear-gradient(var(--above) 50%, var(--below) 50%);
     background-clip: text;
@@ -47,8 +54,11 @@
     transform: skewX(-10deg);
   }
 
-  .first span {
+  .first .mark {
     translate: 0 4px;
+  }
+
+  .first span {
     background: none;
     color: var(--below);
   }
@@ -58,27 +68,39 @@
     color: var(--accent-text);
   }
 
-  /* A short fader scale flanks the number at the entrance to Audio. */
-  .scale::before,
-  .scale::after {
+  /* A ruler runs edge to edge through the number on either side of
+     Composition. The seam gives up its margins so each half can run to the
+     page edge, where it's clipped. */
+  .scale {
+    margin-inline: 0;
+    overflow-x: clip;
+  }
+
+  .scale .mark {
+    left: calc(var(--edge) + var(--at) * (100% - 2 * var(--edge)));
+  }
+
+  .scale .mark::before,
+  .scale .mark::after {
+    --gap: clamp(14px, 1.8vw, 40px);
+
     content: '';
     position: absolute;
-    top: -7px;
-    width: min(28vw, 480px);
+    top: calc(50% - 7px);
+    width: 100vw;
     height: 14px;
     background:
       repeating-linear-gradient(to right, currentcolor 0 1px, transparent 1px 8px) center / 100% 6px no-repeat,
       repeating-linear-gradient(to right, currentcolor 0 1px, transparent 1px 40px);
-    mask-image: linear-gradient(to right, transparent, black);
     opacity: 0.48;
   }
 
-  .scale::before {
-    right: calc(50% + clamp(44px, 5.5vw, 104px));
+  .scale .mark::before {
+    right: calc(100% + var(--gap));
   }
 
-  .scale::after {
-    left: calc(50% + clamp(44px, 5.5vw, 104px));
+  .scale .mark::after {
+    left: calc(100% + var(--gap));
     scale: -1 1;
   }
 

@@ -3,6 +3,7 @@
   import { SITE } from '$data/site'
   import { i18n } from '$lib/i18n/context'
   import { ArrowDownToLine, Bug, Hash, Languages } from '@lucide/svelte'
+  import SiDiscord from './icons/SiDiscord.svelte'
   import SiGithub from './icons/SiGithub.svelte'
   import Logo from './Logo.svelte'
 
@@ -56,6 +57,10 @@
         <a class="plain" href={SITE.chat} rel="noreferrer">{t('footer-irc-web')}</a>)
       </span>
     </span>
+    <a class="plain" href={SITE.discord} rel="noreferrer">
+      <SiDiscord size={15} title="" aria-hidden="true" />
+      {t('footer-discord')}
+    </a>
     <a class="plain" href={SITE.issues} rel="noreferrer">
       <Bug size={15} strokeWidth={2} aria-hidden="true" />
       {t('footer-bug')}

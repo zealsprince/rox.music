@@ -38,11 +38,8 @@
 
   const shots = manifest as ScreenshotManifest
 
-  // Evergreen's 2x capture is filed under its own id.
-  const idOf = (id: string): string => (id === 'evergreen' ? 'evergreen-2x' : id)
-
   const follow = $derived(!look)
-  const entry = $derived(shots[idOf(look ?? 'default')] as ScreenshotEntry)
+  const entry = $derived(shots[look ?? 'default'] as ScreenshotEntry)
   const box = $derived(crop ?? { x: 0, y: 0, w: FOLLOW_W, h: FOLLOW_H })
 
   // The picture is drawn this many times the slice's width, so `sizes` scales up with it.
@@ -54,8 +51,8 @@
   // enhance.js swaps the files and the alt text when the workspace changes.
   const looks = $derived(follow
     ? JSON.stringify(Object.fromEntries(WORKSPACES.map(item => [item.id, {
-      path: `${base}${shots[idOf(item.id)].path}`,
-      light: `${base}${shots[idOf(item.id)].lightPath}`,
+      path: `${base}${shots[item.id].path}`,
+      light: `${base}${shots[item.id].lightPath}`,
       alt: t(`${item.key}.alt`),
     }])))
     : undefined)
