@@ -9,80 +9,25 @@
 // Metro's Segoe. The section boxes and figures' insides are left alone.
 
 @use "sass:string";
+@use "./vars.scss" as *;
 
 // Both pixel display faces are sized down until every heading wraps on the
 // lines it takes in Default, measured at 1440, 1941 and 2556 wide.
-@font-face {
-  font-family: "Unifont";
-  src: url("/fonts/unifont-latin.woff2") format("woff2");
-  font-display: swap;
+@include font-subsets("Unifont", "unifont", $extra: U+2197) {
   size-adjust: 87%;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
-    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
-    U+2215;
-}
-
-@font-face {
-  font-family: "Unifont";
-  src: url("/fonts/unifont-cyrillic.woff2") format("woff2");
-  font-display: swap;
-  size-adjust: 87%;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 // Unifont is half an em wide, so at code and label sizes it reads a fifth
 // smaller than the Martian Mono it stands in for. This face evens that out.
-@font-face {
-  font-family: "Unifont Text";
-  src: url("/fonts/unifont-latin.woff2") format("woff2");
-  font-display: swap;
+@include font-subsets("Unifont Text", "unifont", $extra: U+2197) {
   size-adjust: 120%;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
-    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
-    U+2215;
-}
-
-@font-face {
-  font-family: "Unifont Text";
-  src: url("/fonts/unifont-cyrillic.woff2") format("woff2");
-  font-display: swap;
-  size-adjust: 120%;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 // A terminal face for Phosphor. Departure Mono draws on an 11px grid.
-@font-face {
-  font-family: "Departure Mono";
-  src: url("/fonts/departure-mono-latin.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
-    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
-    U+2215;
-}
+@include font-subsets("Departure Mono", "departure-mono", $extra: U+2197);
 
-@font-face {
-  font-family: "Departure Mono";
-  src: url("/fonts/departure-mono-cyrillic.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: "Departure Display";
-  src: url("/fonts/departure-mono-latin.woff2") format("woff2");
-  font-display: swap;
+@include font-subsets("Departure Display", "departure-mono", $extra: U+2197) {
   size-adjust: 74%;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014,
-    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2197, U+2212,
-    U+2215;
-}
-
-@font-face {
-  font-family: "Departure Display";
-  src: url("/fonts/departure-mono-cyrillic.woff2") format("woff2");
-  font-display: swap;
-  size-adjust: 74%;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 // `html` plus the attribute plus `:root` outweighs a component's scoped
@@ -302,7 +247,7 @@ html main > section[data-idle] h1::after {
     }
   }
 
-  :is(#{$buttons}, .strip, .strip .name) {
+  :is(#{$buttons}, .appearance-bar, .appearance-bar .name) {
     border-radius: 0;
     box-shadow: none;
   }
@@ -924,11 +869,11 @@ $p50: repeating-conic-gradient(currentcolor 0 25%, transparent 0 50%) 0 0 / 4px 
     }
   }
 
-  :is(.mast .get, .strip) {
+  :is(.mast .get, .appearance-bar) {
     border-radius: 999px;
   }
 
-  .strip {
+  .appearance-bar {
     background: color-mix(in srgb, var(--bg-raised) 70%, transparent);
     backdrop-filter: blur(18px) saturate(1.3);
   }

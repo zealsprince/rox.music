@@ -1,28 +1,41 @@
 @use "./tokens.scss";
 @use "./vars.scss" as *;
 
-// Latin and Cyrillic subsets. Japanese and Chinese fall through to the system
-// faces at the end of each stack.
-$latin: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014, U+2018-201A,
-  U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
-$cyrillic: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-
 @each $family, $file, $weight in ("Martian Grotesk", "martian-grotesk", 100 1000),
   ("Golos Text", "golos-text", 400 900), ("Martian Mono", "martian-mono", 100 800)
 {
-  @each $subset, $range in (latin: $latin, cyrillic: $cyrillic) {
-    @font-face {
-      font-family: $family;
-      src: url("/fonts/#{$file}-#{$subset}.woff2") format("woff2");
-      font-weight: $weight;
-      font-display: swap;
-      unicode-range: $range;
+  @include font-subsets($family, $file) {
+    font-weight: $weight;
 
-      @if $file == "martian-grotesk" {
-        font-stretch: 75% 200%;
-      }
+    @if $file == "martian-grotesk" {
+      font-stretch: 75% 200%;
     }
   }
+}
+
+// Golos Text's stand-in while it loads: Arial, or its metric twins Liberation
+// Sans and Arimo. Sized with fontkit over the site's own copy, against Arial
+// 2.98 and Liberation Sans Bold 2.1.5. Golos 400 sets latin letters 9.96%
+// wider than Arial and cyrillic 7.73% wider, Golos 600 2.17% and 0.67% wider
+// than the bold. Golos's space is a tenth narrower than Arial's at every
+// weight, so spaces get a face of their own. Android has none of these and
+// keeps the system face.
+@each $weight, $src, $sizes in
+  (
+    400 599,
+    (local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo"),
+      local("Arimo-Regular")),
+    (latin: 1.0996, cyrillic: 1.0773, space: 0.8998)
+  ),
+  (
+    600 900,
+    (local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"),
+      local("Arimo Bold"), local("Arimo-Bold")),
+    (latin: 1.0217, cyrillic: 1.0067, space: 0.8998)
+  )
+{
+  @include font-fallback("Golos Text Fallback", $src, $weight, 0.98, 0.22, $sizes,
+    (latin: $latin, cyrillic: $cyrillic-golos, space: (U+0020, U+00A0)));
 }
 
 *,
@@ -202,6 +215,23 @@ pre {
   white-space: nowrap;
 }
 
+// A workspace's colour as the bar's chips and the workspace cards show it.
+// Critters is near white and Diffuse turns teal by day. Both overrides skip
+// <html>, so an element with no data-look of its own inherits the page's
+// plain colour.
+:root,
+[data-look] {
+  --swatch: var(--look);
+}
+
+[data-look="critters"]:not(:root) {
+  --swatch: #bbbbbb;
+}
+
+html.light [data-look="diffuse"] {
+  --swatch: #51aaa5;
+}
+
 // ── Page frame ──
 
 // Content sits on the header's margins.
@@ -310,8 +340,7 @@ main > section.shell {
     }
   }
 
-  figcaption,
-  .caption {
+  figcaption {
     max-width: 62ch;
     margin-top: var(--space-sm);
     padding-left: 14px;
@@ -326,9 +355,9 @@ main > section.shell {
 $grid: ":is(.block.narrow, .block > .narrow)";
 $reading: ":is(.block:not(.closer).narrow, .block:not(.closer) > .narrow)";
 $even: ":is(.block:not(.closer):nth-child(even of .block).narrow, .block:not(.closer):nth-child(even of .block) > .narrow)";
-$figure: ":has(> :is(.capture, .side))";
+$figure: ":has(> .capture)";
 
-@media (min-width: 951px) {
+@media (min-width: $bp-narrow + 1) {
   #{$grid} {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -379,7 +408,7 @@ $figure: ":has(> :is(.capture, .side))";
       hyphens: auto;
     }
 
-    > :is(.callout-wrap, .note, .aside) {
+    > :is(.callout-wrap, .aside) {
       grid-column: 5 / span 6;
     }
 
@@ -425,7 +454,7 @@ $figure: ":has(> :is(.capture, .side))";
       }
     }
 
-    > :is(.callout-wrap, .note, .aside) {
+    > :is(.callout-wrap, .aside) {
       grid-column: 7 / -1;
     }
   }
@@ -444,7 +473,7 @@ $figure: ":has(> :is(.capture, .side))";
       padding-right: 0;
     }
 
-    > :is(.capture, .side) {
+    > .capture {
       grid-column: 6 / -1;
       grid-row: 1 / -1;
       position: sticky;
@@ -452,7 +481,7 @@ $figure: ":has(> :is(.capture, .side))";
       margin: 0;
     }
 
-    > :is(.capture, .side) + * {
+    > .capture + * {
       margin-top: var(--space-md);
     }
 
@@ -467,7 +496,7 @@ $figure: ":has(> :is(.capture, .side))";
       grid-column: 8 / -1;
     }
 
-    > :is(.capture, .side) {
+    > .capture {
       grid-column: 1 / span 7;
     }
 
@@ -536,7 +565,7 @@ $figure: ":has(> :is(.capture, .side))";
 
   // The lede steps in under the title on a wide window, onto the grid's third
   // column, so the opening already leans the way the blocks do.
-  @media (min-width: 951px) {
+  @media (min-width: $bp-narrow + 1) {
     .lede,
     .lede ~ * {
       margin-left: calc((100% - 11 * var(--gap)) / 12 * 2 + 2 * var(--gap));
@@ -573,7 +602,7 @@ html.light .intro {
 
   // The closer is the last card: the heading runs long, the rest hangs under
   // it on the left.
-  @media (min-width: 951px) {
+  @media (min-width: $bp-narrow + 1) {
     &.narrow > *,
     > .narrow > * {
       grid-column: 1 / span 6;
@@ -775,7 +804,7 @@ html.js .tab-pane {
 
 // Stacked in one column a short panel under a tall one's height is mostly
 // blank, so on a phone each panel takes its own height.
-@media (max-width: 950px) {
+@media (max-width: $bp-narrow) {
   html.js .tab-pane:not(.current) {
     display: none;
   }
@@ -787,7 +816,7 @@ html:not(.js) .tab-pane + .tab-pane {
 
 // A panel the reader just left stays up while it fades, under the new one.
 // home.js plays the motion and takes the class off when it's done.
-@media (min-width: 951px) {
+@media (min-width: $bp-narrow + 1) {
   html.js .tab-pane.leaving {
     visibility: visible;
     pointer-events: none;

@@ -177,7 +177,7 @@
   --download-radius: 5px;
   --hairline: 1px;
 
-  --font-sans: 'Golos Text', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+  --font-sans: 'Golos Text', 'Golos Text Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
   --font-display: 'Martian Grotesk', var(--font-sans);
   --font-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Consolas', monospace;
 

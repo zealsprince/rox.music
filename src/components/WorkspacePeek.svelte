@@ -61,7 +61,7 @@
     left: var(--tip, 50%);
     width: 1px;
     height: 10px;
-    background: var(--look);
+    background: var(--swatch);
     transition: left 0.14s ease-out;
   }
 
@@ -123,13 +123,10 @@
     color: inherit;
   }
 
-  /* The same two overrides the bar's chips make. */
-  .peek:global([data-look='critters']) {
-    --look: #bbbbbb;
-  }
-
-  :global(html.light) .peek:global([data-look='diffuse']) {
-    --look: #51aaa5;
+  /* The workspace shown takes its chip's colour. Set a level down, since
+     --swatch on the card itself is computed from its --look. */
+  .peek > :global(*) {
+    --look: var(--swatch);
   }
 
   /* A landscape phone has no room for the picture over the bar. */

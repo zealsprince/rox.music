@@ -36,7 +36,7 @@
   foot of the window on every page. enhance.js wires it, and it stays hidden
   until that script's class is on <html>.
 -->
-<div class="strip" role="group" aria-label={t('bar-group')} data-looks={looks} data-shots="{base}/screenshots/">
+<div class="appearance-bar" role="group" aria-label={t('bar-group')} data-looks={looks} data-shots="{base}/screenshots/">
   <span class="caps">{t('bar-workspace')}</span>
 
   <button class="step prev" type="button" aria-label={t('bar-previous')} data-look-step="-1">
@@ -79,7 +79,7 @@
 <WorkspaceLightbox />
 
 <style>
-  .strip,
+  .appearance-bar,
   .picks,
   button {
     display: flex;
@@ -87,7 +87,7 @@
     justify-content: center;
   }
 
-  .strip {
+  .appearance-bar {
     position: fixed;
     z-index: 20;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
@@ -104,7 +104,7 @@
     color: var(--text-bright);
   }
 
-  :global(html:not(.js)) .strip {
+  :global(html:not(.js)) .appearance-bar {
     display: none;
   }
 
@@ -178,24 +178,15 @@
     max-width: 36px;
   }
 
-  /* Each swatch carries its own data-look, so --look here is that
+  /* Each swatch carries its own data-look, so --swatch here is that
      workspace's colour and not the page's. */
   .picks button::before {
     content: '';
     width: 67%;
     height: 12px;
-    background: var(--look);
+    background: var(--swatch);
     transform: skew(-12deg);
     transition: height 0.18s;
-  }
-
-  /* Critters is near white and Diffuse turns teal by day. */
-  .picks button[data-look='critters']::before {
-    background: #bbbbbb;
-  }
-
-  :global(html.light) .picks button[data-look='diffuse']::before {
-    background: #51aaa5;
   }
 
   .picks button:hover::before {
@@ -236,7 +227,7 @@
   }
 
   @media (max-width: 465px) {
-    .strip {
+    .appearance-bar {
       bottom: calc(8px + env(safe-area-inset-bottom, 0px));
       width: calc(100% - 16px);
       padding: 4px 6px;

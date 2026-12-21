@@ -242,14 +242,10 @@
     border-color: var(--border);
   }
 
-  /* The same two overrides the bar's chips make: Critters is near white and
-     Diffuse turns teal by day. */
-  .lightbox:global([data-look='critters']) {
-    --look: #bbbbbb;
-  }
-
-  :global(html.light) .lightbox:global([data-look='diffuse']) {
-    --look: #51aaa5;
+  /* The workspace shown takes its chip's colour. Set a level down, since
+     --swatch on the dialog itself is computed from its --look. */
+  .lightbox > :global(*) {
+    --look: var(--swatch);
   }
 
   @media (max-width: 720px) {
