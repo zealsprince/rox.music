@@ -45,9 +45,9 @@ export function wireStage(): void {
   }
 
   document.addEventListener('rox:prepare', (event) => {
-    const id = (event as CustomEvent<string>).detail
-    if (near && id !== board.look)
-      void capture(url(id, wanted().light))
+    const { look, light } = (event as CustomEvent<{ look: string, light: boolean }>).detail
+    if (near && (look !== board.look || light !== board.light))
+      void capture(url(look, light))
   })
 
   // Switching looks down the page shouldn't fetch or cut an unseen player.
