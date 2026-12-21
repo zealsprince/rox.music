@@ -966,6 +966,15 @@
   }
 
   @media (min-width: 951px) {
+    /* Once panels have been swapped the reset button stays up at rest, where
+       the corner of the showcase is the capture's window controls. It waits
+       beside the player instead, level with the tucked frame's top. */
+    .showcase:not(:has(.stage:global(.active))):has(.reset:not([hidden])) .editors {
+      top: max(0px, 100cqh - var(--rest) * 876 / 1416);
+      left: calc(50% + var(--rest) / 2 + 24px);
+      right: auto;
+    }
+
     .showcase:has(.stage:global(.active)) .editors {
       top: 0;
       left: calc(50% + var(--fitted) / 2 + 24px);
