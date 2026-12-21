@@ -909,7 +909,7 @@
     "publishedAt": "2026-10-22T22:21:03Z",
     "counts": {
       "linux-archive": 63,
-      "linux-alt": 69,
+      "linux-alt": 70,
       "linux-appimage": 47,
       "linux-flatpak": 24,
       "macos-archive": 34,
@@ -1064,10 +1064,10 @@
     "counts": {
       "linux-archive": 105,
       "linux-alt": 38,
-      "linux-appimage": 45,
+      "linux-appimage": 46,
       "linux-flatpak": 28,
-      "macos-archive": 65,
-      "windows-archive": 144,
+      "macos-archive": 66,
+      "windows-archive": 146,
       "windows-alt": 110
     }
   },
@@ -1075,7 +1075,7 @@
     "tag": "v2.0.0-rc.1",
     "publishedAt": "2026-12-18T04:19:56Z",
     "counts": {
-      "linux-archive": 11,
+      "linux-archive": 13,
       "linux-alt": 3,
       "linux-appimage": 5,
       "linux-flatpak": 4,
@@ -1100,13 +1100,13 @@
     "tag": "v2.0.1",
     "publishedAt": "2026-12-20T05:08:28Z",
     "counts": {
-      "linux-archive": 1,
-      "linux-alt": 0,
-      "linux-appimage": 0,
-      "linux-flatpak": 0,
-      "macos-archive": 0,
-      "windows-archive": 0,
-      "windows-alt": 0
+      "linux-archive": 28,
+      "linux-alt": 10,
+      "linux-appimage": 9,
+      "linux-flatpak": 6,
+      "macos-archive": 12,
+      "windows-archive": 16,
+      "windows-alt": 38
     }
   }
 ]
