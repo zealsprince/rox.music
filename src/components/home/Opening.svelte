@@ -41,6 +41,7 @@
   // a cold load can start the title's rise well after the capture arrives, and
   // the player then came in over an empty hero. `TITLE_HALF` is how far into
   // its `rise-in` (delay included) the title reads, at about half strength.
+  // A title still held for the first paint (`painted` below) hasn't started.
   const TITLE_HALF = 760
   const pick = `<script>(function(){var r=document.documentElement,i=document.currentScript.previousElementSibling,`
     + `l=r.dataset.look||'default',n=l+'-'+(r.classList.contains('light')?'light':'dark');`
@@ -48,6 +49,7 @@
     + `function done(){var h=document.querySelector('.opening h1');`
     + `if(!h&&document.readyState==='loading'){document.addEventListener('DOMContentLoaded',done);return}`
     + `var a=h&&h.getAnimations?h.getAnimations()[0]:null;`
+    + `if(a&&a.playState==='paused'){requestAnimationFrame(done);return}`
     + `if(!a||a.playState!=='running'){go();return}setTimeout(go,Math.max(0,${TITLE_HALF}-(a.currentTime||0)))}`
     + `i.src=i.dataset.shots+n+'-'+(i.parentElement.clientWidth*devicePixelRatio>${WIDTH}&&(' '+i.dataset.sharp+' ').indexOf(' '+l+' ')>=0?${WIDTH * 2}:${WIDTH})+'.webp';i.onload=done;if(i.complete&&i.naturalWidth)done()})()<\/script>`
 
@@ -64,6 +66,21 @@
     + `var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';`
     + `l.href='${shots}'+(r.dataset.look||'default')+'-'+(r.classList.contains('light')?'light':'dark')+'-${WIDTH}.webp';`
     + `document.head.append(l)})()<\/script>`
+
+  // ── Intro clock ──
+
+  // A CSS animation counts from the first style pass, and the first paint can
+  // come a second later. On the live site WebKit painted over a second after
+  // the title's rise had started, so the wash and the title were already up
+  // when the page appeared and only the player still moved. The intro is held
+  // on its first frame until the first paint with content puts `painted` on
+  // the root. A browser without paint timing starts it on its first frame,
+  // and the timer keeps the title from staying hidden if neither fires.
+  const painted = `<script>(function(){var r=document.documentElement,P=window.PerformanceObserver;`
+    + `function go(){r.classList.add('painted')}setTimeout(go,3000);`
+    + `if(P&&P.supportedEntryTypes&&P.supportedEntryTypes.indexOf('paint')>=0)`
+    + `new P(function(l,o){if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();go()}}).observe({type:'paint',buffered:true});`
+    + `else requestAnimationFrame(go)})()<\/script>`
 
   // ── Players that stay whole ──
 
@@ -153,6 +170,8 @@
 <svelte:head>
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
   {@html early}
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  {@html painted}
 </svelte:head>
 
 <!-- eslint-disable-next-line svelte/no-at-html-tags -->
@@ -751,6 +770,14 @@
     }
   }
 
+  /* Each selector is its animation's rule plus `:not(.painted)`, so it wins
+     over the shorthand, which sets the play state back to running. */
+  :global(html.js:not(.painted)) .opening::before,
+  :global(html.js:not(.painted)) .opening :is(h1, .pitch, .editors),
+  :global(html.js:not(.painted)) .stage:has(> .shot[data-stage-shot]:global(.ready)) {
+    animation-play-state: paused;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :global(html.js) .opening::before,
     :global(html.js) .opening :is(h1, .pitch, .editors),
@@ -939,6 +966,15 @@
   }
 
   @media (min-width: 951px) {
+    /* Once panels have been swapped the reset button stays up at rest, where
+       the corner of the showcase is the capture's window controls. It waits
+       beside the player instead, level with the tucked frame's top. */
+    .showcase:not(:has(.stage:global(.active))):has(.reset:not([hidden])) .editors {
+      top: max(0px, 100cqh - var(--rest) * 876 / 1416);
+      left: calc(50% + var(--rest) / 2 + 24px);
+      right: auto;
+    }
+
     .showcase:has(.stage:global(.active)) .editors {
       top: 0;
       left: calc(50% + var(--fitted) / 2 + 24px);

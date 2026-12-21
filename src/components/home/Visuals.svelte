@@ -28,18 +28,19 @@
 </script>
 
 {#snippet film(name: string, alt: string, tinted = false)}
-  <video
-    class:tinted
-    muted
-    loop
-    playsinline
-    preload="none"
-    poster="{base}/home/{name}-poster.webp"
-    aria-label={alt}
-    data-play-in-view
-  >
-    <source src="{base}/home/{name}.mp4" type="video/mp4" />
-  </video>
+  <div class="film" class:tinted style:background-image="url({base}/home/{name}-poster.webp)">
+    <video
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="{base}/home/{name}-poster.webp"
+      aria-label={alt}
+      data-play-in-view
+    >
+      <source src="{base}/home/{name}.mp4" type="video/mp4" />
+    </video>
+  </div>
 {/snippet}
 
 {#snippet more(path: string, label: string)}
@@ -340,28 +341,40 @@
     mask-composite: intersect;
   }
 
+  .film,
   video {
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  /* play() takes the poster down before the first frame has decoded, and the
+     video draws nothing in between. The same still sits behind it here, so
+     that gap shows the still instead of the bare plate. */
+  .film {
+    background: center / cover no-repeat;
+  }
+
+  video {
     max-width: none;
     object-fit: cover;
   }
 
   /* The Ember master is brightness alone. Over a plate of the look's colour,
      the luminosity blend keeps every step of that brightness and takes its hue
-     from the look, where a multiply would crush the highlights. */
-  .frame:has(video.tinted) {
+     from the look, where a multiply would crush the highlights. The blend is on
+     the wrapper so the still and the footage go through it as one layer. */
+  .frame:has(.film.tinted) {
     background: var(--look);
   }
 
-  video.tinted {
+  .film.tinted {
     mix-blend-mode: luminosity;
   }
 
   /* Reverse only the monochrome footage. The luminosity blend above
      still takes its hue from the workspace after the inversion. */
-  :global(html.light) video.tinted {
+  :global(html.light) .film.tinted {
     filter: invert(1);
   }
 

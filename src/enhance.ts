@@ -122,6 +122,28 @@ function changeAppearance(change: () => void | false): void {
     document.startViewTransition(run)
 }
 
+/** Asks the hero's player to fetch and decode a capture before it's chosen. */
+function prepare(look: string, light: boolean): void {
+  document.dispatchEvent(new CustomEvent('rox:prepare', { detail: { look, light } }))
+}
+
+// A brief dwell avoids downloading every capture when crossing the bar.
+let dwell = 0
+function onIntent(button: HTMLButtonElement, run: () => void): void {
+  const cancel = (): void => clearTimeout(dwell)
+
+  button.addEventListener('pointerenter', () => {
+    cancel()
+    dwell = window.setTimeout(run, 85)
+  })
+  button.addEventListener('pointerleave', cancel)
+  button.addEventListener('click', cancel)
+  button.addEventListener('focus', () => {
+    if (button.matches(':focus-visible'))
+      run()
+  })
+}
+
 function applyTheme(theme: Theme): void {
   const root = document.documentElement
   root.classList.toggle('dark', theme === 'dark')
@@ -132,7 +154,10 @@ function applyTheme(theme: Theme): void {
 
 function wireThemeToggle(): void {
   const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle')
+  const root = document.documentElement
+
   for (const button of buttons) {
+    onIntent(button, () => prepare(root.dataset.look || 'default', currentTheme() === 'dark'))
     button.addEventListener('click', () => {
       changeAppearance(() => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'))
     })
@@ -186,10 +211,6 @@ function wireLooks(): ((id: string) => void) | null {
 
   let selected = ids.includes(root.dataset.look ?? '') ? root.dataset.look! : ids[0]
 
-  const prepare = (id: string): void => {
-    document.dispatchEvent(new CustomEvent('rox:prepare', { detail: id }))
-  }
-
   const choose = (id: string): void => {
     if (id === selected)
       return
@@ -197,7 +218,7 @@ function wireLooks(): ((id: string) => void) | null {
     // Arrow presses may arrive while the previous view transition is
     // waiting to apply. Step from the most recent choice in that case.
     selected = id
-    prepare(id)
+    prepare(id, currentTheme() === 'light')
     changeAppearance(() => {
       if (id !== selected)
         return false
@@ -208,23 +229,9 @@ function wireLooks(): ((id: string) => void) | null {
     })
   }
 
-  // A brief dwell avoids downloading every capture when crossing the bar.
-  let timer = 0
   function wireChoice(button: HTMLButtonElement, target: () => string): void {
-    const cancel = (): void => clearTimeout(timer)
-    button.addEventListener('pointerenter', () => {
-      cancel()
-      timer = window.setTimeout(() => prepare(target()), 85)
-    })
-    button.addEventListener('pointerleave', cancel)
-    button.addEventListener('focus', () => {
-      if (button.matches(':focus-visible'))
-        prepare(target())
-    })
-    button.addEventListener('click', () => {
-      cancel()
-      choose(target())
-    })
+    onIntent(button, () => prepare(target(), currentTheme() === 'light'))
+    button.addEventListener('click', () => choose(target()))
   }
 
   for (const pick of picks)
@@ -246,11 +253,32 @@ function wireLooks(): ((id: string) => void) | null {
     })
   }
 
-  document.querySelector('[data-look-shuffle]')?.addEventListener('click', () => {
+  // Shuffle draws its next workspace before the click, so hovering it can
+  // fetch that capture like any other choice. A pick made elsewhere can land
+  // on the drawn one, which then draws again.
+  const draw = (): string => {
     // A nonzero step gives each other workspace an equal chance.
     const step = 1 + Math.floor(Math.random() * (ids.length - 1))
-    choose(ids[(ids.indexOf(selected) + step) % ids.length])
-  })
+    return ids[(ids.indexOf(selected) + step) % ids.length]
+  }
+
+  let upcoming = draw()
+  const shuffle = document.querySelector<HTMLButtonElement>('[data-look-shuffle]')
+
+  if (shuffle) {
+    wireChoice(shuffle, () => {
+      if (upcoming === selected)
+        upcoming = draw()
+      return upcoming
+    })
+
+    // The pointer is still on the button, so no new hover will ask for the
+    // next one.
+    shuffle.addEventListener('click', () => {
+      upcoming = draw()
+      prepare(upcoming, currentTheme() === 'light')
+    })
+  }
 
   mark()
   return choose
