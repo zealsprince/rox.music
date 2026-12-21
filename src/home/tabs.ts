@@ -2,10 +2,10 @@
 // shown or hidden, with `detail.on`, so a section can start and stop its own
 // drawing. A panel that leaves hears it once its exit has played out.
 
+import { still } from './active'
+
 const EASE_OUT = 'cubic-bezier(0.2, 0.7, 0.2, 1)'
 const EASE_AWAY = 'cubic-bezier(0.3, 0, 0.7, 0.4)'
-
-const still = matchMedia('(prefers-reduced-motion: reduce)')
 
 // Below this the panels aren't stacked in one cell, so a leaving panel would
 // sit above the new one and push it down the page.

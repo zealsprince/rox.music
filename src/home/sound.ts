@@ -4,8 +4,7 @@
 import type { GainMode, OutputMode } from '../lib/sound'
 import { crossfade, responsePath, spectrumPath } from '../lib/eq'
 import { AB_MIN, clock, leveled, meter, negotiate, REFERENCE_LUFS, signed, spatial, TRACK_SECONDS } from '../lib/sound'
-
-const still = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches
+import { still, whileActive } from './active'
 
 /** Marks one button of a group pressed and the rest not. */
 function press(buttons: HTMLButtonElement[], on: HTMLButtonElement): void {
@@ -28,11 +27,10 @@ function wireEqualizer(): void {
   const spectrum = desk.querySelector('[data-eq-spectrum]')
   const gains = (): number[] => bands.map(band => Number(band.value))
 
-  // The backdrop drifts while the panel is shown and on screen, about 20
-  // times a second. Reduced motion keeps the still drawing.
+  // The backdrop drifts while the panel is shown, on screen and the page is
+  // visible, about 20 times a second. Reduced motion keeps the still drawing.
   let moving = false
-  let visible = false
-  let shown = true
+  let frameId = 0
   let last = 0
 
   function draw(): void {
@@ -64,34 +62,33 @@ function wireEqualizer(): void {
   }
 
   function frame(time: number): void {
-    if (!moving)
-      return
-
     if (time - last > 50) {
       last = time
       spectrum?.setAttribute('d', spectrumPath(gains(), time / 1000))
     }
-    requestAnimationFrame(frame)
+    frameId = requestAnimationFrame(frame)
   }
 
+  const sight = whileActive(desk, update)
+
   function update(): void {
-    const want = visible && shown && !still()
+    const want = sight.active && !still.matches
     if (want === moving)
       return
 
     moving = want
     if (moving)
-      requestAnimationFrame(frame)
+      frameId = requestAnimationFrame(frame)
+    else
+      cancelAnimationFrame(frameId)
   }
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
+  // Reduced motion gets the backdrop a still visit starts with, wherever
+  // the drift had got to.
+  still.addEventListener('change', () => {
     update()
-  }).observe(desk)
-
-  desk.closest('[role="tabpanel"]')?.addEventListener('rox:tab', (event) => {
-    shown = (event as CustomEvent<{ on: boolean }>).detail.on
-    update()
+    if (still.matches)
+      spectrum?.setAttribute('d', spectrumPath(gains(), 0))
   })
 
   // A reload can restore slider positions the server never drew.

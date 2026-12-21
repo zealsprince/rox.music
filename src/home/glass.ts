@@ -1,3 +1,6 @@
+import type { Rgb } from './colour'
+import { still, whileActive } from './active'
+import { pixel } from './colour'
 import { program } from './program'
 
 // Each workspace gets a lens, sampled from its own capture.
@@ -200,15 +203,12 @@ interface Pane {
 }
 
 // Any CSS colour to 0..1 RGB, by letting a canvas parse it.
-function rgb(css: string): [number, number, number] {
+function rgb(css: string): Rgb {
   const probe = document.createElement('canvas').getContext('2d')
   if (!probe)
     return [1, 1, 1]
 
-  probe.fillStyle = css || '#fff'
-  probe.fillRect(0, 0, 1, 1)
-  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data
-  return [r / 255, g / 255, b / 255]
+  return pixel(probe, css || '#fff')
 }
 
 // The same source rectangle drives the CSS image and the texture. The
@@ -220,13 +220,10 @@ export function wireGlass(): void {
   if (!root || !hand || !tab)
     return
 
-  const still = matchMedia('(prefers-reduced-motion: reduce)')
   const canvas = document.createElement('canvas')
   const uniforms: Record<string, WebGLUniformLocation | null> = {}
   let gl: WebGL2RenderingContext | null = null
   let initialized = false
-  let shown = tab.classList.contains('current')
-  let visible = false
   let request = ''
   let source: HTMLImageElement | null = null
   let focus = FOCUS.default
@@ -241,6 +238,8 @@ export function wireGlass(): void {
   const lens: Pane = { x: 0.39, y: 0.5 }
   let aim: Pane | null = null
   let grab: { id: number, dx: number, dy: number } | null = null
+
+  const sight = whileActive(root, update)
 
   function init(): void {
     initialized = true
@@ -370,7 +369,7 @@ export function wireGlass(): void {
 
     // Snapshot the current blend, including an interrupted transition. The
     // draw happens here because WebGL can discard a presented back buffer.
-    if (gl && source && width && height && !still.matches && shown && visible && !document.hidden) {
+    if (gl && source && width && height && !still.matches && sight.active) {
       draw()
       gl.activeTexture(gl.TEXTURE1)
       gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, canvas.width, canvas.height, 0)
@@ -396,7 +395,7 @@ export function wireGlass(): void {
   }
 
   function update(): void {
-    const active = shown && visible && !document.hidden
+    const active = sight.active
     if (active)
       void load()
     if (active && source && !still.matches && gl) {
@@ -448,16 +447,7 @@ export function wireGlass(): void {
     if (!grab)
       aim = null
   })
-  tab.addEventListener('rox:tab', (event) => {
-    shown = (event as CustomEvent<{ on: boolean }>).detail.on
-    update()
-  })
-  new IntersectionObserver((entries) => {
-    visible = entries.some(entry => entry.isIntersecting)
-    update()
-  }).observe(root)
   new ResizeObserver(resize).observe(root)
-  document.addEventListener('visibilitychange', update)
   document.addEventListener('rox:appearance', update)
   still.addEventListener('change', update)
 }

@@ -11,6 +11,7 @@
 
 import type { Song } from '../lib/radio'
 import { BARS, BUFFER_SECS, clock, kept, MID, opening, picture, place, PLATE, REACH, SPEED, START_SECS } from '../lib/radio'
+import { still, whileActive } from './active'
 
 const MAX_DPR = 2
 
@@ -53,7 +54,6 @@ export function wireRadio(): void {
   const figure = document.querySelector<HTMLElement>('[data-radio]')
   const tape = figure?.querySelector<HTMLElement>('[data-radio-tape]')
   const head = figure?.querySelector<HTMLElement>('[data-radio-head]')
-  const pane = figure?.closest<HTMLElement>('.tab-pane')
   if (!figure || !tape || !head)
     return
 
@@ -69,7 +69,6 @@ export function wireRadio(): void {
   const files = $<HTMLOListElement>('files')
   const model = files.querySelector<HTMLElement>('li')
   const labels: Labels = JSON.parse(figure.dataset.labels ?? '{}')
-  const still = matchMedia('(prefers-reduced-motion: reduce)')
 
   // ── The station ──
 
@@ -284,9 +283,11 @@ export function wireRadio(): void {
 
   let frame = 0
   let last = 0
-  let shown = !pane || pane.classList.contains('current')
-  let inView = false
   let started = false
+
+  // A change in visibility alone wakes it too. That never starts it: being
+  // shown and on screen already did, as the second of them arrived.
+  const sight = whileActive(figure, wake, '120px 0px')
 
   function tick(now: number): void {
     frame = 0
@@ -315,7 +316,7 @@ export function wireRadio(): void {
     schedule()
   }
 
-  const running = (): boolean => started && shown && inView && !document.hidden && !still.matches
+  const running = (): boolean => started && sight.active && !still.matches
 
   function schedule(): void {
     if (!frame && running())
@@ -352,7 +353,7 @@ export function wireRadio(): void {
   }
 
   function wake(): void {
-    if (!started && shown && inView)
+    if (!started && sight.shown && sight.visible)
       start()
     update()
   }
@@ -454,16 +455,6 @@ export function wireRadio(): void {
 
   // ── When to run ──
 
-  pane?.addEventListener('rox:tab', (event) => {
-    shown = (event as CustomEvent<{ on: boolean }>).detail.on
-    wake()
-  })
-
-  new IntersectionObserver((entries) => {
-    inView = entries.some(entry => entry.isIntersecting)
-    wake()
-  }, { rootMargin: '120px 0px' }).observe(figure)
-
   new ResizeObserver(() => {
     if (!started)
       return
@@ -472,7 +463,6 @@ export function wireRadio(): void {
     draw()
   }).observe(tape)
 
-  document.addEventListener('visibilitychange', update)
   document.addEventListener('rox:appearance', () => {
     if (!started)
       return

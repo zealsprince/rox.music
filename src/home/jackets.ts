@@ -7,6 +7,8 @@
 // and the loop's clock only runs while that amount is above zero. The sleeve
 // and disc stay on CSS transitions.
 
+import { still } from './active'
+
 // A loop of the drawing in seconds, and how far each stroke lags the one
 // before it.
 const LOOP = 2.5
@@ -37,7 +39,7 @@ interface Tile {
 
 export function wireJackets(): void {
   const links = document.querySelectorAll<HTMLAnchorElement>('#exchange .collection > a[data-kind]')
-  if (!links.length || matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if (!links.length)
     return
 
   const tiles: Tile[] = []
@@ -78,7 +80,7 @@ export function wireJackets(): void {
   }
 
   const wake = (): void => {
-    if (frame)
+    if (frame || still.matches)
       return
 
     last = performance.now()
@@ -123,4 +125,23 @@ export function wireJackets(): void {
       wake()
     })
   }
+
+  // Reduced motion parks every drawing in its own shape at once. A tile
+  // still hovered when the setting goes off picks the sway back up.
+  still.addEventListener('change', () => {
+    if (!still.matches) {
+      wake()
+      return
+    }
+
+    cancelAnimationFrame(frame)
+    frame = 0
+
+    for (const tile of tiles) {
+      tile.amount = 0
+      tile.speed = 0
+      for (const g of tile.strokes)
+        g.style.transform = ''
+    }
+  })
 }

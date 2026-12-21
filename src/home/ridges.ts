@@ -1,3 +1,6 @@
+import { random } from '../lib/random'
+import { still, whileActive } from './active'
+import { pixel } from './colour'
 import { accelerated, fallback, HEADER } from './ridge-renderer'
 
 // ── Hero ridges ──
@@ -30,16 +33,6 @@ interface Line {
   v: Float32Array
   begin: number
   end: number
-}
-
-function random(seed: number): () => number {
-  let a = seed
-  return () => {
-    a = (a + 0x6D2B79F5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
 }
 
 // Catmull-Rom around a continuous loop of evenly spaced knots.
@@ -170,7 +163,6 @@ export function wireRidges(): void {
   art.append(renderer.canvas)
 
   const { lines, height } = makeLines()
-  const still = matchMedia('(prefers-reduced-motion: reduce)')
   const flow = perlin(random(SEED + 1))
   // Leave a dip behind the player while the folds travel across both sides.
   const base = Float32Array.from({ length: SAMPLES }, (_, i) => {
@@ -243,10 +235,8 @@ export function wireRidges(): void {
         return [0.5, 0.5, 0.5, strength]
 
       probe.clearRect(0, 0, 1, 1)
-      probe.fillStyle = style.getPropertyValue(name).trim() || '#888'
-      probe.fillRect(0, 0, 1, 1)
-      const [r, g, b] = probe.getImageData(0, 0, 1, 1).data
-      return [r / 255, g / 255, b / 255, strength]
+      const [r, g, b] = pixel(probe, style.getPropertyValue(name).trim() || '#888')
+      return [r, g, b, strength]
     })
   }
 
@@ -313,7 +303,6 @@ export function wireRidges(): void {
   let last = 0
   let next = 0
   let frameId = 0
-  let visible = false
   let dirty = true
 
   function tick(now: number): void {
@@ -331,8 +320,10 @@ export function wireRidges(): void {
     paint()
   }
 
+  const sight = whileActive(art, update)
+
   function update(): void {
-    const on = visible && !document.hidden
+    const on = sight.active
     if (on && dirty && renderer) {
       setup()
       if (still.matches)
@@ -364,12 +355,6 @@ export function wireRidges(): void {
     refresh()
   })
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    update()
-  }).observe(art)
-
-  document.addEventListener('visibilitychange', update)
   still.addEventListener('change', refresh)
   // Inside the transition update so the new snapshot has the new colours.
   document.addEventListener('rox:appearance', refresh)

@@ -9,6 +9,8 @@
 // The still only shows where the engine won't run. Anywhere it fails after
 // that, the figure gets the fallback class and the still comes back.
 
+import { still, whileActive } from './active'
+
 interface Engine {
   run: (on: boolean) => void
 }
@@ -30,14 +32,18 @@ export function wireMilkdrop(): void {
   if (!root || !pane || !tab || !url)
     return
 
-  const still = matchMedia('(prefers-reduced-motion: reduce)')
-
-  let shown = pane.classList.contains('current')
-  let inView = false
   let requested = false
   let engine: Engine | null = null
 
-  const running = (): boolean => shown && inView && !document.hidden && !still.matches
+  // Opening the tab fetches the engine too, ahead of the sight's own update.
+  pane.addEventListener('rox:tab', (event) => {
+    if ((event as CustomEvent<{ on: boolean }>).detail.on)
+      load()
+  })
+
+  const sight = whileActive(root, update, '120px 0px')
+
+  const running = (): boolean => sight.active && !still.matches
 
   function update(): void {
     engine?.run(running())
@@ -75,21 +81,8 @@ export function wireMilkdrop(): void {
   for (const type of ['pointerenter', 'focus', 'pointerdown'])
     tab.addEventListener(type, load, { once: true })
 
-  pane.addEventListener('rox:tab', (event) => {
-    shown = (event as CustomEvent<{ on: boolean }>).detail.on
-    if (shown)
-      load()
-    update()
-  })
-
-  new IntersectionObserver((entries) => {
-    inView = entries.some(entry => entry.isIntersecting)
-    update()
-  }, { rootMargin: '120px 0px' }).observe(root)
-
-  document.addEventListener('visibilitychange', update)
   still.addEventListener('change', () => {
-    if (shown)
+    if (sight.shown)
       load()
     update()
   })
