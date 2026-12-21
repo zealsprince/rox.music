@@ -40,12 +40,8 @@ export interface Release {
   tag: string
   url: string
   publishedAt: string
-  /** Tagged with a prerelease suffix (`v1.25.0-rc.1`) and flagged as one on GitHub. */
-  prerelease: boolean
   /** One per platform: its archive. */
   assets: ReleaseAsset[]
   /** The alt artifacts a release carries, in the order PLATFORMS declares them. */
   alts: ReleaseAsset[]
-  /** True when the data came from the checked-in fallback, not the API. */
-  stale: boolean
 }

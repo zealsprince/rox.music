@@ -13,7 +13,6 @@
   import Meta from '$components/Meta.svelte'
   import Seam from '$components/Seam.svelte'
   import StructuredData from '$components/StructuredData.svelte'
-  import { SITE } from '$data/site'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
@@ -48,11 +47,7 @@
   <script defer src="{base}/js/home.js"></script>
 </svelte:head>
 
-<Meta
-  title={SITE.name}
-  fullTitle={t('site-tagline')}
-  description={t('site-description')}
-/>
+<Meta title={t('site-tagline')} description={t('site-description')} />
 <StructuredData
   release={data.release}
   name={t('site-tagline')}

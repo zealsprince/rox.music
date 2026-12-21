@@ -35,8 +35,6 @@ export const LOCALES: LocaleInfo[] = [
   { id: 'zh-Hans', prefix: 'zh-hans', flag: '🇨🇳', native: '简体中文', htmlLang: 'zh-Hans', og: 'zh_CN' },
 ]
 
-export const LOCALE_IDS: string[] = LOCALES.map(locale => locale.id)
-
 /** The URL segments that mean "this is a translated page", source locale aside. */
 export const LOCALE_PREFIXES: string[] = LOCALES
   .map(locale => locale.prefix)

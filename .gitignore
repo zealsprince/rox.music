@@ -25,7 +25,7 @@ vite.config.ts.timestamp-*
 # Build-time release data, refetched on every build
 /src/data/release.generated.json
 
-# Built from src/enhance.ts, src/home.ts and src/milkdrop.ts by the prebuild step
+# Built from src/enhance.ts, src/home.ts, src/milkdrop.ts and src/radio.ts by the prebuild step
 /static/js/enhance.js
 /static/js/home.js
 /static/js/milkdrop.js
@@ -37,3 +37,6 @@ vite.config.ts.timestamp-*
 # Build-time download counts, refetched on every build. The history file beside
 # it is tracked on purpose: it is the only copy of the time series.
 /src/data/downloads.generated.json
+
+# Agent scratch space
+.claude/

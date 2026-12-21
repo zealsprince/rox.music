@@ -8,10 +8,9 @@
 
   interface Props {
     release: Release
-    centered?: boolean
   }
 
-  const { release, centered = false }: Props = $props()
+  const { release }: Props = $props()
 
   const { t } = i18n()
 
@@ -23,7 +22,7 @@
   const detectedTemplate = t('download-cta-detected', { platform: '%s' })
 </script>
 
-<div class="wrap" class:centered>
+<div class="wrap">
   <a
     class="primary plain"
     href={fallbackHref}
@@ -66,11 +65,6 @@
     gap: var(--space-sm);
   }
 
-  .centered {
-    align-items: center;
-    text-align: center;
-  }
-
   .primary {
     display: inline-flex;
     align-items: center;
@@ -104,10 +98,6 @@
     margin-left: 0.8em;
     padding-left: 0.8em;
     border-left: 1px solid var(--border);
-  }
-
-  .wrap.centered .meta {
-    justify-content: center;
   }
 
   .packaged {

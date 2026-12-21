@@ -2,26 +2,16 @@
   import type { PageData } from './$types'
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
-
-  const TITLE = t('cue-title')
-  const DESCRIPTION = t('cue-title.description')
 </script>
 
-<Meta title={t('cue-breadcrumb')} fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
-  breadcrumb={t('cue-breadcrumb')}
-/>
+<PageHead key="cue-title" breadcrumb={t('cue-breadcrumb')} release={data.release} />
 
 <section class="shell narrow intro">
   <h1>{t('cue-h1')}</h1>

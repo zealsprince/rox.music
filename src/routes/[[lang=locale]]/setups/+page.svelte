@@ -2,10 +2,9 @@
   import type { PageData } from './$types'
   import DownloadButton from '$components/DownloadButton.svelte'
   import LookShot from '$components/LookShot.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
   import Screenshot from '$components/Screenshot.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { WORKSPACE_COUNT } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
 
@@ -13,21 +12,18 @@
 
   const { t } = i18n()
 
-  const TITLE = t('setup-title')
-  const DESCRIPTION = t('setup-title.description')
-
   // A figure beside the text takes about half the content width, and a piece
   // of the pair about a third.
   const SIDE = '(min-width: 951px) min(54vw, 1000px), 88vw'
   const HALF = '(min-width: 951px) min(34vw, 640px), 88vw'
 </script>
 
-<Meta title={t('page-setups')} fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="setup-title"
   breadcrumb={t('page-setups')}
+  release={data.release}
+  image="/social/setups.png"
+  imageAlt={t('setup-title.image-alt')}
 />
 
 <section class="shell narrow intro">

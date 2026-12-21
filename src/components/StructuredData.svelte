@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { Release } from '$types/release'
   import { page } from '$app/state'
-  import { SITE } from '$data/site'
+  import { shot } from '$data/shots'
+  import { absolute, DEFAULT_IMAGE, SITE } from '$data/site'
   import { i18n } from '$lib/i18n/context'
 
   interface Props {
@@ -16,11 +17,11 @@
     release,
     name,
     description,
-    image = '/social/default.png',
+    image = DEFAULT_IMAGE,
     breadcrumb,
   }: Props = $props()
 
-  const { t, info } = i18n()
+  const { t, info, href } = i18n()
 
   const FEATURES = [
     'app-feature-panels',
@@ -35,10 +36,8 @@
     'app-feature-subsonic',
   ].map(key => t(key))
 
-  // Prerendered, so page.url is the build-time URL. The origin comes from SITE or
-  // every @id in the graph points at localhost.
-  const canonical = $derived(new URL(page.url.pathname, SITE.origin).href)
-  const imageUrl = $derived(new URL(image, SITE.origin).href)
+  const canonical = $derived(absolute(page.url.pathname))
+  const imageUrl = $derived(absolute(image))
 
   const graph = $derived({
     '@context': 'https://schema.org',
@@ -74,7 +73,7 @@
         'downloadUrl': `${SITE.origin}/download`,
         'installUrl': `${SITE.origin}/download`,
         'codeRepository': SITE.repo,
-        'screenshot': `${SITE.origin}/social/default.png`,
+        'screenshot': shot('default'),
         'softwareHelp': SITE.docs,
         'sameAs': [SITE.repo],
         'featureList': FEATURES,
@@ -109,7 +108,7 @@
           '@type': 'BreadcrumbList',
           '@id': `${canonical}#breadcrumb`,
           'itemListElement': [
-            { '@type': 'ListItem', 'position': 1, 'name': 'rox', 'item': `${SITE.origin}/` },
+            { '@type': 'ListItem', 'position': 1, 'name': 'rox', 'item': absolute(href('/')) },
             { '@type': 'ListItem', 'position': 2, 'name': breadcrumb },
           ],
         }]

@@ -2,26 +2,23 @@
   import type { PageData } from './$types'
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { YEAR } from '$data/site'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
-
-  const TITLE = t('mp3tag-title', { year: YEAR })
-  const DESCRIPTION = t('mp3tag-title.description')
 </script>
 
-<Meta title={t('mp3tag-breadcrumb')} fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="mp3tag-title"
+  args={{ year: YEAR }}
   breadcrumb={t('mp3tag-breadcrumb')}
+  release={data.release}
+  image="/social/mp3tag.png"
+  imageAlt={t('mp3tag-title.image-alt')}
 />
 
 <section class="shell narrow intro">

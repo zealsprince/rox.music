@@ -1,14 +1,13 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { SITE } from '$data/site'
+  import { absolute, DEFAULT_IMAGE, SITE } from '$data/site'
   import { alternates, SOURCE_LOCALE } from '$lib/i18n'
   import { i18n } from '$lib/i18n/context'
 
   interface Props {
+    /** The exact <title>, with no suffix added. */
     title: string
     description: string
-    /** The exact <title>, bypassing the "<title> - rox" suffix. */
-    fullTitle?: string
     image?: string
     /** Alt text for the social card, read out by screen readers on X and Mastodon. */
     imageAlt?: string
@@ -19,16 +18,12 @@
   const {
     title,
     description,
-    fullTitle,
-    image = '/social/default.png',
+    image = DEFAULT_IMAGE,
     imageAlt = t('social-image-alt'),
   }: Props = $props()
 
-  // Prerendered, so page.url is the build-time URL and not the deployed origin.
-  // The origin comes from SITE.
-  const canonical = $derived(new URL(page.url.pathname, SITE.origin).href)
-  const imageUrl = $derived(new URL(image, SITE.origin).href)
-  const full = $derived(fullTitle ?? `${title} - ${SITE.name}`)
+  const canonical = $derived(absolute(page.url.pathname))
+  const imageUrl = $derived(absolute(image))
 
   // hreflang has to list this page too: Google discards a cluster whose pages
   // don't list themselves.
@@ -36,7 +31,7 @@
 </script>
 
 <svelte:head>
-  <title>{full}</title>
+  <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
 
@@ -61,7 +56,7 @@
       <meta property="og:locale:alternate" content={locale.og} />
     {/if}
   {/each}
-  <meta property="og:title" content={full} />
+  <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={imageUrl} />
@@ -72,7 +67,7 @@
   <meta property="og:image:alt" content={imageAlt} />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={full} />
+  <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={imageUrl} />
   <meta name="twitter:image:alt" content={imageAlt} />

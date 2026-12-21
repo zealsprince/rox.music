@@ -34,8 +34,9 @@
   // away for anyone who had picked another. `<\/script>` keeps Svelte's
   // compiler from ending this script section.
   // A frame drawn wider than the capture in device pixels gets the capture at
-  // twice the size, where the workspace has one. `url` in src/home.ts makes
+  // twice the size, where the workspace has one. `url` in stage-capture.ts makes
   // the same choice, and a different answer there costs a second download.
+  // Both measure the stage: a cropped look draws the image wider than it.
   // The player waits on the title rather than a clock of its own. Firefox on
   // a cold load can start the title's rise well after the capture arrives, and
   // the player then came in over an empty hero. `TITLE_HALF` is how far into
@@ -48,7 +49,21 @@
     + `if(!h&&document.readyState==='loading'){document.addEventListener('DOMContentLoaded',done);return}`
     + `var a=h&&h.getAnimations?h.getAnimations()[0]:null;`
     + `if(!a||a.playState!=='running'){go();return}setTimeout(go,Math.max(0,${TITLE_HALF}-(a.currentTime||0)))}`
-    + `i.src=i.dataset.shots+n+'-'+(i.clientWidth*devicePixelRatio>${WIDTH}&&(' '+i.dataset.sharp+' ').indexOf(' '+l+' ')>=0?${WIDTH * 2}:${WIDTH})+'.webp';i.onload=done;if(i.complete&&i.naturalWidth)done()})()<\/script>`
+    + `i.src=i.dataset.shots+n+'-'+(i.parentElement.clientWidth*devicePixelRatio>${WIDTH}&&(' '+i.dataset.sharp+' ').indexOf(' '+l+' ')>=0?${WIDTH * 2}:${WIDTH})+'.webp';i.onload=done;if(i.complete&&i.naturalWidth)done()})()<\/script>`
+
+  // Starts the capture from the head, before the stylesheets arrive. `pick`
+  // can't run until they have, since it measures the stage. Without layout
+  // the only sure answer is the smaller file: above 950px the stage is never
+  // wider than 80vw, so a viewport that keeps that under WIDTH device pixels,
+  // with a pixel spare for clientWidth's rounding, gets WIDTH from `pick` too.
+  // Wider screens wait for `pick`, or a wrong guess would cost a second
+  // download. Phones wait too: on a throttled 4G line the capture finished
+  // last wherever it started, so the head start bought nothing there.
+  const early = `<script>(function(){var r=document.documentElement;`
+    + `if(!matchMedia('(min-width:951px) and (max-width:'+(${WIDTH}/devicePixelRatio-1)/0.8+'px)').matches)return;`
+    + `var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';`
+    + `l.href='${shots}'+(r.dataset.look||'default')+'-'+(r.classList.contains('light')?'light':'dark')+'-${WIDTH}.webp';`
+    + `document.head.append(l)})()<\/script>`
 
   // ── Players that stay whole ──
 
@@ -134,6 +149,11 @@
     + `v=JSON.parse(document.querySelector('[data-heads]').dataset.heads)[document.documentElement.dataset.look];`
     + `if(v)p.textContent=v.lede})()<\/script>`
 </script>
+
+<svelte:head>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  {@html early}
+</svelte:head>
 
 <!-- eslint-disable-next-line svelte/no-at-html-tags -->
 {@html still}
@@ -1011,6 +1031,13 @@
     .actions a {
       padding-inline: 1em;
       font-size: 16px;
+    }
+
+    /* The pair shares a line only with a few pixels to spare, so the
+       fallback face and a half-loaded Golos make the same call as the loaded
+       one. The row is centred, so the padding itself never shows. */
+    .actions {
+      padding-inline: 3px;
     }
   }
 </style>

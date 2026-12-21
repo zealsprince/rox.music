@@ -1,5 +1,6 @@
 import type { LayoutServerLoad } from './$types'
 import { localeFromPath, sourcePath } from '$lib/i18n'
+import { loadRelease } from '$lib/server/release'
 import { loadRepo } from '$lib/server/repo'
 
 // The locale comes off the URL, not `params.lang`: /404 has no `[[lang]]` in
@@ -7,6 +8,7 @@ import { loadRepo } from '$lib/server/repo'
 export const load: LayoutServerLoad = async ({ url }) => {
   return {
     repo: await loadRepo(),
+    release: await loadRelease(),
     locale: localeFromPath(url.pathname),
     path: pageInEveryLocale(url.pathname),
   }

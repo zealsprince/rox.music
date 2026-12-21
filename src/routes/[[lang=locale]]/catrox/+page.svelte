@@ -3,26 +3,22 @@
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
   import LookShot from '$components/LookShot.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { WORKSPACE_COUNT } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
-
-  const TITLE = t('catrox-title')
-  const DESCRIPTION = t('catrox-title.description')
 </script>
 
-<Meta title="CaTRoX" fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="catrox-title"
   breadcrumb="CaTRoX"
+  release={data.release}
+  image="/social/catrox.png"
+  imageAlt={t('catrox-title.image-alt')}
 />
 
 <section class="shell narrow intro">

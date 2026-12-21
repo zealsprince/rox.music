@@ -8,8 +8,8 @@ export interface SidePage {
 }
 
 export const SIDE_PAGES: SidePage[] = [
-  { path: '/stream', key: 'page-stream', image: 'stream-station' },
-  { path: '/setups', key: 'page-setups', image: 'setup-tagging' },
+  { path: '/stream', key: 'page-stream' },
+  { path: '/setups', key: 'page-setups', image: 'setup-health-tiles' },
   { path: '/foobar2000-alternative', key: 'page-foobar2000-alternative', image: 'catrox' },
   { path: '/catrox', key: 'page-catrox', image: 'catrox' },
   { path: '/nekorox', key: 'page-nekorox', image: 'nekorox' },
@@ -19,7 +19,7 @@ export const SIDE_PAGES: SidePage[] = [
   { path: '/musicbee-alternative', key: 'page-musicbee-alternative' },
   { path: '/replaygain', key: 'page-replaygain' },
   { path: '/control', key: 'page-control' },
-  { path: '/plugins', key: 'page-plugins', image: 'plugins' },
+  { path: '/plugins', key: 'page-plugins', image: 'plugins-shelf' },
   { path: '/best-music-player', key: 'page-best-music-player' },
   { path: '/linux', key: 'page-linux' },
   { path: '/windows', key: 'page-windows' },

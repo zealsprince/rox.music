@@ -18,6 +18,17 @@ export const SITE = {
   discord: 'https://discord.gg/QAynRTUHG5',
 } as const
 
+/** The social card a page gets when it doesn't name its own. */
+export const DEFAULT_IMAGE = '/social/default.png'
+
+/**
+ * A site path as a full URL on the deployed origin. Prerendered pages see the
+ * build-time URL, so anything absolute has to come from SITE.
+ */
+export function absolute(path: string): string {
+  return new URL(path, SITE.origin).href
+}
+
 /**
  * Evaluated at prerender, and deploy.yml rebuilds daily. A string because Fluent
  * number-formats numeric arguments per locale: 2026 renders as "2,026" or "2.026".

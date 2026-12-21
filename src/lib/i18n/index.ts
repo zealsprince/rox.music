@@ -12,7 +12,7 @@ import { localeInfo, localePath, LOCALES, SOURCE_LOCALE } from './registry'
 
 export type MessageArgs = Record<string, string | number>
 
-export { LOCALE_IDS, LOCALE_PREFIXES, localeFromPath, localeInfo, LOCALES, SOURCE_LOCALE } from './registry'
+export { LOCALE_PREFIXES, localeFromPath, localeInfo, LOCALES, SOURCE_LOCALE } from './registry'
 export type { LocaleInfo }
 
 /** Globbed, so a new locale is one registry row and one ftl file. */

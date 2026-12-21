@@ -3,9 +3,8 @@
   import BenchmarkTable from '$components/BenchmarkTable.svelte'
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { YEAR } from '$data/site'
   import { i18n } from '$lib/i18n/context'
 
@@ -15,7 +14,6 @@
 
   // The year comes from the build date. deploy.yml rebuilds daily.
   const TITLE = t('best-title', { year: YEAR })
-  const DESCRIPTION = t('best-title.description')
 
   const CRITERIA = [
     'best-criterion-size',
@@ -26,16 +24,11 @@
   ]
 </script>
 
-<Meta
-  title={t('best-breadcrumb')}
-  fullTitle={TITLE}
-  description={DESCRIPTION}
-/>
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="best-title"
+  args={{ year: YEAR }}
   breadcrumb={t('best-breadcrumb')}
+  release={data.release}
 />
 
 <section class="shell narrow intro">

@@ -4,17 +4,13 @@
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
   import RadioFigure from '$components/home/RadioFigure.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
-
-  const TITLE = t('strm-title')
-  const DESCRIPTION = t('strm-title.description')
 </script>
 
 <!-- The figure's script, on its own so other inner pages don't carry it. -->
@@ -22,12 +18,12 @@
   <script defer src="{base}/js/radio.js"></script>
 </svelte:head>
 
-<Meta title={t('page-stream')} fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="strm-title"
   breadcrumb={t('page-stream')}
+  release={data.release}
+  image="/social/stream.png"
+  imageAlt={t('strm-title.image-alt')}
 />
 
 <section class="shell narrow intro">

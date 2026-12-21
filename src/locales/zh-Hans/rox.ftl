@@ -99,7 +99,7 @@ footer-translate = 一起来翻译
 # 59 个字符，正好在 Google 的显示宽度里；中文按同样的预算算，只是一个汉字在
 # 那个宽度里差不多顶两个字符，所以这行现在折合 52 个单位。要腾地方，去掉一个
 # 平台名是最便宜的办法。
-site-tagline = rox - Linux、macOS 和 Windows 上的 Foobar2000 替代品
+site-tagline = rox - Linux、macOS 和 Windows 上的原生音乐播放器
 
 # 160 个字符以内，否则 Google 会从句子中间切断。平台名标题里已经有了，省下来
 # 的位置留给标题说不了的东西。同样按汉字折合两个字符算。
@@ -109,7 +109,7 @@ site-description = 面向大型、精心整理过标签的本地媒体库的原�
 # 印在画面上的英文。所以这里的 alt 必须照实说图上写的是什么，并且说明那是英文，
 # 否则读屏用户会以为图上写着中文。download-title、workspaces-title 和 viz-title
 # 的 .image-alt 同理。
-social-image-alt = rox 标志，下面是英文原句：if Foobar2000 was made in the current year
+social-image-alt = rox 标志，下面是英文原句：the music player you want to use。再下面是显示专辑封面和播放列表的 rox 播放器
 
 # 随附工作区的数量，写成汉字。句子中间夹一个十以下的阿拉伯数字，读起来像参数
 # 表；哪些数字写成汉字是每种语言自己的决定，所以放在这里做。每一句提到数量的
@@ -590,7 +590,7 @@ stats-note-week = 一周从周一算到周日。还没过完的这一周不显�
 
 download-title = 下载 rox，Linux、macOS 或 Windows 版
     .description = 免费下载 rox 的 Linux、macOS 或 Windows 版。选好平台和格式就行，不用账号。开源，采用 AGPL。
-    .image-alt = rox 标志，下面是英文原句：download for Linux, macOS and Windows
+    .image-alt = rox 标志，下面是英文原句：download rox for Linux, macOS or Windows。再下面是显示专辑封面和播放列表的 rox 播放器
 
 download-h1 = 下载 rox
     .lede = 选好平台和格式就行。不用账号，关掉之后后台什么都不留。
@@ -763,6 +763,7 @@ platform-more = 更多内容见[它长什么样](/#looks)、[完整的 Foobar200
 
 linux = rox - 一款为 Linux 而生的原生音乐播放器
     .description = 面向大型本地媒体库的原生 Linux 音乐播放器。在 AUR 上，也是一个 Nix flake，支持 Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，五万首曲目下一秒之内出窗口。
+    .image-alt = rox 标志，下面是英文原句：a music player for Linux that was built for Linux。再下面是 Phosphor 工作区里的 rox 播放器，绿色等宽文字，曲目列表下方是进度条和波形
     .h1 = 一款为 Linux 而写的 Linux 音乐播放器
     .lede = 不是移植，不是 Electron 套壳，也不是 Wine 里的 Foobar2000。一个原生可执行文件，把 Linux 当作头等目标，而不是排第三的那个。
     .aside = 独占输出会告诉你声卡到底答应了什么，而不是你要的是什么；一套外观在这儿搭好，可以直接递给用 Windows 的人。要是 Linux 一直让你缺的就是这类东西，那它在这儿。
@@ -800,6 +801,7 @@ linux-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签�
 
 windows = rox - 一款可安装也可便携的 Windows 音乐播放器
     .description = 面向大型本地媒体库的原生 Windows 音乐播放器。安装程序或便携 zip、WASAPI 独占输出、深度标签编辑，还有你自己拼的面板。
+    .image-alt = rox 标志，下面是英文原句：a music player for Windows, from someone who left Windows。再下面是Llama 工作区里的 rox 播放器，绿色曲目列表上方是一条 Winamp 风格的频谱分析器
     .h1 = 一款 Windows 音乐播放器，作者早就不用 Windows 了
     .lede = Windows 是 Foobar2000 的主场，而且它在那儿非常好。这一页会诚实地说这件事，也会说你为什么可能还是想要 rox。
     .aside = 在这儿搭出来的东西就是一个文件，拿到旁边那台 Linux 或 Mac 机器上打开是一样的。要是你花一个周末搭的配置曾经困死在某一个操作系统上，这件事值得一个下午。
@@ -832,6 +834,7 @@ windows-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标�
 
 macos = rox - 一款原生的 macOS 音乐播放器
     .description = 面向大型本地媒体库的原生 macOS 音乐播放器。Apple Silicon、已签名并公证、菜单在系统菜单栏里、CoreAudio 独占输出，还有深度标签编辑。
+    .image-alt = rox 标志，下面是英文原句：a native music player for macOS。再下面是Evergreen 工作区里的 rox 播放器，一个摆满专辑封面的主页，右侧是正在播放曲目的封面
     .h1 = 一款原生的 macOS 音乐播放器
     .lede = Foobar2000 现在有真正的 Mac 版了。它在 Mac 上没有的，恰恰是当年大家在 Windows 上配置它的理由。
     .aside = 菜单在 macOS 该放的地方，五十来种面板随你排布，还有 { workspace-count } 套完整外观，在欢迎窗口上点一下就有。要是配置播放器本身就是你享受的那部分，这里有的就是这个。
@@ -903,6 +906,7 @@ best-closer = 拿你自己的收藏去量
 musicbee-breadcrumb = MusicBee 替代品
 musicbee-title = { $year } 年，Linux 和 macOS 上的 MusicBee 替代品
     .description = MusicBee 只有 Windows 版。rox 是一款面向大型本地媒体库的原生播放器，Linux、macOS 和 Windows 都有，带深度标签和你自己拼的布局。也写了 MusicBee 仍然做得更好的地方。
+    .image-alt = rox 标志，下面是英文原句：a MusicBee alternative that isn't Windows-only。再下面是Metro 工作区里的 rox 播放器，一格格专辑封面，右侧是正在播放的专辑封面
 
 musicbee-h1 = 一个不只在 Windows 上的 MusicBee 替代品
     .lede = 从一台 Linux 或 Mac 机器上看，MusicBee 的问题是：它很好，但它不在那儿。这一页说的是什么真的能搬过来，什么不能。
@@ -941,6 +945,7 @@ musicbee-closer = 拿你自己的媒体库试试
 
 catrox-title = CaTRoX，重制成原生播放器
     .description = CaTRoX 这套 foobar2000 主题、是谁做的，以及要让那副样子在 Linux 和 macOS 上原生跑起来、底下不垫 Windows 也不垫 Wine，得付出什么。
+    .image-alt = rox 标志，下面是英文原句：CaTRoX, without Windows underneath it。再下面是CaTRoX 工作区里的 rox 播放器，光盘形状的专辑封面旁边是按专辑分组的曲目列表
 
 catrox-h1 = CaTRoX，底下不再垫着 Windows
     .lede = rox 随附一套 CaTRoX 工作区。这一页说的是为什么，以及它站在谁的工作之上。
@@ -1024,6 +1029,7 @@ cue-closer = 让它指向你从没拆过的那批
 fb-breadcrumb = Foobar2000 替代品
 fb-title = { $year } 年，Linux、macOS 和 Windows 上的 Foobar2000 替代品
     .description = Foobar2000 把面板布局、深度标签和主题社区做对了，又把其中大半困在了 Windows 上。rox 是一款原生、开源的播放器，把这三样都带到了 Linux 和 macOS。
+    .image-alt = rox 标志，下面是英文原句：a Foobar2000 alternative that runs everywhere。再下面是Foobar 工作区里的 rox 播放器，艺术家和专辑两列旁边是按专辑分组的曲目列表
 
 fb-h1 = 一个到处都能跑的 Foobar2000 替代品
     .lede = Foobar2000 同时做对了三件几乎没有别的东西能同时做对的事，又把其中两件困在了 Windows 上。rox 就是把三件全带过来的那次尝试。
@@ -1099,6 +1105,7 @@ fb-closer = 拿你自己的媒体库试试
 mp3tag-breadcrumb = Mp3tag 替代品
 mp3tag-title = { $year } 年，Linux 和 macOS 上的 Mp3tag 替代品
     .description = 跨 FLAC、MP3 和 MP4 的批量标签编辑，给乱七八糟的导入准备的逐文件表格，写进文件本身的评分，还有一条永远不会就地改原文件的写入路径。
+    .image-alt = rox 标志，下面是英文原句：a tag editor you can point at ten thousand files。再下面是选中了八首曲目的 rox 播放器，旁边打开着标签编辑器
 
 mp3tag-h1 = 一个标签编辑器，敢让你对着一万个文件跑
     .lede = 大多数人说标签编辑器时指的就是 Mp3tag，而它没有 Linux 版。rox 内置了一个完整的编辑器，还有一条为“批量大到‘一般都没事’不够用”这种情况准备的写入路径。
@@ -1144,7 +1151,7 @@ mp3tag-closer = 让它指向你一直在躲的那个文件夹
 viz-breadcrumb = 音乐可视化
 viz-title = 长在播放器里的音乐可视化效果 - rox
     .description = 频谱、波形和 VU 面板，放在面板里或整个应用背后的 Milkdrop 预设，加上由你从正在播放的音频里取出、并随意路由的具名信号驱动的 WGSL 着色器。
-    .image-alt = rox 标志，下面是英文原句：signals off the music, shaders on every surface
+    .image-alt = rox 标志，下面是英文原句：a visualizer that lives in the player。再下面是一个 Milkdrop 预设，在发光的地平线周围画出琥珀色的圆环
 
 viz-h1 = 住在播放器里的可视化效果
     .lede = 大多数播放器给一个频谱分析器就到此为止。rox 有那些面板，有一个能跑二十年预设的 Milkdrop 引擎，而在它们下面还铺了一层调制：从音频里取出的具名信号，路由进你自己写的着色器输入，跟主题的其余部分存在同一个文件里。
@@ -1207,6 +1214,7 @@ viz-closer = 拿你自己的媒体库试试
 
 neko-title = NekoRoX，那套 foobar2000 主题，重制成原生
     .description = NekoRoX 曾是 foobar2000 上的一个 CaTRoX 分支：自定义面板、同步歌词、Discord 状态、Last.fm 工具。它现在归档了，而 rox 是它作者转而造出来的原生播放器。
+    .image-alt = rox 标志，下面是英文原句：NekoRoX, the foobar2000 theme, and where it went。再下面是在 foobar2000 里运行的 NekoRoX 主题，封面流旁边是带星级评分的曲目列表
 
 neko-h1 = NekoRoX，那套 foobar2000 主题，以及它后来去哪儿了
     .lede = NekoRoX 是一套 foobar2000 主题：CaTRoX 的一个分支，上面堆了十年的面板、插件和修补。我以 [catlinman](https://github.com/catlinman) 的身份维护它，直到它不再维护得动。rox 是我转而造出来的东西，它的默认外观就是那套布局从头重搭的版本。
@@ -1356,6 +1364,7 @@ ctl-closer = 带上一个套接字客户端
 
 plg-title = rox 的插件：把任何音乐来源都带进你的播放器
     .description = rox 的插件把外面的音乐来源带进播放器，渲染器在里面画画。两者怎么安装，沙盒拦住了什么，你批准的是什么，以及怎么写你自己的。
+    .image-alt = rox 标志，下面是英文原句：bring the rest of your music in。再下面是正在浏览 Internet Archive 插件的 rox 播放器，一排下载最多的发行
 plg-breadcrumb = 插件
 plg-h1 = 把你其余的音乐都带进来
     .lede = 一个插件把一个外部音乐来源带进 rox。rox 浏览这个来源、搜索它、无缝播放它，还能按你的要求留下来，用的是跟硬盘上文件一样的面板和队列。
@@ -1430,6 +1439,7 @@ plg-closer = 试一个看看
 
 strm-title = rox 里的流媒体：Subsonic、电台和 Icecast
     .description = rox 如何在你自己的文件旁边播放 Subsonic 服务器和网络电台，如何回退并保存电台播过的歌、对它们 scrobble，以及如何把自己的输出推流到 Icecast。
+    .image-alt = rox 标志，下面是英文原句：music that isn't on your disk。再下面是一个电台的缓冲，画成一排歌曲，播放位置比直播落后 4 分 48 秒
 
 strm-h1 = 不在你硬盘上的音乐
     .lede = Subsonic 服务器、电台和插件的曲目目录，和你的文件一样进同一个媒体库、队列和历史。rox 播放的内容也可以再送出去，推到 Icecast 服务器上。
@@ -1480,6 +1490,7 @@ strm-closer = 指向你的服务器
 
 setup-title = rox 的配置：标签整理台、迷你播放器、视觉装置
     .description = 为一件事配置 rox 的六种方式：标签整理台、听音室、迷你播放器、视觉装置、可遥控的播放器和便携副本，以及各自用到的面板、窗口和设置。
+    .image-alt = rox 标志，下面是英文原句：six ways to set it up。再下面是标签整理台里的媒体库健康面板，显示媒体库有多少曲目标签完整，以及每个字段缺了什么
 
 setup-h1 = 六种配置方式
     .lede = rox 由面板、窗口和布局搭成，自带的工作区只是起点。下面每一种配置都只做一件事，并列出搭成它的面板、窗口和设置。

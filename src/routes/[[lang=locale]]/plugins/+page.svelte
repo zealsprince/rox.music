@@ -2,26 +2,22 @@
   import type { PageData } from './$types'
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
   import Screenshot from '$components/Screenshot.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
-
-  const TITLE = t('plg-title')
-  const DESCRIPTION = t('plg-title.description')
 </script>
 
-<Meta title={t('plg-breadcrumb')} fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="plg-title"
   breadcrumb={t('plg-breadcrumb')}
+  release={data.release}
+  image="/social/plugins.png"
+  imageAlt={t('plg-title.image-alt')}
 />
 
 <section class="shell narrow intro">

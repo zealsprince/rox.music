@@ -2,10 +2,9 @@
   import type { Platform, Release } from '$types/release'
   import type { PageData } from './$types'
   import DownloadStats from '$components/DownloadStats.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import PlatformIcon from '$components/PlatformIcon.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { PACKAGES } from '$data/packages'
   import { PLATFORMS } from '$data/platforms'
   import { i18n } from '$lib/i18n/context'
@@ -14,9 +13,6 @@
   const { data }: { data: PageData } = $props()
 
   const { t, info } = i18n()
-
-  const TITLE = t('download-title')
-  const DESCRIPTION = t('download-title.description')
 
   const assetFor = (release: Release, id: string) => release.assets.find(a => a.platform === id)
 
@@ -59,19 +55,12 @@
   ])
 </script>
 
-<Meta
-  title={t('nav-download')}
-  fullTitle={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="download-title"
+  breadcrumb={t('nav-download')}
+  release={data.release}
   image="/social/download.png"
   imageAlt={t('download-title.image-alt')}
-/>
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
-  image="/social/download.png"
-  breadcrumb={t('nav-download')}
 />
 
 <section class="shell intro">

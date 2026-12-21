@@ -31,6 +31,12 @@ src/
   types/         # Shared types
   enhance.ts     # Client script for every page, bundled to static/js/enhance.js
   home.ts        # Client script for the home page, bundled to static/js/home.js
+  milkdrop.ts    # The Milkdrop figure, bundled to static/js/milkdrop.js and fetched on demand
+  radio.ts       # Client script for the stream page, bundled to static/js/radio.js
+  enhance/       # Modules of enhance.ts
+  home/          # Modules of home.ts
+  milkdrop/      # Modules of milkdrop.ts
+  looks.scss     # What each workspace restyles beyond its colours
   tokens.scss    # Colour per workspace and theme, type and spacing scales
 static/          # Copied to the site root verbatim
 ```
@@ -68,9 +74,9 @@ copy before German does.
 
 Messages can carry `[links](/paths)`, `[aliases](@repo)`, `` `code` ``,
 `**bold**` and `_italic_`. `renderRich` in `src/lib/i18n` turns those into HTML
-and the `<Rich>` component renders them; nothing else on the site writes
-`{@html}`. Aliases resolve through the table at the bottom of that file, which
-is where a URL linked more than once belongs, along with any `rel` it needs.
+and the `<Rich>` component renders them. Aliases resolve through the table at
+the bottom of that file, which is where a URL linked more than once belongs,
+along with any `rel` it needs.
 Anything targeting an element inside rich text needs `:global()`, since Svelte's
 scoping class never lands on markup it didn't compile.
 
@@ -144,7 +150,8 @@ nothing, so adding either to the total would mean inventing a number.
 Source images live in the rox repo. `npm run images` re-encodes them into the AVIF and
 WebP set under `static/screenshots` and writes `src/data/screenshots.generated.json`,
 which `Screenshot.svelte` uses to build its `srcset`. Output is committed, so a normal
-build needs neither sharp nor a rox checkout.
+build needs neither sharp nor a rox checkout. A finished run deletes any
+`<name>-<width>.avif` or `.webp` in those folders that the manifest no longer lists.
 
 ```bash
 npm run images                        # expects ../rox
@@ -167,9 +174,9 @@ Icons render to inline SVG at prerender.
 
 ## Social cards and app icons
 
-`npm run assets` draws the app icons and the Open Graph cards from the rox mark. Output
-is committed and it doesn't run during a build, because sharp renders SVG text with the
-host's fonts.
+`npm run assets` draws the app icons from the rox mark, and the Open Graph cards from the
+mark, a headline out of the en-CA catalog and a capture of the player. Output is
+committed and it doesn't run during a build.
 
 ## License
 

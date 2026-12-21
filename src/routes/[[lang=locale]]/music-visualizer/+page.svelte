@@ -3,32 +3,21 @@
   import Callout from '$components/Callout.svelte'
   import DownloadButton from '$components/DownloadButton.svelte'
   import LookShot from '$components/LookShot.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
-
-  const TITLE = t('viz-title')
-  const DESCRIPTION = t('viz-title.description')
 </script>
 
-<Meta
-  title={t('viz-breadcrumb')}
-  fullTitle={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="viz-title"
+  breadcrumb={t('viz-breadcrumb')}
+  release={data.release}
   image="/social/visualizer.png"
   imageAlt={t('viz-title.image-alt')}
-/>
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
-  image="/social/visualizer.png"
-  breadcrumb={t('viz-breadcrumb')}
 />
 
 <section class="shell narrow intro">

@@ -1,55 +1,60 @@
 [
   {
-    "tag_name": "v1.36.5",
-    "html_url": "https://github.com/zealsprince/rox/releases/tag/v1.36.5",
-    "published_at": "2026-12-11T22:04:46Z",
+    "tag_name": "v2.0.1",
+    "html_url": "https://github.com/zealsprince/rox/releases/tag/v2.0.1",
+    "published_at": "2026-12-20T05:08:28Z",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
-        "name": "rox-v1.36.5-flatpak-x86_64.flatpak",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox-v1.36.5-flatpak-x86_64.flatpak",
-        "size": 50424584
+        "name": "bridge.json",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/bridge.json",
+        "size": 18
       },
       {
-        "name": "rox-v1.36.5-linux-x86_64.AppImage",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox-v1.36.5-linux-x86_64.AppImage",
-        "size": 98777592
+        "name": "rox-2.0.1-flatpak-x86_64.flatpak",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox-2.0.1-flatpak-x86_64.flatpak",
+        "size": 51086912
       },
       {
-        "name": "rox-v1.36.5-linux-x86_64.AppImage.zsync",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox-v1.36.5-linux-x86_64.AppImage.zsync",
-        "size": 337861
+        "name": "rox-2.0.1-linux-x86_64.AppImage",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox-2.0.1-linux-x86_64.AppImage",
+        "size": 102222328
       },
       {
-        "name": "rox-v1.36.5-linux-x86_64.tar.gz",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox-v1.36.5-linux-x86_64.tar.gz",
-        "size": 58750895
+        "name": "rox-2.0.1-linux-x86_64.AppImage.zsync",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox-2.0.1-linux-x86_64.AppImage.zsync",
+        "size": 174933
       },
       {
-        "name": "rox-v1.36.5-macos-aarch64.dmg",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox-v1.36.5-macos-aarch64.dmg",
-        "size": 48585587
+        "name": "rox-2.0.1-linux-x86_64.tar.gz",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox-2.0.1-linux-x86_64.tar.gz",
+        "size": 60357521
       },
       {
-        "name": "rox-v1.36.5-windows-x86_64-setup.exe",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox-v1.36.5-windows-x86_64-setup.exe",
-        "size": 38929784
+        "name": "rox-2.0.1-macos-aarch64.dmg",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox-2.0.1-macos-aarch64.dmg",
+        "size": 51671146
       },
       {
-        "name": "rox-v1.36.5-windows-x86_64.zip",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox-v1.36.5-windows-x86_64.zip",
-        "size": 59765432
+        "name": "rox-2.0.1-windows-x86_64-setup.exe",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox-2.0.1-windows-x86_64-setup.exe",
+        "size": 40420160
       },
       {
-        "name": "rox_1.36.5_amd64.deb",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/rox_1.36.5_amd64.deb",
-        "size": 40108552
+        "name": "rox-2.0.1-windows-x86_64.zip",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox-2.0.1-windows-x86_64.zip",
+        "size": 58788167
+      },
+      {
+        "name": "rox_2.0.1_amd64.deb",
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/rox_2.0.1_amd64.deb",
+        "size": 42093856
       },
       {
         "name": "SHA256SUMS.txt",
-        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v1.36.5/SHA256SUMS.txt",
-        "size": 788
+        "browser_download_url": "https://github.com/zealsprince/rox/releases/download/v2.0.1/SHA256SUMS.txt",
+        "size": 851
       }
     ]
   }

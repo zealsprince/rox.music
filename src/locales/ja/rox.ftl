@@ -98,7 +98,7 @@ footer-translate = 翻訳に協力
 # alternative"、rox が実際に取れる検索語。英語では 59 文字で、Google の表示幅で
 # 切れずに収まる。訳にも同じ予算があり、プラットフォーム名を 1 つ落とすのが
 # いちばん安く場所を空ける手。
-site-tagline = rox - Linux、macOS、Windows 向けの Foobar2000 代替
+site-tagline = rox - Linux、macOS、Windows 向けのネイティブ音楽プレイヤー
 
 # 英語で 160 文字未満。Google が節の途中で切らずに全部出すため。日本語は
 # ピクセル幅の予算に対しておよそ 2 倍で数えられるので、今の一文はその換算で
@@ -109,7 +109,7 @@ site-description = 大きく、丁寧にタグ付けされたローカルライ�
 # テキストとして画像に焼き込まれている。だから代替テキストは、そこに実際に
 # 何が書いてあるかと、それが英語であることを言う。download-title、
 # workspaces-title、viz-title の image-alt も同じ。
-social-image-alt = rox のロゴと、その下に英語で「If Foobar2000 was made in the current year.」の一文
+social-image-alt = rox のロゴと、その下に英語で「The music player you want to use.」の一文。その下に、カバーアートとプレイリストを表示した rox プレイヤー
 
 # 同梱ワークスペースの数を綴ったもの。10 未満の数字は文の途中だと仕様書のように
 # 読めるので、どの数を綴るかは言語ごとに決める。数に触れる文はどれも
@@ -584,7 +584,7 @@ stats-note-week = 週は月曜から日曜までです。進行中の週は出�
 
 download-title = Linux、macOS、Windows 向けの rox をダウンロード
     .description = Linux、macOS、Windows 向けの rox を無料でダウンロード。プラットフォームと形式を選ぶだけ、アカウント不要。AGPL のオープンソース。
-    .image-alt = rox のロゴと、その下に英語で「Download for Linux, macOS and Windows.」の一文
+    .image-alt = rox のロゴと、その下に英語で「Download rox for Linux, macOS or Windows.」の一文。その下に、カバーアートとプレイリストを表示した rox プレイヤー
 
 download-h1 = rox をダウンロード
     .lede = プラットフォームと形式を選ぶだけ。アカウントは要らず、閉じれば裏で動くものも残りません。
@@ -757,6 +757,7 @@ platform-more = [どんな見た目か](/#looks)、[Foobar2000 との比較全�
 
 linux = rox - Linux 向けのネイティブ音楽プレイヤー
     .description = 大きなローカルライブラリのためのネイティブ Linux 音楽プレイヤー。AUR と Nix flake、Wayland と X11、ALSA の排他出力、MPRIS のメディアキー、そして 5 万曲でもウィンドウが 1 秒未満で出ます。
+    .image-alt = rox のロゴと、その下に英語で「A music player for Linux that was built for Linux.」の一文。その下に Phosphor ワークスペースの rox プレイヤー。緑の等幅文字で、曲リストの下にシークバーと波形
     .h1 = Linux のために作られた Linux の音楽プレイヤー
     .lede = 移植でも、Electron のラッパーでも、Wine の Foobar2000 でもありません。Linux を三番目ではなく本命のターゲットとして扱う、1 つのネイティブバイナリです。
     .aside = 頼んだ値ではなく、サウンドカードが実際に受けた値を返してくる排他出力。そしてここで組んだ見た目を、Windows を使っている人にそのまま渡せること。Linux でそれを諦めてきたのなら、ここにあります。
@@ -794,6 +795,7 @@ linux-limit-plugins = [プラグイン](/plugins) が加えられるのは音楽
 
 windows = rox - インストールしてもポータブルでも使える Windows 音楽プレイヤー
     .description = 大きなローカルライブラリのためのネイティブ Windows 音楽プレイヤー。セットアップかポータブルな zip、WASAPI の排他出力、深いタグ編集、そして自分で組むパネル。
+    .image-alt = rox のロゴと、その下に英語で「A music player for Windows, from someone who left Windows.」の一文。その下に Llama ワークスペースの rox プレイヤー。緑の曲リストの上に Winamp 風のスペクトラムアナライザー
     .h1 = Windows を離れた人間が作った Windows の音楽プレイヤー
     .lede = Windows は Foobar2000 の本拠地で、そこでの出来はとてもいい。このページはそれを正直に認めた上で、それでも rox を試す理由を具体的に書きます。
     .aside = ここで組んだものは 1 つのファイルで、隣の Linux や Mac のマシンでもそのまま開きます。週末をかけた設定が 1 つの OS に取り残された経験があるなら、そこが午後をかける価値のある部分です。
@@ -826,6 +828,7 @@ windows-limit-plugins = [プラグイン](/plugins) が加えられるのは音�
 
 macos = rox - macOS 向けのネイティブ音楽プレイヤー
     .description = 大きなローカルライブラリのためのネイティブ macOS 音楽プレイヤー。Apple Silicon、署名と公証済み、システムのメニューバーにメニュー、CoreAudio の排他出力、そして深いタグ編集。
+    .image-alt = rox のロゴと、その下に英語で「A native music player for macOS.」の一文。その下に Evergreen ワークスペースの rox プレイヤー。アルバムカバーが並ぶホーム画面と、右側に再生中の曲のアート
     .h1 = macOS 向けのネイティブ音楽プレイヤー
     .lede = Foobar2000 には今や本物の Mac ビルドがあります。Mac に無いのは、Windows であれを設定させていた理由のほうです。
     .aside = macOS が置く場所にあるメニュー、好きに並べられる 50 種類ほどのパネル、そしてようこそウィンドウからクリック 1 つで着られる完成した見た目が { workspace-count } 個。プレイヤーを設定する時間そのものが好きなら、ここにあるのはそれです。
@@ -897,6 +900,7 @@ best-closer = 自分のコレクションで測ってみる
 musicbee-breadcrumb = MusicBee の代替
 musicbee-title = { $year } 年、Linux と macOS で使える MusicBee の代替
     .description = MusicBee は Windows 専用です。rox は Linux、macOS、Windows で動く、大きなローカルライブラリのためのネイティブプレイヤーで、深いタグ編集と自分で組むレイアウトを備えます。MusicBee のほうが優れている点も書いています。
+    .image-alt = rox のロゴと、その下に英語で「A MusicBee alternative that isn't Windows-only.」の一文。その下に Metro ワークスペースの rox プレイヤー。アルバムカバーのグリッドと、右側に再生中のアルバムのアート
 
 musicbee-h1 = Windows 専用ではない MusicBee の代替
     .lede = Linux や Mac から見た MusicBee の問題は、優秀なのにそこに無いことです。このページは、何が実際に移せて何が移せないかの話です。
@@ -935,6 +939,7 @@ musicbee-closer = 自分のライブラリで試す
 
 catrox-title = CaTRoX を、ネイティブプレイヤーとして作り直す
     .description = foobar2000 の CaTRoX テーマ、その作者、そしてあの見た目を Windows も Wine も下に敷かずに Linux と macOS でネイティブに動かすのに何が要ったか。
+    .image-alt = rox のロゴと、その下に英語で「CaTRoX, without Windows underneath it.」の一文。その下に CaTRoX ワークスペースの rox プレイヤー。ディスク型のアルバムカバーの横に、アルバムごとにまとめた曲リスト
 
 catrox-h1 = Windows を下に敷かない CaTRoX
     .lede = rox には CaTRoX ワークスペースが同梱されています。これはその理由と、その仕事の上に立たせてもらっている人たちについてのページです。
@@ -1018,6 +1023,7 @@ cue-closer = 分けずに置いてきた棚に向ける
 fb-breadcrumb = Foobar2000 の代替
 fb-title = { $year } 年、Linux、macOS、Windows 向けの Foobar2000 代替
     .description = Foobar2000 はパネルレイアウト、深いタグ編集、テーマのコミュニティを正しくやり、そのほとんどを Windows に置き去りにしました。rox はその 3 つを Linux と macOS へ運ぶ、ネイティブでオープンソースのプレイヤーです。
+    .image-alt = rox のロゴと、その下に英語で「A Foobar2000 alternative that runs everywhere.」の一文。その下に Foobar ワークスペースの rox プレイヤー。アーティストとアルバムの列の横に、アルバムごとにまとめた曲リスト
 
 fb-h1 = どこでも動く Foobar2000 の代替
     .lede = Foobar2000 は、他がまず同時にはやらない 3 つを正しくやり、そのうち 2 つを Windows に置き去りにしました。rox は 3 つとも運び切ろうという試みです。
@@ -1093,6 +1099,7 @@ fb-closer = 自分のライブラリで試す
 mp3tag-breadcrumb = Mp3tag の代替
 mp3tag-title = { $year } 年、Linux と macOS で使える Mp3tag の代替
     .description = FLAC、MP3、MP4 をまたぐ一括タグ編集、散らかったインポート用のファイルごとのグリッド、ファイル自体に書き込むレーティング、そして元ファイルをその場で書き換えない書き込み経路。
+    .image-alt = rox のロゴと、その下に英語で「A tag editor you can point at ten thousand files.」の一文。その下に、8 曲を選択した rox プレイヤーと、その横に開いたタグエディター
 
 mp3tag-h1 = 1 万ファイルに向けられるタグエディター
     .lede = タグエディターと言うとき多くの人が指すのが Mp3tag で、その Linux ビルドはありません。rox には本格的なエディターが内蔵されていて、書き込み経路は「たいてい上手くいく」では足りない規模の一括処理を想定して作られています。
@@ -1138,7 +1145,7 @@ mp3tag-closer = 避けてきたフォルダーに向ける
 viz-breadcrumb = 音楽ビジュアライザー
 viz-title = プレイヤーに内蔵された音楽ビジュアライザー - rox
     .description = スペクトラム、波形、VU のパネル、パネルの中でもアプリ全体の背後でも回せる Milkdrop のプリセット、そして再生中の音声から取り出して好きなところへルーティングする名前付きシグナルが駆動する WGSL シェーダー。
-    .image-alt = rox のロゴと、その下に英語で「Signals off the music, shaders on every surface.」の一文
+    .image-alt = rox のロゴと、その下に英語で「A visualizer that lives in the player.」の一文。その下に、光る水平線のまわりに琥珀色の輪を描く Milkdrop のプリセット
 
 viz-h1 = プレイヤーの中に住むビジュアライザー
     .lede = たいていのプレイヤーはスペクトラムアナライザーを出して終わりです。rox にはそのパネルがあり、20 年分のプリセットを回す Milkdrop エンジンがあり、その下に変調の層があります。音声から取り出した名前付きシグナルを、自分で書いたシェーダーの入力へルーティングし、テーマの残りと同じファイルに保存します。
@@ -1201,6 +1208,7 @@ viz-closer = 自分のライブラリで試す
 
 neko-title = NekoRoX、foobar2000 のテーマを、ネイティブに作り直す
     .description = NekoRoX は foobar2000 向けの CaTRoX フォークでした。独自のパネル、同期歌詞、Discord プレゼンス、Last.fm ツール。今は保管庫入りで、rox はその作者が代わりに作ったネイティブプレイヤーです。
+    .image-alt = rox のロゴと、その下に英語で「NekoRoX, the foobar2000 theme, and where it went.」の一文。その下に、foobar2000 で動く NekoRoX テーマ。アルバムアートのカバーフローの横に、星のレーティング付きの曲リスト
 
 neko-h1 = NekoRoX、foobar2000 のテーマと、その行き先
     .lede = NekoRoX は foobar2000 のテーマでした。CaTRoX のフォークに、10 年分のパネルとプラグインと修正を積み上げたもの。保守できなくなるまで [catlinman](https://github.com/catlinman) として保守していました。rox はその代わりに作ったもので、既定の見た目はあのレイアウトをゼロから作り直したものです。
@@ -1350,6 +1358,7 @@ ctl-closer = ソケットクライアントを持ってくる
 
 plg-title = rox のプラグイン: どんな音楽のソースもプレイヤーに持ち込む
     .description = rox のプラグインは外の音楽ソースをプレイヤーに持ち込み、レンダラーはその中に絵を描きます。どちらもどうインストールし、サンドボックスが何を抑え、何を承認し、自分のものをどう書くか。
+    .image-alt = rox のロゴと、その下に英語で「Bring the rest of your music in.」の一文。その下に、Internet Archive プラグインを閲覧している rox プレイヤー。ダウンロード数の多いリリースが一列に並ぶ
 plg-breadcrumb = プラグイン
 plg-h1 = 残りの音楽を持ち込む
     .lede = プラグインは、外部の音楽のソースを 1 つ rox に持ち込みます。rox はそのソースを閲覧し、検索し、ギャップレスで再生し、頼んだものをキープします。ディスク上のファイルと同じパネル、同じキューの中でです。
@@ -1424,6 +1433,7 @@ plg-closer = 1 つ試す
 
 strm-title = rox のストリーミング: Subsonic、ラジオ、Icecast
     .description = rox が Subsonic サーバーとネットラジオを手元のファイルと並べて再生し、局の曲を巻き戻して保存し、スクロブルし、自分の出力を Icecast に配信する仕組み。
+    .image-alt = rox のロゴと、その下に英語で「Music that isn't on your disk.」の一文。その下に、曲が横に並んだラジオ局のバッファ。再生位置はライブから 4 分 48 秒遅れ
 
 strm-h1 = ディスクに無い音楽
     .lede = Subsonic サーバー、ラジオ局、プラグインのカタログが、手元のファイルと同じライブラリ、キュー、履歴に入ります。rox が再生しているものを Icecast サーバーに送り出すこともできます。
@@ -1474,6 +1484,7 @@ strm-closer = サーバーに向ける
 
 setup-title = rox の組み方: タグ付けの机、ミニプレーヤー、ビジュアルの装置
     .description = 1 つの用途に合わせた rox の 6 通りの組み方。タグ付けの机、リスニングルーム、ミニプレーヤー、ビジュアルの装置、リモコンで動かすプレイヤー、持ち運べるコピーと、それぞれに必要なパネル、ウィンドウ、設定。
+    .image-alt = rox のロゴと、その下に英語で「Six ways to set it up.」の一文。その下に、タグ付けの机のライブラリの健全性パネル。タグが全部そろった曲の割合と、各項目に欠けているもの
 
 setup-h1 = 6 通りの組み方
     .lede = rox はパネル、ウィンドウ、レイアウトで組み立てるもので、同梱のワークスペースは出発点です。以下の組み方はそれぞれ 1 つの用途に向けたもので、必要なパネル、ウィンドウ、設定をまとめてあります。

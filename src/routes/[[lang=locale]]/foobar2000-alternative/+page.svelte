@@ -2,9 +2,8 @@
   import type { PageData } from './$types'
   import DownloadButton from '$components/DownloadButton.svelte'
   import LookShot from '$components/LookShot.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { YEAR } from '$data/site'
   import { WORKSPACE_COUNT } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
@@ -12,9 +11,6 @@
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
-
-  const TITLE = t('fb-title', { year: YEAR })
-  const DESCRIPTION = t('fb-title.description')
 
   const ROWS = [
     { key: 'fb-row-linux', win: 'rox' },
@@ -29,16 +25,13 @@
   ]
 </script>
 
-<Meta
-  title={t('fb-breadcrumb')}
-  fullTitle={TITLE}
-  description={DESCRIPTION}
-/>
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
+<PageHead
+  key="fb-title"
+  args={{ year: YEAR }}
   breadcrumb={t('fb-breadcrumb')}
+  release={data.release}
+  image="/social/foobar2000.png"
+  imageAlt={t('fb-title.image-alt')}
 />
 
 <section class="shell narrow intro">

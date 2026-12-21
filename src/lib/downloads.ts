@@ -8,6 +8,7 @@
  */
 
 import { CHANNELS } from '../data/channels'
+import { githubJson } from './github'
 
 const API = 'https://api.github.com/repos/zealsprince/rox/releases'
 const PER_PAGE = 100
@@ -48,17 +49,7 @@ export async function fetchReleases(token?: string): Promise<ApiRelease[]> {
   const out: ApiRelease[] = []
 
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const res = await fetch(`${API}?per_page=${PER_PAGE}&page=${page}`, {
-      headers: {
-        'accept': 'application/vnd.github+json',
-        'user-agent': 'rox.music-build',
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-      },
-    })
-    if (!res.ok)
-      throw new Error(`GitHub API returned ${res.status} ${res.statusText}`)
-
-    const batch = await res.json() as ApiRelease[]
+    const batch = await githubJson<ApiRelease[]>(`${API}?per_page=${PER_PAGE}&page=${page}`, token)
     out.push(...batch)
     if (batch.length < PER_PAGE)
       break

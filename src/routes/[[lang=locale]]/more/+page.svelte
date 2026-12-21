@@ -1,20 +1,20 @@
 <script lang="ts">
+  import type { PageData } from './$types'
   import Callout from '$components/Callout.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { SIDE_PAGES } from '$data/pages'
   import { YEAR } from '$data/site'
   import { i18n } from '$lib/i18n/context'
 
+  const { data }: { data: PageData } = $props()
+
   const { t, href } = i18n()
 
   const TITLE = t('more-title')
-  const DESCRIPTION = t('more-title.description')
 </script>
 
-<Meta title={t('nav-more')} fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData name={TITLE} description={DESCRIPTION} breadcrumb={t('nav-more')} />
+<PageHead key="more-title" breadcrumb={t('nav-more')} release={data.release} />
 
 <section class="shell narrow intro">
   <h1>{TITLE}</h1>

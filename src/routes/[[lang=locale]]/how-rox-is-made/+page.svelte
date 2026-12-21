@@ -1,9 +1,8 @@
 <script lang="ts">
   import type { PageData } from './$types'
   import DownloadButton from '$components/DownloadButton.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
@@ -11,16 +10,9 @@
   const { t } = i18n()
 
   const TITLE = t('made-title')
-  const DESCRIPTION = t('made-title.description')
 </script>
 
-<Meta title={TITLE} fullTitle={TITLE} description={DESCRIPTION} />
-<StructuredData
-  release={data.release}
-  name={TITLE}
-  description={DESCRIPTION}
-  breadcrumb={TITLE}
-/>
+<PageHead key="made-title" breadcrumb={TITLE} release={data.release} />
 
 <section class="shell narrow intro">
   <h1>{t('made-h1')}</h1>

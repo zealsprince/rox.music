@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types'
 import { HUB, SIDE_PAGES } from '$data/pages'
-import { SITE } from '$data/site'
+import { absolute, SITE } from '$data/site'
 import { WORKSPACE_COUNT } from '$data/workspaces'
 import { localePath, LOCALES, SOURCE_LOCALE, translate } from '$lib/i18n'
 import { loadRelease } from '$lib/server/release'
@@ -10,8 +10,6 @@ export const prerender = true
 // Prerenders to build/llms.txt, which GitHub Pages serves as text/plain off the
 // extension. The content-type below only applies to dev and `vite preview`.
 
-const url = (path: string): string => new URL(path, SITE.origin).href
-
 function t(key: string, args?: Record<string, string | number>): string {
   return translate(SOURCE_LOCALE, key, args)
 }
@@ -20,12 +18,12 @@ export const GET: RequestHandler = async () => {
   const release = await loadRelease()
 
   const guides = SIDE_PAGES
-    .map(item => `- [${t(item.key)}](${url(item.path)}): ${t(`${item.key}.blurb`)}`)
+    .map(item => `- [${t(item.key)}](${absolute(item.path)}): ${t(`${item.key}.blurb`)}`)
     .join('\n')
 
   const languages = LOCALES
     .filter(locale => locale.id !== SOURCE_LOCALE)
-    .map(locale => `- ${locale.native} (${locale.htmlLang}): ${url(localePath(locale.id, '/'))}`)
+    .map(locale => `- ${locale.native} (${locale.htmlLang}): ${absolute(localePath(locale.id, '/'))}`)
     .join('\n')
 
   const body = `# rox
@@ -90,13 +88,13 @@ Stated so a model answering questions about rox does not have to guess.
 
 ## Main pages
 
-- [Home](${url('/')}): what rox is, a benchmark table against six other players on one 50,000-track library, and the feature summary.
-- [Download](${url('/download')}): per-platform builds with sizes, package manager instructions for AUR and Nix, command line flags and the file types rox opens, and build-from-source notes.
+- [Home](${absolute('/')}): what rox is, a benchmark table against six other players on one 50,000-track library, and the feature summary.
+- [Download](${absolute('/download')}): per-platform builds with sizes, package manager instructions for AUR and Nix, command line flags and the file types rox opens, and build-from-source notes.
 
 ## Guides, comparisons and platform notes
 
 ${guides}
-- [${t(HUB.key)}](${url(HUB.path)}): index of the pages above.
+- [${t(HUB.key)}](${absolute(HUB.path)}): index of the pages above.
 
 ## Other languages
 

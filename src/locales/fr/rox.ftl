@@ -103,7 +103,7 @@ footer-translate = Aider à traduire
 # anglais, pour que Google l'affiche en entier ; une traduction a le même
 # budget, et lâcher un nom de plateforme est le moyen le moins cher de faire de
 # la place.
-site-tagline = rox - alternative à Foobar2000 pour Linux, macOS, Windows
+site-tagline = rox - un lecteur de musique natif pour Linux, macOS, Windows
 
 # Sous 160 caractères, sinon Google coupe en plein milieu de la phrase. Les
 # plateformes sont déjà dans le titre, ce qui libère la place pour ce que le
@@ -114,7 +114,7 @@ site-description = Lecteur de musique natif pour grandes bibliothèques locales 
 # pour toutes les langues, et la phrase y est incrustée en anglais. L'alt doit
 # donc dire ce qui est réellement écrit, et dire que c'est de l'anglais. Vaut
 # pareil pour download-title, workspaces-title et viz-title.
-social-image-alt = Le logo rox au-dessus de la phrase en anglais : if Foobar2000 was made in the current year
+social-image-alt = Le logo rox au-dessus de la phrase en anglais : the music player you want to use. En dessous, le lecteur rox avec des pochettes d'albums et une playlist
 
 # Le nombre d'espaces de travail livrés, écrit en toutes lettres. Un chiffre
 # sous dix se lit comme une fiche technique en plein milieu d'une phrase, et
@@ -599,7 +599,7 @@ stats-note-week = Les semaines vont du lundi au dimanche. Celle en cours n'appar
 
 download-title = Télécharger rox pour Linux, macOS ou Windows
     .description = Télécharge rox gratuitement pour Linux, macOS ou Windows. Choisis ta plateforme et ton format, sans compte. Open source sous AGPL.
-    .image-alt = Le logo rox au-dessus de la phrase en anglais : download for Linux, macOS and Windows
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : download rox for Linux, macOS or Windows. En dessous, le lecteur rox avec des pochettes d'albums et une playlist
 
 download-h1 = Télécharger rox
     .lede = Choisis ta plateforme et ton format. Pas de compte, rien qui tourne en arrière-plan une fois fermé.
@@ -772,6 +772,7 @@ platform-more = Plus sur [à quoi il ressemble](/#looks), la [comparaison compl�
 
 linux = rox - un lecteur de musique natif pour Linux
     .description = Un lecteur de musique Linux natif pour les grandes bibliothèques locales. Sur l'AUR et en flake Nix, Wayland et X11, sortie exclusive ALSA, touches multimédias MPRIS, et une fenêtre en moins d'une seconde à 50 000 pistes.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : a music player for Linux that was built for Linux. En dessous, le lecteur rox dans l'espace de travail Phosphor, du texte vert en monospace avec une liste de pistes au-dessus d'une barre de navigation et d'une forme d'onde
     .h1 = Un lecteur de musique pour Linux, conçu pour Linux
     .lede = Pas un portage, pas une enveloppe Electron, et pas Foobar2000 sous Wine. Un binaire natif qui traite Linux comme une cible de premier ordre plutôt que comme la troisième.
     .aside = Une sortie exclusive qui rapporte ce que la carte son a réellement accepté plutôt que ce que tu lui as demandé, et une apparence que tu construis ici et transmets à quelqu'un sous Windows. Si c'est le genre de chose dont Linux t'a privé, c'est ici que ça se trouve.
@@ -809,6 +810,7 @@ linux-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique, d
 
 windows = rox - un lecteur de musique pour Windows, installé ou portable
     .description = Un lecteur de musique Windows natif pour les grandes bibliothèques locales. Un installeur ou un zip portable, la sortie exclusive WASAPI, une édition de tags approfondie, et des panneaux que tu composes toi-même.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : a music player for Windows, from someone who left Windows. En dessous, le lecteur rox dans l'espace de travail Llama, avec un analyseur de spectre façon Winamp au-dessus d'une liste de pistes verte
     .h1 = Un lecteur de musique pour Windows, par quelqu'un qui a quitté Windows
     .lede = Foobar2000 est chez lui sous Windows, et il y est très bon. Cette page est honnête là-dessus, et sur les raisons précises pour lesquelles tu pourrais quand même vouloir rox.
     .aside = Ce que tu construis ici tient dans un fichier, et il s'ouvre à l'identique sur la machine Linux ou Mac posée à côté. Si tu as déjà vu une configuration montée en un week-end rester coincée sur un seul système, c'est ça qui vaut bien un après-midi.
@@ -841,6 +843,7 @@ windows-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique,
 
 macos = rox - un lecteur de musique natif pour macOS
     .description = Un lecteur de musique macOS natif pour les grandes bibliothèques locales. Apple Silicon, signé et notarisé, menus dans la barre système, sortie exclusive CoreAudio, et édition de tags approfondie.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : a native music player for macOS. En dessous, le lecteur rox dans l'espace de travail Evergreen, avec une page d'accueil de pochettes et à droite la pochette du morceau en cours
     .h1 = Un lecteur de musique natif pour macOS
     .lede = Foobar2000 a désormais un vrai build Mac. Ce qu'il n'a pas sur Mac, c'est la raison pour laquelle les gens le configuraient sous Windows.
     .aside = Des menus là où macOS les place, une cinquantaine de types de panneaux à disposer comme tu veux, et { workspace-count } apparences complètes à un clic dans la fenêtre d'accueil. Si configurer le lecteur est la partie que tu préfères, tu es au bon endroit.
@@ -912,6 +915,7 @@ best-closer = Mesure-le sur ta propre collection
 musicbee-breadcrumb = Alternative à MusicBee
 musicbee-title = Une alternative à MusicBee pour Linux et macOS en { $year }
     .description = MusicBee est réservé à Windows. rox est un lecteur natif pour les grandes bibliothèques locales sous Linux, macOS et Windows, avec un tagage approfondi et une disposition que tu composes toi-même. Y compris ce que MusicBee fait toujours mieux.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : a MusicBee alternative that isn't Windows-only. En dessous, le lecteur rox dans l'espace de travail Metro, avec une grille de pochettes et à droite la pochette de l'album en cours
 
 musicbee-h1 = Une alternative à MusicBee qui ne se limite pas à Windows
     .lede = Le problème de MusicBee, vu depuis une machine Linux ou Mac, c'est qu'il est excellent et qu'il n'est pas là. Cette page parle de ce qui se transpose vraiment et de ce qui ne se transpose pas.
@@ -950,6 +954,7 @@ musicbee-closer = Mets-le à l'épreuve de ta propre bibliothèque
 
 catrox-title = CaTRoX, reconstruit en lecteur natif
     .description = Le thème CaTRoX pour foobar2000, qui l'a construit, et ce qu'il a fallu pour faire tourner cette apparence nativement sous Linux et macOS, sans Windows ni Wine en dessous.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : CaTRoX, without Windows underneath it. En dessous, le lecteur rox dans l'espace de travail CaTRoX, avec une pochette en forme de disque à côté d'une liste de pistes groupée par album
 
 catrox-h1 = CaTRoX, sans Windows en dessous
     .lede = rox est livré avec un espace de travail CaTRoX. Voici pourquoi, et à qui il le doit.
@@ -1034,6 +1039,7 @@ cue-closer = Pointe-le sur l'étagère que tu n'as jamais découpée
 fb-breadcrumb = Alternative à Foobar2000
 fb-title = Une alternative à Foobar2000 pour Linux, macOS et Windows en { $year }
     .description = Foobar2000 a réussi les dispositions en panneaux, le tagage approfondi et une culture du thème, et en a laissé l'essentiel coincé sous Windows. rox est un lecteur natif et open source qui porte les trois vers Linux et macOS.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : a Foobar2000 alternative that runs everywhere. En dessous, le lecteur rox dans l'espace de travail Foobar, avec des colonnes d'artistes et d'albums à côté d'une liste de pistes groupée par album
 
 fb-h1 = Une alternative à Foobar2000 qui tourne partout
     .lede = Foobar2000 a réussi trois choses que presque rien d'autre ne réussit à la fois, et en a laissé deux coincées sous Windows. rox est la tentative de faire passer les trois.
@@ -1109,6 +1115,7 @@ fb-closer = Mets-le à l'épreuve de ta propre bibliothèque
 mp3tag-breadcrumb = Alternative à Mp3tag
 mp3tag-title = Une alternative à Mp3tag pour Linux et macOS en { $year }
     .description = Édition de tags par lots sur FLAC, MP3 et MP4, une grille par fichier pour les imports en désordre, des notes écrites dans les fichiers eux-mêmes, et un chemin d'écriture qui ne modifie jamais un original sur place.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : a tag editor you can point at ten thousand files. En dessous, le lecteur rox avec huit pistes sélectionnées et l'Éditeur de tags ouvert à côté
 
 mp3tag-h1 = Un éditeur de tags que tu peux pointer sur dix mille fichiers
     .lede = Mp3tag est l'outil auquel la plupart des gens pensent quand ils disent éditeur de tags, et il n'en existe pas de build Linux. rox embarque un éditeur complet, et un chemin d'écriture pensé pour le cas où un lot est assez gros pour que « ça marche en général » ne suffise plus.
@@ -1154,7 +1161,7 @@ mp3tag-closer = Pointe-le sur le dossier que tu évites
 viz-breadcrumb = Visualisation musicale
 viz-title = Une visualisation musicale intégrée au lecteur - rox
     .description = Panneaux de spectre, de forme d'onde et VU-mètre, préréglages Milkdrop dans un panneau ou derrière toute l'application, et des shaders WGSL pilotés par des signaux nommés que tu tires de l'audio en cours et achemines où tu veux.
-    .image-alt = Le logo rox au-dessus de la phrase en anglais : signals off the music, shaders on every surface
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : a visualizer that lives in the player. En dessous, un préréglage Milkdrop qui dessine des anneaux ambre autour d'une ligne d'horizon lumineuse
 
 viz-h1 = Une visualisation qui vit dans le lecteur
     .lede = La plupart des lecteurs te donnent un analyseur de spectre et s'arrêtent là. rox a ces panneaux, un moteur Milkdrop pour vingt ans de préréglages, et en dessous une couche de modulation : des signaux nommés tirés de l'audio, acheminés vers des entrées de shaders que tu écris toi-même, enregistrés dans le fichier même où vit le reste de ton thème.
@@ -1217,6 +1224,7 @@ viz-closer = Essaie-le sur ta propre bibliothèque
 
 neko-title = NekoRoX, le thème foobar2000, reconstruit en natif
     .description = NekoRoX était un fork de CaTRoX pour foobar2000 : panneaux maison, paroles synchronisées, présence Discord, outils Last.fm. Il est archivé désormais, et rox est le lecteur natif que son auteur a construit à la place.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : NekoRoX, the foobar2000 theme, and where it went. En dessous, le thème NekoRoX dans foobar2000, avec un défilé de pochettes à côté d'une liste de pistes notées en étoiles
 
 neko-h1 = NekoRoX, le thème foobar2000, et ce qu'il est devenu
     .lede = NekoRoX était un thème foobar2000 : un fork de CaTRoX avec dix ans de panneaux, de plugins et de correctifs empilés dessus. Je l'ai maintenu sous le nom [catlinman](https://github.com/catlinman) jusqu'à ce qu'il devienne impossible à maintenir. rox est ce que j'ai construit à la place, et son apparence par défaut est cette disposition reconstruite de zéro.
@@ -1366,6 +1374,7 @@ ctl-closer = Apporte un client socket
 
 plg-title = Des plugins pour rox : fais entrer n'importe quelle source musicale dans ton lecteur
     .description = Les plugins rox font entrer des sources de musique extérieures dans le lecteur, et les moteurs de rendu y dessinent des images. Comment les deux s'installent, ce que retient le bac à sable, ce que tu approuves, et comment écrire le tien.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : bring the rest of your music in. En dessous, le lecteur rox qui parcourt le plugin Internet Archive, avec une rangée de ses sorties les plus téléchargées
 plg-breadcrumb = Plugins
 plg-h1 = Fais entrer le reste de ta musique
     .lede = Un plugin apporte une source musicale extérieure dans rox. rox parcourt cette source, la cherche, la lit sans blanc et garde ce que tu lui demandes, dans les mêmes panneaux et la même file d'attente que les fichiers de ton disque.
@@ -1439,6 +1448,7 @@ plg-closer = Essaies-en un
 
 strm-title = Le streaming dans rox : Subsonic, radio et Icecast
     .description = Comment rox lit un serveur Subsonic et la radio sur Internet à côté de tes propres fichiers, revient en arrière et enregistre ce qu'une station joue, le scrobble, et diffuse sa propre sortie vers Icecast.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : music that isn't on your disk. En dessous, le tampon d'une station de radio dessiné comme une rangée de morceaux, la tête de lecture à 4 minutes 48 secondes du direct
 
 strm-h1 = De la musique qui n'est pas sur ton disque
     .lede = Un serveur Subsonic, une station de radio et le catalogue d'un plugin arrivent dans la même bibliothèque, la même file d'attente et le même historique que tes fichiers. Ce que rox joue peut aussi repartir vers un serveur Icecast.
@@ -1489,6 +1499,7 @@ strm-closer = Pointe-le vers ton serveur
 
 setup-title = Configurations de rox : poste d'étiquetage, mini-lecteur, installation visuelle
     .description = Six façons de configurer rox pour une tâche : un poste d'étiquetage, une salle d'écoute, un mini-lecteur, une installation visuelle, un lecteur piloté à distance et une copie portable, avec les panneaux, les fenêtres et les réglages de chacune.
+    .image-alt = Le logo rox au-dessus de la phrase en anglais : six ways to set it up. En dessous, le panneau Santé de la bibliothèque du poste d'étiquetage, avec la part de la bibliothèque taguée et ce qui manque à chaque champ
 
 setup-h1 = Six façons de le configurer
     .lede = rox est assemblé à partir de panneaux, de fenêtres et de dispositions, et les espaces de travail fournis sont des points de départ. Chaque configuration ci-dessous fait un seul travail, avec les panneaux, les fenêtres et les réglages qui la composent.

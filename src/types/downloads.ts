@@ -30,8 +30,4 @@ export interface Downloads {
   /** Null until enough weekly snapshots have accumulated to be worth drawing. */
   byWeek: Strip | null
   weekLeads: boolean
-  /** True when the counts came from the checked-in fallback, not the API. */
-  stale: boolean
-  /** True when the weekly strip is synthetic. Dev only, never set in a build. */
-  mocked: boolean
 }

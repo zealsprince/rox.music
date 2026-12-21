@@ -1,26 +1,16 @@
-import type { ScreenshotManifest } from '$data/images'
 import type { RequestHandler } from './$types'
 import { HUB, SIDE_PAGES } from '$data/pages'
-import manifest from '$data/screenshots.generated.json'
+import { shot } from '$data/shots'
 import { SITE } from '$data/site'
 import { alternates, SOURCE_LOCALE } from '$lib/i18n'
 import { loadRelease } from '$lib/server/release'
 
 export const prerender = true
 
-// Widest webp variant for a screenshot id, as an absolute URL.
-function shot(id: string): string {
-  const entry = (manifest as ScreenshotManifest)[id]
-  if (!entry)
-    throw new Error(`no screenshot "${id}" in the manifest, run: npm run images`)
-  const widest = entry.widths[entry.widths.length - 1]
-  return new URL(`${entry.path}-${widest}.webp`, SITE.origin).href
-}
-
 // Paths carry no trailing slash, matching `trailingSlash: 'never'` and the
 // canonical tags.
 const PATHS = [
-  { path: '/', priority: '1.0', changefreq: 'monthly', images: ['default', 'foobar', 'plugins'] },
+  { path: '/', priority: '1.0', changefreq: 'monthly', images: ['default', 'foobar'] },
   { path: '/download', priority: '0.9', changefreq: 'weekly', images: [] },
   { path: HUB.path, priority: '0.4', changefreq: 'monthly', images: [] },
   ...SIDE_PAGES.map(item => ({

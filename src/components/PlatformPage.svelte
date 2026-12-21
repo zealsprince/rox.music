@@ -2,10 +2,9 @@
   import type { PlatformPage } from '$data/platform-pages'
   import type { Release } from '$types/release'
   import DownloadButton from '$components/DownloadButton.svelte'
-  import Meta from '$components/Meta.svelte'
+  import PageHead from '$components/PageHead.svelte'
   import PlatformIcon from '$components/PlatformIcon.svelte'
   import Rich from '$components/Rich.svelte'
-  import StructuredData from '$components/StructuredData.svelte'
   import { PLATFORM_BY_ID } from '$data/platforms'
   import { WORKSPACE_COUNT } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
@@ -26,16 +25,13 @@
   const ARGS = { count: WORKSPACE_COUNT }
 </script>
 
-<Meta
-  title={label}
-  fullTitle={t(page.key, ARGS)}
-  description={t(`${page.key}.description`, ARGS)}
-/>
-<StructuredData
-  {release}
-  name={t(page.key, ARGS)}
-  description={t(`${page.key}.description`, ARGS)}
+<PageHead
+  key={page.key}
+  args={ARGS}
   breadcrumb={t('platform-breadcrumb', { platform: label })}
+  {release}
+  image="/social/{page.id}.png"
+  imageAlt={t(`${page.key}.image-alt`)}
 />
 
 <section class="shell narrow intro">

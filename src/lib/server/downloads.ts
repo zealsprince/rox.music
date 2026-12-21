@@ -7,65 +7,46 @@ import { dev } from '$app/environment'
 import { channelsFor } from '$data/channels'
 import { PLATFORMS } from '$data/platforms'
 import { countReleases, fetchReleases, weeklyBuckets } from '$lib/downloads'
+import { cached } from '$lib/server/github'
 import { mockHistory, mockWeeks } from '$lib/server/mock-history'
 
 const CACHE = path.resolve('src/data/downloads.generated.json')
 const FALLBACK = path.resolve('src/data/downloads.fallback.json')
 const HISTORY = path.resolve('src/data/downloads.history.json')
-const CACHE_TTL_MS = 60 * 60 * 1000
 
 const MIN_WEEKS_VISIBLE = 4
 
 const MIN_WEEKS_DEFAULT = 26
 
-async function readCache(): Promise<CountedRelease[] | null> {
-  try {
-    const stat = await fs.stat(CACHE)
-    if (Date.now() - stat.mtimeMs > CACHE_TTL_MS)
-      return null
-    return JSON.parse(await fs.readFile(CACHE, 'utf-8')) as CountedRelease[]
-  }
-  catch {
-    return null
-  }
-}
-
-async function counts(): Promise<{ releases: CountedRelease[], stale: boolean }> {
-  const cached = await readCache()
-  if (cached)
-    return { releases: cached, stale: false }
-
-  try {
-    const counted = countReleases(await fetchReleases(process.env.GITHUB_TOKEN))
-    await fs.writeFile(CACHE, `${JSON.stringify(counted, null, 2)}\n`)
-    return { releases: counted, stale: false }
-  }
-  catch (error) {
-    console.warn(`[downloads] live fetch failed, falling back: ${(error as Error).message}`)
-    const raw = await fs.readFile(FALLBACK, 'utf-8')
-    return { releases: JSON.parse(raw) as CountedRelease[], stale: true }
-  }
+function counts(): Promise<CountedRelease[]> {
+  return cached({
+    name: 'downloads',
+    cache: CACHE,
+    fallback: FALLBACK,
+    fetch: async () => countReleases(await fetchReleases()),
+    valid: (value): value is CountedRelease[] => Array.isArray(value),
+  })
 }
 
 /**
  * The mock is gated on `dev` as well as on the variable, so a build with
  * ROX_MOCK_HISTORY set still reads the real file.
  */
-async function history(today: string): Promise<{ samples: Sample[], mocked: boolean }> {
+async function history(today: string): Promise<Sample[]> {
   const switched = process.env.ROX_MOCK_HISTORY
   if (dev && switched) {
     const weeks = mockWeeks(switched)
     console.warn(`[downloads] ROX_MOCK_HISTORY is on, inventing ${weeks} weeks`)
-    return { samples: mockHistory(today, weeks), mocked: true }
+    return mockHistory(today, weeks)
   }
 
   try {
     const parsed = JSON.parse(await fs.readFile(HISTORY, 'utf-8')) as History
-    return { samples: parsed.samples, mocked: false }
+    return parsed.samples
   }
   catch {
     // No history file before the first snapshot.
-    return { samples: [], mocked: false }
+    return []
   }
 }
 
@@ -110,8 +91,8 @@ function split(counts: Record<string, number>): Pick<Bucket, 'byPlatform' | 'tot
 
 export async function loadDownloads(): Promise<Downloads> {
   const today = new Date().toISOString().slice(0, 10)
-  const { releases: counted, stale } = await counts()
-  const { samples, mocked } = await history(today)
+  const counted = await counts()
+  const samples = await history(today)
 
   const byRelease = strip('release', counted.map(release => ({
     key: release.tag.replace(/^v/, ''),
@@ -132,7 +113,5 @@ export async function loadDownloads(): Promise<Downloads> {
     byRelease,
     byWeek,
     weekLeads: weeks.length >= MIN_WEEKS_DEFAULT,
-    stale,
-    mocked,
   }
 }
