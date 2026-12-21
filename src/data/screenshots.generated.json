@@ -1,24 +1,4 @@
 {
-  "hero": {
-    "width": 976,
-    "height": 912,
-    "widths": [
-      640,
-      976
-    ],
-    "path": "/screenshots/hero-dark",
-    "lightPath": "/screenshots/hero-light"
-  },
-  "plugins": {
-    "width": 1268,
-    "height": 1430,
-    "widths": [
-      640,
-      1024,
-      1268
-    ],
-    "path": "/screenshots/plugins-dark"
-  },
   "default": {
     "width": 2832,
     "height": 1752,
@@ -146,48 +126,6 @@
     ],
     "path": "/content/alpharox"
   },
-  "stream-station": {
-    "width": 1416,
-    "height": 876,
-    "widths": [
-      640,
-      1024,
-      1416
-    ],
-    "path": "/content/stream-station"
-  },
-  "setup-health": {
-    "width": 1416,
-    "height": 876,
-    "widths": [
-      640,
-      1024,
-      1416
-    ],
-    "path": "/content/setup-health"
-  },
-  "setup-tagging": {
-    "width": 1416,
-    "height": 876,
-    "widths": [
-      640,
-      1024,
-      1416
-    ],
-    "path": "/content/setup-tagging"
-  },
-  "setup-cinema": {
-    "width": 2560,
-    "height": 1440,
-    "widths": [
-      640,
-      1024,
-      1440,
-      1920,
-      2560
-    ],
-    "path": "/content/setup-cinema"
-  },
   "setup-mini-metro": {
     "width": 320,
     "height": 440,
@@ -203,18 +141,6 @@
       510
     ],
     "path": "/content/setup-mini-llama"
-  },
-  "setup-canvas": {
-    "width": 2560,
-    "height": 1440,
-    "widths": [
-      640,
-      1024,
-      1440,
-      1920,
-      2560
-    ],
-    "path": "/content/setup-canvas"
   },
   "setup-health-tiles": {
     "width": 708,

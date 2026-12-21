@@ -8,7 +8,7 @@
 // stay out of both repos, under ROX_CAPTURES.
 //
 // Output is committed, so a normal build needs neither sharp nor the rox
-// checkout.
+// checkout. A finished run also deletes encodes the manifest no longer lists.
 
 import type { Buffer } from 'node:buffer'
 import type { ScreenshotEntry, ScreenshotManifest } from '../src/data/images'
@@ -48,18 +48,11 @@ const CAPTURE_SOURCES: Source[] = LOOKS.map(look => (
 ))
 
 const SOURCES: Source[] = [
-  { id: 'hero', from: 'docs/screenshots/Preview_Dark.png' },
-  { id: 'plugins', from: 'docs/screenshots/Plugins_Dark.png' },
   { id: 'nekorox', from: 'nekorox.png', kind: 'content' },
   { id: 'alpharox', from: 'alpharox.png', kind: 'content' },
-  { id: 'stream-station', from: 'stream-station.png', kind: 'content' },
-  { id: 'setup-health', from: 'setup-health.png', kind: 'content' },
-  { id: 'setup-tagging', from: 'setup-tagging.png', kind: 'content' },
-  { id: 'setup-cinema', from: 'setup-cinema.png', kind: 'content' },
   { id: 'setup-mini-metro', from: 'setup-mini-metro.png', kind: 'content' },
   { id: 'setup-mini-llama', from: 'setup-mini-llama.png', kind: 'content' },
-  { id: 'setup-canvas', from: 'setup-canvas.png', kind: 'content' },
-  // Slices of the shots above, cut for the inner pages.
+  // Slices cut for the inner pages.
   { id: 'setup-health-tiles', from: 'setup-health-tiles.png', kind: 'content' },
   { id: 'setup-tag-editor', from: 'setup-tag-editor.png', kind: 'content' },
   { id: 'setup-cinema-slice', from: 'setup-cinema-slice.png', kind: 'content' },
@@ -141,25 +134,26 @@ async function encode(
   let lightStem: string | undefined
   let lightBytes = 0
   let lightBefore = 0
-  if (themed) {
-    try {
-      const lightRaw = await fs.readFile(path.join(place.in, lightPath(source.from)))
-      const lightMeta = await sharp(lightRaw).metadata()
-      if (lightMeta.width !== meta.width || lightMeta.height !== meta.height) {
-        // The manifest records one intrinsic size for both halves.
-        console.warn(
-          `[${source.id}] light variant is ${lightMeta.width}x${lightMeta.height}, `
-          + `dark is ${meta.width}x${meta.height}. Shoot the pair at one window size.`,
-        )
-      }
-      lightStem = `${source.id}-light`
-      const light = await encodeVariant(lightRaw, meta.width, place.out, lightStem, source.widths)
-      lightBytes = light.bytes
-      lightBefore = lightRaw.length
+  // Only a missing file means there's no light variant. A light capture that
+  // fails to encode has to stop the run, or the prune would take its old files.
+  const lightRaw = themed
+    ? await fs.readFile(path.join(place.in, lightPath(source.from))).catch(() => null)
+    : null
+
+  if (lightRaw) {
+    const lightMeta = await sharp(lightRaw).metadata()
+    if (lightMeta.width !== meta.width || lightMeta.height !== meta.height) {
+      // The manifest records one intrinsic size for both halves.
+      console.warn(
+        `[${source.id}] light variant is ${lightMeta.width}x${lightMeta.height}, `
+        + `dark is ${meta.width}x${meta.height}. Shoot the pair at one window size.`,
+      )
     }
-    catch {
-      lightStem = undefined
-    }
+
+    lightStem = `${source.id}-light`
+    const light = await encodeVariant(lightRaw, meta.width, place.out, lightStem, source.widths)
+    lightBytes = light.bytes
+    lightBefore = lightRaw.length
   }
 
   console.log(
@@ -179,6 +173,41 @@ async function encode(
       ...(lightStem ? { lightPath: `${place.url}/${lightStem}` } : {}),
     },
   }
+}
+
+// Runs after the manifest is written, so a run that threw never gets here. The
+// expected files come from the manifest, which also covers the entries a partial
+// run kept. Only `<stem>-<width>.avif|webp` names go, so anything else dropped
+// into the output dirs is left alone.
+async function prune(manifest: ScreenshotManifest): Promise<void> {
+  const expected = new Set<string>()
+  for (const entry of Object.values(manifest)) {
+    for (const stem of [entry.path, entry.lightPath]) {
+      if (!stem)
+        continue
+
+      for (const width of entry.widths) {
+        expected.add(`${stem}-${width}.avif`)
+        expected.add(`${stem}-${width}.webp`)
+      }
+    }
+  }
+
+  const places = new Map(Object.values(PLACES).map(place => [place.out, place]))
+  let removed = 0
+
+  for (const place of places.values()) {
+    for (const name of await fs.readdir(place.out)) {
+      if (!/-\d+\.(?:avif|webp)$/.test(name) || expected.has(`${place.url}/${name}`))
+        continue
+
+      await fs.rm(path.join(place.out, name))
+      console.log(`removed ${path.relative(process.cwd(), path.join(place.out, name))}`)
+      removed++
+    }
+  }
+
+  console.log(`${removed} stale file${removed === 1 ? '' : 's'} removed`)
 }
 
 async function main(): Promise<void> {
@@ -207,6 +236,7 @@ async function main(): Promise<void> {
   }
 
   await fs.writeFile(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`)
+  await prune(manifest)
 
   const withLight = Object.values(manifest).filter(e => e.lightPath).length
   console.log(
