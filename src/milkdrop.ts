@@ -7,9 +7,11 @@
 // Butterchurn gets no AudioContext. Its analysers are only built when it's
 // handed one, and every frame's waveform comes in through render().
 
+import type { Rgb } from './home/colour'
 import type { Tone } from './milkdrop/grade'
 import type { Preset } from './milkdrop/looks'
 import bundled from 'butterchurn'
+import { pixel } from './home/colour'
 import { createGrade } from './milkdrop/grade'
 import { LOOKS, ROTATION, start } from './milkdrop/looks'
 import { createSignal } from './milkdrop/signal'
@@ -39,8 +41,6 @@ export interface Engine {
   run: (on: boolean) => void
 }
 
-type Rgb = [number, number, number]
-
 function colourReader(root: HTMLElement): (css: string) => Rgb {
   const probe = document.createElement('span')
   probe.hidden = true
@@ -57,11 +57,7 @@ function colourReader(root: HTMLElement): (css: string) => Rgb {
       return [1, 1, 1]
 
     paint.fillStyle = '#000'
-    paint.fillStyle = getComputedStyle(probe).color
-    paint.fillRect(0, 0, 1, 1)
-    const [r, g, b] = paint.getImageData(0, 0, 1, 1).data
-
-    return [r / 255, g / 255, b / 255]
+    return pixel(paint, getComputedStyle(probe).color)
   }
 }
 
@@ -116,6 +112,7 @@ function mount(root: HTMLElement): Engine | null {
   let request = 0
 
   let on = false
+  let lost = false
   let frame = 0
   let last = 0
   let song = 0
@@ -336,6 +333,7 @@ function mount(root: HTMLElement): Engine | null {
   new ResizeObserver(resize).observe(view)
 
   shown.addEventListener('webglcontextlost', () => {
+    lost = true
     on = false
     cancelAnimationFrame(frame)
     frame = 0
@@ -351,6 +349,10 @@ function mount(root: HTMLElement): Engine | null {
 
   return {
     run(want: boolean): void {
+      // The canvas is gone with its context, and the still has taken over.
+      if (lost)
+        return
+
       on = want
       if (on && !frame) {
         last = 0

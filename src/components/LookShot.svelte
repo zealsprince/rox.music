@@ -72,7 +72,7 @@
   class="cut"
   class:follow
   {style}
-  data-looks={looks}
+  data-look-files={looks}
   data-widths={follow ? entry.widths.join(' ') : undefined}
 >
   <picture>

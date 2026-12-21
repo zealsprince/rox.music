@@ -11,7 +11,7 @@ interface Files {
 const root = document.documentElement
 
 function show(cut: HTMLElement): void {
-  const looks = JSON.parse(cut.dataset.looks ?? '{}') as Record<string, Files>
+  const looks = JSON.parse(cut.dataset.lookFiles ?? '{}') as Record<string, Files>
   const files = looks[root.dataset.look ?? ''] ?? looks.default
   const widths = (cut.dataset.widths ?? '').split(' ')
   if (!files || !widths[0])
@@ -32,7 +32,7 @@ function show(cut: HTMLElement): void {
 }
 
 export function wireLookShots(): void {
-  const cuts = [...document.querySelectorAll<HTMLElement>('[data-looks]')]
+  const cuts = [...document.querySelectorAll<HTMLElement>('[data-look-files]')]
   if (!cuts.length)
     return
 

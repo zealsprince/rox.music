@@ -176,7 +176,8 @@ function wireLightbox(looks: Look[], shots: string, choose: (id: string) => void
   const opener = document.querySelector<HTMLButtonElement>('[data-lightbox-open]')
   const frame = dialog?.querySelector<HTMLElement>('[data-lightbox-shots]')
   const apply = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-apply]')
-  if (!dialog || !opener || !frame || !apply || typeof dialog.showModal !== 'function')
+  const forward = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-step="1"]')
+  if (!dialog || !opener || !frame || !apply || !forward || typeof dialog.showModal !== 'function')
     return
 
   const index = dialog.querySelector<HTMLElement>('[data-lightbox-index]')!
@@ -212,6 +213,11 @@ function wireLightbox(looks: Look[], shots: string, choose: (id: string) => void
     index.textContent = `${pad(at + 1)} / ${pad(looks.length)}`
     name.textContent = look.name
     blurb.textContent = look.blurb
+
+    // A disabled button can't hold focus, and the browser would drop it on
+    // the page behind the dialog.
+    if (inUse && document.activeElement === apply)
+      forward.focus()
     apply.disabled = inUse
 
     reveal(frame, `${look.id}-${theme()}`, () => {
@@ -243,6 +249,14 @@ function wireLightbox(looks: Look[], shots: string, choose: (id: string) => void
     const id = root.dataset.look || looks[0].id
     show(Math.max(0, looks.findIndex(look => look.id === id)))
     dialog.showModal()
+
+    // Enter applies a workspace that can be applied. On the one in use the
+    // dialog is for looking through the others, so it starts on the step
+    // forward rather than on Close, where Enter would end the visit.
+    if (apply.disabled)
+      forward.focus()
+    else
+      apply.focus()
   })
 
   for (const step of dialog.querySelectorAll<HTMLButtonElement>('[data-lightbox-step]'))
@@ -252,20 +266,7 @@ function wireLightbox(looks: Look[], shots: string, choose: (id: string) => void
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
       show(at + (event.key === 'ArrowLeft' ? -1 : 1))
-      return
     }
-
-    // Enter applies the workspace on show. The dialog opens with focus on its
-    // close button, so leaving Enter to the focused button would close it. The
-    // step buttons keep their own Enter.
-    if (event.key !== 'Enter' || event.isComposing || (event.target as Element).closest('[data-lightbox-step]'))
-      return
-
-    event.preventDefault()
-    if (apply.disabled)
-      dialog.close()
-    else
-      apply.click()
   })
 
   // closedby="any" does this where it's supported. The sheet fills the dialog,

@@ -14,12 +14,13 @@
     <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
     <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#efeeea" media="(prefers-color-scheme: light)" />
-    %sveltekit.head%
-  </head>
-  <body data-sveltekit-preload-data="hover">
     <!--
       Sets the theme class and the chosen workspace before first paint, so it
-      has to stay inline. A stored theme wins over the OS preference.
+      has to stay inline. A stored theme wins over the OS preference, and a
+      workspace named by the link (/?workspace=foobar) wins over the stored one.
+      enhance.ts keeps that one and takes it off the address. It sits above
+      the stylesheets, which would hold it back, so the home page's early
+      capture request in Opening.svelte can read what it sets.
     -->
     <script>
       const root = document.documentElement
@@ -30,11 +31,18 @@
         root.classList.toggle('dark', dark)
         root.classList.toggle('light', !dark)
 
-        const look = localStorage.getItem('rox-look')
-        if (look && /^[a-z]+$/.test(look))
+        // hooks.server.ts fills in the ids. Anything else, from a mistyped
+        // link or a workspace that no longer ships, leaves the default on.
+        const looks = '%looks%'.split(' ')
+        const asked = new URLSearchParams(location.search).get('workspace')
+        const look = looks.includes(asked) ? asked : localStorage.getItem('rox-look')
+        if (looks.includes(look))
           root.dataset.look = look
       } catch {}
     </script>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
     %sveltekit.body%
   </body>
 </html>

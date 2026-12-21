@@ -2,6 +2,7 @@
 // static/js/enhance.js.
 
 import { wireFlair } from './enhance/flair'
+import { wireLanguagePickers } from './enhance/languages'
 import { wireLookShots } from './enhance/lookshots'
 import { wireWorkspaceViews } from './enhance/workspaces'
 
@@ -10,6 +11,7 @@ type PlatformId = 'linux' | 'macos' | 'windows'
 
 const STORAGE_KEY = 'rox-theme'
 const LOOK_KEY = 'rox-look'
+const LOOK_PARAM = 'workspace'
 
 function currentTheme(): Theme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
@@ -168,6 +170,20 @@ function wireLooks(): ((id: string) => void) | null {
     }
   }
 
+  // A link can name a workspace: /?workspace=foobar. app.html has already put it on
+  // the page. It's kept like a pick from the bar and taken off the address, so
+  // a reload can't undo a pick made after it.
+  const address = new URL(location.href)
+  const asked = address.searchParams.get(LOOK_PARAM)
+
+  if (asked !== null) {
+    if (ids.includes(asked))
+      store(LOOK_KEY, asked)
+
+    address.searchParams.delete(LOOK_PARAM)
+    history.replaceState(history.state, '', address)
+  }
+
   let selected = ids.includes(root.dataset.look ?? '') ? root.dataset.look! : ids[0]
 
   const prepare = (id: string): void => {
@@ -263,11 +279,15 @@ function markPlatform(): void {
 
   // The label template is a whole translated sentence with `%s` for the name,
   // since word order differs between languages.
-  const primary = document.querySelector<HTMLAnchorElement>('[data-download-primary]')
-  const asset = document.querySelector<HTMLAnchorElement>(
-    `[data-download-asset="${platform}"]`,
-  )
-  if (primary && asset) {
+  // DownloadButton keeps its anchors beside the button. The home hero keeps
+  // them outside the button's own row, so it falls back to the document.
+  const selector = `[data-download-asset="${platform}"]`
+  for (const primary of document.querySelectorAll<HTMLAnchorElement>('[data-download-primary]')) {
+    const asset = primary.parentElement?.querySelector<HTMLAnchorElement>(selector)
+      ?? document.querySelector<HTMLAnchorElement>(selector)
+    if (!asset)
+      continue
+
     primary.href = asset.href
     const label = primary.querySelector<HTMLElement>('[data-download-label]')
     const name = asset.dataset.platformLabel
@@ -303,6 +323,7 @@ function main(): void {
   markPlatform()
   wireLookShots()
   wireFlair()
+  wireLanguagePickers()
   openHashTab()
   window.addEventListener('hashchange', openHashTab)
   whenIdle(warmOffThemeImages)
