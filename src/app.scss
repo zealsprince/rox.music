@@ -732,6 +732,23 @@ html.light .intro {
   overflow-x: auto;
   scrollbar-width: none;
 
+  // home.js names the sides with tabs past them in data-more, and the row
+  // fades out there. Metro's row has no rule under it to run off the edge,
+  // so a tab cut at a word gap looked like the end of the list.
+  --tab-fade: 40px;
+
+  &[data-more] {
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+  }
+
+  &[data-more~='start'] {
+    --fade-start: var(--tab-fade);
+  }
+
+  &[data-more~='end'] {
+    --fade-end: var(--tab-fade);
+  }
+
   html:not(.js) & {
     display: none;
   }
