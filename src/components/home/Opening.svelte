@@ -1028,30 +1028,20 @@
       align-content: center;
     }
 
-    /* WebKit leaves backdrop-filter out of view transition snapshots, so the
-       blur would drop out for the length of the wipe. The player fades out
-       above the title instead. */
+    /* WebKit leaves backdrop-filter out of view transition snapshots, so a
+       blur would drop out for the length of the wipe. The wash starts higher
+       and turns solid where the title's row begins, covering the player and
+       the ridges together. A mask on the player lets the ridges through. */
     .opening::before {
+      top: calc(-1.5 * var(--head));
+      background: linear-gradient(
+        transparent,
+        color-mix(in srgb, var(--bg-plate) 22%, transparent) calc(0.45 * var(--head)),
+        color-mix(in srgb, var(--bg-plate) 78%, transparent) calc(1.05 * var(--head)),
+        var(--bg-plate) calc(1.5 * var(--head))
+      );
       backdrop-filter: none;
-    }
-
-    /* The mask runs well past the frame on every side, so it never cuts the
-       shadow or the spread panels. Editing slides the fade off the foot. */
-    .stage {
-      --tall: calc(var(--rest) * 876 / 1416);
-
-      mask: linear-gradient(black calc(2 * var(--tall) + 44vw - var(--head)), transparent calc(2 * var(--tall) + 44vw)) repeat-x;
-      mask-clip: no-clip;
-      mask-size: 100% calc(4 * var(--tall));
-      mask-position: 0 calc(-2 * var(--tall));
-      transition:
-        transform var(--settle-time) var(--settle),
-        top var(--settle-time) var(--settle),
-        mask-position var(--settle-time) var(--settle);
-    }
-
-    .stage:global(.active) {
-      mask-position: 0 calc(-1 * var(--tall));
+      mask-image: none;
     }
 
     h1 {
