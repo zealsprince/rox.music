@@ -4,6 +4,7 @@
 
 import { wireCollection } from './home/collection'
 import { wireDepth } from './home/depth'
+import { wireDither } from './home/dither'
 import { wireFootage } from './home/footage'
 import { wireGlass } from './home/glass'
 import { wireHeadline } from './home/headline'
@@ -23,6 +24,7 @@ wireCollection()
 wireTabs()
 wireSound()
 wireFootage()
+wireDither()
 wireDepth()
 wireGlass()
 wireMilkdrop()

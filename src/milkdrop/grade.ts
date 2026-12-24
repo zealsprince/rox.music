@@ -4,7 +4,7 @@
 // Theme ground glows on a dark page and prints like ink on a light one. The
 // finishes on top are the site's own, one per look that wants one.
 
-export type Finish = 'none' | 'scan' | 'dither' | 'poster' | 'soft'
+export type Finish = 'none' | 'scan' | 'dither' | 'poster' | 'soft' | 'halftone'
 
 export interface Tone {
   palette: boolean
@@ -18,7 +18,7 @@ export interface Tone {
   paper: boolean
 }
 
-const FINISHES: Finish[] = ['none', 'scan', 'dither', 'poster', 'soft']
+const FINISHES: Finish[] = ['none', 'scan', 'dither', 'poster', 'soft', 'halftone']
 
 const VERTEX = `#version 300 es
 out vec2 uv;
@@ -136,6 +136,13 @@ float bayer(vec2 p) {
   return (float(m[i.y * 4 + i.x]) + 0.5) / 16.0;
 }
 
+// The same pattern nested once more, for 64 steps in place of 16.
+float bayer8(vec2 p) {
+  ivec2 i = ivec2(mod(floor(p / 4.0), 2.0));
+  int m[4] = int[4](0, 2, 3, 1);
+  return bayer(p) + (float(m[i.y * 2 + i.x]) - 1.5) / 64.0;
+}
+
 vec3 read() {
   if (finish != 4)
     return decode(texture(frame, uv).rgb);
@@ -166,6 +173,16 @@ void main() {
   if (finish == 2) {
     float cell = max(floor(2.0 * scale + 0.5), 1.0);
     float on = step(bayer(floor(gl_FragCoord.xy / cell)), smoothstep(0.12, 0.8, luma(lit)));
+    frag = vec4(encode(mix(ground, ink, on)), 1.0);
+    return;
+  }
+
+  // Critters' footage: the same inks and cells. Ember is mostly dark, and the
+  // curve above drops 86% of it to bare ground, so this one opens the shadows.
+  if (finish == 5) {
+    float cell = max(floor(2.0 * scale + 0.5), 1.0);
+    float tone = clamp((sqrt(luma(lit)) - 0.08) / 0.82, 0.0, 1.0);
+    float on = step(bayer8(floor(gl_FragCoord.xy / cell)), tone);
     frag = vec4(encode(mix(ground, ink, on)), 1.0);
     return;
   }

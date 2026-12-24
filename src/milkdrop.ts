@@ -7,11 +7,10 @@
 // Butterchurn gets no AudioContext. Its analysers are only built when it's
 // handed one, and every frame's waveform comes in through render().
 
-import type { Rgb } from './home/colour'
 import type { Tone } from './milkdrop/grade'
 import type { Preset } from './milkdrop/looks'
 import bundled from 'butterchurn'
-import { pixel } from './home/colour'
+import { colourReader } from './home/colour'
 import { createGrade } from './milkdrop/grade'
 import { LOOKS, ROTATION, start } from './milkdrop/looks'
 import { createSignal } from './milkdrop/signal'
@@ -39,26 +38,6 @@ const butterchurn = 'createVisualizer' in bundled ? bundled : (bundled as unknow
 
 export interface Engine {
   run: (on: boolean) => void
-}
-
-function colourReader(root: HTMLElement): (css: string) => Rgb {
-  const probe = document.createElement('span')
-  probe.hidden = true
-  root.append(probe)
-
-  const paint = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
-
-  // The probe resolves custom properties and color-mix, and a canvas turns
-  // whatever colour syntax that comes back as into bytes.
-  return (css: string): Rgb => {
-    probe.style.color = ''
-    probe.style.color = css
-    if (!paint)
-      return [1, 1, 1]
-
-    paint.fillStyle = '#000'
-    return pixel(paint, getComputedStyle(probe).color)
-  }
 }
 
 function mount(root: HTMLElement): Engine | null {

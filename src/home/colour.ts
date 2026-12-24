@@ -12,3 +12,23 @@ export function pixel(ctx: CanvasRenderingContext2D, css: string): Rgb {
 
   return [r / 255, g / 255, b / 255]
 }
+
+export function colourReader(root: HTMLElement): (css: string) => Rgb {
+  const probe = document.createElement('span')
+  probe.hidden = true
+  root.append(probe)
+
+  const paint = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+
+  // The probe resolves custom properties and color-mix, and a canvas turns
+  // whatever colour syntax that comes back as into bytes.
+  return (css: string): Rgb => {
+    probe.style.color = ''
+    probe.style.color = css
+    if (!paint)
+      return [1, 1, 1]
+
+    paint.fillStyle = '#000'
+    return pixel(paint, getComputedStyle(probe).color)
+  }
+}

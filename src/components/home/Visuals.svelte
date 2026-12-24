@@ -28,7 +28,7 @@
 </script>
 
 {#snippet film(name: string, alt: string, tinted = false)}
-  <div class="film" class:tinted style:background-image="url({base}/home/{name}-poster.webp)">
+  <div class="film" class:tinted data-dither={tinted ? '' : undefined} style:background-image="url({base}/home/{name}-poster.webp)">
     <video
       muted
       loop
@@ -352,7 +352,17 @@
      video draws nothing in between. The same still sits behind it here, so
      that gap shows the still instead of the bare plate. */
   .film {
+    position: relative;
     background: center / cover no-repeat;
+  }
+
+  .film :global(canvas) {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
   }
 
   video {
@@ -376,6 +386,17 @@
      still takes its hue from the workspace after the inversion. */
   :global(html.light) .film.tinted {
     filter: invert(1);
+  }
+
+  /* On Critters home.js draws the footage in the look's two inks, so the
+     blend and the inversion come off. */
+  :global(html.js) .film:global(.dithered) {
+    mix-blend-mode: normal;
+    filter: none;
+  }
+
+  .film:global(.dithered) :global(canvas) {
+    display: block;
   }
 
   /* ── Theming ── */
