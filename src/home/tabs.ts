@@ -68,9 +68,32 @@ function wireTabList(list: HTMLElement): void {
     list.dataset.ink = ''
   }
 
-  const watcher = new ResizeObserver(ink)
+  // ── The fade ──
+
+  // Names the sides of a scrolling row that have tabs past them, for the
+  // fade in app.scss. The pixel of slack is for fractional scroll positions.
+  function fade(): void {
+    const start = list.scrollLeft > 1
+    const end = list.scrollLeft + list.clientWidth < list.scrollWidth - 1
+    const more = [start && 'start', end && 'end'].filter(Boolean).join(' ')
+
+    if (more)
+      list.dataset.more = more
+    else
+      delete list.dataset.more
+  }
+
+  const measure = (): void => {
+    ink()
+    fade()
+  }
+
+  const watcher = new ResizeObserver(measure)
+  watcher.observe(list)
   for (const tab of tabs)
     watcher.observe(tab)
+
+  list.addEventListener('scroll', fade, { passive: true })
 
   // ── Panels ──
 
@@ -196,7 +219,7 @@ function wireTabList(list: HTMLElement): void {
       tell(next, true)
     }
 
-    ink()
+    measure()
 
     if (focus)
       tabs[next].focus()
@@ -206,8 +229,10 @@ function wireTabList(list: HTMLElement): void {
     const tab = tabs[next]
     // The row is the tabs' offset parent, so offsetLeft is already in its frame.
     const from = tab.offsetLeft
+    // It lands clear of the fade, with the tab before it showing through.
+    const clear = Number.parseFloat(getComputedStyle(list).getPropertyValue('--tab-fade')) || 24
     if (!first && (from < list.scrollLeft || from + tab.offsetWidth > list.scrollLeft + list.clientWidth))
-      list.scrollTo({ left: from - 24, behavior: still.matches ? 'auto' : 'smooth' })
+      list.scrollTo({ left: from - clear, behavior: still.matches ? 'auto' : 'smooth' })
   }
 
   tabs.forEach((tab, i) => {
@@ -226,6 +251,6 @@ function wireTabList(list: HTMLElement): void {
   select(0, false, true)
 
   // A workspace can bring its own display face, which changes every tab's width.
-  void document.fonts.ready.then(ink)
-  document.addEventListener('rox:appearance', () => void document.fonts.ready.then(ink))
+  void document.fonts.ready.then(measure)
+  document.addEventListener('rox:appearance', () => void document.fonts.ready.then(measure))
 }

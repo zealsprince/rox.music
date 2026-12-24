@@ -101,25 +101,14 @@ function store(key: string, value: string): void {
 }
 
 /**
- * Runs a change of look or theme inside a view transition where the browser
- * has them, which app.scss draws as a diagonal wipe. home.js listens for the
- * event to swap its capture.
+ * Runs a change of look or theme and tells the page, which home.js listens
+ * for to swap its capture. It has no view transition: WebKit leaves
+ * backdrop-filter out of the snapshots, so the blur behind the hero's title
+ * dropped out for the length of one and popped back.
  */
-function changeAppearance(change: () => void | false): void {
-  const run = (): void => {
-    if (change() === false)
-      return
-    document.dispatchEvent(new CustomEvent('rox:appearance'))
-  }
-
-  // An active WebGL lens blends its own frames. A snapshot of the page
-  // would cover that blend with a frozen frame during the diagonal wipe.
-  const lens = document.querySelector('.tab-pane.current [data-glass].lit')?.getBoundingClientRect()
-  const blending = lens && lens.top < innerHeight && lens.bottom > 0
-  if (blending || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
-    run()
-  else
-    document.startViewTransition(run)
+function changeAppearance(change: () => void): void {
+  change()
+  document.dispatchEvent(new CustomEvent('rox:appearance'))
 }
 
 /** Asks the hero's player to fetch and decode a capture before it's chosen. */
@@ -215,14 +204,9 @@ function wireLooks(): ((id: string) => void) | null {
     if (id === selected)
       return
 
-    // Arrow presses may arrive while the previous view transition is
-    // waiting to apply. Step from the most recent choice in that case.
     selected = id
     prepare(id, currentTheme() === 'light')
     changeAppearance(() => {
-      if (id !== selected)
-        return false
-
       root.dataset.look = id
       store(LOOK_KEY, id)
       mark()

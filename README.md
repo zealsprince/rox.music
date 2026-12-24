@@ -1,5 +1,7 @@
 # rox.music
 
+![rox.music](assets/readme/splash.png)
+
 The marketing and download site for [rox](https://github.com/zealsprince/rox). SvelteKit
 prerendered to static HTML, served from GitHub Pages.
 

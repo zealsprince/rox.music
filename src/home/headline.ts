@@ -65,8 +65,6 @@ export function wireHeadline(): void {
   const heads: Record<string, Head> = JSON.parse(h1.dataset.heads ?? '{}')
   let shown = root.dataset.look || 'default'
 
-  // enhance.js fires this inside the view transition's update, so the new
-  // words are in the same wipe as the new colours.
   document.addEventListener('rox:appearance', () => {
     const look = root.dataset.look || 'default'
     const next = heads[look]

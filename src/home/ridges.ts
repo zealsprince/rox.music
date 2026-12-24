@@ -356,7 +356,6 @@ export function wireRidges(): void {
   })
 
   still.addEventListener('change', refresh)
-  // Inside the transition update so the new snapshot has the new colours.
   document.addEventListener('rox:appearance', refresh)
 
   let timer = 0

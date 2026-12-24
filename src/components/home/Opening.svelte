@@ -162,9 +162,14 @@
     + `m=parseFloat(getComputedStyle(o).getPropertyValue('--room'))*h.offsetWidth;`
     + `if(w)o.style.setProperty('--shrink',String(Math.min(1,Math.floor(m/w*1000)/1000)))})()<\/script>`
 
+  // It also stacks a hidden copy of every workspace's lede in the same cell.
+  // On a phone the ledes run from four lines to six, and the hero centres its
+  // content, so each switch moved the player, the title and the buttons.
   const swapLede = `<script>(function(){var p=document.currentScript.previousElementSibling,`
-    + `v=JSON.parse(document.querySelector('[data-heads]').dataset.heads)[document.documentElement.dataset.look];`
-    + `if(v)p.textContent=v.lede})()<\/script>`
+    + `h=JSON.parse(document.querySelector('[data-heads]').dataset.heads),v=h[document.documentElement.dataset.look];`
+    + `if(v)p.textContent=v.lede;`
+    + `for(var k in h){var g=document.createElement('span');g.className='ghost';g.setAttribute('aria-hidden','true');`
+    + `g.textContent=h[k].lede;p.parentElement.append(g)}})()<\/script>`
 </script>
 
 <svelte:head>
@@ -190,9 +195,11 @@
   {@html swapHead}
 
   <div class="pitch">
-    <p data-lede>{t('home-hero.lede')}</p>
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-    {@html swapLede}
+    <div class="lede">
+      <p data-lede>{t('home-hero.lede')}</p>
+      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+      {@html swapLede}
+    </div>
 
     <!--
       Goes to the download page until enhance.js knows the OS. Then it becomes
@@ -411,12 +418,6 @@
       opacity 0.35s ease;
   }
 
-  /* The wipe already blends the two views. Avoid also filtering the
-     entire glow on every frame of that transition. */
-  :global(html:active-view-transition) .art::before {
-    transition: none;
-  }
-
   .art::after {
     background: var(--texture);
     mask-image: linear-gradient(115deg, transparent 25%, black 80%);
@@ -552,14 +553,25 @@
     margin-top: var(--gap-copy);
   }
 
-  .pitch p {
+  .lede {
+    display: grid;
     grid-row: span 2;
+    align-items: center;
     max-width: 66ch;
-    margin: 0;
     color: var(--text);
     font-size: clamp(16px, 1.18vw, 23px);
     line-height: 1.4;
     text-wrap: pretty;
+  }
+
+  .lede p {
+    margin: 0;
+  }
+
+  /* The inline script's copies of the other workspaces' ledes. They only
+     hold the height on a phone. */
+  .lede :global(.ghost) {
+    display: none;
   }
 
   .actions {
@@ -981,11 +993,11 @@
       right: auto;
     }
 
-    .pitch p {
+    .lede {
       transition: opacity 0.24s var(--settle) 0.16s;
     }
 
-    .opening:has(.stage:global(.active)) .pitch p {
+    .opening:has(.stage:global(.active)) .lede {
       opacity: 0;
       transition-delay: 0s;
     }
@@ -1038,11 +1050,20 @@
       justify-content: center;
     }
 
-    .pitch p {
+    .lede {
       grid-row: 1;
       margin-bottom: 7px;
       text-align: center;
       text-wrap: balance;
+    }
+
+    .lede > :global(*) {
+      grid-area: 1 / 1;
+    }
+
+    .lede :global(.ghost) {
+      display: block;
+      visibility: hidden;
     }
 
     .showcase:has(.stage:global(.active)) .editors {
