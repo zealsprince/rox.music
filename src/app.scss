@@ -715,6 +715,23 @@ html.light .intro {
       clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
     }
   }
+
+  // On a phone the same slanted edge rises from the bottom.
+  @media (max-width: $bp-narrow) {
+    ::view-transition-new(root) {
+      animation-name: rox-wipe-up;
+    }
+  }
+
+  @keyframes rox-wipe-up {
+    from {
+      clip-path: polygon(0 100%, 100% 120%, 100% 100%, 0 100%);
+    }
+
+    to {
+      clip-path: polygon(0 -20%, 100% 0, 100% 100%, 0 100%);
+    }
+  }
 }
 
 // ── Tabbed sections ──
