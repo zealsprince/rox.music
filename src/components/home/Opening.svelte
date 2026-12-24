@@ -1028,6 +1028,32 @@
       align-content: center;
     }
 
+    /* WebKit leaves backdrop-filter out of view transition snapshots, so the
+       blur would drop out for the length of the wipe. The player fades out
+       above the title instead. */
+    .opening::before {
+      backdrop-filter: none;
+    }
+
+    /* The mask runs well past the frame on every side, so it never cuts the
+       shadow or the spread panels. Editing slides the fade off the foot. */
+    .stage {
+      --tall: calc(var(--rest) * 876 / 1416);
+
+      mask: linear-gradient(black calc(2 * var(--tall) + 44vw - var(--head)), transparent calc(2 * var(--tall) + 44vw)) repeat-x;
+      mask-clip: no-clip;
+      mask-size: 100% calc(4 * var(--tall));
+      mask-position: 0 calc(-2 * var(--tall));
+      transition:
+        transform var(--settle-time) var(--settle),
+        top var(--settle-time) var(--settle),
+        mask-position var(--settle-time) var(--settle);
+    }
+
+    .stage:global(.active) {
+      mask-position: 0 calc(-1 * var(--tall));
+    }
+
     h1 {
       flex-direction: column;
       gap: 0.06em;
