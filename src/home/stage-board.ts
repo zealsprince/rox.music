@@ -157,7 +157,7 @@ export function createBoard(stage: HTMLElement, shot: HTMLImageElement, parts: H
   }
 
   // The assembled window only needs one image. Keep the full-resolution
-  // canvas copies out of the switch, unless restoring a custom arrangement.
+  // canvas copies out of the wipe, unless restoring a custom arrangement.
   let prepareTimer = 0
   function preparePanels(): void {
     if (!look || STILL[look] || canvases.size)
