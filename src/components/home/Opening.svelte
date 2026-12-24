@@ -418,12 +418,6 @@
       opacity 0.35s ease;
   }
 
-  /* The wipe already blends the two views. Avoid also filtering the
-     entire glow on every frame of that transition. */
-  :global(html:active-view-transition) .art::before {
-    transition: none;
-  }
-
   .art::after {
     background: var(--texture);
     mask-image: linear-gradient(115deg, transparent 25%, black 80%);

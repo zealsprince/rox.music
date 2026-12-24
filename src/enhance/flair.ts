@@ -31,8 +31,7 @@ function wireAnchor(): void {
     return y
   }
 
-  // The block under the upper middle of the window. Mid view transition the
-  // hit is the root, so the last anchor stands.
+  // The block under the upper middle of the window.
   const mark = (): void => {
     const hit = document.elementFromPoint(innerWidth / 2, innerHeight * 0.4)
     anchor = hit?.closest<HTMLElement>('h2, h3, h4, p, figure, li, article, .tab-row, section > *') ?? anchor
@@ -55,8 +54,7 @@ function wireAnchor(): void {
   }, { passive: true })
   mark()
 
-  // Put back at once, inside the view transition's update so its new
-  // snapshot is already in place. After that the page keeps settling: the
+  // Put back at once. After that the page keeps settling: the
   // headings refit and a new face loads. While it does, every change in the
   // page's height puts the anchor back again.
   const main = document.querySelector('main')
