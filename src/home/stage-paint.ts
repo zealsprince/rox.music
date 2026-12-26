@@ -24,9 +24,9 @@ export function paintPanel(canvas: HTMLCanvasElement, source: HTMLImageElement, 
   // last column of Art and the first row of the seek strip neutral.
   if (look === 'default') {
     ctx.fillStyle = light ? '#b3b3b3' : '#333'
-    if (x === 0 && y === 71)
+    if (x === 0 && y === 41)
       ctx.fillRect(width - 1, 0, 1, height)
-    if (y === 595)
+    if (y === 590)
       ctx.fillRect(0, 0, width, density)
   }
 

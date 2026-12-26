@@ -25,7 +25,7 @@ function y(at: number, swap: string, first?: Split, last?: Split): Split {
 export const EVERGREEN_SIDEBAR = { x: 1096, top: 47, queue: 476, bottom: 782 }
 
 const DOCKS: Record<string, Split> = {
-  default: y(71, '', undefined, y(836, '', y(596, 'waveform', x(533, 'library'), x(1215, 'cover')))),
+  default: y(41, '', undefined, y(836, '', y(590, 'waveform', x(533, 'library'), x(1210, 'cover')))),
   foobar: y(70, '', undefined, y(837, '', x(311, 'library', y(545, 'cover', x(139, 'filter'))))),
   catrox: y(70, '', undefined, y(836, '', x(594, 'queue', y(509, 'metadata')))),
   llama: y(41, '', undefined, y(197, 'transport', y(117, 'spectrum', x(77, 'cover')))),
