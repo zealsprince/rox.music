@@ -604,6 +604,8 @@ install-macos-1 = Das DMG öffnen.
 install-macos-2 = rox nach Programme ziehen.
 install-windows-installer = Setup ausführen. rox landet im Startmenü.
 install-windows-portable = Irgendwohin entpacken und `rox.exe` starten.
+install-linux-arm = Für 64-Bit-ARM, installiert wie die x86_64-Dateien. Diese Builds wurden noch nicht auf ARM-Hardware getestet, also [melde bitte, was dir auffällt](@issues).
+install-windows-arm = Für 64-Bit-ARM. Führ das Setup aus oder entpack den portablen Build irgendwohin und starte `rox.exe`. Diese Builds wurden noch nicht auf ARM-Hardware getestet, also [melde bitte, was dir auffällt](@issues).
 
 download-btn-tarball = Tarball herunterladen
     .short = Tarball
@@ -618,6 +620,9 @@ download-btn-portable = Portable Version herunterladen
     .short = Portable
 download-btn-installer = Installer herunterladen
     .short = Installer
+# The tab that holds a platform's builds for 64-bit ARM.
+download-arm =
+    .short = ARM64
 
 download-packages = Paketmanager
     .body = Zwei Wege, auf denen rox mit dem Rest deines Systems aktuell bleibt.
@@ -657,13 +662,13 @@ workspace-llama = WinAmp, so wie du es in Erinnerung hast und nicht, wie es war.
 workspace-metro = Flache Panels und großzügige Zeilen mit Cover-Einfärbung, damit die Palette dem folgt, was gerade läuft.
     .alt = Die Metro-Arbeitsfläche von rox: ein Raster aus Albumcovern über die volle Breite mit Titeln darunter, und rechts ein Künstlerbiografie-Panel mit Foto, Genre-Tags und Hörerzahlen.
 
-workspace-phosphor = Alles Monospace. Consolas, kein Cover in der Schnellwiedergabe, ein Terminal, das zufällig Musik spielt.
+workspace-phosphor = Alles Monospace. Consolas, kein Cover in der Suche, ein Terminal, das zufällig Musik spielt.
     .alt = Die Phosphor-Arbeitsfläche von rox: durchgehend grün auf schwarz in Monospace, ein Ordnerbaum neben einer Titeltabelle und eine grüne Wellenform am unteren Rand, wie ein Terminal, das Musik spielt.
 
 workspace-critters = Die ganze App als 1-Bit-Druck. Ein geordneter Dither über jeder Fläche, Tonwerte, die mit dem Subbass zusammenbrechen, und eine Rauschwand hinter den Panels, die sich mit dem Song bewegt.
     .alt = Die Critters-Arbeitsfläche von rox: das gesamte Fenster in schwarz-weißem geordnetem Dither, mit einem gebogenen Regal aus Albumcovern über Fortschrittsleiste, Transportzeile, Wellenformstreifen und Titeltabelle, alles auf einem wandernden Rauschfeld.
 
-workspace-diffuse = Nur das Album, das gerade läuft, über einem weichen Verlauf aus seinem eigenen Cover. Absichtlich monochrom, damit die Farbe vom Bild kommt, und die Bibliothek wartet in einer Schublade am rechten Rand.
+workspace-diffuse = Nur das Album, das gerade läuft, über einem weichen Verlauf aus seinem eigenen Cover. Absichtlich monochrom, damit die Farbe vom Bild kommt, und die Bibliothek wartet in einer Schublade am rechten Rand. Die Tasten und die Lautstärke blenden sich aus, solange der Zeiger ruht.
     .alt = Die Diffuse-Arbeitsfläche von rox: ein großes Albumcover füllt die linke Fensterhälfte vor einem weichgezeichneten Verlauf desselben Bildes, daneben Titel, Künstler und Album über einer dünnen Fortschrittslinie, einer Reihe Transportknöpfe und einem Lautstärkeregler.
 
 workspace-evergreen = Eine Startseite für deine eigene Bibliothek: links eine Navigationsleiste, Reihen mit dem, was du zuletzt gehört hast und was neu dazukam, und rechts, was gerade läuft. Der grüne Akzent nimmt die Farbe jedes Covers an.
@@ -788,6 +793,7 @@ linux-benchmarks = In den Benchmarks stehen ausschließlich Linux-Player
 linux-benchmarks-1 = Die Vergleichstabelle auf dieser Seite wurde unter Linux gegen Linux-Software gefahren: Elisa, fooyin, Quod Libet, Strawberry, Museeks und Tauon, alle auf einer Maschine mit derselben Sammlung aus 50.000 Titeln. rox hat das Fenster nach 0,3 Sekunden da und bleibt bei 180 MB. Der nächstleichteste, der überhaupt fertig lädt, braucht etwa das Doppelte an Speicher.
 
 linux-limit-arch = Nur x86_64. Es gibt keinen aarch64-Build für Linux, also brauchen ARM-Boards und Asahi einen Build aus dem Quellcode.
+linux-limit-arm = Die ARM64-Builds wurden noch nicht auf ARM-Hardware getestet. Ein Flatpak für ARM64 gibt es nicht.
 linux-limit-plugins = [Plugins](/plugins) bringen Musikquellen, Songtexte, Tag-Suche, Künstlerinfos und Menüaktionen, und Renderer zeichnen Bilder in einem Panel, auf einer Leinwand oder hinter dem Fenster. Unter Linux laufen beide in einer Sandbox, die sie auf das beschränkt, was ihre Karte aufführt. Keins von beiden kann Audio verarbeiten oder eine neue Art von Panel hinzufügen, hier ersetzt also nichts eine Foobar2000-Komponente, die eins davon tut.
 
 ## Windows
@@ -821,6 +827,7 @@ windows-renderers = Renderer, nach dem Vorbild von Spout
 windows-renderers-1 = Mit Spout reicht VJ-Software unter Windows Live-Bilder von einem Programm an ein anderes weiter, und die Renderer von rox übernehmen diese Idee: Ein Programm zeichnet, rox zeigt. Ein Renderer zeichnet ein Renderer-Panel, ein Ziel auf einer [Leinwand](/music-visualizer) oder den Hintergrund des Fensters und bekommt dafür die Signale der Musik. Ein Bild, das die Shader von rox nicht hinbekommen, etwa eine 3D-Szene, kann so aus einem Programm kommen, das dafür gebaut ist. Die Bilder laufen über einen eigenen Kanal von rox, einen Block gemeinsamen Speichers, den rox dem Renderer leiht, und rox kann ihm zusätzlich eine Direct3D-11-Textur zum Zeichnen leihen. Ein Renderer läuft in einem eigenen AppContainer, und die Karte, mit der du ihn einschaltest, führt auf, worum er bittet. rox spricht Spout auch selbst. Ein Panel wie die Songtexte, das Cover oder das Spektrum kann als Spout-Sender mit transparentem Hintergrund hinausgehen, damit OBS oder Resolume es aufnehmen, und ein Renderer-Panel, ein Ziel auf einer Leinwand oder der Hintergrund kann jeden Spout-Sender auf demselben Computer zeigen. [Wie Renderer funktionieren](/plugins#renderers).
 
 windows-limit-arch = Nur x86_64. Es gibt keinen ARM64-Build für Windows.
+windows-limit-arm = Die ARM64-Builds wurden noch nicht auf ARM-Hardware getestet.
 windows-limit-plugins = [Plugins](/plugins) bringen Musikquellen, Songtexte, Tag-Suche, Künstlerinfos und Menüaktionen, und Renderer zeichnen Bilder in einem Panel, auf einer Leinwand oder hinter dem Fenster. Keins von beiden kann Audio verarbeiten oder eine neue Art von Panel hinzufügen, eine Foobar2000-Komponente, die eins davon tut, hat hier also kein Gegenstück. Beide laufen in einer Sandbox, einem eigenen AppContainer, der nicht verhindern kann, dass sie die Registry oder irgendetwas auf einem FAT- oder exFAT-Laufwerk lesen. Die Karte nennt beides. Liegt der Datenordner von rox auf einem FAT-, exFAT- oder Netzlaufwerk, kann rox gar keine Sandbox bieten, und die Karte sagt, dass das Plugin oder der Renderer mit deinen Rechten läuft.
 
 ## macOS
@@ -920,7 +927,7 @@ musicbee-gap-ffmpeg = **Konvertierung braucht ffmpeg.** rox konvertiert zwischen
 musicbee-transfers = Was mitkommt, und was besser ist
     .p1 = Die Bibliothek hält der Größe stand, die MusicBee-Nutzer üblicherweise haben. Ein paralleler Scanner liest vollständige Tags, echte Laufzeiten und den Codec, die Abtastrate und die Bittiefe jeder Datei, statt Header zu überfliegen, und Dateien mit unlesbaren Tags werden über den Dateinamen indiziert statt still zu verschwinden. Die Tag-Bearbeitung ist ein echter Editor mit Stapelbearbeitung, einem Raster pro Datei und einem [Schreibweg, der kopiert und prüft](/mp3tag-alternative), statt Originale an Ort und Stelle zu verändern.
     .p2 = Die Oberfläche ist der größere Unterschied. MusicBee gibt dir ein gutes Layout und etwas Skinning; rox gibt dir rund fünfzig Panel-Typen, die du selbst anordnest, mit eigenen Konfigurationen duplizierst und in echte Betriebssystemfenster auskoppelst. Ein ganzes Erscheinungsbild ist eine Datei mit Layout, Palette und Aussehen, die Anordnung, bei der du am Ende landest, ist also etwas, das du jemandem geben oder auf deine andere Maschine mitnehmen kannst, statt etwas, das auf einer Installation lebt.
-    .p3 = Auto-Playlists kommen mit. Eine intelligente Playlist in rox ist eine gespeicherte Abfrage in derselben Syntax, die das Suchfeld benutzt, mit optionaler Sortierung und Obergrenze, und sie läuft bei jeder Aktualisierung des Panels neu statt eine veraltete Momentaufnahme zu halten. Der Editor zeigt beim Tippen, was die Abfrage greift, du merkst also, dass du die falsche Regel geschrieben hast, bevor du sie unter einem Namen speicherst.
+    .p3 = Auto-Playlists kommen mit. Eine intelligente Playlist in rox ist eine gespeicherte Abfrage in derselben Syntax, die das Suchfeld benutzt, mit optionaler Sortierung und Obergrenze, und sie läuft bei jeder Aktualisierung des Panels neu statt eine veraltete Momentaufnahme zu halten. Der Editor nimmt die Abfrage als Text oder als Zeilen mit Regeln und zeigt dabei laufend, was sie greift, du merkst also, dass du die falsche Regel geschrieben hast, bevor du sie unter einem Namen speicherst.
     .p4 = Warteschlangen-Automatik gibt es auch: rox füllt die Warteschlange nach, wenn sie leer läuft, aus deiner Browse-Reihenfolge, aus den Titeln, zu denen du nie kommst, oder danach, wie der laufende Titel klingt. Letzteres kommt aus der Analyse deiner Dateien auf deiner eigenen Maschine, es funktioniert also auch bei einer Sammlung, von der im Internet niemand je gehört hat.
 
 musicbee-size = Die Größenfrage
@@ -1096,7 +1103,7 @@ fb-closer = Probier es an deiner eigenen Sammlung
 
 mp3tag-breadcrumb = Mp3tag-Alternative
 mp3tag-title = Eine Mp3tag-Alternative für Linux und macOS { $year }
-    .description = Stapelweise Tag-Bearbeitung über FLAC, MP3 und MP4, ein Raster pro Datei für die unordentlichen Importe, Bewertungen in den Dateien selbst und ein Schreibweg, der ein Original nie an Ort und Stelle verändert.
+    .description = Stapelweise Tag-Bearbeitung von MP3 und FLAC bis APE und Musepack, ein Raster pro Datei für die unordentlichen Importe, Bewertungen in den Dateien selbst und ein Schreibweg, der ein Original nie an Ort und Stelle verändert.
     .image-alt = Das rox-Logo über dem englischen Satz: a tag editor you can point at ten thousand files. Darunter der Player rox mit acht ausgewählten Titeln und daneben dem geöffneten Tag-Editor
 
 mp3tag-h1 = Ein Tag-Editor, den du auf zehntausend Dateien loslassen kannst
@@ -1119,7 +1126,7 @@ mp3tag-batch = Einen Stapel bearbeiten, ohne ihn einzuebnen
     .p2 = Wenn eine Datei innerhalb des Stapels falsch ist, wird aus dem Formular eine Tabelle: eine Zeile pro Titel, eine Spalte pro Feld, die gesperrten Felder pro Titel direkt bearbeitbar. Das ist die Ansicht für den Import, bei dem jeder Titel und jede Nummer auf andere Weise falsch ist, und das ist besser, als sich Feld für Feld durchzuklicken. Beide Ansichten schreiben als ein Stapel über denselben Schreibweg, und das Ergebnis landet ohne erneutes Einlesen in der Bibliothek.
 
 mp3tag-specs = Was er liest und schreibt
-mp3tag-spec-formats = **Formate.** ID3v2, Vorbis-Kommentare und MP4-Atome hinter einem Editor, MP3, FLAC und M4A sind also dieselbe Maske.
+mp3tag-spec-formats = **Formate.** ID3v2, Vorbis-Kommentare, MP4-Atome und APEv2 hinter einem Editor, MP3, FLAC, Opus, M4A, WavPack, Monkey's Audio und Musepack sind also dieselbe Maske. Ogg Vorbis, WAV, AIFF, CAF, Matroska-Audio und reine AAC-Dateien spielt und indiziert rox, kann aber keine Tags hineinschreiben.
 mp3tag-spec-ratings = **Bewertungen.** Über FMPS und POPM in die Dateien selbst geschrieben, nicht in eine Datenbank, die du nicht mitnehmen kannst.
 mp3tag-spec-genres = **Mehrwertige Genres.** Echte Listen, deren Zusammenführungen als Meinung der Bibliothek gehalten werden statt als Umschreiben deiner Tags.
 mp3tag-spec-art = **Cover.** Albumcover mit mehreren Bildern, hinzugefügt und ersetzt über denselben atomaren Weg.
@@ -1149,7 +1156,7 @@ viz-h1 = Eine Visualisierung, die im Player wohnt
     .lede = Die meisten Player geben dir einen Spektrumanalysator und hören da auf. rox hat diese Panels, eine Milkdrop-Engine für zwanzig Jahre Presets, und darunter eine Modulationsschicht: benannte Signale aus dem Audiomaterial, geleitet in Shader-Eingänge, die du selbst schreibst, gespeichert in derselben Datei, in der auch der Rest deines Themes lebt.
 
 viz-panels = Zuerst die gewöhnlichen Panels
-    .p1 = Ein Spektrum-Panel mit Balken- oder Blockstilen, Verläufen, Spitzenkappen mit eigener Schwerkraft, Frequenzbeschriftungen und geteilter Zonierung, die ober- und unterhalb einer gewählten Frequenz mit unterschiedlichen Fenstergrößen analysiert, damit jedes Ende des Bereichs Reaktionsfreude gegen Auflösung zu eigenen Bedingungen tauscht. Ein Wellenformstreifen, der den ganzen Titel zeichnet, pro Kanal, und dorthin springt, wo du klickst. Ein VU-Meter. Ein Cover-Regal, das Cover in echtem 3D dreht. Nichts davon braucht eine Zeile Code, und es ist das, was die meisten Leute benutzen werden.
+    .p1 = Ein Spektrum-Panel mit Balken-, Block- oder Linienstil, Verläufen, Spitzenkappen mit eigener Schwerkraft, Frequenzbeschriftungen und geteilter Zonierung, die ober- und unterhalb einer gewählten Frequenz mit unterschiedlichen Fenstergrößen analysiert, damit jedes Ende des Bereichs Reaktionsfreude gegen Auflösung zu eigenen Bedingungen tauscht. Ein Wellenformstreifen, der den ganzen Titel zeichnet, pro Kanal, und dorthin springt, wo du klickst. Ein VU-Meter. Ein Cover-Regal, das Cover in echtem 3D dreht. Nichts davon braucht eine Zeile Code, und es ist das, was die meisten Leute benutzen werden.
     .p2 = Pausieren friert die Balken dort ein, wo sie waren, statt sie auf den Boden fallen zu lassen. Das klingt nach Kleinigkeit, bis du dir genau den Moment ansehen willst, in dem du pausiert hast.
 
 viz-milkdrop = Milkdrop, in einem Panel und hinter allem
@@ -1166,13 +1173,13 @@ viz-shaders = Shader, auf jeder Fläche, die rox hat
 
 viz-signals = Signale sind der Teil, der anders ist
     .p1 = Ein Shader mit einer Uhr darin ist ein Bildschirmschoner. Zur Visualisierung wird er durch das, womit du ihn fütterst, und in rox ist das ein Pool benannter Signale, den sich die ganze App teilt. Du baust sie in einem eigenen Fenster unter Anwendung, neben dem Equalizer, und es bringt ein Spektrum und einen Transport mit, aus demselben Grund wie der Equalizer: du wählst ein Band mit Auge und Ohr an dem aus, was du tatsächlich abspielst.
-    .p2 = Sechs Arten von Quelle. Ein **Band** ist die Energie zwischen zwei Frequenzen, das Signal, auf dem eine Welle reitet. **Pegel** ist die ganze Mischung. Ein **Onset** pulst, wenn ein Band über seinen eigenen jüngsten Durchschnitt springt, das Signal, auf dem ein Schlag reitet. Ein **Beat** pulst auf jedem Beat in einem Band und findet sie auch dann noch, wenn die Musik dicht und laut ist. Ein **Auslöser** pulst, wenn ein Band eine Linie überschreitet, die du gezogen hast, für Material, bei dem der gleitende Durchschnitt nie zum Abfallen kommt und ein Onset nach dem ersten Takt verstummt. Eine **Summe** zählt ein anderes Signal über die Zeit auf und läuft bei eins über, ein Shader kann sie also als Phase lesen, die vorrückt, solange die Musik laut ist, und stehenbleibt, wenn sie es nicht ist.
+    .p2 = Sieben Arten von Quelle. Ein **Band** ist die Energie zwischen zwei Frequenzen, das Signal, auf dem eine Welle reitet. **Pegel** ist die ganze Mischung. Ein **Onset** pulst, wenn ein Band über seinen eigenen jüngsten Durchschnitt springt, das Signal, auf dem ein Schlag reitet. Ein **Beat** pulst auf jedem Beat in einem Band und findet sie auch dann noch, wenn die Musik dicht und laut ist. Ein **Auslöser** pulst, wenn ein Band eine Linie überschreitet, die du gezogen hast, für Material, bei dem der gleitende Durchschnitt nie zum Abfallen kommt und ein Onset nach dem ersten Takt verstummt. Eine **Summe** zählt ein anderes Signal über die Zeit auf und läuft bei eins über, ein Shader kann sie also als Phase lesen, die vorrückt, solange die Musik laut ist, und stehenbleibt, wenn sie es nicht ist. Ein **neuer Titel** pulst, wenn ein anderer Titel beginnt.
     .p3 = Jedes trägt eine Ansprechglättung und ein Gate. Das Gate ist die Einstellung, die sich ihren Platz verdient: ein Band, das auf Raumgeräusch mitreitet, hält jeden daran hängenden Regler für immer ein wenig aus der Ruhelage, und eine Schwelle mit einer Kurve darüber liefert stattdessen zwischen den Schlägen Stille. Das Messwerk zeichnet den ungegateten Wert mit der Schwelle quer darüber, denn ein Balken, der unter seinem eigenen Gate verschwunden ist, wäre beim Setzen des Gates überhaupt keine Hilfe.
     .p4 = Eine Route hängt ein Signal an einen Parameter, mit einem Ausgangsbereich und einer Kurve: dieses Signal, dieses Ziel, von hier bis dort, so gebogen, wie du es wählst. Routen erreichen die sechzehn Plätze, die jeder Shader hat, und Position, Drehung, Größe und Deckkraft eines Leinwand-Elements. Ein Shader-Platz, auf den nichts geleitet ist, bekommt einen einfachen Regler, ein Look kann also zur Hälfte von der Musik gespielt und zur Hälfte von Hand gesetzt sein.
 
 viz-canvas = Die Leinwand
     .p1 = Ein Leinwand-Panel ordnet Elemente in der Tiefe unter einer Kamera an: Raster, die gewöhnliche Panels enthalten, Bilder, Text, Shader und Gruppen davon, die sich gemeinsam bewegen und neigen. Bilder, Render-Ziele und einfache Shader bekommen echte Perspektive. Panels und Text bleiben flach zum Bildschirm und behalten trotzdem ihre Tiefenreihenfolge und Parallaxe. Eine Leinwand kann das ganze Fenster füllen.
-    .p2 = Eine Route bewegt Position, Drehung, Größe oder Deckkraft eines Elements nach einem Signal oder nach einem Zeitzyklus, der auf der eigenen Uhr der Leinwand läuft. Ein Klick auf ein Element kann einen Befehl aus der Liste von rox ausführen, derselben, aus der ein Panel „Eigene Steuerung“ wählt. Text kann über ein Muster mit `%field%`-Platzhaltern zeigen, was gerade läuft, und ein Element kann mit dem Zustand des Players sein Aussehen ändern oder verschwinden, ausgewählt aus Listen.
+    .p2 = Eine Route bewegt Position, Drehung, Größe oder Deckkraft eines Elements nach einem Signal oder nach einem Zeitzyklus, der auf der eigenen Uhr der Leinwand läuft. Ein Klick auf ein Element kann einen Befehl aus der Liste von rox ausführen, derselben, aus der ein Panel „Eigene Steuerung“ wählt. Text kann über ein Muster mit `%field%`-Platzhaltern zeigen, was gerade läuft, und ein Element kann mit dem Zustand des Players sein Aussehen ändern oder verschwinden, ausgewählt aus Listen. Ein Element kann auch verborgen bleiben, bis sich der Zeiger bewegt oder darüber steht.
     .p3 = Objekt exportieren speichert ein Element, oft eine Gruppe, als `.roxo`-Datei mit den Bildern, Shadern und Signalen, die es benutzt. So kann eine Uhr oder ein Abzeichen aus dem Look von jemand anderem auf deine Leinwand, ohne deinen eigenen zu ersetzen.
 
 viz-renderers = Renderer
@@ -1252,7 +1259,7 @@ neko-had-youtube = YouTube-Audiosuche und -wiedergabe
 neko-had-covers = Cover-Betrachter und Cover-Flow
     .now = Ein Cover-Panel und ein Album-Karussell, das seine Nachbarn zu den Rändern hin verkleinert und abdunkelt.
 neko-had-lyrics = Echtzeit-synchrone Songtexte
-    .now = LRC-Dateien, auf dem Abspielkopf hervorgehoben, Klick auf eine Zeile springt dorthin, geholt von lrclib.
+    .now = LRC-Dateien, auf dem Abspielkopf hervorgehoben, Wort für Wort, wenn die Datei Wortzeiten hat, Klick auf eine Zeile springt dorthin, geholt von lrclib.
 neko-had-viz = Visualisierung und Amplituden-Fortschrittsleiste
     .now = Eine Wellenform über den ganzen Titel, an der du ziehen kannst, ein FFT-Spektrum, ein VU-Meter, und Milkdrop-Presets über projectM.
 neko-had-discord = Discord Rich Presence
@@ -1289,7 +1296,7 @@ rg-peak = Der Spitzenwert, und warum eine Anhebung übersteuern kann
 
 rg-unmeasured = Die Dateien, die nie jemand gemessen hat
     .p1 = ReplayGain funktioniert nur bei Dateien, die die Tags tragen, und in einer über zwanzig Jahre gewachsenen Sammlung wird ein großer Teil das nicht tun. Historisch hieß das, einen separaten Tagger über alles laufen zu lassen, bevor dein Player zu etwas zu gebrauchen war.
-    .p2 = rox liest die Tags, wo es sie gibt, unter den Standardnamen in jedem Format, das es indiziert: TXXX-Frames in ID3v2, Vorbis-Kommentare in FLAC, Freiform-Atome in MP4, und die R128-Gain-Tags, die Opus trägt, beim Einlesen auf die ReplayGain-Referenz umgerechnet. Für alles andere misst es die Dateien selbst mit einem EBU-R128-Lautheitsdurchlauf und legt das Ergebnis in der Bibliothek ab, als gemessen markiert, damit ein späteres erneutes Einlesen rox' eigene Zahlen von dem unterscheiden kann, was ein Tagger geschrieben hat. Wenn die Zahlen lieber in den Dateien stehen sollen, schreibt eine Einstellung sie über denselben geprüften Schreibweg zurück, den auch der Tag-Editor benutzt.
+    .p2 = rox liest die Tags, wo es sie gibt, unter den Standardnamen in jedem Format, das es indiziert: TXXX-Frames in ID3v2, Vorbis-Kommentare in FLAC, Freiform-Atome in MP4, APEv2-Tags in WavPack, Monkey's Audio und Musepack, und die R128-Gain-Tags, die Opus trägt, beim Einlesen auf die ReplayGain-Referenz umgerechnet. Für alles andere misst es die Dateien selbst mit einem EBU-R128-Lautheitsdurchlauf und legt das Ergebnis in der Bibliothek ab, als gemessen markiert, damit ein späteres erneutes Einlesen rox' eigene Zahlen von dem unterscheiden kann, was ein Tagger geschrieben hat. Wenn die Zahlen lieber in den Dateien stehen sollen, schreibt eine Einstellung sie über denselben geprüften Schreibweg zurück, den auch der Tag-Editor benutzt.
     .p3 = Dieser Durchlauf kann sich selbst starten. Bei eingeschaltetem automatischem Messen werden Dateien gemessen, sobald sich die Ordnerüberwachung nach einem Import beruhigt hat, und ein Titel, der in ein bereits gemessenes Album fällt, schickt die ganze Platte zurück zur Neumessung, denn Album-Gain ist eine Zahl über die Platte und nicht über die Datei.
 
 rg-skip = Der Teil, den die meisten Seiten überspringen
@@ -1470,7 +1477,7 @@ strm-limit-offline = Titel von Servern und Plugins werden nicht für die Offline
 
 strm-limit-transcode = Ein Subsonic-Server wird nie um eine Transkodierung gebeten, und es gibt keine Bitraten-Einstellung. Eine langsame Verbindung bekommt die volle Datei wie jede andere.
 
-strm-limit-out = Der Stream nach draußen ist MP3 über einen einfachen Socket zu Icecast. Es gibt keinen Opus- oder FLAC-Stream, kein TLS zum Server und keine Ausgabe über AirPlay, Chromecast oder DLNA.
+strm-limit-out = Der Stream nach draußen ist MP3 zu Icecast, mit „Verschlüsselte Verbindung“ auch über TLS. Es gibt keinen Opus- oder FLAC-Stream und keine Ausgabe über AirPlay, Chromecast oder DLNA.
 
 strm-aside = Nichts davon läuft bei rox über ein Konto, denn es gibt keins. Jeder Dienst hier ist ein Server, den du ausgesucht hast, und seine Zugangsdaten bleiben auf deinem Rechner.
 
@@ -1517,7 +1524,7 @@ setup-portable = Ein Player auf dem Stick
     .body = Schalt Portabler Modus unter Einstellungen > Anwendung ein, und rox kopiert seine Einstellungen, die Bibliothek und die Caches in einen Ordner `rox-data` neben der ausführbaren Datei und läuft beim nächsten Start aus diesem Ordner. Eine leere Datei namens `portable` neben der ausführbaren Datei tut dasselbe, und `--portable` gilt für einen einzelnen Start. Auf der [Download-Seite](/download) findest du die Builds, die keinen Installer brauchen.
 
 setup-share = Gib es weiter
-    .p1 = Exportieren, in der Zeile einer Arbeitsfläche unter Einstellungen > Arbeitsfläche, schreibt eine einzelne `.roxw`-Datei mit ihren Layouts, der Palette, den Schriften, Bildern, Shadern und Signalen und bis zu sechs Screenshots für ihre Karte.
+    .p1 = „Arbeitsfläche exportieren“ im Menü Arbeitsfläche schreibt den Look, den du gerade siehst, in eine einzelne `.roxw`-Datei mit seinen Layouts, der Palette, den Schriften, Bildern, Shadern und Signalen und bis zu sechs Screenshots für seine Karte. Für eine gespeicherte Arbeitsfläche nimmst du Exportieren in ihrer Zeile unter Einstellungen > Arbeitsfläche. Ein Look, der als der eines anderen angefangen hat, wird als eigene Version exportiert, die das Original nennt.
     .p2 = Einiges bleibt auf deinem Rechner: die Bibliothek, die Tastenbelegung, Fenstergrößen und angeheftete Fenster und der Schalter, der ein Panel an ein anderes Programm sendet. Plugins und Renderer sind in der Datei namentlich genannt, und rox bietet an, sie zu suchen, wenn jemand sie öffnet.
 
 setup-closer = Fang mit einer mitgelieferten an
@@ -1537,7 +1544,7 @@ made-who = Eine Person, mit KI-Werkzeugen
 
 made-stack = Woraus es gebaut ist
     .p1 = Die Oberfläche ist [gpui](@gpui), das GPU-gezeichnete Toolkit hinter dem Editor [Zed](@zed), auf ein Release festgelegt und im Baum gepatcht, wo rox etwas braucht, das Upstream noch nicht ausgeliefert hat. Eine Browser-Engine steckt nicht drin.
-    .p2 = Dekodiert wird mit Symphonia, und Opus wird in reinem Rust dekodiert. Die Ausgabe läuft über cpal, mit exklusiven Modi gegen ALSA, WASAPI und CoreAudio geschrieben. Die Bibliothek ist eine SQLite-Datei, die in Spalten in den Speicher gelesen wird, Sortieren und Suchen gehen also nie auf die Platte. Tags werden von Lofty gelesen und geschrieben. Milkdrop ist libprojectM, aus dem Quelltext gebaut und eingelinkt.
+    .p2 = Dekodiert wird mit Symphonia, mit eigenen Decodern in reinem Rust für Opus, WavPack, Monkey's Audio und Musepack. Die Ausgabe läuft über cpal, mit exklusiven Modi gegen ALSA, WASAPI und CoreAudio geschrieben. Die Bibliothek ist eine SQLite-Datei, die in Spalten in den Speicher gelesen wird, Sortieren und Suchen gehen also nie auf die Platte. Tags werden von Lofty gelesen und geschrieben. Milkdrop ist libprojectM, aus dem Quelltext gebaut und eingelinkt.
 
 made-measure = Gemessen, dann aufgeschrieben
     .p1 = Die [Benchmark-Tabelle](/best-music-player) stammt von mir: sieben Player auf einer Maschine mit derselben Bibliothek aus 50.000 Titeln, jeder durch dasselbe Harness. Der Speicher wird über den ganzen Prozessbaum gezählt, und geladen heißt, dass sich die CPU nach dem Start beruhigt hat.
@@ -1552,7 +1559,7 @@ made-sandbox = Add-ons laufen in einer Sandbox
 
 made-network = Was es sendet
     .p1 = rox hat kein Konto, keine Telemetrie und kein Absturzreporting. Wenn du deine eigenen Dateien abspielst und durchstöberst, berührt es nie das Netzwerk.
-    .p2 = Es fragt einmal am Tag bei GitHub nach einem neuen Release, was das Willkommensfenster und die Einstellungen abschalten können, und es lädt nichts herunter, bevor du es sagst. Abfragen nach Songtexten, Covern und Tags laufen nur, wenn eine Panel-Aktion eine auslöst. Scrobbling, ein Subsonic-Server, ein Sender und ein Plugin sprechen jeweils mit dem Dienst, den du verbunden hast.
+    .p2 = Es fragt einmal am Tag bei GitHub nach einem neuen Release, was das Willkommensfenster und die Einstellungen abschalten können, und es lädt nichts herunter, bevor du es sagst. Abfragen nach Songtexten, Covern und Tags laufen nur, wenn du eine auslöst, es sei denn, du schaltest „Beim Titelstart suchen“ für Songtexte oder „Fehlende Cover vorschlagen“ ein. Scrobbling, ein Subsonic-Server, ein Sender und ein Plugin sprechen jeweils mit dem Dienst, den du verbunden hast.
     .p3 = Die akustische Analyse hinter Ähnlich läuft auf deinem Rechner, und der Steuerungs-Socket ist lokal. Die KI-Funktionen und der MCP-Server sind aus, bis du sie einschaltest.
 
 made-languages = Zehn Sprachen

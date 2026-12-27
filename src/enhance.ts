@@ -8,6 +8,7 @@ import { wireWorkspaceViews } from './enhance/workspaces'
 
 type Theme = 'dark' | 'light'
 type PlatformId = 'linux' | 'macos' | 'windows'
+type Arch = 'x86_64' | 'aarch64'
 
 const STORAGE_KEY = 'rox-theme'
 const LOOK_KEY = 'rox-look'
@@ -298,18 +299,56 @@ function detectPlatform(): PlatformId | null {
   return null
 }
 
-function markPlatform(): void {
+interface UserAgentData {
+  getHighEntropyValues: (hints: string[]) => Promise<{ architecture?: string, bitness?: string }>
+}
+
+/**
+ * Null where the browser doesn't say. Chromium reports x86_64 in every desktop
+ * user agent string, on ARM too, so its client hints are asked first.
+ */
+async function detectArch(): Promise<Arch | 'other' | null> {
+  const hints = (navigator as Navigator & { userAgentData?: UserAgentData }).userAgentData
+  if (hints) {
+    try {
+      const { architecture, bitness } = await hints.getHighEntropyValues(['architecture', 'bitness'])
+      if (architecture === 'arm')
+        return bitness === '32' ? 'other' : 'aarch64'
+
+      return architecture === 'x86' ? 'x86_64' : null
+    }
+    catch {
+      return null
+    }
+  }
+
+  if (/aarch64|arm64/i.test(navigator.userAgent))
+    return 'aarch64'
+
+  return /armv\d/i.test(navigator.userAgent) ? 'other' : null
+}
+
+async function markPlatform(): Promise<void> {
   const platform = detectPlatform()
   if (!platform)
     return
 
   document.documentElement.dataset.platform = platform
+  const arch = await detectArch()
+
+  // The download page opens an ARM visitor's card on its ARM builds.
+  if (arch === 'aarch64') {
+    const tab = `[data-platform-card="${platform}"] input[data-format="arm"]`
+    for (const input of document.querySelectorAll<HTMLInputElement>(tab))
+      input.checked = true
+  }
 
   // The label template is a whole translated sentence with `%s` for the name,
   // since word order differs between languages.
   // DownloadButton keeps its anchors beside the button. The home hero keeps
   // them outside the button's own row, so it falls back to the document.
-  const selector = `[data-download-asset="${platform}"]`
+  // A known architecture with no build leaves the button as it was.
+  const selector = `[data-download-asset="${platform}"]${arch ? `[data-download-arch="${arch}"]` : ''}`
   for (const primary of document.querySelectorAll<HTMLAnchorElement>('[data-download-primary]')) {
     const asset = primary.parentElement?.querySelector<HTMLAnchorElement>(selector)
       ?? document.querySelector<HTMLAnchorElement>(selector)
@@ -348,7 +387,7 @@ function main(): void {
   const choose = wireLooks()
   if (choose)
     wireWorkspaceViews(choose)
-  markPlatform()
+  void markPlatform()
   wireLookShots()
   wireFlair()
   wireLanguagePickers()

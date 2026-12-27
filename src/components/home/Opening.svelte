@@ -214,8 +214,8 @@
            want the AppImage, the AUR or the flake instead. -->
       <a class="all plain" href={href('/download')}>{t('download-all')}</a>
     </div>
-    {#each oneClickAssets(release) as asset (asset.platform)}
-      <a hidden href={asset.url} data-download-asset={asset.platform} data-platform-label={PLATFORM_BY_ID[asset.platform].label}>
+    {#each oneClickAssets(release) as asset (asset.name)}
+      <a hidden href={asset.url} data-download-asset={asset.platform} data-download-arch={asset.arch} data-platform-label={PLATFORM_BY_ID[asset.platform].label}>
         {PLATFORM_BY_ID[asset.platform].label}
       </a>
     {/each}

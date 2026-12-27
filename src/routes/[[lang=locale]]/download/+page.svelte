@@ -6,7 +6,7 @@
   import PlatformIcon from '$components/PlatformIcon.svelte'
   import Rich from '$components/Rich.svelte'
   import { PACKAGES } from '$data/packages'
-  import { PLATFORMS } from '$data/platforms'
+  import { armAssets, PLATFORMS } from '$data/platforms'
   import { i18n } from '$lib/i18n/context'
   import { Download } from '@lucide/svelte'
 
@@ -23,16 +23,22 @@
     if (!archive)
       return []
 
-    const main = { ...archive, id: 'archive', key: platform.cta, steps: platform.steps, lead: false }
-    const alts = platform.alts.flatMap((alt) => {
+    const main = { files: [{ ...archive, key: platform.cta }], id: 'archive', label: platform.cta, steps: platform.steps, lead: false }
+    const alts = platform.alts.filter(alt => !alt.arch).flatMap((alt) => {
       const asset = release.alts.find(a =>
         a.platform === platform.id && a.name.endsWith(alt.suffix))
       return asset
-        ? [{ ...asset, id: alt.id, key: alt.key, steps: alt.steps, lead: alt.lead === true }]
+        ? [{ files: [{ ...asset, key: alt.key }], id: alt.id, label: alt.key, steps: alt.steps, lead: alt.lead === true }]
         : []
     })
 
-    return [...alts.filter(a => a.lead), main, ...alts.filter(a => !a.lead)]
+    // The ARM builds share one tab, which is absent from a release without them.
+    const files = armAssets(release, platform)
+    const arm = platform.arm && files.length > 0
+      ? [{ files, id: 'arm', label: 'download-arm', steps: [platform.arm], lead: false }]
+      : []
+
+    return [...alts.filter(a => a.lead), main, ...alts.filter(a => !a.lead), ...arm]
   }
 
   const mb = (bytes: number): string =>
@@ -110,8 +116,14 @@
               <div class="tabs formats">
                 {#if formats.length > 1}
                   {#each formats as format, index (format.id)}
-                    <input type="radio" name={group} id="{group}-{format.id}" checked={index === 0} />
-                    <label for="{group}-{format.id}">{t(`${format.key}.short`)}</label>
+                    <input
+                      type="radio"
+                      name={group}
+                      id="{group}-{format.id}"
+                      data-format={format.id}
+                      checked={index === 0}
+                    />
+                    <label for="{group}-{format.id}">{t(`${format.label}.short`)}</label>
                   {/each}
                 {/if}
               </div>
@@ -119,16 +131,24 @@
               {#if formats.length > 0}
                 <div class="gets">
                   {#each formats as format (format.id)}
-                    <a class="get plain" href={format.url}>
-                      <Download size={17} strokeWidth={2} aria-hidden="true" />
-                      {t(format.key)}
-                      <span class="size">{mb(format.size)}</span>
-                    </a>
+                    <div class="files">
+                      {#each format.files as file (file.name)}
+                        <a class="get plain" href={file.url}>
+                          <Download size={17} strokeWidth={2} aria-hidden="true" />
+                          {t(file.key)}
+                          <span class="size">{mb(file.size)}</span>
+                        </a>
+                      {/each}
+                    </div>
                   {/each}
                 </div>
                 <p class="filename">
                   {#each formats as format (format.id)}
-                    <code>{format.name}</code>
+                    <span>
+                      {#each format.files as file (file.name)}
+                        <code>{file.name}</code>
+                      {/each}
+                    </span>
                   {/each}
                 </p>
                 <div class="howto">
@@ -330,7 +350,7 @@ rox --portable</code></pre>
     color: var(--accent-text);
   }
 
-  .gets {
+  .files {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
@@ -360,6 +380,7 @@ rox --portable</code></pre>
     opacity: 0.75;
   }
 
+  .filename span,
   .filename code {
     display: block;
     font-size: 0.75rem;
@@ -396,13 +417,15 @@ rox --portable</code></pre>
 
   article:has(.formats input:nth-of-type(2):checked) .gets > :nth-child(2),
   article:has(.formats input:nth-of-type(3):checked) .gets > :nth-child(3),
-  article:has(.formats input:nth-of-type(4):checked) .gets > :nth-child(4) {
+  article:has(.formats input:nth-of-type(4):checked) .gets > :nth-child(4),
+  article:has(.formats input:nth-of-type(5):checked) .gets > :nth-child(5) {
     display: flex;
   }
 
   article:has(.formats input:nth-of-type(2):checked) :is(.filename, .howto) > :nth-child(2),
   article:has(.formats input:nth-of-type(3):checked) :is(.filename, .howto) > :nth-child(3),
-  article:has(.formats input:nth-of-type(4):checked) :is(.filename, .howto) > :nth-child(4) {
+  article:has(.formats input:nth-of-type(4):checked) :is(.filename, .howto) > :nth-child(4),
+  article:has(.formats input:nth-of-type(5):checked) :is(.filename, .howto) > :nth-child(5) {
     display: block;
   }
 

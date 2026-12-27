@@ -1,10 +1,15 @@
 export type PlatformId = 'linux' | 'macos' | 'windows'
 
+/** As rox's artifact slugs spell it. */
+export type Arch = 'x86_64' | 'aarch64'
+
 export interface Platform {
   id: PlatformId
   label: string
   /** The `artifact` slug rox's release workflow puts in each asset name. */
   artifact: string
+  /** What the archive, and every alt that doesn't say otherwise, runs on. */
+  arch: Arch
   /** File extension of the archive. */
   archive: string
   /** Message keys for the archive's install lines. */
@@ -14,6 +19,8 @@ export interface Platform {
   /** Message key for the archive's button. `.short` on the same key is its short label. */
   cta: string
   alts: Alt[]
+  /** Message key for the line under the ARM builds, on a platform that has them beside x86_64. */
+  arm?: string
 }
 
 /**
@@ -26,6 +33,7 @@ export interface Alt {
   key: string
   steps: string[]
   lead?: boolean
+  arch?: Arch
 }
 
 export interface ReleaseAsset {

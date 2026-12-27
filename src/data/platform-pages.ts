@@ -16,6 +16,8 @@ export interface PlatformPage {
   key: string
   sections: Section[]
   limits: string[]
+  /** Replaces the first limit when the release has ARM builds for this platform. */
+  armLimit?: string
 }
 
 export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
@@ -54,6 +56,7 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
       },
     ],
     limits: ['linux-limit-arch', 'linux-limit-plugins'],
+    armLimit: 'linux-limit-arm',
   },
 
   windows: {
@@ -83,6 +86,7 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
       },
     ],
     limits: ['windows-limit-arch', 'windows-limit-plugins'],
+    armLimit: 'windows-limit-arm',
   },
 
   macos: {

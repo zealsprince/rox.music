@@ -37,11 +37,12 @@
     enhance.js reads these hrefs to rewrite the button above. Anchors because a
     <link rel="prefetch"> would have the browser pull a whole download.
   -->
-  {#each oneClickAssets(release) as asset (asset.platform)}
+  {#each oneClickAssets(release) as asset (asset.name)}
     <a
       hidden
       href={asset.url}
       data-download-asset={asset.platform}
+      data-download-arch={asset.arch}
       data-platform-label={PLATFORM_BY_ID[asset.platform].label}
     >
       {PLATFORM_BY_ID[asset.platform].label}

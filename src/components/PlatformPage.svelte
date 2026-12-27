@@ -5,7 +5,7 @@
   import PageHead from '$components/PageHead.svelte'
   import PlatformIcon from '$components/PlatformIcon.svelte'
   import Rich from '$components/Rich.svelte'
-  import { PLATFORM_BY_ID } from '$data/platforms'
+  import { armAssets, PLATFORM_BY_ID } from '$data/platforms'
   import { WORKSPACE_COUNT } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
 
@@ -19,6 +19,10 @@
   const { t } = i18n()
 
   const label = $derived(PLATFORM_BY_ID[page.id].label)
+
+  const limits = $derived(page.armLimit && armAssets(release, PLATFORM_BY_ID[page.id]).length > 0
+    ? [page.armLimit, ...page.limits.slice(1)]
+    : page.limits)
 
   // The macOS messages count the shipped workspaces, so every message gets the
   // argument. Fluent ignores an unused one and renders a missing one raw.
@@ -63,7 +67,7 @@
 <section class="shell narrow block">
   <h2>{t('platform-limits', { platform: label })}</h2>
   <ul class="limits">
-    {#each page.limits as limit (limit)}
+    {#each limits as limit (limit)}
       <li><Rich key={limit} args={ARGS} /></li>
     {/each}
   </ul>
