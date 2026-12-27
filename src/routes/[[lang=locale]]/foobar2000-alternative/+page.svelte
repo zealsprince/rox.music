@@ -4,6 +4,7 @@
   import LookShot from '$components/LookShot.svelte'
   import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
+  import { armAssets, PLATFORM_BY_ID } from '$data/platforms'
   import { YEAR } from '$data/site'
   import { WORKSPACE_COUNT } from '$data/workspaces'
   import { i18n } from '$lib/i18n/context'
@@ -11,6 +12,16 @@
   const { data }: { data: PageData } = $props()
 
   const { t } = i18n()
+
+  const ARM_NOTES: Record<string, string> = $derived({
+    ...(armAssets(data.release, PLATFORM_BY_ID.linux).length > 0 && { 'fb-row-linux': 'linux-limit-arm' }),
+    ...(armAssets(data.release, PLATFORM_BY_ID.windows).length > 0 && { 'fb-row-windows': 'windows-limit-arm' }),
+  })
+
+  function roxCell(key: string): string {
+    const note = ARM_NOTES[key]
+    return note ? `${t(`${key}.rox`)} ${t(note)}` : t(`${key}.rox`)
+  }
 
   const ROWS = [
     { key: 'fb-row-linux', win: 'rox' },
@@ -94,7 +105,7 @@
             <tr>
               <th scope="row">{t(row.key)}</th>
               <td class:loses={row.win === 'rox'}>{t(`${row.key}.fb`)}</td>
-              <td class:loses={row.win === 'foobar2000'}>{t(`${row.key}.rox`)}</td>
+              <td class:loses={row.win === 'foobar2000'}>{roxCell(row.key)}</td>
             </tr>
           {/each}
         </tbody>
