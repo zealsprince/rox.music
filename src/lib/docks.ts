@@ -45,13 +45,13 @@ export interface Rect {
 
 // Workspaces whose player stays one picture in the hero, and the part of each
 // capture it shows. Diffuse's backdrop is one gradient across the window, so a
-// trade would break it, and the hero leaves out its menu bar and the thin
-// strip at its right edge. Each part keeps its capture's aspect ratio, so the
+// trade would break it, and the hero leaves out the thin strip at its
+// right edge. Each part keeps its capture's aspect ratio, so the
 // player's box is the same size as every other workspace's. A part may run past
 // the capture's foot, which the title covers. Diffuse's does, so the empty band
 // above its cover doesn't open the hero.
 export const STILL: Record<string, Rect> = {
-  diffuse: { x: 15, y: 110, w: 1368, h: 846 },
+  diffuse: { x: 14, y: 91, w: 1383, h: 856 },
 }
 
 // Parallel handles on a short strip sit a quarter of the way along, so they
