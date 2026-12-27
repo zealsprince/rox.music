@@ -623,8 +623,6 @@ install-macos-1 = Відкрийте DMG.
 install-macos-2 = Перетягніть rox до Applications.
 install-windows-installer = Запустіть інсталятор. rox з'явиться в меню «Пуск».
 install-windows-portable = Розпакуйте архів будь-куди й запустіть `rox.exe`.
-install-linux-arm = Для 64-бітних ARM. Встановлюються так само, як файли x86_64. На ARM-пристроях ці збірки не перевіряли, тож [розкажіть, що помітите](@issues).
-install-windows-arm = Для 64-бітних ARM. Запустіть інсталятор або розпакуйте портативну збірку будь-куди й запустіть `rox.exe`. На ARM-пристроях ці збірки не перевіряли, тож [розкажіть, що помітите](@issues).
 
 download-btn-tarball = Завантажити архів
     .short = Архів
@@ -639,9 +637,8 @@ download-btn-portable = Завантажити портативну версію
     .short = Портативна
 download-btn-installer = Завантажити інсталятор
     .short = Інсталятор
-# The tab that holds a platform's builds for 64-bit ARM.
-download-arm =
-    .short = ARM64
+# Under the cards while ARM64 is picked.
+download-arm = Збірки ARM64 для Linux і Windows не перевіряли на ARM-пристроях, тож [розкажіть, що помітите](@issues).
 
 download-packages = Пакетні менеджери
     .body = Два шляхи, на яких rox оновлюється разом з рештою системи.

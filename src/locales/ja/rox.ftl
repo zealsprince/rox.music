@@ -605,8 +605,6 @@ install-macos-1 = DMG を開く。
 install-macos-2 = rox をアプリケーションフォルダーにドラッグする。
 install-windows-installer = セットアップを実行すると、スタートメニューに rox が追加される。
 install-windows-portable = 好きな場所に展開して `rox.exe` を実行する。
-install-linux-arm = 64 ビット ARM 向け。インストール方法は x86_64 のファイルと同じです。ARM の実機ではまだ試していないので、[気づいたことを報告してください](@issues)。
-install-windows-arm = 64 ビット ARM 向け。セットアップを実行するか、ポータブル版を好きな場所に展開して `rox.exe` を実行する。ARM の実機ではまだ試していないので、[気づいたことを報告してください](@issues)。
 
 download-btn-tarball = tarball をダウンロード
     .short = tarball
@@ -621,9 +619,8 @@ download-btn-portable = ポータブル版をダウンロード
     .short = ポータブル
 download-btn-installer = インストーラーをダウンロード
     .short = インストーラー
-# The tab that holds a platform's builds for 64-bit ARM.
-download-arm =
-    .short = ARM64
+# Under the cards while ARM64 is picked.
+download-arm = Linux と Windows の ARM64 ビルドは ARM の実機ではまだ試していないので、[気づいたことを報告してください](@issues)。
 
 download-packages = パッケージマネージャー
     .body = システムの他のものと一緒に rox を更新し続ける 2 つの経路。

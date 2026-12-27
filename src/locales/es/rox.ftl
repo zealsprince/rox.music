@@ -610,8 +610,6 @@ install-macos-1 = Abre el DMG.
 install-macos-2 = Arrastra rox a Aplicaciones.
 install-windows-installer = Ejecuta el instalador. rox queda en el menú Inicio.
 install-windows-portable = Descomprime el zip donde quieras y ejecuta `rox.exe`.
-install-linux-arm = Para ARM de 64 bits. Se instalan igual que los archivos x86_64. No se han probado en hardware ARM, así que [cuéntanos qué encuentras](@issues).
-install-windows-arm = Para ARM de 64 bits. Ejecuta el instalador, o descomprime la versión portátil donde quieras y ejecuta `rox.exe`. No se han probado en hardware ARM, así que [cuéntanos qué encuentras](@issues).
 
 download-btn-tarball = Descargar tarball
     .short = Tarball
@@ -626,9 +624,8 @@ download-btn-portable = Descargar versión portátil
     .short = Portátil
 download-btn-installer = Descargar instalador
     .short = Instalador
-# The tab that holds a platform's builds for 64-bit ARM.
-download-arm =
-    .short = ARM64
+# Under the cards while ARM64 is picked.
+download-arm = Las compilaciones ARM64 para Linux y Windows no se han probado en hardware ARM, así que [cuéntanos qué encuentras](@issues).
 
 download-packages = Gestores de paquetes
     .body = Dos vías para que rox se mantenga al día junto con el resto de tu sistema.

@@ -72,7 +72,6 @@ export const PLATFORMS: Platform[] = [
         arch: 'aarch64',
       },
     ],
-    arm: 'install-linux-arm',
   },
   {
     id: 'macos',
@@ -81,7 +80,7 @@ export const PLATFORMS: Platform[] = [
     arch: 'aarch64',
     archive: 'dmg',
     steps: ['install-macos-1', 'install-macos-2'],
-    footnote: null,
+    footnote: 'macos-limit-silicon',
     cta: 'download-btn-dmg',
     alts: [],
   },
@@ -117,7 +116,6 @@ export const PLATFORMS: Platform[] = [
         arch: 'aarch64',
       },
     ],
-    arm: 'install-windows-arm',
   },
 ]
 

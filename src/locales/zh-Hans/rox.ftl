@@ -611,8 +611,6 @@ install-macos-1 = 打开 DMG。
 install-macos-2 = 把 rox 拖进“应用程序”。
 install-windows-installer = 运行安装程序，rox 会出现在开始菜单中。
 install-windows-portable = 解压到任意位置，运行 `rox.exe`。
-install-linux-arm = 适用于 64 位 ARM，安装方法和 x86_64 文件一样。这些构建还没有在 ARM 硬件上测试过，[有什么发现请告诉我们](@issues)。
-install-windows-arm = 适用于 64 位 ARM。运行安装程序，或者把便携版解压到任意位置再运行 `rox.exe`。这些构建还没有在 ARM 硬件上测试过，[有什么发现请告诉我们](@issues)。
 
 download-btn-tarball = 下载压缩包
     .short = 压缩包
@@ -627,9 +625,8 @@ download-btn-portable = 下载便携版
     .short = 便携版
 download-btn-installer = 下载安装程序
     .short = 安装程序
-# The tab that holds a platform's builds for 64-bit ARM.
-download-arm =
-    .short = ARM64
+# Under the cards while ARM64 is picked.
+download-arm = Linux 和 Windows 的 ARM64 构建还没有在 ARM 硬件上测试过，[有什么发现请告诉我们](@issues)。
 
 download-packages = 包管理器
     .body = 两条能让 rox 跟着系统其他部分一起更新的路。

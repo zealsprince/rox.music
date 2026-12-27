@@ -336,12 +336,10 @@ async function markPlatform(): Promise<void> {
   document.documentElement.dataset.platform = platform
   const arch = await detectArch()
 
-  // The download page opens an ARM visitor's card on its ARM builds.
-  if (arch === 'aarch64') {
-    const tab = `[data-platform-card="${platform}"] input[data-format="arm"]`
-    for (const input of document.querySelectorAll<HTMLInputElement>(tab))
-      input.checked = true
-  }
+  // The download page opens on the ARM builds for an ARM visitor.
+  const tab = document.getElementById('arch-aarch64')
+  if (arch === 'aarch64' && tab instanceof HTMLInputElement)
+    tab.checked = true
 
   // The label template is a whole translated sentence with `%s` for the name,
   // since word order differs between languages.
@@ -362,6 +360,22 @@ async function markPlatform(): Promise<void> {
     if (label && name && template)
       label.textContent = template.replace('%s', name)
   }
+}
+
+/**
+ * The download page has a set of cards per architecture and channel. A format
+ * picked in one is picked in the others, so switching sets keeps it.
+ */
+function wireFormats(): void {
+  document.addEventListener('change', ({ target }) => {
+    if (!(target instanceof HTMLInputElement) || !target.dataset.format)
+      return
+
+    const platform = target.closest<HTMLElement>('[data-platform-card]')?.dataset.platformCard
+    const twins = `[data-platform-card="${platform}"] input[data-format="${target.dataset.format}"]`
+    for (const twin of document.querySelectorAll<HTMLInputElement>(twins))
+      twin.checked = true
+  })
 }
 
 /** A hash that names a radio input checks it, which opens a CSS radio tab. */
@@ -388,6 +402,7 @@ function main(): void {
   if (choose)
     wireWorkspaceViews(choose)
   void markPlatform()
+  wireFormats()
   wireLookShots()
   wireFlair()
   wireLanguagePickers()

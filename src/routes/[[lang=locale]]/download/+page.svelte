@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Platform, Release } from '$types/release'
+  import type { Arch, Platform, Release } from '$types/release'
   import type { PageData } from './$types'
   import DownloadStats from '$components/DownloadStats.svelte'
   import PageHead from '$components/PageHead.svelte'
@@ -18,27 +18,27 @@
 
   // Alts are matched to their entry by suffix, not position: a release that
   // predates one carries fewer assets than the platform declares.
-  const formatsFor = (platform: Platform, release: Release) => {
-    const archive = assetFor(release, platform.id)
-    if (!archive)
-      return []
+  const formatsFor = (platform: Platform, release: Release, arch: Arch) => {
+    // macOS has the one build, so its card is the same under either choice.
+    const own = arch === platform.arch || !platform.alts.some(alt => alt.arch === arch)
 
-    const main = { files: [{ ...archive, key: platform.cta }], id: 'archive', label: platform.cta, steps: platform.steps, lead: false }
-    const alts = platform.alts.filter(alt => !alt.arch).flatMap((alt) => {
-      const asset = release.alts.find(a =>
-        a.platform === platform.id && a.name.endsWith(alt.suffix))
-      return asset
-        ? [{ files: [{ ...asset, key: alt.key }], id: alt.id, label: alt.key, steps: alt.steps, lead: alt.lead === true }]
-        : []
-    })
-
-    // The ARM builds share one tab, which is absent from a release without them.
-    const files = armAssets(release, platform)
-    const arm = platform.arm && files.length > 0
-      ? [{ files, id: 'arm', label: 'download-arm', steps: [platform.arm], lead: false }]
+    const archive = own && assetFor(release, platform.id)
+    const main = archive
+      ? [{ file: archive, id: 'archive', label: platform.cta, steps: platform.steps }]
       : []
 
-    return [...alts.filter(a => a.lead), main, ...alts.filter(a => !a.lead), ...arm]
+    const alts = platform.alts
+      .filter(alt => own ? !alt.arch : alt.arch === arch)
+      .flatMap((alt) => {
+        const file = release.alts.find(a =>
+          a.platform === platform.id && a.name.endsWith(alt.suffix))
+
+        return file
+          ? [{ file, id: alt.id, label: alt.key, steps: alt.steps, lead: alt.lead === true }]
+          : []
+      })
+
+    return [...alts.filter(a => a.lead), ...main, ...alts.filter(a => !a.lead)]
   }
 
   const mb = (bytes: number): string =>
@@ -59,6 +59,17 @@
       ? [{ id: 'candidate', release: data.candidate, label: 'download-channel-candidate' }]
       : []),
   ])
+
+  const ARCH_LABELS: Record<Arch, string> = { x86_64: 'x86_64', aarch64: 'ARM64' }
+
+  // A release can come out without its ARM builds.
+  const arches = $derived<Arch[]>(
+    channels.some(({ release }) => PLATFORMS.some(p => armAssets(release, p).length > 0))
+      ? ['x86_64', 'aarch64']
+      : ['x86_64'],
+  )
+
+  const views = $derived(channels.flatMap(channel => arches.map(arch => ({ ...channel, arch }))))
 </script>
 
 <PageHead
@@ -86,6 +97,14 @@
         {/each}
       </div>
     {/if}
+    {#if arches.length > 1}
+      <div class="tabs channel">
+        {#each arches as arch (arch)}
+          <input type="radio" name="arch" id="arch-{arch}" checked={arch === 'x86_64'} />
+          <label for="arch-{arch}">{ARCH_LABELS[arch]}</label>
+        {/each}
+      </div>
+    {/if}
     {#each channels as channel (channel.id)}
       <p data-channel={channel.id}>
         <strong>v{channel.release.version}</strong>
@@ -95,13 +114,13 @@
     {/each}
   </div>
 
-  <div class="panels" class:single={!data.candidate}>
-    {#each channels as channel (channel.id)}
-      <div class="panel" data-channel={channel.id}>
+  <div class="panels">
+    {#each views as view (`${view.id}-${view.arch}`)}
+      <div class="panel" data-channel={view.id} data-arch={view.arch}>
         <div class="cards">
           {#each PLATFORMS as platform (platform.id)}
-            {@const formats = formatsFor(platform, channel.release)}
-            {@const group = `fmt-${channel.id}-${platform.id}`}
+            {@const formats = formatsFor(platform, view.release, view.arch)}
+            {@const group = `fmt-${view.id}-${platform.id}`}
             <article data-platform-card={platform.id}>
               <h2>
                 <PlatformIcon platform={platform.id} size={22} />
@@ -118,9 +137,9 @@
                   {#each formats as format, index (format.id)}
                     <input
                       type="radio"
-                      name={group}
+                      name="{group}-{view.arch}"
                       id="{group}-{format.id}"
-                      data-format={format.id}
+                      data-format={format.label}
                       checked={index === 0}
                     />
                     <label for="{group}-{format.id}">{t(`${format.label}.short`)}</label>
@@ -131,24 +150,16 @@
               {#if formats.length > 0}
                 <div class="gets">
                   {#each formats as format (format.id)}
-                    <div class="files">
-                      {#each format.files as file (file.name)}
-                        <a class="get plain" href={file.url}>
-                          <Download size={17} strokeWidth={2} aria-hidden="true" />
-                          {t(file.key)}
-                          <span class="size">{mb(file.size)}</span>
-                        </a>
-                      {/each}
-                    </div>
+                    <a class="get plain" href={format.file.url}>
+                      <Download size={17} strokeWidth={2} aria-hidden="true" />
+                      {t(format.label)}
+                      <span class="size">{mb(format.file.size)}</span>
+                    </a>
                   {/each}
                 </div>
                 <p class="filename">
                   {#each formats as format (format.id)}
-                    <span>
-                      {#each format.files as file (file.name)}
-                        <code>{file.name}</code>
-                      {/each}
-                    </span>
+                    <code>{format.file.name}</code>
                   {/each}
                 </p>
                 <div class="howto">
@@ -166,7 +177,7 @@
                 </div>
               {:else}
                 <p class="missing">
-                  <Rich key="download-missing" args={{ platform: platform.label }} />
+                  <Rich key="download-missing" args={{ platform: view.arch === 'aarch64' ? `${platform.label} ${ARCH_LABELS.aarch64}` : platform.label }} />
                 </p>
               {/if}
 
@@ -176,7 +187,10 @@
             </article>
           {/each}
         </div>
-        {#if channel.id === 'candidate'}
+        {#if view.arch === 'aarch64'}
+          <p class="note"><Rich key="download-arm" /></p>
+        {/if}
+        {#if view.id === 'candidate'}
           <p class="note">{t('download-channel-candidate.body')}</p>
         {/if}
       </div>
@@ -306,11 +320,22 @@ rox --portable</code></pre>
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
 
-  .intro:has(#channel-stable:checked) .panels .panel[data-channel='stable'],
-  .intro:has(#channel-candidate:checked) .panels .panel[data-channel='candidate'] {
+  /* Every channel and architecture shares one grid cell, so switching never
+     moves the page. A panel shows unless a checked tab rules it out, since
+     either row of tabs can be missing. */
+  .intro .panel {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
+  }
+
+  .intro:has(#channel-stable:checked) .panel[data-channel='candidate'],
+  .intro:has(#channel-candidate:checked) .panel[data-channel='stable'],
+  .intro:has(#arch-x86_64:checked) .panel[data-arch='aarch64'],
+  .intro:has(#arch-aarch64:checked) .panel[data-arch='x86_64'] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   article {
@@ -350,12 +375,6 @@ rox --portable</code></pre>
     color: var(--accent-text);
   }
 
-  .files {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-  }
-
   .get {
     display: flex;
     align-items: center;
@@ -380,7 +399,6 @@ rox --portable</code></pre>
     opacity: 0.75;
   }
 
-  .filename span,
   .filename code {
     display: block;
     font-size: 0.75rem;

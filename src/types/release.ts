@@ -19,8 +19,6 @@ export interface Platform {
   /** Message key for the archive's button. `.short` on the same key is its short label. */
   cta: string
   alts: Alt[]
-  /** Message key for the line under the ARM builds, on a platform that has them beside x86_64. */
-  arm?: string
 }
 
 /**
