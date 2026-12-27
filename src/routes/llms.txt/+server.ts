@@ -19,11 +19,13 @@ export const GET: RequestHandler = async () => {
   const release = await loadRelease()
 
   // A release can go out without its ARM builds.
-  const linuxArm = armAssets(release, PLATFORM_BY_ID.linux).length > 0
+  const linuxArmFiles = armAssets(release, PLATFORM_BY_ID.linux)
+  const linuxArm = linuxArmFiles.length > 0
+  const flatpakArm = linuxArmFiles.some(file => file.name.endsWith('.flatpak'))
   const windowsArm = armAssets(release, PLATFORM_BY_ID.windows).length > 0
 
   const untested = linuxArm || windowsArm
-    ? ' The Linux and Windows aarch64 builds have not been tested on ARM hardware, and the Flatpak is x86_64 only.'
+    ? ` The Linux and Windows aarch64 builds have not been tested on ARM hardware${flatpakArm ? '' : ', and the Flatpak is x86_64 only'}.`
     : ''
 
   const missing = [

@@ -793,7 +793,7 @@ linux-benchmarks = In den Benchmarks stehen ausschließlich Linux-Player
 linux-benchmarks-1 = Die Vergleichstabelle auf dieser Seite wurde unter Linux gegen Linux-Software gefahren: Elisa, fooyin, Quod Libet, Strawberry, Museeks und Tauon, alle auf einer Maschine mit derselben Sammlung aus 50.000 Titeln. rox hat das Fenster nach 0,3 Sekunden da und bleibt bei 180 MB. Der nächstleichteste, der überhaupt fertig lädt, braucht etwa das Doppelte an Speicher.
 
 linux-limit-arch = Nur x86_64. Es gibt keinen aarch64-Build für Linux, also brauchen ARM-Boards und Asahi einen Build aus dem Quellcode.
-linux-limit-arm = Die ARM64-Builds wurden noch nicht auf ARM-Hardware getestet. Ein Flatpak für ARM64 gibt es nicht.
+linux-limit-arm = Die ARM64-Builds wurden noch nicht auf ARM-Hardware getestet.
 linux-limit-plugins = [Plugins](/plugins) bringen Musikquellen, Songtexte, Tag-Suche, Künstlerinfos und Menüaktionen, und Renderer zeichnen Bilder in einem Panel, auf einer Leinwand oder hinter dem Fenster. Unter Linux laufen beide in einer Sandbox, die sie auf das beschränkt, was ihre Karte aufführt. Keins von beiden kann Audio verarbeiten oder eine neue Art von Panel hinzufügen, hier ersetzt also nichts eine Foobar2000-Komponente, die eins davon tut.
 
 ## Windows

@@ -794,7 +794,7 @@ linux-benchmarks = ベンチマークは Linux のプレイヤーばかり
 linux-benchmarks-1 = このサイトの比較表は Linux 上で Linux のソフトウェアに対して走らせました。Elisa、fooyin、Quod Libet、Strawberry、Museeks、Tauon を、同じ 5 万曲のライブラリで同じマシンで。rox は 0.3 秒でウィンドウを出し、180 MB で落ち着きます。読み込みを終えられる中で次に軽いものでも、メモリはおよそ 2 倍かかります。
 
 linux-limit-arch = x86_64 のみ。aarch64 の Linux ビルドはないので、ARM ボードや Asahi ではソースからビルドが要ります。
-linux-limit-arm = ARM64 ビルドは ARM の実機ではまだ試していません。ARM64 の Flatpak はありません。
+linux-limit-arm = ARM64 ビルドは ARM の実機ではまだ試していません。
 linux-limit-plugins = [プラグイン](/plugins) が加えられるのは音楽のソース、歌詞、タグ検索、アーティスト情報、メニューのアクションで、レンダラーはパネル、キャンバス、ウィンドウの背後に絵を描きます。Linux ではどちらもサンドボックスの中で動き、カードに載っていることしかできません。どちらも音声の処理や新しい種類のパネルの追加はできないので、そのどちらかをする Foobar2000 コンポーネントの代わりにはなりません。
 
 ## Windows

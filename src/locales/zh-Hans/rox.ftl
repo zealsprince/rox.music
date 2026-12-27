@@ -800,7 +800,7 @@ linux-benchmarks = 基准测试里全是 Linux 播放器
 linux-benchmarks-1 = 本站那张对比表是在 Linux 上、拿 Linux 软件跑的：Elisa、fooyin、Quod Libet、Strawberry、Museeks 和 Tauon，同一台机器，同一个五万首曲目媒体库。rox 0.3 秒出窗口，稳定在 180 MB。下一个能跑完加载的最轻的那个，内存大约是它的两倍。
 
 linux-limit-arch = 只有 x86_64。没有 aarch64 的 Linux 构建，所以 ARM 板子和 Asahi 得自己从源码构建。
-linux-limit-arm = ARM64 构建还没有在 ARM 硬件上测试过。没有 ARM64 的 Flatpak。
+linux-limit-arm = ARM64 构建还没有在 ARM 硬件上测试过。
 linux-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作，渲染器能在面板里、画布上或窗口背后画画。在 Linux 上，两者都跑在沙盒里，只能做卡片上列出的事。两者都不能处理音频，也不能添加新类型的面板，所以这里没有任何东西能替掉做这两件事之一的 Foobar2000 组件。
 
 ## Windows

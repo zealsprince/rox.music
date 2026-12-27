@@ -809,7 +809,7 @@ linux-benchmarks = Le tableau de mesures ne contient que des lecteurs Linux
 linux-benchmarks-1 = Le tableau comparatif de ce site a été mesuré sous Linux contre des logiciels Linux : Elisa, fooyin, Quod Libet, Strawberry, Museeks et Tauon, tous sur une seule machine avec la même bibliothèque de 50 000 pistes. rox affiche une fenêtre en 0,3 seconde et se stabilise à 180 Mo. Le concurrent le plus léger qui arrive au bout du chargement consomme à peu près deux fois plus de mémoire.
 
 linux-limit-arch = x86_64 uniquement. Il n'y a pas de build Linux aarch64, donc les cartes ARM et Asahi demandent une compilation depuis les sources.
-linux-limit-arm = Les builds ARM64 n'ont pas été testés sur du matériel ARM. Il n'y a pas de Flatpak ARM64.
+linux-limit-arm = Les builds ARM64 n'ont pas été testés sur du matériel ARM.
 linux-limit-plugins = Les [plugins](/plugins) ajoutent des sources de musique, des paroles, la recherche de tags, des infos d'artiste et des actions de menu, et les moteurs de rendu dessinent des images dans un panneau, sur un canevas ou derrière la fenêtre. Sous Linux, les deux s'exécutent dans un bac à sable qui les tient à ce que leur carte indique. Aucun ne peut traiter l'audio ni ajouter un nouveau type de panneau, donc rien ici ne remplace un composant Foobar2000 qui fait l'un ou l'autre.
 
 ## Windows

@@ -761,7 +761,7 @@ linux-benchmarks-1 = The comparison table on this site was run on Linux against 
 
 linux-limit-arch = x86_64 only. There is no aarch64 Linux build, so ARM boards and Asahi need a source build.
 # Stands in for linux-limit-arch when the release carries ARM builds.
-linux-limit-arm = The ARM64 builds haven't been tested on ARM hardware. There's no ARM64 Flatpak.
+linux-limit-arm = The ARM64 builds haven't been tested on ARM hardware.
 linux-limit-plugins = [Plugins](/plugins) add music sources, lyrics, tag lookups, artist info and menu actions, and renderers draw pictures in a panel, on a canvas or behind the window. On Linux both run in a sandbox that holds them to what their card lists. Neither can process audio or add a new kind of panel, so nothing here replaces a Foobar2000 component that does either.
 
 ## Windows

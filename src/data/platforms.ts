@@ -64,6 +64,13 @@ export const PLATFORMS: Platform[] = [
         steps: ['install-linux-appimage'],
         arch: 'aarch64',
       },
+      {
+        id: 'arm-flatpak',
+        suffix: 'flatpak-aarch64.flatpak',
+        key: 'download-btn-flatpak',
+        steps: ['install-linux-flatpak'],
+        arch: 'aarch64',
+      },
     ],
     arm: 'install-linux-arm',
   },
