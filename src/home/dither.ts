@@ -1,13 +1,14 @@
 // ── Dithered footage ──
 //
 // On Critters the renderer footage is dithered like the Milkdrop figure, with
-// more tones for its shadows. Every other look keeps the plain video and its
-// blend.
+// more tones for its shadows. On Llama it goes through the same Crunch as the
+// Milkdrop figure and keeps the blend. Every other look keeps the plain video.
 
 import type { Tone } from '../milkdrop/grade'
 import { createGrade } from '../milkdrop/grade'
 import { still, whileActive } from './active'
 import { colourReader } from './colour'
+import { pixelated } from './pixels'
 
 const MAX_DPR = 1.5
 
@@ -40,9 +41,23 @@ function mount(film: HTMLElement): void {
   let drawn = -1
 
   const sight = whileActive(film, update, '200px 0px')
-  const wanted = (): boolean => html.dataset.look === 'critters' && !lost
+  const wanted = (): boolean => (html.dataset.look === 'critters' || pixelated()) && !lost
 
   function readTone(): Tone {
+    // Brightness alone. The section's blend gives it the look's colour, and
+    // its inversion turns it over on a light page.
+    if (pixelated()) {
+      return {
+        palette: false,
+        finish: 'crunch',
+        accent: [1, 1, 1],
+        highlight: [1, 1, 1],
+        ground: [0, 0, 0],
+        ink: [1, 1, 1],
+        paper: false,
+      }
+    }
+
     const light = html.classList.contains('light')
     const accent = colour('var(--look)')
     const ink = colour('var(--look-ink)')
@@ -59,7 +74,7 @@ function mount(film: HTMLElement): void {
     }
   }
 
-  // The context waits until Critters is picked, so no other look pays for it.
+  // The context waits until a look that needs it is picked, so no other pays.
   function start(): void {
     started = true
     grade = createGrade(shown)

@@ -38,11 +38,12 @@ export const LOOKS: Record<string, Treatment> = {
     palette: true,
     finish: 'none',
   },
-  // The classic skin gets loud, saturated presets in their own colours.
+  // The classic skin gets loud, saturated presets in their own colours, on the
+  // skin's pixel grid.
   llama: {
     presets: [p('stonecraft', 'Stahlregen & fiShbRaiN + flexi + Geiss + shifter - Stonecraft (dark tides mix)_2 - adm cork (v.) evil (v.) (not a verb list) - rox edit'), p('milkdrop2077-16825', 'MilkDrop2077.16825 - rox edit')],
     palette: false,
-    finish: 'none',
+    finish: 'crunch',
   },
   // Metro's magenta is the second stripe in its texture in tokens.scss.
   metro: {

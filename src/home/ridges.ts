@@ -1,6 +1,7 @@
 import { random } from '../lib/random'
 import { still, whileActive } from './active'
 import { pixel } from './colour'
+import { bayer, CELL, pixelated } from './pixels'
 import { accelerated, fallback, HEADER } from './ridge-renderer'
 
 // ── Hero ridges ──
@@ -151,6 +152,38 @@ function easeOut(t: number): number {
   return 1 - (1 - t) ** 3
 }
 
+// The glow behind the lines on Llama, dithered on the grid the lines are drawn
+// on. The same two ellipses as .art::before in Opening.svelte, which it covers
+// for. The canvas takes the look's hue from the same filter.
+const GLOWS = [[0.31, 0.57, 0.43, 0.52], [0.71, 0.46, 0.46, 0.51]]
+const GLOW_STEPS = 12
+
+function paintGlow(canvas: HTMLCanvasElement, css: string): void {
+  const ctx = canvas.getContext('2d')
+  if (!ctx)
+    return
+
+  const { width, height } = canvas
+  ctx.fillStyle = css
+  ctx.fillRect(0, 0, 1, 1)
+  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data
+  const image = ctx.createImageData(width, height)
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      let clear = 1
+      for (const [cx, cy, rx, ry] of GLOWS) {
+        const away = Math.hypot(((x + 0.5) / width - cx) / rx, ((y + 0.5) / height - cy) / ry)
+        clear *= 1 - a / 255 * Math.max(0, 1 - away)
+      }
+
+      const alpha = Math.floor((1 - clear) * GLOW_STEPS + bayer(x, y)) / GLOW_STEPS
+      image.data.set([r, g, b, alpha * 255], (y * width + x) * 4)
+    }
+  }
+  ctx.putImageData(image, 0, 0)
+}
+
 export function wireRidges(): void {
   const art = document.querySelector<HTMLElement>('[data-ridges]')
   if (!art)
@@ -161,6 +194,9 @@ export function wireRidges(): void {
   if (!renderer)
     return
   art.append(renderer.canvas)
+
+  const glow = document.createElement('canvas')
+  glow.className = 'glow'
 
   const { lines, height } = makeLines()
   const flow = perlin(random(SEED + 1))
@@ -242,8 +278,10 @@ export function wireRidges(): void {
 
   function setup(): void {
     const box = art!.getBoundingClientRect()
-    // Keep high-DPI screens sharp without repainting a full 4K surface.
-    const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3_000_000 / (box.width * box.height)))
+    const hard = pixelated()
+    // Keep high-DPI screens sharp without repainting a full 4K surface. Llama
+    // gets one pixel to a cell, scaled up unsmoothed.
+    const dpr = hard ? 1 / CELL : Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3_000_000 / (box.width * box.height)))
     width = Math.round(box.width)
     tall = Math.round(box.height)
     const { canvas } = renderer!
@@ -253,7 +291,18 @@ export function wireRidges(): void {
       canvas.width = w
       canvas.height = h
     }
-    renderer!.setup(dpr, colours())
+    renderer!.setup(dpr, colours(), hard)
+
+    art!.classList.toggle('pixelated', hard)
+    if (hard) {
+      glow.width = w
+      glow.height = h
+      paintGlow(glow, getComputedStyle(art!).getPropertyValue('--glow').trim())
+      art!.prepend(glow)
+    }
+    else {
+      glow.remove()
+    }
   }
 
   function sample(out: Float32Array, seconds: number, progress: number): void {

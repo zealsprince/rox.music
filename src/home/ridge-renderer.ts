@@ -42,6 +42,7 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 uniform float thickness;
 uniform float period;
+uniform bool hard;
 in vec4 colour;
 in float offset;
 flat in int dotted;
@@ -56,13 +57,15 @@ void main() {
     float x = abs(fract(gl_FragCoord.x / period) - 0.5) * period;
     dist = length(vec2(max(0.0, x - period * 0.125), dist));
   }
-  float alpha = colour.a * clamp(0.5 + thickness * 0.5 - dist, 0.0, 1.0);
+  float cover = hard ? step(dist, thickness * 0.5) : clamp(0.5 + thickness * 0.5 - dist, 0.0, 1.0);
+  float alpha = colour.a * cover;
   pixel = vec4(colour.rgb * alpha, alpha);
 }`
 
 interface Renderer {
   canvas: HTMLCanvasElement
-  setup: (dpr: number, inks: number[][]) => void
+  // `hard` drops the antialiasing, for a canvas with a pixel to each cell.
+  setup: (dpr: number, inks: number[][], hard: boolean) => void
   draw: () => void
 }
 
@@ -94,13 +97,16 @@ export function accelerated(field: Float32Array, rows: number): Renderer | null 
   const thickness = gl.getUniformLocation(linked, 'thickness')
   const period = gl.getUniformLocation(linked, 'period')
   const ink = gl.getUniformLocation(linked, 'ink[0]')
+  const crisp = gl.getUniformLocation(linked, 'hard')
   return {
     canvas,
-    setup(dpr, inks) {
+    setup(dpr, inks, hard) {
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform2f(resolution, canvas.width, canvas.height)
       gl.uniform1f(thickness, dpr > 1.4 ? 0.8 * dpr : 1)
-      gl.uniform1f(period, 4 * dpr)
+      // A dot needs whole pixels to land on, one lit in three.
+      gl.uniform1f(period, hard ? 3 : 4 * dpr)
+      gl.uniform1i(crisp, hard ? 1 : 0)
       gl.uniform4fv(ink, inks.flat())
     },
     draw() {
@@ -124,10 +130,10 @@ export function fallback(field: Float32Array, rows: number): Renderer | null {
   let dots: number[]
   return {
     canvas,
-    setup(dpr, inks) {
+    setup(dpr, inks, hard) {
       ctx.lineWidth = dpr > 1.4 ? 0.8 * dpr : 1
       ctx.lineJoin = ctx.lineCap = 'round'
-      dots = [dpr, 3 * dpr]
+      dots = hard ? [1, 2] : [dpr, 3 * dpr]
       gradients = inks.map(([r, g, b, alpha]) => {
         const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0)
         const rgb = [r, g, b].map(v => Math.round(v * 255)).join(',')

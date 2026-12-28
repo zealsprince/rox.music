@@ -1,6 +1,7 @@
 import type { Rgb } from './colour'
 import { still, whileActive } from './active'
 import { pixel } from './colour'
+import { CELL, STEPS } from './pixels'
 import { program } from './program'
 
 // Each workspace gets a lens, sampled from its own capture.
@@ -41,6 +42,7 @@ uniform int effect;
 uniform bool lightMode;
 uniform float clock;
 uniform float progress;
+uniform float cell;
 
 out vec4 frag;
 
@@ -52,6 +54,44 @@ vec3 refractAt(vec2 p, vec2 spread, float blur) {
   vec2 at = center + p * radius;
   vec2 shift = spread * radius;
   return vec3(sampleAt(at + shift, blur).r, sampleAt(at, blur).g, sampleAt(at - shift, blur).b);
+}
+
+float bayer(vec2 at) {
+  ivec2 i = ivec2(mod(at, 4.0));
+  int m[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
+  return (float(m[i.y * 4 + i.x]) + 0.5) / 16.0;
+}
+
+// Llama's cover, rebuilt from the skin's beveled buttons. A swell runs out from
+// the middle of the lens, and the blocks it passes over split down to single
+// pixels and merge again. They sit on the page's grid, so they hold still
+// while the lens moves over them.
+vec3 blocks(vec2 p) {
+  vec2 at = floor((center + p * radius) / cell);
+  float size = 16.0;
+  vec2 block;
+  for (int i = 0; i < 4; i++) {
+    block = floor(at / size);
+    vec2 middle = ((block + 0.5) * size * cell - center) / radius;
+    float jitter = fract(sin(dot(block, vec2(12.9898, 78.233)) + size) * 43758.5453);
+    float swell = 0.5 + 0.5 * sin(4.2 * length(middle) - 0.9 * clock);
+    float coarse = 0.7 * swell + 0.3 * jitter;
+    if (size < 3.0 || coarse > 0.3 + 0.025 * size)
+      break;
+    size *= 0.5;
+  }
+  if (size < 3.0)
+    return sampleAt((at + 0.5) * cell, 0.0);
+
+  float texels = size * cell * crop.z / resolution.x * float(textureSize(screen, 0).x);
+  vec3 c = sampleAt((block + 0.5) * size * cell, max(0.0, log2(texels) - 1.0));
+
+  vec2 q = at - block * size;
+  if (q.x < 0.5 || q.y < 0.5)
+    return mix(c, vec3(1.0), 0.32);
+  if (q.x > size - 1.5 || q.y > size - 1.5)
+    return c * 0.45;
+  return c;
 }
 
 vec3 optic(vec2 p, float r, float aa) {
@@ -82,12 +122,8 @@ vec3 optic(vec2 p, float r, float aa) {
     return mix(c, c * 0.74 + sheen, disc) + vec3(0.7) * (1.0 - smoothstep(0.0, aa, abs(r - 0.18)));
   }
   if (effect == 3) {
-    // Llama. Fold the cover into a Winamp-style preset.
-    float a = abs(mod(angle + 0.19 * clock, 1.047198) - 0.523599);
-    a += 0.34 * sin(4.0 * r - clock);
-    vec2 ray = vec2(sin(a), -cos(a));
-    vec3 c = refractAt(ray * r * 0.95, ray * 0.025, 0.3);
-    return c * 1.45 + look * 0.13 * (1.0 - r);
+    // Llama. The cover in the skin's own blocks.
+    return blocks(p) * 1.1;
   }
   if (effect == 4) {
     // Metro. Each tile has its own focal length and catches light on two sides.
@@ -150,6 +186,9 @@ vec3 optic(vec2 p, float r, float aa) {
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, resolution.y - gl_FragCoord.y);
+  // On Llama the whole picture is drawn one sample to a skin pixel.
+  if (effect == 3)
+    px = (floor(px / cell) + 0.5) * cell;
   vec2 uv = px / resolution;
   vec2 p = (px - center) / radius;
   float r = length(p);
@@ -185,6 +224,11 @@ void main() {
     scene = mix(c, scene, smoothstep(1.0 - aa, 1.0 + aa, r));
   }
   scene = mix(bg, scene, fall);
+
+  // rox's Crunch, stepping away from the page's own ground so the empty part
+  // stays free of specks.
+  if (effect == 3)
+    scene = bg + floor((scene - bg) * ${STEPS.toFixed(1)} + bayer(floor(px / cell))) / ${STEPS.toFixed(1)};
 
   // Let the new workspace emerge from the lens, then spread to the edges.
   if (progress < 1.0) {
@@ -249,7 +293,7 @@ export function wireGlass(): void {
 
     gl = ctx
     gl.useProgram(linked)
-    for (const name of ['resolution', 'center', 'radius', 'look', 'crop', 'effect', 'lightMode', 'clock', 'previous', 'progress'])
+    for (const name of ['resolution', 'center', 'radius', 'look', 'crop', 'effect', 'lightMode', 'clock', 'previous', 'progress', 'cell'])
       uniforms[name] = gl.getUniformLocation(linked, name)
     gl.activeTexture(gl.TEXTURE1)
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
@@ -293,6 +337,7 @@ export function wireGlass(): void {
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform2f(uniforms.resolution, canvas.width, canvas.height)
       gl.uniform4f(uniforms.crop, x, y, w, h)
+      gl.uniform1f(uniforms.cell, Math.max(1, Math.round(CELL * dpr)))
       gl.uniform1f(uniforms.radius, Math.min(canvas.width, canvas.height) * 0.39)
     }
     else {

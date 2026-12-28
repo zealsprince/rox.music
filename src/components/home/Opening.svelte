@@ -395,6 +395,20 @@
     height: 100%;
   }
 
+  /* Llama's lines and glow come one pixel to a cell. The glow is drawn on a
+     canvas of its own, in place of the gradients below. */
+  .art:global(.pixelated) :global(canvas) {
+    image-rendering: pixelated;
+  }
+
+  .art :global(canvas.glow) {
+    filter: hue-rotate(var(--hue)) saturate(var(--sat));
+  }
+
+  .art:global(.pixelated)::before {
+    background: none;
+  }
+
   /* Critters draws in its near-white or near-black, which would outshout the
      headline at full strength. */
   :global([data-look='critters']) .art :global(canvas) {

@@ -102,6 +102,10 @@
     opacity: 1;
   }
 
+  :global([data-look='llama']) .milk-view :global(canvas) {
+    image-rendering: pixelated;
+  }
+
   /* The name and the controls only mean something once a preset runs. */
   .milk-name,
   .milk-bar {

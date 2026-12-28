@@ -390,7 +390,7 @@
 
   /* On Critters home.js draws the footage in the look's two inks, so the
      blend and the inversion come off. */
-  :global(html.js) .film:global(.dithered) {
+  :global(html.js[data-look='critters']) .film:global(.dithered) {
     mix-blend-mode: normal;
     filter: none;
   }

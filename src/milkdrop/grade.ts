@@ -4,7 +4,9 @@
 // Theme ground glows on a dark page and prints like ink on a light one. The
 // finishes on top are the site's own, one per look that wants one.
 
-export type Finish = 'none' | 'scan' | 'dither' | 'poster' | 'soft' | 'halftone'
+import { CELL, STEPS } from '../home/pixels'
+
+export type Finish = 'none' | 'scan' | 'dither' | 'poster' | 'soft' | 'halftone' | 'crunch'
 
 export interface Tone {
   palette: boolean
@@ -18,7 +20,7 @@ export interface Tone {
   paper: boolean
 }
 
-const FINISHES: Finish[] = ['none', 'scan', 'dither', 'poster', 'soft', 'halftone']
+const FINISHES: Finish[] = ['none', 'scan', 'dither', 'poster', 'soft', 'halftone', 'crunch']
 
 const VERTEX = `#version 300 es
 out vec2 uv;
@@ -196,7 +198,16 @@ void main() {
   vec3 glowing = 1.0 - (1.0 - ground) * (1.0 - lit);
   vec3 shown = paper > 0.5 ? print(lit, ground) : glowing;
 
-  frag = vec4(encode(shown), 1.0);
+  vec3 colour = encode(shown);
+
+  // Llama: rox's Crunch. The canvas is already one pixel to a cell. Stepping
+  // away from the ground keeps an empty frame free of specks.
+  if (finish == 6) {
+    vec3 base = encode(ground);
+    colour = clamp(base + floor((colour - base) * ${STEPS.toFixed(1)} + bayer(gl_FragCoord.xy)) / ${STEPS.toFixed(1)}, 0.0, 1.0);
+  }
+
+  frag = vec4(colour, 1.0);
 }`
 
 function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
@@ -269,9 +280,13 @@ export function createGrade(canvas: HTMLCanvasElement): Grade | null {
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
 
   function draw(source: HTMLCanvasElement, tone: Tone, scale: number): void {
-    if (canvas.width !== source.width || canvas.height !== source.height) {
-      canvas.width = source.width
-      canvas.height = source.height
+    // Crunch draws one pixel to a cell, and the page scales it up unsmoothed.
+    const cell = tone.finish === 'crunch' ? CELL * scale : 1
+    const width = Math.max(1, Math.round(source.width / cell))
+    const height = Math.max(1, Math.round(source.height / cell))
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
     }
 
     gl!.viewport(0, 0, canvas.width, canvas.height)
