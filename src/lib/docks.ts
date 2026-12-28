@@ -28,7 +28,7 @@ const DOCKS: Record<string, Split> = {
   default: y(41, '', undefined, y(836, '', y(590, 'waveform', x(533, 'library'), x(1210, 'cover')))),
   foobar: y(70, '', undefined, y(837, '', x(311, 'library', y(545, 'cover', x(139, 'filter'))))),
   catrox: y(70, '', undefined, y(836, '', x(594, 'queue', y(509, 'metadata')))),
-  llama: y(41, '', undefined, y(197, 'transport', y(117, 'spectrum', x(77, 'cover')))),
+  llama: x(550, 'library', y(226, 'transport', undefined, y(332, 'cover'))),
   metro: y(80, '', undefined, y(836, '', x(1054, 'artist', undefined, y(439, 'biography')))),
   phosphor: y(40, '', undefined, y(836, '', y(672, 'meter', x(374, 'tracks'), y(712, 'seek')))),
   critters: y(41, '', undefined, x(290, '', undefined, x(1127, '', y(433, 'queue', y(325, 'transport'))))),

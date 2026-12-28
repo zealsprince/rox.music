@@ -13,7 +13,7 @@ const FOCUS: Record<string, [number, number, number]> = {
   default: [0.22, 0.23, 0],
   foobar: [0.22, 0.72, 1],
   catrox: [0.32, 0.46, 2],
-  llama: [0.36, 0.16, 3],
+  llama: [0.19, 0.7, 3],
   metro: [0.54, 0.45, 4],
   phosphor: [0.35, 0.79, 5],
   critters: [0.49, 0.4, 6],
@@ -82,12 +82,11 @@ vec3 optic(vec2 p, float r, float aa) {
     return mix(c, c * 0.74 + sheen, disc) + vec3(0.7) * (1.0 - smoothstep(0.0, aa, abs(r - 0.18)));
   }
   if (effect == 3) {
-    // Llama. Fold the spectrum display into a Winamp-style preset.
+    // Llama. Fold the cover into a Winamp-style preset.
     float a = abs(mod(angle + 0.19 * clock, 1.047198) - 0.523599);
     a += 0.34 * sin(4.0 * r - clock);
     vec2 ray = vec2(sin(a), -cos(a));
     vec3 c = refractAt(ray * r * 0.95, ray * 0.025, 0.3);
-    if (lightMode) c = 1.0 - c;
     return c * 1.45 + look * 0.13 * (1.0 - r);
   }
   if (effect == 4) {
