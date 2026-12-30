@@ -308,22 +308,22 @@
     color: var(--text-bright);
   }
 
-  /* Anchor the blur to the type so the sharp part of the artwork survives
-     changes in the length of the copy. The colour wash also works without
-     backdrop-filter and keeps the downloads on solid ground. */
+  /* Anchor the wash to the type so the sharp part of the artwork survives
+     changes in the length of the copy, and the downloads stay on solid ground.
+     Keep it a plain gradient. With backdrop-filter it dropped out in Firefox,
+     and WebKit leaves that filter out of view transition snapshots. */
   .opening::before {
     content: '';
     position: absolute;
     z-index: 1;
     grid-area: 2 / 1 / -1;
-    inset: calc(-1 * var(--head)) calc(-1 * var(--edge)) calc(-1 * (var(--bar) + var(--air)));
+    inset: calc(-1.5 * var(--head)) calc(-1 * var(--edge)) calc(-1 * (var(--bar) + var(--air)));
     background: linear-gradient(
       transparent,
-      color-mix(in srgb, var(--bg-plate) 72%, transparent) var(--head),
-      var(--bg-plate) calc(2 * var(--head))
+      color-mix(in srgb, var(--bg-plate) 22%, transparent) calc(0.45 * var(--head)),
+      color-mix(in srgb, var(--bg-plate) 78%, transparent) calc(1.05 * var(--head)),
+      var(--bg-plate) calc(1.5 * var(--head))
     );
-    backdrop-filter: blur(clamp(12px, 1.55vw, 32px));
-    mask-image: linear-gradient(transparent, black calc(1.1 * var(--head)));
     pointer-events: none;
     transition: opacity 0.65s ease;
   }
@@ -1035,22 +1035,6 @@
 
       grid-template-rows: 44vw auto auto;
       align-content: center;
-    }
-
-    /* WebKit leaves backdrop-filter out of view transition snapshots, so a
-       blur would drop out for the length of the wipe. The wash starts higher
-       and turns solid where the title's row begins, covering the player and
-       the ridges together. A mask on the player lets the ridges through. */
-    .opening::before {
-      top: calc(-1.5 * var(--head));
-      background: linear-gradient(
-        transparent,
-        color-mix(in srgb, var(--bg-plate) 22%, transparent) calc(0.45 * var(--head)),
-        color-mix(in srgb, var(--bg-plate) 78%, transparent) calc(1.05 * var(--head)),
-        var(--bg-plate) calc(1.5 * var(--head))
-      );
-      backdrop-filter: none;
-      mask-image: none;
     }
 
     h1 {
