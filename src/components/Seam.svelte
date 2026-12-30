@@ -20,8 +20,10 @@
 </script>
 
 <div class="seam" aria-hidden="true" class:scale class:first={n === 1} style:--at={at} data-above={above}>
-  <div class="mark">
-    <span style:--above={ink[above]} style:--below={ink[below]}>{String(n).padStart(2, '0')}</span>
+  <div class="track">
+    <div class="mark">
+      <span style:--above={ink[above]} style:--below={ink[below]}>{String(n).padStart(2, '0')}</span>
+    </div>
   </div>
 </div>
 
@@ -35,9 +37,16 @@
     user-select: none;
   }
 
+  /* Room for the number either side of the cut, which is its middle. */
+  .track {
+    position: absolute;
+    inset: -80px 0;
+  }
+
   /* The number slides across the page from seam to seam. */
   .mark {
     position: absolute;
+    top: 50%;
     left: calc(var(--at) * 100%);
     translate: calc(var(--at) * -100%) -50%;
   }
@@ -70,10 +79,15 @@
 
   /* A ruler runs edge to edge through the number on either side of
      Composition. The seam gives up its margins so each half can run to the
-     page edge, where it's clipped. */
+     page edge, where it's clipped. The clip sits on the track because WebKit
+     cuts off everything outside a box that clips one axis once it draws the box
+     on its own layer, and the seam has no height. */
   .scale {
     margin-inline: 0;
-    overflow-x: clip;
+  }
+
+  .scale .track {
+    overflow: clip;
   }
 
   .scale .mark {
