@@ -101,6 +101,8 @@ function store(key: string, value: string): void {
   }
 }
 
+let wipes = 0
+
 /**
  * Runs a change of look or theme inside a view transition where the browser
  * has them, which app.scss draws as a diagonal wipe. home.js listens for the
@@ -113,14 +115,26 @@ function changeAppearance(change: () => void | false): void {
     document.dispatchEvent(new CustomEvent('rox:appearance'))
   }
 
-  // An active WebGL lens blends its own frames. A snapshot of the page
-  // would cover that blend with a frozen frame during the diagonal wipe.
+  // An active WebGL lens blends its own frames, and the wipe's snapshot of the
+  // old page would cover them. `lens-live` lifts the lens out of the snapshot,
+  // above everything else on the page, so an open dialog goes without the wipe.
   const lens = document.querySelector('.tab-pane.current [data-glass].lit')?.getBoundingClientRect()
   const blending = lens && lens.top < innerHeight && lens.bottom > 0
-  if (blending || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const covered = blending && document.querySelector('dialog[open]')
+  if (covered || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     run()
-  else
-    document.startViewTransition(run)
+    return
+  }
+
+  document.documentElement.classList.toggle('lens-live', Boolean(blending))
+
+  // A quick second change cuts the first wipe short. Only the latest one may
+  // take the class off.
+  const wipe = ++wipes
+  void document.startViewTransition(run).finished.finally(() => {
+    if (wipe === wipes)
+      document.documentElement.classList.remove('lens-live')
+  })
 }
 
 /** Asks the hero's player to fetch and decode a capture before it's chosen. */

@@ -716,6 +716,46 @@ html.light .intro {
     }
   }
 
+  // The lens on screen keeps drawing through the wipe, in a layer of its own
+  // with no snapshot of the old one over it. Whatever sits above the lens needs
+  // a layer too, or it would slip behind for the length of the wipe.
+  html.lens-live {
+    #visuals .tab-pane.current .frame {
+      view-transition-name: lens;
+    }
+
+    #visuals > .vertical {
+      view-transition-name: lens-title;
+    }
+
+    // The seam itself has no height, and WebKit takes an empty snapshot of it.
+    #visuals + .seam .track {
+      view-transition-name: lens-seam;
+    }
+
+    .appearance-bar {
+      view-transition-name: lens-bar;
+    }
+
+    [data-peek].open {
+      view-transition-name: lens-peek;
+    }
+
+    // Phosphor's scanlines.
+    body::after {
+      view-transition-name: lens-lines;
+    }
+  }
+
+  ::view-transition-old(lens) {
+    display: none;
+  }
+
+  ::view-transition-group(lens),
+  ::view-transition-new(lens) {
+    animation: none;
+  }
+
   // On a phone the same slanted edge rises from the bottom.
   @media (max-width: $bp-narrow) {
     ::view-transition-new(root) {
