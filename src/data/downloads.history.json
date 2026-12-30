@@ -1539,6 +1539,44 @@
         "windows-arm-alt": 7,
         "windows-arm-archive": 3
       }
+    },
+    {
+      "date": "2026-12-29",
+      "total": 6898,
+      "channels": {
+        "linux-archive": 1450,
+        "linux-alt": 574,
+        "linux-appimage": 556,
+        "linux-flatpak": 325,
+        "linux-arm-archive": 11,
+        "linux-arm-alt": 7,
+        "linux-arm-appimage": 9,
+        "linux-arm-flatpak": 4,
+        "macos-archive": 726,
+        "windows-archive": 1806,
+        "windows-alt": 1411,
+        "windows-arm-alt": 12,
+        "windows-arm-archive": 7
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "total": 7034,
+      "channels": {
+        "linux-archive": 1476,
+        "linux-alt": 582,
+        "linux-appimage": 567,
+        "linux-flatpak": 327,
+        "linux-arm-archive": 12,
+        "linux-arm-alt": 8,
+        "linux-arm-appimage": 10,
+        "linux-arm-flatpak": 5,
+        "macos-archive": 746,
+        "windows-archive": 1825,
+        "windows-alt": 1455,
+        "windows-arm-alt": 13,
+        "windows-arm-archive": 8
+      }
     }
   ]
 }
