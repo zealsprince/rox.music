@@ -268,6 +268,8 @@
       </span>
     </div>
 
+    <div class="fitted" aria-hidden="true" data-stage-fitted></div>
+
     <div class="editors">
       <button class="reset" type="button" aria-label={t('home-stage-reset')} title={t('home-stage-reset')} data-stage-reset hidden>
         <RotateCcw size={16} aria-hidden="true" />
@@ -640,9 +642,6 @@
   .showcase {
     --rest: min(100cqw, (100cqh + var(--head) * 1.25) * 1416 / 876);
     --fitted: min(94cqw, (100cqh - 24px) * 1416 / 876);
-    /* Both widths refer to the showcase. tan(atan2(y,x)) gives y/x
-       even in browsers that can't divide two lengths in calc(). */
-    --fit: tan(atan2(var(--fitted), var(--rest)));
     --settle-time: 0.5s;
 
     position: relative;
@@ -701,9 +700,20 @@
     transition: opacity 0.1s;
   }
 
+  /* stage.ts reads the editing width off this, and sets --fit to that width
+     over the resting one. calc() can't divide two lengths everywhere, and the
+     tan(atan2()) way round it blew the player up on an iPad. */
+  .fitted {
+    position: absolute;
+    width: var(--fitted);
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   /* Keep every panel at its original layout size throughout the move. */
   .stage:global(.active) {
-    transform: scale(var(--fit));
+    transform: scale(var(--fit, 1));
   }
 
   :global(html.js) .stage {
@@ -887,7 +897,7 @@
     display: grid;
     place-items: center;
     /* Cancel the parent's scale for the swap controls. */
-    width: calc(clamp(30px, var(--fitted) * 0.06, 46px) / var(--fit));
+    width: calc(clamp(30px, var(--fitted) * 0.06, 46px) / var(--fit, 1));
     aspect-ratio: 1;
     padding: 0;
     border: none;
@@ -927,8 +937,8 @@
   }
 
   .parts :global(button svg) {
-    width: calc(18px / var(--fit));
-    height: calc(18px / var(--fit));
+    width: calc(18px / var(--fit, 1));
+    height: calc(18px / var(--fit, 1));
   }
 
   @media (prefers-reduced-motion: no-preference) {

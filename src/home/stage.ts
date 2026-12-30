@@ -16,8 +16,19 @@ export function wireStage(): void {
   const shot = stage?.querySelector<HTMLImageElement>('[data-stage-shot]')
   const parts = stage?.querySelector<HTMLElement>('[data-stage-parts]')
   const reset = document.querySelector<HTMLButtonElement>('[data-stage-reset]')
-  if (!stage || !shot || !parts || !reset)
+  const fitted = document.querySelector<HTMLElement>('[data-stage-fitted]')
+  if (!stage || !shot || !parts || !reset || !fitted)
     return
+
+  // Layout widths, so the player's own scale doesn't count.
+  const measure = (): void => {
+    if (stage.offsetWidth && fitted.offsetWidth)
+      stage.style.setProperty('--fit', String(fitted.offsetWidth / stage.offsetWidth))
+  }
+  const sizes = new ResizeObserver(measure)
+  sizes.observe(stage)
+  sizes.observe(fitted)
+  measure()
 
   const board = createBoard(stage, shot, parts, reset)
   const { url, capture } = stageCaptures(stage, shot)
