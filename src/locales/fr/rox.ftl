@@ -151,39 +151,39 @@ app-feature-subsonic = Synchronisation des bibliothèques Subsonic et OpenSubson
 # _..._ marque le passage dans la couleur de l'apparence. Le garder court : il
 # tient sur une ligne, en très grand.
 home-hero = Le lecteur de musique _que tu veux utiliser._
-    .lede = rox est un lecteur de musique libre et gratuit. Mélange tes fichiers locaux et la musique de ton serveur dans une seule file d’attente. Agence les panneaux à ta façon et partage le tout comme espace de travail.
+    .lede = rox est un lecteur de musique gratuit et open source pour les grandes bibliothèques locales : foobar2000, s'il avait été créé cette année. Construis la fenêtre avec des panneaux, puis partage toute la configuration en un seul fichier.
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
 home-hero-foobar = Le lecteur de musique _où tu te sens chez toi._
-    .lede = rox est un lecteur libre et open source qui reprend la forme que Foobar2000 a imposée. Une cinquantaine de types de panneaux à disposer toi-même, une édition de tags à laquelle tu peux confier une vraie collection, et toute une apparence dans un seul fichier, sous Linux, macOS et Windows.
+    .lede = La disposition foobar2000 classique, reconstruite dans rox : des colonnes de filtre par artiste et par album, un tableau de pistes dense et la barre de menus là où elle a toujours été. Il tourne nativement sous Linux, macOS et Windows, et le code source est ouvert.
 
 # CaTRoX recreates a foobar2000 skin, ready to use as it comes.
 home-hero-catrox = Le lecteur de musique _avec le skin intégré._
-    .lede = rox est un lecteur libre et open source que tu construis avec des panneaux. Pars de l'espace de travail CaTRoX, réorganise une cinquantaine de types de panneaux, change la palette, les polices et les shaders. Puis passe toute l'apparence à quelqu'un en un seul fichier.
+    .lede = CaTRoX était le skin foobar2000 qu'on dézippait pour avoir un lecteur tout prêt. rox livre cette disposition reconstruite : la pochette dessinée comme un CD, les champs de tags à gauche, les albums regroupés avec leurs points de notation. Il n'y a rien d'autre à installer.
 
 # Llama is shaped like Winamp. For people who miss it.
 home-hero-llama = Le lecteur de musique _avec lequel tu as grandi._
-    .lede = rox est un lecteur libre et open source, et son espace de travail Llama, c'est Winamp tel que tu t'en souviens. Réduis-le à une bande de 510 sur 216 avec son propre spectre, ou lance tes préréglages Milkdrop dans un panneau ou derrière toute la fenêtre.
+    .lede = Llama est le Winamp de rox : une platine dessinée au pixel avec une bande d'égaliseur et la liste de lecture ancrée dessous. Il s'ouvre aussi petit qu'à l'époque, et une touche le double. Tes préréglages Milkdrop tournent aussi.
 
 # Metro: flat panels whose palette follows the cover that's playing.
 home-hero-metro = Le lecteur de musique _aux couleurs de l'album._
-    .lede = rox est un lecteur libre et open source avec une version native pour Linux, macOS et Windows. Chacune gère les touches multimédias et la sortie exclusive de son système, et une apparence construite sur l'une s'ouvre à l'identique sur les deux autres.
+    .lede = Metro, ce sont des panneaux plats et des lignes aérées avec la teinte de pochette de rox activée, pour que toute la palette suive la pochette en cours. Les albums forment un mur de pochettes, avec la biographie de l'artiste en cours à côté.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = Le lecteur de musique _conçu pour 20XX._
-    .lede = rox est un lecteur libre et open source écrit en Rust, sans moteur de navigateur dedans. Un socket local permet à un script ou à une barre d'état de le piloter, et il affiche une fenêtre sur 50 000 pistes en moins d'une seconde.
+    .lede = Phosphor met tout en monospace, vert sur noir : un terminal qui joue de la musique. En dessous, rox est une application native en Rust que tu peux piloter depuis un script ou une barre d'état par un socket local.
 
 # Evergreen looks like the streaming app people already use, and plays your own library.
 home-hero-evergreen = Le lecteur de musique _sans abonnement._
-    .lede = rox est un lecteur libre et open source sans compte, sans télémétrie et sans rapport de plantage. Les modifications de tags vont dans une copie vérifiée avant de remplacer ton fichier, et une mise à jour dont la somme de contrôle ne correspond pas est refusée.
+    .lede = Dans Evergreen, rox donne à ta propre bibliothèque une page d'accueil, organisée comme une appli de streaming : des rangées de ce que tu as écouté et de ce qui vient d'arriver, avec En cours à droite. Le vert prend la teinte de chaque pochette.
 
 # Critters runs shaders driven by the music over the whole window.
 home-hero-critters = Le lecteur de musique _qui a du rythme._
-    .lede = rox est un lecteur libre et open source avec le visualiseur intégré. Tire un temps, une bande ou une attaque de la musique et envoie-les dans des shaders sur un panneau, derrière les panneaux ou sur toute la fenêtre. Les préréglages Milkdrop y tournent aussi.
+    .lede = Critters imprime tout le lecteur en 1 bit : un tramage ordonné sur chaque surface qui s'écrase avec les infrabasses, et un mur de bruit qui bouge avec le morceau. Il est fait avec les shaders et les signaux audio de rox, tu peux donc en écrire un du même genre.
 
 # Diffuse shows only the playing album.
 home-hero-diffuse = Le lecteur de musique _qui reste net._
-    .lede = rox est un lecteur libre et open source qui peut se réduire à l'album en cours. La bibliothèque attend dans un tiroir, rien ne tourne en arrière-plan une fois fermé, et lire tes propres fichiers ne touche jamais au réseau.
+    .lede = Diffuse réduit rox à l'album en cours, sur un voile doux tiré de sa propre pochette. La bibliothèque, la file d'attente et les paroles sont dans un tiroir sur le bord droit, et les boutons s'effacent tant que le pointeur reste immobile.
 
 # La capture d'écran à côté du texte d'accroche se sépare en panneaux, et les
 # boutons ronds sur les jointures échangent deux voisins.

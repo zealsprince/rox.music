@@ -148,39 +148,39 @@ app-feature-subsonic = Sincronização de bibliotecas Subsonic e OpenSubsonic
 # _..._ marca a frase que vai na cor do visual. Mantenha curta: ela fica numa
 # linha só, num tamanho enorme.
 home-hero = O player de música _que você quer usar._
-    .lede = rox é um player de música gratuito e de código aberto. Coloque arquivos locais e músicas do seu servidor na mesma fila. Organize os painéis encaixáveis e compartilhe a configuração como espaço de trabalho.
+    .lede = O rox é um player de música gratuito e de código aberto para grandes bibliotecas locais: o foobar2000, se fosse feito este ano. Monte a janela com painéis e compartilhe a configuração inteira num arquivo só.
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
 home-hero-foobar = O player de música _com cara de casa._
-    .lede = O rox é um player livre e de código aberto no formato que o Foobar2000 criou. Cerca de cinquenta tipos de painel que você mesmo organiza, edição de tags em que dá para confiar numa coleção de verdade e um visual inteiro num arquivo só, no Linux, no macOS e no Windows.
+    .lede = O layout clássico do foobar2000, reconstruído no rox: colunas de filtro por artista e álbum, uma tabela de faixas densa e a barra de menus onde ela sempre esteve. Roda nativamente no Linux, no macOS e no Windows, e o código é aberto.
 
 # CaTRoX recreates a foobar2000 skin, ready to use as it comes.
 home-hero-catrox = O player de música _com o skin embutido._
-    .lede = O rox é um player livre e de código aberto que você monta com painéis. Comece pelo espaço de trabalho CaTRoX, reorganize cerca de cinquenta tipos de painel e mude a paleta, as fontes e os shaders. Depois passe o visual inteiro adiante num arquivo só.
+    .lede = O CaTRoX era o skin de foobar2000 que você descompactava para ter um player pronto. O rox traz esse layout reconstruído: a capa desenhada como um CD, os campos de tags à esquerda, os álbuns agrupados com pontos de avaliação. Não há mais nada para instalar.
 
 # Llama is shaped like Winamp. For people who miss it.
 home-hero-llama = O player de música _com que você cresceu._
-    .lede = O rox é um player livre e de código aberto, e o espaço de trabalho Llama é o Winamp do jeito que você lembra. Encolha-o numa tira de 510 por 216 com espectro próprio ou rode os seus presets do Milkdrop num painel ou atrás da janela inteira.
+    .lede = O Llama é o Winamp do rox: um deck desenhado em pixels com uma faixa de equalizador e a playlist encaixada embaixo. Ele abre tão pequeno quanto era, e uma tecla dobra o tamanho. Os seus presets do Milkdrop rodam também.
 
 # Metro: flat panels whose palette follows the cover that's playing.
 home-hero-metro = O player de música _nas cores do álbum._
-    .lede = O rox é um player livre e de código aberto com uma versão nativa para cada um: Linux, macOS e Windows. Cada uma usa as teclas de mídia e a saída exclusiva do seu sistema, e um visual montado num deles abre igual nos outros dois.
+    .lede = O Metro são painéis planos e linhas folgadas com a tintura pelas capas do rox ligada, então a paleta inteira segue a capa que estiver tocando. Os álbuns são uma parede de capas, com a biografia do artista que está tocando ao lado.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = O player de música _feito para 20XX._
-    .lede = O rox é um player livre e de código aberto escrito em Rust, sem motor de navegador por dentro. Um socket local deixa um script ou uma barra de status controlá-lo, e ele abre a janela com 50.000 faixas em menos de um segundo.
+    .lede = O Phosphor põe tudo em monoespaçado, verde sobre preto: um terminal que por acaso toca música. Por baixo, o rox é um aplicativo nativo em Rust que você controla de um script ou de uma barra de status por um socket local.
 
 # Evergreen looks like the streaming app people already use, and plays your own library.
 home-hero-evergreen = O player de música _sem assinatura._
-    .lede = O rox é um player livre e de código aberto sem conta, sem telemetria e sem relatório de falhas. As edições de tags vão para uma cópia, verificada antes de substituir o seu arquivo, e uma atualização que não bate com o checksum é recusada.
+    .lede = No Evergreen, o rox dá à sua própria biblioteca uma página inicial, organizada como um app de streaming: fileiras do que você andou ouvindo e do que acabou de chegar, com o que está tocando à direita. O verde assume o tom de cada capa.
 
 # Critters runs shaders driven by the music over the whole window.
 home-hero-critters = O player de música _com pulsação._
-    .lede = O rox é um player livre e de código aberto com o visualizador embutido. Tire uma batida, uma banda ou um onset da música e mande para shaders num painel, atrás dos painéis ou sobre a janela inteira. Os presets do Milkdrop rodam lá também.
+    .lede = O Critters imprime o player inteiro em 1 bit: um dither ordenado sobre cada superfície que esmaga com o sub-grave, e uma parede de ruído que se move com a música. Ele é feito com os shaders e os sinais de áudio do próprio rox, então você pode escrever um parecido.
 
 # Diffuse shows only the playing album.
 home-hero-diffuse = O player de música _que não perde o foco._
-    .lede = O rox é um player livre e de código aberto que pode ser só o álbum que está tocando. A biblioteca espera numa gaveta, nada roda em segundo plano depois que ele fecha, e tocar os seus próprios arquivos nunca toca a rede.
+    .lede = O Diffuse reduz o rox ao álbum que está tocando, sobre um banho suave da própria capa dele. A biblioteca, a fila e as letras ficam numa gaveta na borda direita, e os botões somem enquanto o ponteiro está parado.
 
 # A captura de tela ao lado da apresentação se separa nos seus painéis, e os
 # botões redondos nas emendas trocam dois vizinhos de lugar.

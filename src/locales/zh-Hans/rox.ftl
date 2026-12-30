@@ -147,39 +147,39 @@ app-feature-subsonic = Subsonic 和 OpenSubsonic 曲库同步
 
 # _..._ 标出用外观颜色排出来的那一段。要短：它单独占一行，字号非常大。
 home-hero = 音乐播放器，_你想用的那一个。_
-    .lede = rox 是一款免费、开源的音乐播放器。本地文件和服务器里的音乐可以放进同一个队列。按自己的习惯排列可停靠的面板，再把这套配置当作工作区分享。
+    .lede = rox 是一款免费、开源的音乐播放器，为大型本地媒体库而做：如果 foobar2000 诞生在今年，就是这个样子。用面板搭出窗口，再把整套配置存成一个文件分享出去。
 
 # Foobar recreates the classic foobar2000 layout. For people coming from foobar2000.
 home-hero-foobar = 音乐播放器，_像回到家一样。_
-    .lede = rox 是一款自由开源的播放器，形状就是 Foobar2000 定下的那个样子。五十来种面板随你排布，标签编辑可以放心交给真正的大收藏，整套外观存成一个文件，Linux、macOS 和 Windows 都能用。
+    .lede = 经典的 foobar2000 布局，在 rox 里重建：按艺术家和专辑筛选的列、密集的曲目表，菜单栏还在它一直待着的地方。它在 Linux、macOS 和 Windows 上原生运行，源代码开放。
 
 # CaTRoX recreates a foobar2000 skin, ready to use as it comes.
 home-hero-catrox = 音乐播放器，_皮肤已内置。_
-    .lede = rox 是一款自由开源的播放器，由面板搭成。从 CaTRoX 工作区起步，在五十来种面板里重新排布，改调色板、字体和着色器，再把整套外观作为一个文件交给别人。
+    .lede = CaTRoX 是那套解压就能得到一个成品播放器的 foobar2000 皮肤。rox 自带重建后的这套布局：画成 CD 的封面、左侧的标签字段、按专辑分组并带评分圆点的曲目。不需要再装别的东西。
 
 # Llama is shaped like Winamp. For people who miss it.
 home-hero-llama = 音乐播放器，_陪你长大的那一个。_
-    .lede = rox 是一款自由开源的播放器，它的 Llama 工作区就是你记忆里的 Winamp。可以缩成 510 × 216 的窄条，带它自己的频谱，也可以把 Milkdrop 预设放进面板，或者铺在整个窗口后面。
+    .lede = Llama 就是 rox 里的 Winamp：一台像素画成的播放器，带均衡器条，播放列表停靠在下面。它打开时和当年一样小，按一个键就放大一倍。你的 Milkdrop 预设也能跑。
 
 # Metro: flat panels whose palette follows the cover that's playing.
 home-hero-metro = 音乐播放器，_染上专辑的颜色。_
-    .lede = rox 是一款自由开源的播放器，Linux、macOS 和 Windows 各有一个原生版本。每个版本都接管所在系统的媒体键和独占输出，在一个系统上做的外观，到另外两个上打开一模一样。
+    .lede = Metro 是扁平面板和宽松行距，开着 rox 的封面染色，整套调色板跟着正在播放的封面走。专辑排成一面封面墙，旁边是正在播放的艺术家的简介。
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = 音乐播放器，_为 20XX 年而生。_
-    .lede = rox 是一款自由开源的播放器，用 Rust 写成，里面没有浏览器引擎。脚本或状态栏可以通过本地套接字控制它，五万首曲目的媒体库，它不到一秒就能出窗口。
+    .lede = Phosphor 把一切都排成等宽字，黑底绿字：一个碰巧能放音乐的终端。在它下面，rox 是一个原生的 Rust 应用，脚本或状态栏可以通过本地套接字控制它。
 
 # Evergreen looks like the streaming app people already use, and plays your own library.
 home-hero-evergreen = 音乐播放器，_无需订阅。_
-    .lede = rox 是一款自由开源的播放器，没有账号，没有遥测，也没有崩溃报告。标签改动先写进副本，验证无误才替换你的文件，校验和对不上的更新会被拒绝。
+    .lede = 在 Evergreen 里，rox 给你自己的媒体库一个主页，布局像流媒体应用：几排最近听过的和新加入的，右侧是“正在播放”。绿色会带上每张封面的色调。
 
 # Critters runs shaders driven by the music over the whole window.
 home-hero-critters = 音乐播放器，_有脉搏。_
-    .lede = rox 是一款自由开源的播放器，可视化效果是内置的。从音乐里取出一拍、一个频段或一个起音，接进面板上、面板背后或整个窗口上的着色器。Milkdrop 预设在那里也能跑。
+    .lede = Critters 把整个播放器印成 1 位：每一块表面上的有序抖动会跟着超低频压碎，还有一面随歌移动的噪点墙。它是用 rox 自带的着色器和音频信号做出来的，所以你也能写一个类似的。
 
 # Diffuse shows only the playing album.
 home-hero-diffuse = 音乐播放器，_始终聚焦。_
-    .lede = rox 是一款自由开源的播放器，可以只剩正在播放的那张专辑。媒体库收在抽屉里，关掉之后后台什么都不跑，播放你自己的文件也从不联网。
+    .lede = Diffuse 把 rox 精简到只剩正在播放的专辑，浮在它自己封面晕开的柔光上。媒体库、队列和歌词放在右边缘的抽屉里，指针停着不动时按钮会淡出。
 
 # 简介旁边的截图会拆成一个个面板，接缝上的圆形按钮让相邻的两个面板互换位置。
 home-stage = 一个可以拆开的 rox 工作区
