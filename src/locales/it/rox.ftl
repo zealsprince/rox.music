@@ -165,24 +165,24 @@ home-hero = Il lettore musicale _che vuoi usare._
 home-hero-foobar = Il lettore musicale _che sa di casa._
     .lede = rox è un lettore libero e open source nella forma che Foobar2000 ha reso famosa. Una cinquantina di tipi di pannello che disponi tu, un editing dei tag a cui puoi affidare una collezione vera e un look intero in un solo file, su Linux, macOS e Windows.
 
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = Il lettore musicale _che funziona e basta._
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = Il lettore musicale _con la skin integrata._
     .lede = rox è un lettore libero e open source che costruisci con i pannelli. Parti dallo spazio di lavoro CaTRoX, riorganizza una cinquantina di tipi di pannello e cambia palette, font e shader. Poi passa tutto il look a qualcuno come un solo file.
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = Il lettore musicale _che hai sempre avuto._
+home-hero-llama = Il lettore musicale _della tua adolescenza._
     .lede = rox è un lettore libero e open source, e il suo spazio di lavoro Llama è Winamp com'è nel tuo ricordo. Riducilo a una striscia di 510 per 216 con il suo spettro, oppure fai girare i tuoi preset Milkdrop in un pannello o dietro tutta la finestra.
 
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = Il lettore musicale _per tutti i tuoi desktop._
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = Il lettore musicale _con i colori dell'album._
     .lede = rox è un lettore libero e open source con una build nativa per Linux, macOS e Windows. Ognuna usa i tasti multimediali e l'uscita esclusiva del suo sistema, e un look costruito su una si apre uguale sulle altre due.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = Il lettore musicale _fatto per il 20XX._
     .lede = rox è un lettore libero e open source scritto in Rust, senza un motore da browser dentro. Un socket locale permette a uno script o a una barra di stato di pilotarlo, e la finestra si apre con 50.000 tracce in meno di un secondo.
 
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = Il lettore musicale _che conosci già._
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = Il lettore musicale _senza abbonamento._
     .lede = rox è un lettore libero e open source senza account, senza telemetria e senza segnalazione dei crash. Le modifiche ai tag vanno su una copia verificata prima che sostituisca il tuo file, e un aggiornamento che non corrisponde al suo checksum viene rifiutato.
 
 # Critters runs shaders driven by the music over the whole window.

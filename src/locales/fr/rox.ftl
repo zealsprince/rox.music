@@ -157,24 +157,24 @@ home-hero = Le lecteur de musique _que tu veux utiliser._
 home-hero-foobar = Le lecteur de musique _où tu te sens chez toi._
     .lede = rox est un lecteur libre et open source qui reprend la forme que Foobar2000 a imposée. Une cinquantaine de types de panneaux à disposer toi-même, une édition de tags à laquelle tu peux confier une vraie collection, et toute une apparence dans un seul fichier, sous Linux, macOS et Windows.
 
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = Le lecteur de musique _qui marche, tout simplement._
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = Le lecteur de musique _avec le skin intégré._
     .lede = rox est un lecteur libre et open source que tu construis avec des panneaux. Pars de l'espace de travail CaTRoX, réorganise une cinquantaine de types de panneaux, change la palette, les polices et les shaders. Puis passe toute l'apparence à quelqu'un en un seul fichier.
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = Le lecteur de musique _que tu as toujours eu._
+home-hero-llama = Le lecteur de musique _avec lequel tu as grandi._
     .lede = rox est un lecteur libre et open source, et son espace de travail Llama, c'est Winamp tel que tu t'en souviens. Réduis-le à une bande de 510 sur 216 avec son propre spectre, ou lance tes préréglages Milkdrop dans un panneau ou derrière toute la fenêtre.
 
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = Le lecteur de musique _pour tous tes bureaux._
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = Le lecteur de musique _aux couleurs de l'album._
     .lede = rox est un lecteur libre et open source avec une version native pour Linux, macOS et Windows. Chacune gère les touches multimédias et la sortie exclusive de son système, et une apparence construite sur l'une s'ouvre à l'identique sur les deux autres.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = Le lecteur de musique _conçu pour 20XX._
     .lede = rox est un lecteur libre et open source écrit en Rust, sans moteur de navigateur dedans. Un socket local permet à un script ou à une barre d'état de le piloter, et il affiche une fenêtre sur 50 000 pistes en moins d'une seconde.
 
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = Le lecteur de musique _que tu connais déjà._
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = Le lecteur de musique _sans abonnement._
     .lede = rox est un lecteur libre et open source sans compte, sans télémétrie et sans rapport de plantage. Les modifications de tags vont dans une copie vérifiée avant de remplacer ton fichier, et une mise à jour dont la somme de contrôle ne correspond pas est refusée.
 
 # Critters runs shaders driven by the music over the whole window.

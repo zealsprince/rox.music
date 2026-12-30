@@ -148,24 +148,24 @@ home-hero = El reproductor que _quieres usar._
 home-hero-foobar = El reproductor _donde te sientes en casa._
     .lede = rox es un reproductor libre y de código abierto con la forma que dio Foobar2000. Unos cincuenta tipos de panel que colocas tú, edición de etiquetas en la que puedes confiar con una colección de verdad y un aspecto entero en un solo archivo, en Linux, macOS y Windows.
 
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = El reproductor _que simplemente funciona._
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = El reproductor _con la skin incluida._
     .lede = rox es un reproductor libre y de código abierto que armas con paneles. Parte del espacio de trabajo CaTRoX, reorganiza unos cincuenta tipos de panel y cambia la paleta, las fuentes y los shaders. Luego pásale a alguien todo el aspecto en un solo archivo.
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = El reproductor _que siempre tuviste._
+home-hero-llama = El reproductor _con el que creciste._
     .lede = rox es un reproductor libre y de código abierto, y su espacio de trabajo Llama es Winamp tal como lo recuerdas. Redúcelo a una tira de 510 por 216 con su propio espectro, o ejecuta tus presets de Milkdrop en un panel o detrás de toda la ventana.
 
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = El reproductor _para todos tus escritorios._
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = El reproductor _con los colores del álbum._
     .lede = rox es un reproductor libre y de código abierto con una compilación nativa para Linux, otra para macOS y otra para Windows. Cada una toma las teclas multimedia y la salida exclusiva de su sistema, y un aspecto que armas en una se abre igual en las otras dos.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = El reproductor _hecho para 20XX._
     .lede = rox es un reproductor libre y de código abierto escrito en Rust, sin motor de navegador dentro. Un socket local deja que un script o una barra de estado lo maneje, y abre una ventana con 50.000 pistas en menos de un segundo.
 
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = El reproductor _que ya conoces._
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = El reproductor _sin suscripción._
     .lede = rox es un reproductor libre y de código abierto sin cuenta, sin telemetría y sin informes de fallos. Las ediciones de etiquetas van a una copia que se verifica antes de reemplazar tu archivo, y una actualización cuyo checksum no coincide se rechaza.
 
 # Critters runs shaders driven by the music over the whole window.

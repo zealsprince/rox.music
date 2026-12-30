@@ -143,24 +143,24 @@ home-hero = Der Musikplayer, _den du nutzen willst._
 home-hero-foobar = Der Musikplayer, _der sich wie zu Hause anfühlt._
     .lede = rox ist ein freier, quelloffener Player in der Form, die Foobar2000 geprägt hat. Rund fünfzig Panel-Typen, die du selbst anordnest, Tag-Bearbeitung, der du eine echte Sammlung anvertrauen kannst, und ein ganzer Look in einer Datei, unter Linux, macOS und Windows.
 
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = Der Musikplayer, _der einfach funktioniert._
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = Der Musikplayer _mit eingebautem Skin._
     .lede = rox ist ein freier, quelloffener Player, den du aus Panels baust. Fang mit der CaTRoX-Arbeitsfläche an, ordne rund fünfzig Panel-Typen neu an und ändere Palette, Schriften und Shader. Dann gibst du den ganzen Look als eine Datei weiter.
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = Der Musikplayer, _den du schon immer hattest._
+home-hero-llama = Der Musikplayer, _mit dem du aufgewachsen bist._
     .lede = rox ist ein freier, quelloffener Player, und seine Llama-Arbeitsfläche ist Winamp, so wie du es in Erinnerung hast. Schrumpf es auf einen Streifen von 510 mal 216 mit eigenem Spektrum oder lass deine Milkdrop-Presets in einem Panel oder hinter dem ganzen Fenster laufen.
 
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = Der Musikplayer _für all deine Desktops._
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = Der Musikplayer _in den Farben des Albums._
     .lede = rox ist ein freier, quelloffener Player mit je einem nativen Build für Linux, macOS und Windows. Jeder nimmt die Medientasten und die exklusive Ausgabe seines Systems an, und ein Look, den du auf einem baust, öffnet sich auf den anderen beiden genauso.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = Der Musikplayer, _gebaut für 20XX._
     .lede = rox ist ein freier, quelloffener Player, geschrieben in Rust, ohne Browser-Engine darin. Über einen lokalen Socket steuern ihn ein Skript oder eine Statusleiste, und bei 50.000 Titeln steht das Fenster in unter einer Sekunde.
 
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = Der Musikplayer, _den du schon kennst._
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = Der Musikplayer _ohne Abo._
     .lede = rox ist ein freier, quelloffener Player ohne Konto, ohne Telemetrie und ohne Absturzberichte. Tag-Änderungen gehen in eine Kopie, die geprüft wird, bevor sie deine Datei ersetzt, und ein Update, dessen Prüfsumme nicht stimmt, wird abgelehnt.
 
 # Critters runs shaders driven by the music over the whole window.

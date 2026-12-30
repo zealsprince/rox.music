@@ -140,19 +140,19 @@ home-hero = The music player you _want to use._
 home-hero-foobar = The music player _that feels like home._
     .lede = rox is a free, open source player in the shape Foobar2000 made. Around fifty panel types you arrange yourself, tag editing you can trust with a real collection, and a whole look in one file, on Linux, macOS and Windows.
 # CaTRoX recreates a foobar2000 skin, ready to use as it comes.
-home-hero-catrox = The music player _that just works._
+home-hero-catrox = The music player _with the skin built in._
     .lede = rox is a free, open source player you build out of panels. Start from the CaTRoX workspace, rearrange around fifty panel types, and change the palette, fonts and shaders. Then hand the whole look to someone as one file.
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = The music player _you always had._
+home-hero-llama = The music player _you grew up with._
     .lede = rox is a free, open source player, and its Llama workspace is Winamp the way you remember it. Shrink it to a 510 by 216 strip with its own spectrum, or run your Milkdrop presets in a panel or behind the whole window.
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = The music player _for all your desktops._
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = The music player _in the album's colours._
     .lede = rox is a free, open source player with one native build each for Linux, macOS and Windows. Each one takes its system's media keys and exclusive output, and a look you build on one opens the same on the other two.
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = The music player _built for 20XX._
     .lede = rox is a free, open source player written in Rust, with no browser engine inside. A local socket lets a script or a status bar drive it, and it gets a window up on 50,000 tracks in under a second.
-# Evergreen looks like the streaming app people already use.
-home-hero-evergreen = The music player _you already know._
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = The music player _without the subscription._
     .lede = rox is a free, open source player with no account, no telemetry and no crash reporting. Tag edits go to a copy that's verified before it replaces your file, and an update that doesn't match its checksum is refused.
 # Critters runs shaders driven by the music over the whole window.
 home-hero-critters = The music player _with a pulse._

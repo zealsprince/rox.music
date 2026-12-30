@@ -154,24 +154,24 @@ home-hero = Музичний програвач, _яким хочеться ко
 home-hero-foobar = Музичний програвач, _де ви як удома._
     .lede = rox є вільним програвачем із відкритим кодом у формі, яку створив Foobar2000. Близько п'ятдесяти видів панелей, які ви розставляєте самі, редагування тегів, якому можна довірити справжню збірку, і цілий вигляд в одному файлі, на Linux, macOS і Windows.
 
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = Музичний програвач, _який просто працює._
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = Музичний програвач _із вбудованим скіном._
     .lede = rox є вільним програвачем із відкритим кодом, який ви збираєте з панелей. Почніть із робочого простору CaTRoX, переставляйте близько п'ятдесяти видів панелей, міняйте палітру, шрифти й шейдери. А тоді передайте весь вигляд іншому одним файлом.
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = Музичний програвач, _який завжди був з вами._
+home-hero-llama = Музичний програвач, _на якому ви виросли._
     .lede = rox є вільним програвачем із відкритим кодом, а його робочий простір Llama - це Winamp таким, яким ви його пам'ятаєте. Стисніть його до смужки 510 на 216 із власним спектром або запускайте пресети Milkdrop на панелі чи за всім вікном.
 
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = Музичний програвач _для всіх ваших комп'ютерів._
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = Музичний програвач _у кольорах альбому._
     .lede = rox є вільним програвачем із відкритим кодом, по одній рідній збірці на Linux, macOS і Windows. Кожна бере медіаклавіші своєї системи та ексклюзивний вивід, а вигляд, зроблений в одній, в двох інших відкривається так само.
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = Музичний програвач, _створений для 20XX._
     .lede = rox є вільним програвачем із відкритим кодом, написаним на Rust, без рушія браузера всередині. Локальний сокет дає скриптові чи рядкові стану керувати ним, а вікно на 50 000 треків піднімається менш ніж за секунду.
 
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = Музичний програвач, _який ви вже знаєте._
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = Музичний програвач _без підписки._
     .lede = rox є вільним програвачем із відкритим кодом без облікового запису, телеметрії й звітів про збої. Зміни тегів ідуть у копію, яку перевіряють, перш ніж вона замінить ваш файл, а оновлення, що не збігається з контрольною сумою, відхиляється.
 
 # Critters runs shaders driven by the music over the whole window.

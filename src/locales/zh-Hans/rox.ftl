@@ -153,24 +153,24 @@ home-hero = 音乐播放器，_你想用的那一个。_
 home-hero-foobar = 音乐播放器，_像回到家一样。_
     .lede = rox 是一款自由开源的播放器，形状就是 Foobar2000 定下的那个样子。五十来种面板随你排布，标签编辑可以放心交给真正的大收藏，整套外观存成一个文件，Linux、macOS 和 Windows 都能用。
 
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = 音乐播放器，_开箱即用。_
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = 音乐播放器，_皮肤已内置。_
     .lede = rox 是一款自由开源的播放器，由面板搭成。从 CaTRoX 工作区起步，在五十来种面板里重新排布，改调色板、字体和着色器，再把整套外观作为一个文件交给别人。
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = 音乐播放器，_一直在你身边。_
+home-hero-llama = 音乐播放器，_陪你长大的那一个。_
     .lede = rox 是一款自由开源的播放器，它的 Llama 工作区就是你记忆里的 Winamp。可以缩成 510 × 216 的窄条，带它自己的频谱，也可以把 Milkdrop 预设放进面板，或者铺在整个窗口后面。
 
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = 音乐播放器，_为你的每一台电脑。_
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = 音乐播放器，_染上专辑的颜色。_
     .lede = rox 是一款自由开源的播放器，Linux、macOS 和 Windows 各有一个原生版本。每个版本都接管所在系统的媒体键和独占输出，在一个系统上做的外观，到另外两个上打开一模一样。
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = 音乐播放器，_为 20XX 年而生。_
     .lede = rox 是一款自由开源的播放器，用 Rust 写成，里面没有浏览器引擎。脚本或状态栏可以通过本地套接字控制它，五万首曲目的媒体库，它不到一秒就能出窗口。
 
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = 音乐播放器，_你早就熟悉。_
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = 音乐播放器，_无需订阅。_
     .lede = rox 是一款自由开源的播放器，没有账号，没有遥测，也没有崩溃报告。标签改动先写进副本，验证无误才替换你的文件，校验和对不上的更新会被拒绝。
 
 # Critters runs shaders driven by the music over the whole window.

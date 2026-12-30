@@ -145,24 +145,24 @@ home-hero = _使いたくなる_音楽プレイヤー。
 home-hero-foobar = _居心地のいい_音楽プレイヤー。
     .lede = rox は、Foobar2000 が築いた形を受け継ぐ、フリーかつオープンソースのプレイヤーです。自分で並べられる 50 種類ほどのパネル、本物のコレクションを任せられるタグ編集、そして見た目全部を収めた 1 つのファイル。Linux、macOS、Windows で動きます。
 
-# CaTRoX recreates a foobar2000 skin. For people who build their own look.
-home-hero-catrox = _ちゃんと動く_音楽プレイヤー。
+# CaTRoX recreates a foobar2000 skin, ready to use as it comes.
+home-hero-catrox = _スキン内蔵の_音楽プレイヤー。
     .lede = rox は、パネルを組み立てて使うフリーかつオープンソースのプレイヤーです。CaTRoX ワークスペースから始めて、50 種類ほどのパネルを並べ替え、パレットもフォントもシェーダーも変えられます。その見た目全部を、1 つのファイルとして誰かに渡せます。
 
 # Llama is shaped like Winamp. For people who miss it.
-home-hero-llama = _ずっとそこにあった_音楽プレイヤー。
+home-hero-llama = _あの頃の_音楽プレイヤー。
     .lede = rox はフリーかつオープンソースのプレイヤーで、Llama ワークスペースは記憶の中の Winamp そのものです。専用のスペクトラム付きで 510 x 216 の細長い窓に縮めることも、Milkdrop のプリセットをパネルの中やウィンドウ全体の背後で流すこともできます。
 
-# Metro: one player across Linux, macOS and Windows.
-home-hero-metro = _どのデスクトップでも使える_音楽プレイヤー。
+# Metro: flat panels whose palette follows the cover that's playing.
+home-hero-metro = _アルバムの色に染まる_音楽プレイヤー。
     .lede = rox は、Linux、macOS、Windows それぞれにネイティブビルドを用意したフリーかつオープンソースのプレイヤーです。どれもその OS のメディアキーと排他出力に対応し、1 つの OS で作った見た目は、ほかの 2 つでも同じように開きます。
 
 # Phosphor is a green terminal. Keep "20XX" as it is, a placeholder year.
 home-hero-phosphor = _20XX 年のための_音楽プレイヤー。
     .lede = rox は Rust で書かれた、ブラウザエンジンを内蔵しないフリーかつオープンソースのプレイヤーです。ローカルソケット越しにスクリプトやステータスバーから操作でき、5 万曲あっても 1 秒かからずウィンドウが立ち上がります。
 
-# Evergreen: for people who want a player that behaves.
-home-hero-evergreen = _見慣れた_音楽プレイヤー。
+# Evergreen looks like the streaming app people already use, and plays your own library.
+home-hero-evergreen = _サブスク不要の_音楽プレイヤー。
     .lede = rox は、アカウントもテレメトリもクラッシュレポートもないフリーかつオープンソースのプレイヤーです。タグの編集はコピーに対して行い、検証してからファイルを置き換えます。チェックサムが合わないアップデートは受け付けません。
 
 # Critters runs shaders driven by the music over the whole window.
