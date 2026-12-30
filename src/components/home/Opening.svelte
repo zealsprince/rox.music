@@ -986,15 +986,15 @@
     pointer-events: none;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    /* Stay in keyboard order on a desktop even when a mouse is attached. */
-    .edit:not(:focus-visible) {
-      clip-path: inset(50%);
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-    }
+  /* A click or a tap on the player opens the editor. The button is for the
+     keyboard and screen readers, so it only shows once it has focus. */
+  .editors .edit:not(:focus-visible) {
+    clip-path: inset(50%);
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    padding: 0;
   }
 
   @media (min-width: 951px) {
@@ -1107,18 +1107,9 @@
       right: calc(50% - var(--fitted) / 2);
     }
 
-    /* Keep the icon-only edit button's full accessible name. */
     .editors button {
       min-width: 42px;
       padding-inline: 12px;
-    }
-
-    .edit:not(:focus-visible) span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      clip-path: inset(50%);
-      overflow: hidden;
     }
 
     .actions a {
