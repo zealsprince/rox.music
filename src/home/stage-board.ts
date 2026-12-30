@@ -15,7 +15,6 @@ export interface Board {
   readonly editing: boolean
   // How many canvases and handles are laid out.
   readonly canvases: number
-  readonly handles: number
   show: (image: HTMLImageElement, next: { look: string, light: boolean }) => void
   preparePanels: () => void
   setEditing: (on: boolean) => void
@@ -24,7 +23,7 @@ export interface Board {
   cancelPrepare: () => void
 }
 
-export function createBoard(stage: HTMLElement, shot: HTMLImageElement, parts: HTMLElement, edit: HTMLButtonElement, reset: HTMLButtonElement): Board {
+export function createBoard(stage: HTMLElement, shot: HTMLImageElement, parts: HTMLElement, reset: HTMLButtonElement): Board {
   const alts: Record<string, string> = JSON.parse(stage.dataset.alts ?? '{}')
 
   // Each workspace remembers its own arrangement while the page is open.
@@ -127,7 +126,6 @@ export function createBoard(stage: HTMLElement, shot: HTMLImageElement, parts: H
   function setEditing(on: boolean): void {
     editing = on
     stage.classList.remove('peek')
-    edit.hidden = on
     if (on)
       stage.classList.remove('hint')
     stage.classList.toggle('active', on)
@@ -206,9 +204,6 @@ export function createBoard(stage: HTMLElement, shot: HTMLImageElement, parts: H
     },
     get canvases() {
       return canvases.size
-    },
-    get handles() {
-      return handles.size
     },
     show,
     preparePanels,

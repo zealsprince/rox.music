@@ -8,7 +8,7 @@
   import { WORKSPACES } from '$data/workspaces'
   import { HEIGHT, STILL, WIDTH } from '$lib/docks'
   import { i18n } from '$lib/i18n/context'
-  import { ArrowDownToLine, MousePointerClick, PanelsTopLeft, RotateCcw } from '@lucide/svelte'
+  import { ArrowDownToLine, MousePointerClick, RotateCcw } from '@lucide/svelte'
 
   const { release }: { release: Release } = $props()
 
@@ -271,10 +271,6 @@
     <div class="editors">
       <button class="reset" type="button" aria-label={t('home-stage-reset')} title={t('home-stage-reset')} data-stage-reset hidden>
         <RotateCcw size={16} aria-hidden="true" />
-      </button>
-      <button class="edit" type="button" data-stage-edit>
-        <PanelsTopLeft size={16} aria-hidden="true" />
-        <span>{t('home-stage-edit')}</span>
       </button>
     </div>
   </div>
@@ -984,17 +980,6 @@
 
   .opening:has(.stage:global(.active)) h1 {
     pointer-events: none;
-  }
-
-  /* A click or a tap on the player opens the editor. The button is for the
-     keyboard and screen readers, so it only shows once it has focus. */
-  .editors .edit:not(:focus-visible) {
-    clip-path: inset(50%);
-    position: absolute;
-    width: 1px;
-    min-width: 0;
-    height: 1px;
-    padding: 0;
   }
 
   @media (min-width: 951px) {

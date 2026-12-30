@@ -15,12 +15,11 @@ export function wireStage(): void {
   const stage = document.querySelector<HTMLElement>('[data-stage]')
   const shot = stage?.querySelector<HTMLImageElement>('[data-stage-shot]')
   const parts = stage?.querySelector<HTMLElement>('[data-stage-parts]')
-  const edit = document.querySelector<HTMLButtonElement>('[data-stage-edit]')
   const reset = document.querySelector<HTMLButtonElement>('[data-stage-reset]')
-  if (!stage || !shot || !parts || !edit || !reset)
+  if (!stage || !shot || !parts || !reset)
     return
 
-  const board = createBoard(stage, shot, parts, edit, reset)
+  const board = createBoard(stage, shot, parts, reset)
   const { url, capture } = stageCaptures(stage, shot)
 
   const wanted = (): { look: string, light: boolean } => ({
@@ -83,22 +82,10 @@ export function wireStage(): void {
     stage.focus({ preventScroll: true })
   })
 
-  edit.addEventListener('click', (event) => {
-    board.preparePanels()
-    board.setEditing(true)
-
-    // A keyboard press has no pointer detail. Focus goes to the first handle
-    // so the next Tab isn't a hunt for it.
-    if (event.detail === 0 && board.handles)
-      parts.querySelector('button')?.focus()
-    else
-      stage.focus({ preventScroll: true })
-  })
-
   // Run before other controls handle the click, without consuming it.
   document.addEventListener('click', (event) => {
     const target = event.target as Node
-    if (board.editing && !stage.contains(target) && !edit.contains(target) && !reset.contains(target))
+    if (board.editing && !stage.contains(target) && !reset.contains(target))
       board.setEditing(false)
   }, true)
 
@@ -107,7 +94,7 @@ export function wireStage(): void {
       return
 
     board.setEditing(false)
-    edit.focus()
+    stage.focus({ preventScroll: true })
   })
 
   reset.addEventListener('click', () => {
@@ -115,7 +102,7 @@ export function wireStage(): void {
     if (board.editing)
       parts.querySelector('button')?.focus({ preventScroll: true })
     else
-      edit.focus({ preventScroll: true })
+      stage.focus({ preventScroll: true })
   })
 
   document.addEventListener('rox:appearance', load)
