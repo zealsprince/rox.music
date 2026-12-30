@@ -48,7 +48,7 @@ export const GET: RequestHandler = async () => {
 > ${t('site-description')} Native on Linux, macOS and Windows, free and open source under the AGPL-3.0.
 
 Written in Rust on [gpui](https://gpui.rs), the UI framework behind the Zed editor.
-The design goal is the Foobar2000 shape (a UI you compose from panels, deep tag
+The design goal is the foobar2000 shape (a UI you compose from panels, deep tag
 editing, and a theming community) on all three desktop platforms rather than only
 Windows. First released in 2026.
 

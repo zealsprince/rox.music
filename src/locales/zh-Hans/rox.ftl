@@ -3,7 +3,7 @@
 # 从 en-CA 镜像而来。这里缺的东西在运行时会静悄悄回退到英文，所以缺口是在
 # scripts/check-locales.ts 里暴露出来的，而不是在页面上。
 #
-# 产品名保持原样：rox、Foobar2000、CaTRoX、NekoRoX、MusicBee、Mp3tag、
+# 产品名保持原样：rox、foobar2000、CaTRoX、NekoRoX、MusicBee、Mp3tag、
 # ReplayGain、gpui。翻译的是别人读的东西，不是别人点的或者输入的东西。
 #
 # “library” 一律译成“媒体库”，因为应用自己就是这么叫的
@@ -91,10 +91,10 @@ footer-translate = 一起来翻译
 
 ## 网站本身
 
-# 给搜索引擎看的标题，不是给人读的那句。“要是 Foobar2000 生在今天”是更好的
+# 给搜索引擎看的标题，不是给人读的那句。“要是 foobar2000 生在今天”是更好的
 # 句子，它留在 h1 和社交卡片上，那是人读的地方。没人会把它敲进搜索框。
 #
-# 这一条瞄准的是“Foobar2000 替代品”，rox 真有机会赢的那个词。“Linux 音乐
+# 这一条瞄准的是“foobar2000 替代品”，rox 真有机会赢的那个词。“Linux 音乐
 # 播放器”打不过二十年的清单文章，去追它还会赔上唯一能转化的那个词。英文是
 # 59 个字符，正好在 Google 的显示宽度里；中文按同样的预算算，只是一个汉字在
 # 那个宽度里差不多顶两个字符，所以这行现在折合 52 个单位。要腾地方，去掉一个
@@ -681,22 +681,22 @@ workspace-evergreen = 给你自己的曲库的一个主页：左边是导航栏�
 ## 更多
 
 more-title = 关于 rox 的更多内容
-    .description = 主导航之外的那些页面：Foobar2000 对比、给本地媒体库挑播放器该看什么，以及 rox 在 Linux、macOS 和 Windows 上各自是什么样。
+    .description = 主导航之外的那些页面：foobar2000 对比、给本地媒体库挑播放器该看什么，以及 rox 在 Linux、macOS 和 Windows 上各自是什么样。
 
 more-lede = 那些不该塞进导航栏的页面，放在找得到的地方，而不是删掉。
 
 more-why = 这些页面为什么在这儿
-    .p1 = 它们存在就是为了让人搜到。{ $year } 年有人搜 Linux 上的 Foobar2000 替代品，或者在琢磨哪个播放器扛得住这么大的媒体库，落地页就该正面回答这个问题，而不是一个写给已经知道 rox 是什么的人的首页。
+    .p1 = 它们存在就是为了让人搜到。{ $year } 年有人搜 Linux 上的 foobar2000 替代品，或者在琢磨哪个播放器扛得住这么大的媒体库，落地页就该正面回答这个问题，而不是一个写给已经知道 rox 是什么的人的首页。
     .p2 = 它们不在导航里是故意的。主站就三页：rox 是什么、怎么拿到、长什么样。把其余的堆进顶部导航，只会让真正要找的东西更难找，对每个心里有数才来的人都是亏本买卖。
-    .p3 = 关于 rox 和 Foobar2000 的这些，你可能全都知道。落到这儿的很多人不知道，这些页面是给他们写的。每一页都会说 rox 在哪儿输，也说它在哪儿赢，而且不重复[首页](/)上已经有的东西。
+    .p3 = 关于 rox 和 foobar2000 的这些，你可能全都知道。落到这儿的很多人不知道，这些页面是给他们写的。每一页都会说 rox 在哪儿输，也说它在哪儿赢，而且不重复[首页](/)上已经有的东西。
 
 more-pages = 这些页面
 more-closer = 要是宁愿全跳过，[下载页](/download)离一个能跑的播放器只有两次点击，而[源码](@repo)是这里最诚实的文档。
 
 ## 导航之外的页面，中心页和站点地图里的列法
 
-page-foobar2000-alternative = Foobar2000 替代品
-    .blurb = Foobar2000 做对了什么、它在哪儿撂下你，以及 rox 为此做了什么。也写了 Foobar2000 仍然领先的地方。
+page-foobar2000-alternative = foobar2000 替代品
+    .blurb = foobar2000 做对了什么、它在哪儿撂下你，以及 rox 为此做了什么。也写了 foobar2000 仍然领先的地方。
 
 page-catrox = CaTRoX，重制成原生
     .blurb = 引出这一切的那套 foobar2000 主题、是谁做的，以及要让那副样子在底下没有 Windows 的情况下跑起来得付出什么。
@@ -732,7 +732,7 @@ page-linux = Linux 上的 rox
     .blurb = AUR 和 Nix、Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，还有那张全是 Linux 播放器的对比表。
 
 page-windows = Windows 上的 rox
-    .blurb = 安装程序或便携 zip、WASAPI 独占输出，以及在 Foobar2000 主场跟它竞争的诚实说法。
+    .blurb = 安装程序或便携 zip、WASAPI 独占输出，以及在 foobar2000 主场跟它竞争的诚实说法。
 
 page-macos = macOS 上的 rox
     .blurb = Apple Silicon、已签名并公证、菜单在系统菜单栏里、CoreAudio 独占输出。
@@ -759,7 +759,7 @@ platform-breadcrumb = { $platform } 上的 rox
 platform-limits = 它在 { $platform } 上做不到的
 platform-closer = 让它指向你的媒体库
     .body = 自由开源，采用 AGPL。不用账号，关掉之后后台什么都不留。
-platform-more = 更多内容见[它长什么样](/#looks)、[完整的 Foobar2000 对比](/foobar2000-alternative)，或者上面那个独占输出到底在做什么，见 [ReplayGain 和位完美](/replaygain)。
+platform-more = 更多内容见[它长什么样](/#looks)、[完整的 foobar2000 对比](/foobar2000-alternative)，或者上面那个独占输出到底在做什么，见 [ReplayGain 和位完美](/replaygain)。
 
 ## Linux
 
@@ -767,7 +767,7 @@ linux = rox - 一款为 Linux 而生的原生音乐播放器
     .description = 面向大型本地媒体库的原生 Linux 音乐播放器。在 AUR 上，也是一个 Nix flake，支持 Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，五万首曲目下一秒之内出窗口。
     .image-alt = rox 标志，下面是英文原句：a music player for Linux that was built for Linux。再下面是 Phosphor 工作区里的 rox 播放器，绿色等宽文字，曲目列表下方是进度条和波形
     .h1 = 一款为 Linux 而写的 Linux 音乐播放器
-    .lede = 不是移植，不是 Electron 套壳，也不是 Wine 里的 Foobar2000。一个原生可执行文件，把 Linux 当作头等目标，而不是排第三的那个。
+    .lede = 不是移植，不是 Electron 套壳，也不是 Wine 里的 foobar2000。一个原生可执行文件，把 Linux 当作头等目标，而不是排第三的那个。
     .aside = 独占输出会告诉你声卡到底答应了什么，而不是你要的是什么；一套外观在这儿搭好，可以直接递给用 Windows 的人。要是 Linux 一直让你缺的就是这类东西，那它在这儿。
     .siblings = 同一个播放器，也有 [Windows](/windows) 和 [macOS](/macos) 版。
 
@@ -798,7 +798,7 @@ linux-benchmarks-1 = 本站那张对比表是在 Linux 上、拿 Linux 软件跑
 
 linux-limit-arch = 只有 x86_64。没有 aarch64 的 Linux 构建，所以 ARM 板子和 Asahi 得自己从源码构建。
 linux-limit-arm = ARM64 构建还没有在 ARM 硬件上测试过。
-linux-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作，渲染器能在面板里、画布上或窗口背后画画。在 Linux 上，两者都跑在沙盒里，只能做卡片上列出的事。两者都不能处理音频，也不能添加新类型的面板，所以这里没有任何东西能替掉做这两件事之一的 Foobar2000 组件。
+linux-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作，渲染器能在面板里、画布上或窗口背后画画。在 Linux 上，两者都跑在沙盒里，只能做卡片上列出的事。两者都不能处理音频，也不能添加新类型的面板，所以这里没有任何东西能替掉做这两件事之一的 foobar2000 组件。
 
 ## Windows
 
@@ -806,12 +806,12 @@ windows = rox - 一款可安装也可便携的 Windows 音乐播放器
     .description = 面向大型本地媒体库的原生 Windows 音乐播放器。安装程序或便携 zip、WASAPI 独占输出、深度标签编辑，还有你自己拼的面板。
     .image-alt = rox 标志，下面是英文原句：a music player for Windows, from someone who left Windows。再下面是Llama 工作区里的 rox 播放器，绿色曲目列表上方是一条 Winamp 风格的频谱分析器
     .h1 = 一款 Windows 音乐播放器，作者早就不用 Windows 了
-    .lede = Windows 是 Foobar2000 的主场，而且它在那儿非常好。这一页会诚实地说这件事，也会说你为什么可能还是想要 rox。
+    .lede = Windows 是 foobar2000 的主场，而且它在那儿非常好。这一页会诚实地说这件事，也会说你为什么可能还是想要 rox。
     .aside = 在这儿搭出来的东西就是一个文件，拿到旁边那台 Linux 或 Mac 机器上打开是一样的。要是你花一个周末搭的配置曾经困死在某一个操作系统上，这件事值得一个下午。
     .siblings = 同一个播放器，也有 [Linux](/linux) 和 [macOS](/macos) 版。
 
 windows-awkward = 先说尴尬的那部分
-windows-awkward-1 = 如果你用 Windows，你的 Foobar2000 已经配成你喜欢的样子，而且稳定了好几年，那 rox 不是升级。Foobar2000 有二十年的组件、更小的体积，也早就没有意外了。在这样一页上装作不是这么回事，是最容易浪费你一个下午的做法。
+windows-awkward-1 = 如果你用 Windows，你的 foobar2000 已经配成你喜欢的样子，而且稳定了好几年，那 rox 不是升级。foobar2000 有二十年的组件、更小的体积，也早就没有意外了。在这样一页上装作不是这么回事，是最容易浪费你一个下午的做法。
 windows-awkward-2 = 值得看一眼的理由很窄，但都是真的。你手边还有 Linux 或 Mac 机器，想在上面用同一个播放器、同一套布局。你要源码可读、许可是 AGPL，而不是闭源免费软件。或者你要的是这样一种分享外观的方式：一整套外观就是一个文件，发给谁都行，而不是一堆组件、配置和脚本，只有在原来那台机器上才拼得回来。
 
 windows-install = 怎么装
@@ -832,7 +832,7 @@ windows-renderers-1 = 在 Windows 上，VJ 软件靠 Spout 把实时画面从一
 
 windows-limit-arch = 只有 x86_64。没有 ARM64 的 Windows 构建。
 windows-limit-arm = ARM64 构建还没有在 ARM 硬件上测试过。
-windows-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作，渲染器能在面板里、画布上或窗口背后画画。两者都不能处理音频，也不能添加新类型的面板，所以做这两件事之一的 Foobar2000 组件在这里没有对应物。两者都跑在沙盒里，也就是它们自己的 AppContainer，但沙盒拦不住它们读取注册表或 FAT、exFAT 磁盘上的任何东西，卡片会写明这两点。rox 的数据文件夹如果在 FAT、exFAT 或网络磁盘上，rox 就什么都隔离不了，卡片会说明插件或渲染器以你的权限运行。
+windows-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作，渲染器能在面板里、画布上或窗口背后画画。两者都不能处理音频，也不能添加新类型的面板，所以做这两件事之一的 foobar2000 组件在这里没有对应物。两者都跑在沙盒里，也就是它们自己的 AppContainer，但沙盒拦不住它们读取注册表或 FAT、exFAT 磁盘上的任何东西，卡片会写明这两点。rox 的数据文件夹如果在 FAT、exFAT 或网络磁盘上，rox 就什么都隔离不了，卡片会说明插件或渲染器以你的权限运行。
 
 ## macOS
 
@@ -840,12 +840,12 @@ macos = rox - 一款原生的 macOS 音乐播放器
     .description = 面向大型本地媒体库的原生 macOS 音乐播放器。Apple Silicon、已签名并公证、菜单在系统菜单栏里、CoreAudio 独占输出，还有深度标签编辑。
     .image-alt = rox 标志，下面是英文原句：a native music player for macOS。再下面是Evergreen 工作区里的 rox 播放器，一个摆满专辑封面的主页，右侧是正在播放曲目的封面
     .h1 = 一款原生的 macOS 音乐播放器
-    .lede = Foobar2000 现在有真正的 Mac 版了。它在 Mac 上没有的，恰恰是当年大家在 Windows 上配置它的理由。
+    .lede = foobar2000 现在有真正的 Mac 版了。它在 Mac 上没有的，恰恰是当年大家在 Windows 上配置它的理由。
     .aside = 菜单在 macOS 该放的地方，五十来种面板随你排布，还有 { workspace-count } 套完整外观，在欢迎窗口上点一下就有。要是配置播放器本身就是你享受的那部分，这里有的就是这个。
     .siblings = 同一个播放器，也有 [Linux](/linux) 和 [Windows](/windows) 版。
 
 macos-gap = Mac 上具体缺的是什么
-macos-gap-1 = Foobar2000 v2 出了官方 macOS 版，这一页不打算装作没有。问题在于，让一次 Windows 安装值得花一个周末配置的那套组件和皮肤生态，是在 Windows 那边的。在 Mac 上，拿到的是播放器，当初让你选它的那个生态没跟过来。
+macos-gap-1 = foobar2000 v2 出了官方 macOS 版，这一页不打算装作没有。问题在于，让一次 Windows 安装值得花一个周末配置的那套组件和皮肤生态，是在 Windows 那边的。在 Mac 上，拿到的是播放器，当初让你选它的那个生态没跟过来。
 macos-gap-2 = rox 把组合和主题这部分补了回来：五十来种面板随你排布、带着各自的配置复制、弹出成真正的窗口，一整套外观存成一个可分享的文件。随附的 { workspace-count } 套工作区里有一套是 CaTRoX 的重现，这话已经足够说明它奔着什么去。
 
 macos-install = 怎么装
@@ -863,7 +863,7 @@ macos-renderers-1 = Syphon 让 Mac 上的 VJ 软件有了把实时画面从一�
 
 macos-limit-silicon = 只有 Apple Silicon。没有 Intel 构建，所以 Intel Mac 得自己从源码构建。
 macos-limit-xcode = 从源码构建需要 Xcode，用不用 nix 都一样：gpui 在构建时编译 Metal 着色器，而 nix 没法带上 Apple 的 Metal 工具链。
-macos-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作，渲染器能在面板里、画布上或窗口背后画画。两者都不能处理音频，也不能添加新类型的面板，所以做这两件事之一的 Foobar2000 组件在这里没有对应物。两者都跑在沙盒里，也就是一个 Seatbelt 配置文件，跟在 Linux 上一样，只能用卡片上列出的东西。
+macos-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签查询、艺人信息和菜单操作，渲染器能在面板里、画布上或窗口背后画画。两者都不能处理音频，也不能添加新类型的面板，所以做这两件事之一的 foobar2000 组件在这里没有对应物。两者都跑在沙盒里，也就是一个 Seatbelt 配置文件，跟在 Linux 上一样，只能用卡片上列出的东西。
 
 ## 本地媒体库最好的播放器
 
@@ -897,9 +897,9 @@ best-measured = 第一条实测出来是什么样
     .body = 七个播放器，一个五万首曲目媒体库，一台机器，一套流程。启动和空闲开销是每天都能感觉到的那部分。
 
 best-shortlist = 老实说，能挑的就这几个
-    .p1 = 如果你在 Windows 上，而且已经在用 [Foobar2000](/foobar2000-alternative)，那你二十年前就有答案了。这一页上没有任何东西能在它自己的平台上赢过一套跑得好好的 Foobar2000。
+    .p1 = 如果你在 Windows 上，而且已经在用 [foobar2000](/foobar2000-alternative)，那你二十年前就有答案了。这一页上没有任何东西能在它自己的平台上赢过一套跑得好好的 foobar2000。
     .p2 = 如果你想要插件生态庞大、在 Linux 上有长期记录的东西，Quod Libet 和 Strawberry 都是真答案，两个用起来都挺舒服，前提是先等它们把这么大的媒体库加载完。要是标签那一条才是你真正在意的，它另外写成了一篇 [Mp3tag 替代品](/mp3tag-alternative)；第一条里响度那一面在 [ReplayGain](/replaygain) 那篇。
-    .p3 = 如果你想要的是在 Linux 或 macOS 上原生的 Foobar2000 那个形状，rox 就是答案：自己拼的面板、深度标签、作为单个可分享文件的主题，还有面对这么大的媒体库依然一秒之内出窗口。它很新，它的[插件](/plugins)也只到来源、歌词、标签查询和艺人信息为止，视觉上有渲染器，DSP 则什么都没有。这两条都是真实的代价。
+    .p3 = 如果你想要的是在 Linux 或 macOS 上原生的 foobar2000 那个形状，rox 就是答案：自己拼的面板、深度标签、作为单个可分享文件的主题，还有面对这么大的媒体库依然一秒之内出窗口。它很新，它的[插件](/plugins)也只到来源、歌词、标签查询和艺人信息为止，视觉上有渲染器，DSP 则什么都没有。这两条都是真实的代价。
     .aside = 上面那五条是底线，不是上限。评分通过 FMPS 和 POPM 进到文件本身，不是进一个你带不走的数据库；多值流派是作为媒体库的一种看法合并的，不是把你的标签改写掉。要是这类东西正是你一直想从媒体库那儿得到的，那就把它指向你的硬盘。
 
 best-closer = 拿你自己的收藏去量
@@ -943,7 +943,7 @@ musicbee-split = 诚实的分界
     .aside = 把一个面板弹进它自己的系统窗口，或者把整套布局作为单个文件递给别人，这两件事在功能对比表里没有行，因为对面没有可比的东西。要是你一直想要的就是这个，rox 就在这儿。
 
 musicbee-closer = 拿你自己的媒体库试试
-    .body = 自由开源，采用 AGPL，不用账号，不想安装的话直接从文件夹运行。要是你其实正要离开的是那套配置，这里还有一篇 [Foobar2000 对比](/foobar2000-alternative)。
+    .body = 自由开源，采用 AGPL，不用账号，不想安装的话直接从文件夹运行。要是你其实正要离开的是那套配置，这里还有一篇 [foobar2000 对比](/foobar2000-alternative)。
 
 ## CaTRoX
 
@@ -1028,24 +1028,24 @@ cue-later-replaygain = 只有 ReplayGain 的专辑那一对数值会带过来。
 cue-closer = 让它指向你从没拆过的那批
     .body = 扫描器第一遍就会把这些表连同其他一切一起收进来。更多内容见[规模上来之后什么会崩](/best-music-player)。
 
-## Foobar2000
+## foobar2000
 
-fb-breadcrumb = Foobar2000 替代品
-fb-title = { $year } 年，Linux、macOS 和 Windows 上的 Foobar2000 替代品
-    .description = Foobar2000 把面板布局、深度标签和主题社区做对了，又把其中大半困在了 Windows 上。rox 是一款原生、开源的播放器，把这三样都带到了 Linux 和 macOS。
-    .image-alt = rox 标志，下面是英文原句：a Foobar2000 alternative that runs everywhere。再下面是Foobar 工作区里的 rox 播放器，艺术家和专辑两列旁边是按专辑分组的曲目列表
+fb-breadcrumb = foobar2000 替代品
+fb-title = { $year } 年，Linux、macOS 和 Windows 上的 foobar2000 替代品
+    .description = foobar2000 把面板布局、深度标签和主题社区做对了，又把其中大半困在了 Windows 上。rox 是一款原生、开源的播放器，把这三样都带到了 Linux 和 macOS。
+    .image-alt = rox 标志，下面是英文原句：a foobar2000 alternative that runs everywhere。再下面是Foobar 工作区里的 rox 播放器，艺术家和专辑两列旁边是按专辑分组的曲目列表
 
-fb-h1 = 一个到处都能跑的 Foobar2000 替代品
-    .lede = Foobar2000 同时做对了三件几乎没有别的东西能同时做对的事，又把其中两件困在了 Windows 上。rox 就是把三件全带过来的那次尝试。
+fb-h1 = 一个到处都能跑的 foobar2000 替代品
+    .lede = foobar2000 同时做对了三件几乎没有别的东西能同时做对的事，又把其中两件困在了 Windows 上。rox 就是把三件全带过来的那次尝试。
 
-fb-right = Foobar2000 做对了什么
+fb-right = foobar2000 做对了什么
     .p1 = 界面是你用面板拼起来的，而不是开发者给什么就收什么。在这之上还长出一个主题社区，CaTRoX、[NekoRoX](/nekorox) 和 Georgia 之所以存在全靠它。还有一套标签和媒体库管理，收藏深到几万个文件也不会垮。
     .p2 = 做到其中一件的播放器不少。做到两件的很少。三件全做到的那一套，实际上已经二十年只在 Windows 上，而每一次想把它搬走，都意味着要放弃其中一件。
 
 fb-leaves = 它在哪儿撂下你
-    .p1 = 在 Linux 上没有官方的 Foobar2000 构建，所以诚实的选项是 Wine 或者别的东西。Wine 能用，直到它不能用为止。像 CaTRoX 这样的皮肤靠的是一层层变通手段，某些地方还在面板里渲染 Internet Explorer，把它放进翻译层里跑，有多少是靠运气撑着就看得非常清楚了。每一次，它都离系统更新一步之遥。
-    .p2 = macOS 比过去好，因为 Foobar2000 v2 出了真正的 Mac 版。但人们真正想要的那部分，也就是让 Windows 版值得花一个周末配置的组件和皮肤生态，是在 Windows 那边的。拿到的是播放器，当初想要它的那些理由没跟过来。
-    .p3 = 至于 Windows 本身，没什么不对。这句话值得明说：如果你在 Windows 上，你的 Foobar2000 好好的，rox 不是什么紧急情况。
+    .p1 = 在 Linux 上没有官方的 foobar2000 构建，所以诚实的选项是 Wine 或者别的东西。Wine 能用，直到它不能用为止。像 CaTRoX 这样的皮肤靠的是一层层变通手段，某些地方还在面板里渲染 Internet Explorer，把它放进翻译层里跑，有多少是靠运气撑着就看得非常清楚了。每一次，它都离系统更新一步之遥。
+    .p2 = macOS 比过去好，因为 foobar2000 v2 出了真正的 Mac 版。但人们真正想要的那部分，也就是让 Windows 版值得花一个周末配置的组件和皮肤生态，是在 Windows 那边的。拿到的是播放器，当初想要它的那些理由没跟过来。
+    .p3 = 至于 Windows 本身，没什么不对。这句话值得明说：如果你在 Windows 上，你的 foobar2000 好好的，rox 不是什么紧急情况。
 
 fb-does = rox 为此做了什么
     .p1 = 三个平台上都是原生的，每个平台一个可执行文件，用 Rust 写在 [gpui](@gpui) 上。五十来种面板由你自己排布、带着各自独立的配置复制、弹出成真正的系统窗口。媒体库扫描器读的是完整标签、真实时长和每个文件自己的编码、采样率和位深，不是扫一眼文件头，而且在五万首曲目下撑得住。
@@ -1054,9 +1054,9 @@ fb-does = rox 为此做了什么
 fb-shot-alt = rox 里的 CaTRoX 工作区：foobar2000 皮肤的原生重现，封面渲染成圆形 CD，左侧一列元数据字段，右侧是按专辑分组、带评分小点的曲目。
 
 fb-table = 并排看
-    .caption = Foobar2000 和 rox 在平台支持、主题、许可和成熟度上的对比
+    .caption = foobar2000 和 rox 在平台支持、主题、许可和成熟度上的对比
     .area = 方面
-    .method = 有三行归 Foobar2000，而且正是那种要花好几年才追得平的三行。一张某一列全赢的对比表是广告，不是对比。
+    .method = 有三行归 foobar2000，而且正是那种要花好几年才追得平的三行。一张某一列全赢的对比表是广告，不是对比。
 
 fb-row-linux = Linux 原生
     .fb = 没有官方构建。只能 Wine。
@@ -1095,7 +1095,7 @@ fb-row-footprint = 体积
     .rox = 一个 166 MB 的可执行文件，下载包 56 MB，五万首曲目下常驻 180 MB。
 
 fb-not = 谁不该换
-    .p1 = 如果你在 Windows 上，组件都配好了，这套东西稳定了十年，那这里没有任何值得你折腾的东西。如果你依赖某个 Foobar2000 组件来做 DSP 或者提供它自己的界面面板，rox 替不了它：它的插件只能添加来源、歌词、标签查询和艺人信息，它的渲染器只能画画，到此为止。如果你想要的是一个已经把所有错都犯完了的软件，rox 还差四年火候。
+    .p1 = 如果你在 Windows 上，组件都配好了，这套东西稳定了十年，那这里没有任何值得你折腾的东西。如果你依赖某个 foobar2000 组件来做 DSP 或者提供它自己的界面面板，rox 替不了它：它的插件只能添加来源、歌词、标签查询和艺人信息，它的渲染器只能画画，到此为止。如果你想要的是一个已经把所有错都犯完了的软件，rox 还差四年火候。
     .p2 = 如果你搬去了 Linux，把那套配置留在了身后，或者你在 Mac 上，手里的播放器没了当初让它值得的那个生态，那这个东西造出来对着的就是这个空缺。
     .p3 = 来得晚也有另一面，值得说清楚。rox 里没有任何东西必须跟 2002 年做的某个决定保持兼容，正因如此，一整套外观最后是一个可分享的文件而不是一张组件依赖图；一份代码覆盖三个平台；四十来种面板随包一起来，而不是一次一个下载地攒出来。这也是曲目标识从一开始就没跟文件路径绑死的原因，而那正是以后能把本地媒体库和别的东西合起来的关键。那 166 MB 里大部分讲的是同一个故事。
     .aside = 面板能弹进真正的系统窗口，调色板能跟着正在播放的封面重新染色，这两件事从来没进过上面那张表。另一列里没有东西可填。要是你想要的正是这类差别，rox 就是该去的地方。
@@ -1148,7 +1148,7 @@ mp3tag-stay = 谁该继续用 Mp3tag
     .aside = 写入路径是那个没有对手可比的部分。覆盖原文件之前先校验音频流的哈希，标签工具一般不这么干，除非它早就打算对着你全部的收藏跑。要是你想在一次编辑和你的文件之间垫上这么一层谨慎，这里就有。
 
 mp3tag-closer = 让它指向你一直在躲的那个文件夹
-    .body = 自由开源，不用账号，不想安装的话直接从文件夹运行。[媒体库那一面](/best-music-player)另外写了一篇；如果你是从一套 Windows 配置里出来的，这里还有 [MusicBee](/musicbee-alternative) 和 [Foobar2000](/foobar2000-alternative) 的对比。
+    .body = 自由开源，不用账号，不想安装的话直接从文件夹运行。[媒体库那一面](/best-music-player)另外写了一篇；如果你是从一套 Windows 配置里出来的，这里还有 [MusicBee](/musicbee-alternative) 和 [foobar2000](/foobar2000-alternative) 的对比。
 
 ## 可视化
 

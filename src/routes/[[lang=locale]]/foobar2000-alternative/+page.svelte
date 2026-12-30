@@ -96,7 +96,7 @@
         <thead>
           <tr>
             <th scope="col">{t('fb-table.area')}</th>
-            <th scope="col">Foobar2000</th>
+            <th scope="col">foobar2000</th>
             <th scope="col">rox</th>
           </tr>
         </thead>

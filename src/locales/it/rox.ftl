@@ -4,7 +4,7 @@
 # runtime, quindi è scripts/check-locales.ts a far emergere i buchi, non la
 # pagina.
 #
-# I nomi dei prodotti restano come sono: rox, Foobar2000, CaTRoX, NekoRoX,
+# I nomi dei prodotti restano come sono: rox, foobar2000, CaTRoX, NekoRoX,
 # MusicBee, Mp3tag, ReplayGain, gpui. Si traduce ciò che si legge, non ciò che
 # si clicca o si digita.
 #
@@ -95,7 +95,7 @@ footer-translate = Dai una mano a tradurre
 
 ## Il sito stesso
 
-# Il titolo per la ricerca, non la frase per le persone. "If Foobar2000 was
+# Il titolo per la ricerca, non la frase per le persone. "If foobar2000 was
 # made in the current year" è la frase migliore e resta l'h1 e il testo sulla
 # social card, dove la legge qualcuno. Su Google non la digita nessuno.
 #
@@ -698,22 +698,22 @@ workspace-evergreen = Una home per la tua libreria: una barra di navigazione a s
 ## Altro
 
 more-title = Altro su rox
-    .description = Le pagine che stanno fuori dalla navigazione principale: il confronto con Foobar2000, cosa cercare in un lettore per una libreria locale, e come funziona rox su Linux, macOS e Windows.
+    .description = Le pagine che stanno fuori dalla navigazione principale: il confronto con foobar2000, cosa cercare in un lettore per una libreria locale, e come funziona rox su Linux, macOS e Windows.
 
 more-lede = Le pagine che non hanno posto nella navigazione, tenute a portata di mano invece che cancellate.
 
 more-why = Perché esistono
-    .p1 = Queste pagine esistono per essere trovate. Chi nel { $year } cerca un'alternativa a Foobar2000 su Linux, o sta capendo quale lettore sopravvive a una libreria di queste dimensioni, dovrebbe atterrare dove gli si risponde, non su una home scritta per chi già sa cos'è rox.
+    .p1 = Queste pagine esistono per essere trovate. Chi nel { $year } cerca un'alternativa a foobar2000 su Linux, o sta capendo quale lettore sopravvive a una libreria di queste dimensioni, dovrebbe atterrare dove gli si risponde, non su una home scritta per chi già sa cos'è rox.
     .p2 = Stanno fuori dalla navigazione di proposito. Il sito vero e proprio è tre pagine: cos'è rox, come si prende, com'è fatto. Impilare il resto nell'intestazione renderebbe più difficile trovare quello per cui sei venuto, e sarebbe un pessimo scambio per chi arriva sapendo già tutto.
-    .p3 = Magari tutto questo su rox e Foobar2000 lo sai già. Molti di quelli che atterrano qui non lo sanno, ed è per loro che ci sono. Ognuna dice dove rox perde tanto quanto dove vince, e non ripete niente di quello che trovi in [home](/).
+    .p3 = Magari tutto questo su rox e foobar2000 lo sai già. Molti di quelli che atterrano qui non lo sanno, ed è per loro che ci sono. Ognuna dice dove rox perde tanto quanto dove vince, e non ripete niente di quello che trovi in [home](/).
 
 more-pages = Le pagine
 more-closer = Se preferisci saltare tutto questo, dalla [pagina di download](/download) mancano due clic a un lettore in funzione, e il [codice sorgente](@repo) è la documentazione più onesta che c'è qui.
 
 ## Le pagine fuori dalla navigazione
 
-page-foobar2000-alternative = L'alternativa a Foobar2000
-    .blurb = Cosa ha fatto bene Foobar2000, dove ti lascia a piedi e cosa fa rox al riguardo. Comprese le voci in cui Foobar2000 è ancora avanti.
+page-foobar2000-alternative = L'alternativa a foobar2000
+    .blurb = Cosa ha fatto bene foobar2000, dove ti lascia a piedi e cosa fa rox al riguardo. Comprese le voci in cui foobar2000 è ancora avanti.
 
 page-catrox = CaTRoX, ricostruito nativo
     .blurb = Il tema foobar2000 da cui è partito tutto, chi l'ha fatto, e cosa è servito per far girare quel look senza Windows sotto.
@@ -749,7 +749,7 @@ page-linux = rox su Linux
     .blurb = AUR e Nix, Wayland e X11, uscita esclusiva ALSA, tasti multimediali MPRIS, e la tabella di benchmark in cui ci sono solo lettori Linux.
 
 page-windows = rox su Windows
-    .blurb = Un installer o uno zip portatile, uscita esclusiva WASAPI, e una lettura onesta su cosa significhi competere con Foobar2000 in casa sua.
+    .blurb = Un installer o uno zip portatile, uscita esclusiva WASAPI, e una lettura onesta su cosa significhi competere con foobar2000 in casa sua.
 
 page-macos = rox su macOS
     .blurb = Apple Silicon, firmato e notarizzato, menu nella barra di sistema, uscita esclusiva CoreAudio.
@@ -776,7 +776,7 @@ platform-breadcrumb = rox su { $platform }
 platform-limits = Cosa non può fare su { $platform }
 platform-closer = Puntalo sulla tua libreria
     .body = Libero e open source sotto AGPL. Nessun account, e niente che resti in esecuzione in background quando lo chiudi.
-platform-more = Altro su [com'è fatto](/#looks), il [confronto completo con Foobar2000](/foobar2000-alternative), o cosa stia facendo davvero l'uscita esclusiva qui sopra, in [ReplayGain e bit-perfect](/replaygain).
+platform-more = Altro su [com'è fatto](/#looks), il [confronto completo con foobar2000](/foobar2000-alternative), o cosa stia facendo davvero l'uscita esclusiva qui sopra, in [ReplayGain e bit-perfect](/replaygain).
 
 ## Linux
 
@@ -784,7 +784,7 @@ linux = rox - un lettore musicale nativo per Linux
     .description = Un lettore musicale Linux nativo per grandi librerie locali. Sull'AUR e come flake Nix, Wayland e X11, uscita esclusiva ALSA, tasti multimediali MPRIS, e una finestra in meno di un secondo a 50.000 tracce.
     .image-alt = Il logo rox sopra la frase in inglese: a music player for Linux that was built for Linux. Sotto, il lettore rox nello spazio di lavoro Phosphor, testo verde a spaziatura fissa con un elenco di tracce sopra una barra di scorrimento e una forma d'onda
     .h1 = Un lettore musicale per Linux, costruito per Linux
-    .lede = Non un port, non un involucro Electron, e non Foobar2000 sotto Wine. Un binario nativo che tratta Linux come piattaforma di prima classe invece che come la terza.
+    .lede = Non un port, non un involucro Electron, e non foobar2000 sotto Wine. Un binario nativo che tratta Linux come piattaforma di prima classe invece che come la terza.
     .aside = Un'uscita esclusiva che riferisce cosa ha davvero accettato la scheda audio invece di cosa le hai chiesto, e un look che costruisci qui e passi a qualcuno che sta su Windows. Se è il genere di cosa a cui Linux ti ha abituato a rinunciare, è qui che la trovi.
     .siblings = Lo stesso lettore su [Windows](/windows) e [macOS](/macos).
 
@@ -815,7 +815,7 @@ linux-benchmarks-1 = La tabella comparativa di questo sito è stata eseguita su 
 
 linux-limit-arch = Solo x86_64. Non c'è una build Linux aarch64, quindi le schede ARM e Asahi richiedono una compilazione dai sorgenti.
 linux-limit-arm = Le build ARM64 non sono state provate su hardware ARM.
-linux-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Su Linux girano entrambi in una sandbox che li tiene a quello che dice la loro scheda. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi niente qui sostituisce un componente Foobar2000 che fa una delle due cose.
+linux-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Su Linux girano entrambi in una sandbox che li tiene a quello che dice la loro scheda. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi niente qui sostituisce un componente foobar2000 che fa una delle due cose.
 
 ## Windows
 
@@ -823,12 +823,12 @@ windows = rox - un lettore musicale per Windows, installato o portatile
     .description = Un lettore musicale Windows nativo per grandi librerie locali. Un installer o uno zip portatile, uscita esclusiva WASAPI, editing dei tag approfondito, e pannelli che componi tu.
     .image-alt = Il logo rox sopra la frase in inglese: a music player for Windows, from someone who left Windows. Sotto, il lettore rox nello spazio di lavoro Llama, con un analizzatore di spettro in stile Winamp sopra un elenco di tracce verde
     .h1 = Un lettore musicale per Windows, da chi Windows l'ha lasciato
-    .lede = Su Windows Foobar2000 gioca in casa, e in casa è fortissimo. Questa pagina lo dice senza giri, insieme ai motivi precisi per cui potresti volere comunque rox.
+    .lede = Su Windows foobar2000 gioca in casa, e in casa è fortissimo. Questa pagina lo dice senza giri, insieme ai motivi precisi per cui potresti volere comunque rox.
     .aside = Quello che costruisci qui è un file, e si apre identico sulla macchina Linux o Mac accanto. Se una configurazione su cui hai passato un fine settimana è mai rimasta bloccata su un solo sistema operativo, è quella la parte che vale un pomeriggio.
     .siblings = Lo stesso lettore su [Linux](/linux) e [macOS](/macos).
 
 windows-awkward = Partiamo dalla parte scomoda
-windows-awkward-1 = Se usi Windows e il tuo Foobar2000 è configurato come piace a te, stabile da anni, rox non è un passo avanti. Foobar2000 ha due decenni di componenti, un ingombro minore e nessuna sorpresa rimasta dentro. Far finta del contrario su una pagina come questa sarebbe il modo più facile di farti buttare via il pomeriggio.
+windows-awkward-1 = Se usi Windows e il tuo foobar2000 è configurato come piace a te, stabile da anni, rox non è un passo avanti. foobar2000 ha due decenni di componenti, un ingombro minore e nessuna sorpresa rimasta dentro. Far finta del contrario su una pagina come questa sarebbe il modo più facile di farti buttare via il pomeriggio.
 windows-awkward-2 = I motivi per dare comunque un'occhiata sono pochi e concreti. Vuoi lo stesso lettore e lo stesso layout sulla macchina Linux o Mac che comunque usi. Vuoi un codice leggibile e una licenza AGPL invece di freeware chiuso. Oppure vuoi un modo vero di condividere i temi, in cui un look intero è un file che puoi mandare a qualcuno, invece di una cartella di componenti, configurazioni e script che si rimonta solo sulla tua macchina.
 
 windows-install = Installarlo
@@ -849,7 +849,7 @@ windows-renderers-1 = Su Windows Spout è il modo in cui i software per VJ passa
 
 windows-limit-arch = Solo x86_64. Non c'è una build Windows ARM64.
 windows-limit-arm = Le build ARM64 non sono state provate su hardware ARM.
-windows-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi un componente Foobar2000 che fa una delle due cose qui non ha un equivalente. Entrambi girano in una sandbox, un AppContainer tutto loro, che non può impedire che leggano il registro o qualsiasi cosa su un'unità FAT o exFAT. La scheda nomina entrambe le cose. Se la cartella dati di rox è su un'unità FAT, exFAT o di rete, rox non può isolare niente, e la scheda dice che il plugin o il renderer gira con i tuoi permessi.
+windows-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi un componente foobar2000 che fa una delle due cose qui non ha un equivalente. Entrambi girano in una sandbox, un AppContainer tutto loro, che non può impedire che leggano il registro o qualsiasi cosa su un'unità FAT o exFAT. La scheda nomina entrambe le cose. Se la cartella dati di rox è su un'unità FAT, exFAT o di rete, rox non può isolare niente, e la scheda dice che il plugin o il renderer gira con i tuoi permessi.
 
 ## macOS
 
@@ -857,12 +857,12 @@ macos = rox - un lettore musicale nativo per macOS
     .description = Un lettore musicale macOS nativo per grandi librerie locali. Apple Silicon, firmato e notarizzato, menu nella barra di sistema, uscita esclusiva CoreAudio, ed editing dei tag approfondito.
     .image-alt = Il logo rox sopra la frase in inglese: a native music player for macOS. Sotto, il lettore rox nello spazio di lavoro Evergreen, con una pagina iniziale di copertine e a destra la copertina della traccia in riproduzione
     .h1 = Un lettore musicale nativo per macOS
-    .lede = Foobar2000 ora ha una vera build per Mac. Quello che sul Mac non ha è il motivo per cui la gente lo configurava su Windows.
+    .lede = foobar2000 ora ha una vera build per Mac. Quello che sul Mac non ha è il motivo per cui la gente lo configurava su Windows.
     .aside = Menu dove macOS li mette, una cinquantina di tipi di pannello da disporre come vuoi, e { workspace-count } look completi a un clic dalla finestra di benvenuto. Se configurare il lettore è la parte che ti piace davvero, qui c'è di che divertirsi.
     .siblings = Lo stesso lettore su [Linux](/linux) e [Windows](/windows).
 
 macos-gap = Cosa manca sul Mac, nello specifico
-macos-gap-1 = Foobar2000 v2 ha una versione macOS ufficiale, e questa pagina non farà finta di niente. Il punto è che l'ecosistema di componenti e skin, quello che rendeva un'installazione Windows degna di un fine settimana di configurazione, è rimasto su Windows. Su un Mac ottieni il lettore senza l'ecosistema che ne giustificava la scelta.
+macos-gap-1 = foobar2000 v2 ha una versione macOS ufficiale, e questa pagina non farà finta di niente. Il punto è che l'ecosistema di componenti e skin, quello che rendeva un'installazione Windows degna di un fine settimana di configurazione, è rimasto su Windows. Su un Mac ottieni il lettore senza l'ecosistema che ne giustificava la scelta.
 macos-gap-2 = rox riporta dentro la composizione e i temi: una cinquantina di tipi di pannello disposti come vuoi, duplicati con le loro configurazioni, staccati in finestre vere, e un look intero salvato come un file condivisibile. Uno degli spazi di lavoro inclusi, { workspace-count } in tutto, è una ricreazione di CaTRoX, il che dice onestamente a cosa punta.
 
 macos-install = Installarlo
@@ -880,7 +880,7 @@ macos-renderers-1 = Syphon ha dato ai software per VJ su Mac un modo per passare
 
 macos-limit-silicon = Solo Apple Silicon. Non c'è una build Intel, quindi un Mac Intel richiede una compilazione dai sorgenti.
 macos-limit-xcode = Compilare dai sorgenti richiede Xcode, con o senza nix: gpui compila shader Metal in fase di build e nix non può distribuire la toolchain Metal di Apple.
-macos-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi un componente Foobar2000 che fa una delle due cose qui non ha un equivalente. Entrambi girano in una sandbox, un profilo Seatbelt che li tiene a quello che elenca la loro scheda, come su Linux.
+macos-limit-plugins = I [plugin](/plugins) aggiungono sorgenti musicali, testi, ricerca dei tag, informazioni sugli artisti e azioni di menu, e i renderer disegnano immagini in un pannello, su una tela o dietro la finestra. Nessuno dei due può elaborare l'audio o aggiungere un nuovo tipo di pannello, quindi un componente foobar2000 che fa una delle due cose qui non ha un equivalente. Entrambi girano in una sandbox, un profilo Seatbelt che li tiene a quello che elenca la loro scheda, come su Linux.
 
 ## Miglior lettore per una libreria locale
 
@@ -914,9 +914,9 @@ best-measured = Com'è il primo criterio, misurato
     .body = Sette lettori, una libreria da 50.000 tracce, una macchina, un banco di prova. Il tempo di avvio e il costo a riposo sono le parti che senti tutti i santi giorni.
 
 best-shortlist = La rosa onesta
-    .p1 = Se sei su Windows e usi già [Foobar2000](/foobar2000-alternative), hai la risposta e ce l'hai da vent'anni. Niente in questa pagina batte un Foobar2000 che funziona, sulla sua piattaforma.
+    .p1 = Se sei su Windows e usi già [foobar2000](/foobar2000-alternative), hai la risposta e ce l'hai da vent'anni. Niente in questa pagina batte un foobar2000 che funziona, sulla sua piattaforma.
     .p2 = Se vuoi qualcosa con un grande ecosistema di plugin e una lunga storia su Linux, Quod Libet e Strawberry sono entrambe risposte vere, ed entrambe sono più lente a caricare una libreria di queste dimensioni di quanto siano piacevoli una volta caricata. Se il criterio del tagging è quello che ti interessa davvero, è trattato a parte come [alternativa a Mp3tag](/mp3tag-alternative), e il lato volume del primo criterio è coperto in [ReplayGain](/replaygain).
-    .p3 = rox è la risposta se vuoi la forma di Foobar2000 in modo nativo su Linux o macOS: pannelli che componi, tagging approfondito, temi come singoli file condivisibili, e un lettore che mostra una finestra in meno di un secondo con una libreria di queste dimensioni. È nuovo, e i suoi [plugin](/plugins) si fermano a sorgenti, testi, ricerca dei tag e informazioni sugli artisti, con i renderer per la grafica e niente per il DSP. Sono due costi reali.
+    .p3 = rox è la risposta se vuoi la forma di foobar2000 in modo nativo su Linux o macOS: pannelli che componi, tagging approfondito, temi come singoli file condivisibili, e un lettore che mostra una finestra in meno di un secondo con una libreria di queste dimensioni. È nuovo, e i suoi [plugin](/plugins) si fermano a sorgenti, testi, ricerca dei tag e informazioni sugli artisti, con i renderer per la grafica e niente per il DSP. Sono due costi reali.
     .aside = I cinque criteri qui sopra sono la base, non il tetto. I voti finiscono nei file stessi tramite FMPS e POPM invece che in un database che non puoi portarti via, e i generi a valori multipli si uniscono come un parere della libreria invece di riscrivere i tuoi tag. Se è questo che volevi da una libreria, è questo il lettore da puntare sul tuo disco.
 
 best-closer = Misuralo sulla tua collezione
@@ -960,7 +960,7 @@ musicbee-split = Il bivio onesto
     .aside = Staccare un pannello in una finestra di sistema tutta sua, o passare a qualcuno l'intero layout come un file, non sono righe di un confronto di funzioni perché dall'altra parte non c'è niente da confrontare. Se è questo che cercavi, l'hai trovato.
 
 musicbee-closer = Mettilo alla prova sulla tua libreria
-    .body = Libero e open source sotto AGPL, nessun account, e gira da una cartella se preferisci non installare niente. C'è anche un [confronto con Foobar2000](/foobar2000-alternative), se è davvero quella la configurazione che stai lasciando.
+    .body = Libero e open source sotto AGPL, nessun account, e gira da una cartella se preferisci non installare niente. C'è anche un [confronto con foobar2000](/foobar2000-alternative), se è davvero quella la configurazione che stai lasciando.
 
 ## CaTRoX
 
@@ -1046,24 +1046,24 @@ cue-later-replaygain = Passa solo la coppia album dei valori ReplayGain. I valor
 cue-closer = Puntalo sullo scaffale che non hai mai diviso
     .body = Lo scanner raccoglie gli sheet già alla prima passata, insieme a tutto il resto. Altro su [cosa si rompe alle dimensioni di una libreria](/best-music-player).
 
-## Foobar2000
+## foobar2000
 
-fb-breadcrumb = Alternativa a Foobar2000
-fb-title = Un'alternativa a Foobar2000 per Linux, macOS e Windows nel { $year }
-    .description = Foobar2000 ha azzeccato i layout a pannelli, il tagging approfondito e una scena di temi, e ne ha lasciato la maggior parte bloccata su Windows. rox è un lettore nativo e open source che porta tutte e tre su Linux e macOS.
-    .image-alt = Il logo rox sopra la frase in inglese: a Foobar2000 alternative that runs everywhere. Sotto, il lettore rox nello spazio di lavoro Foobar, con colonne di artisti e album accanto a un elenco di tracce raggruppate per album
+fb-breadcrumb = Alternativa a foobar2000
+fb-title = Un'alternativa a foobar2000 per Linux, macOS e Windows nel { $year }
+    .description = foobar2000 ha azzeccato i layout a pannelli, il tagging approfondito e una scena di temi, e ne ha lasciato la maggior parte bloccata su Windows. rox è un lettore nativo e open source che porta tutte e tre su Linux e macOS.
+    .image-alt = Il logo rox sopra la frase in inglese: a foobar2000 alternative that runs everywhere. Sotto, il lettore rox nello spazio di lavoro Foobar, con colonne di artisti e album accanto a un elenco di tracce raggruppate per album
 
-fb-h1 = Un'alternativa a Foobar2000 che gira ovunque
-    .lede = Foobar2000 ha azzeccato tre cose che quasi nient'altro azzecca insieme, e ne ha lasciate due bloccate su Windows. rox è il tentativo di portarle tutte e tre dall'altra parte.
+fb-h1 = Un'alternativa a foobar2000 che gira ovunque
+    .lede = foobar2000 ha azzeccato tre cose che quasi nient'altro azzecca insieme, e ne ha lasciate due bloccate su Windows. rox è il tentativo di portarle tutte e tre dall'altra parte.
 
-fb-right = Cosa ha azzeccato Foobar2000
+fb-right = Cosa ha azzeccato foobar2000
     .p1 = Un'interfaccia che monti a partire da pannelli invece di accettare quello che lo sviluppatore ti ha consegnato. Sopra a quella, una scena di temi, ed è solo per questo che CaTRoX, [NekoRoX](/nekorox) e Georgia esistono. E una gestione di tag e libreria che non crolla quando la collezione arriva a decine di migliaia di file.
     .p2 = Molti lettori ne fanno una. Pochissimi ne fanno due. Lo stack che le fa tutte e tre è di fatto solo per Windows da vent'anni, e ogni tentativo di spostarlo ha significato rinunciare a una di esse.
 
 fb-leaves = Dove ti lascia a piedi
-    .p1 = Su Linux non c'è una build Foobar2000 ufficiale, quindi le opzioni oneste sono Wine o qualcos'altro. Wine funziona finché non funziona più. Una skin come CaTRoX si appoggia a soluzioni di fortuna impilate e, in alcuni punti, a Internet Explorer che renderizza dentro i pannelli, e farlo passare per uno strato di traduzione mostra esattamente quanta parte sia tenuta insieme dalla fortuna. È sempre a un aggiornamento di sistema dal rompersi.
-    .p2 = macOS sta meglio di prima, da quando Foobar2000 v2 include una vera build per Mac. Ma la parte che la gente vuole davvero, l'ecosistema di componenti e skin che rendeva la versione Windows degna di un fine settimana di configurazione, è rimasta su Windows. Ottieni il lettore senza il motivo per cui volevi il lettore.
-    .p3 = E su Windows stesso non c'è niente che non vada. Vale la pena dirlo chiaramente: se sei su Windows e il tuo Foobar2000 funziona, rox non è un'emergenza.
+    .p1 = Su Linux non c'è una build foobar2000 ufficiale, quindi le opzioni oneste sono Wine o qualcos'altro. Wine funziona finché non funziona più. Una skin come CaTRoX si appoggia a soluzioni di fortuna impilate e, in alcuni punti, a Internet Explorer che renderizza dentro i pannelli, e farlo passare per uno strato di traduzione mostra esattamente quanta parte sia tenuta insieme dalla fortuna. È sempre a un aggiornamento di sistema dal rompersi.
+    .p2 = macOS sta meglio di prima, da quando foobar2000 v2 include una vera build per Mac. Ma la parte che la gente vuole davvero, l'ecosistema di componenti e skin che rendeva la versione Windows degna di un fine settimana di configurazione, è rimasta su Windows. Ottieni il lettore senza il motivo per cui volevi il lettore.
+    .p3 = E su Windows stesso non c'è niente che non vada. Vale la pena dirlo chiaramente: se sei su Windows e il tuo foobar2000 funziona, rox non è un'emergenza.
 
 fb-does = Cosa fa rox al riguardo
     .p1 = Nativo su tutte e tre le piattaforme, un binario ciascuna, scritto in Rust su [gpui](@gpui). Una cinquantina di tipi di pannello che disponi tu, duplichi con configurazioni indipendenti e stacchi in vere finestre di sistema. Lo scanner della libreria legge tag completi, durate reali e il codec, la frequenza e la profondità di bit di ogni file invece di scorrere le intestazioni, e regge a 50.000 tracce.
@@ -1072,9 +1072,9 @@ fb-does = Cosa fa rox al riguardo
 fb-shot-alt = Lo spazio di lavoro CaTRoX in rox: la skin foobar2000 ricreata in modo nativo, con una resa circolare della copertina a CD, un elenco di campi di metadati a sinistra e tracce raggruppate per album con pallini di valutazione.
 
 fb-table = Fianco a fianco
-    .caption = Foobar2000 e rox a confronto su supporto delle piattaforme, temi, licenza e maturità
+    .caption = foobar2000 e rox a confronto su supporto delle piattaforme, temi, licenza e maturità
     .area = Ambito
-    .method = Tre righe vanno a Foobar2000, e sono le tre dove ci vorrebbero anni per colmare il divario. Una tabella comparativa in cui una colonna vince tutto è pubblicità, non un confronto.
+    .method = Tre righe vanno a foobar2000, e sono le tre dove ci vorrebbero anni per colmare il divario. Una tabella comparativa in cui una colonna vince tutto è pubblicità, non un confronto.
 
 fb-row-linux = Nativo su Linux
     .fb = Nessuna build ufficiale. Solo Wine.
@@ -1113,7 +1113,7 @@ fb-row-footprint = Ingombro
     .rox = Un binario da 166 MB in un download da 56 MB, 180 MB residenti a 50k tracce.
 
 fb-not = Chi non dovrebbe cambiare
-    .p1 = Se sei su Windows, i tuoi componenti sono configurati e la cosa è stabile da un decennio, qui non c'è niente che valga il disturbo. Se dipendi da un componente Foobar2000 per un DSP o un pannello di interfaccia tutto suo, rox non può sostituirlo: i suoi plugin aggiungono sorgenti, testi, ricerca dei tag e informazioni sugli artisti, i suoi renderer disegnano immagini, e si fermano lì. Se vuoi un software che ha già fatto tutti i suoi errori, rox è giovane di quattro anni.
+    .p1 = Se sei su Windows, i tuoi componenti sono configurati e la cosa è stabile da un decennio, qui non c'è niente che valga il disturbo. Se dipendi da un componente foobar2000 per un DSP o un pannello di interfaccia tutto suo, rox non può sostituirlo: i suoi plugin aggiungono sorgenti, testi, ricerca dei tag e informazioni sugli artisti, i suoi renderer disegnano immagini, e si fermano lì. Se vuoi un software che ha già fatto tutti i suoi errori, rox è giovane di quattro anni.
     .p2 = Se sei passato a Linux lasciandoti dietro la configurazione, o sei su un Mac con un lettore privo dell'ecosistema che lo giustificava, è quello il vuoto in cui questo è stato costruito.
     .p3 = Vale la pena dire anche l'altro lato dell'arrivare tardi. Niente in rox deve restare compatibile con una decisione presa nel 2002, ed è così che un look intero finisce per essere un file condivisibile invece di un grafo di componenti, che una sola base di codice copre tutte e tre le piattaforme, e che una quarantina di tipi di pannello arrivano inclusi invece di essere montati un download alla volta. È anche il motivo per cui l'identità di una traccia non è mai stata legata ai percorsi dei file, ed è questo che renderà possibile più avanti unire una libreria locale con qualcos'altro. Gran parte di quei 166 MB racconta la stessa storia.
     .aside = Pannelli che si staccano in vere finestre di sistema, o una palette che si ritinge dalla copertina in riproduzione, non sono mai entrati nella tabella qui sopra. Non c'era niente da mettere nell'altra colonna. Se è questo il genere di differenze che cerchi, rox è il posto giusto.
@@ -1166,7 +1166,7 @@ mp3tag-stay = Chi dovrebbe restare con Mp3tag
     .aside = Il percorso di scrittura è la parte che non ha una controparte con cui confrontarsi. Verificare l'hash di un flusso audio prima di rinominare sopra un originale non è una cosa che un tagger fa, a meno che non si aspetti di essere puntato su tutto quello che possiedi. Se è questo il tipo di prudenza che vuoi tra una modifica e i tuoi file, è quello che trovi qui.
 
 mp3tag-closer = Puntalo sulla cartella che stai evitando
-    .body = Libero e open source, nessun account, e gira da una cartella se preferisci non installare niente. Il [lato libreria](/best-music-player) è trattato a parte, e se vieni da una configurazione Windows ci sono anche un confronto con [MusicBee](/musicbee-alternative) e uno con [Foobar2000](/foobar2000-alternative).
+    .body = Libero e open source, nessun account, e gira da una cartella se preferisci non installare niente. Il [lato libreria](/best-music-player) è trattato a parte, e se vieni da una configurazione Windows ci sono anche un confronto con [MusicBee](/musicbee-alternative) e uno con [foobar2000](/foobar2000-alternative).
 
 ## La visualizzazione
 
