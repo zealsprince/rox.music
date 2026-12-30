@@ -175,7 +175,7 @@ home-stage-swap =
 home-library = Fast at any size.
     .body = It opens a window on { $tracks } tracks in { $window }. With the library on an external SSD, CPU use settles after { $loaded } and the whole player uses { $memory }.
     .scan = The first scan takes about three minutes on that drive. rox reads the tags and duration of every file, then watches your folders for changes.
-home-library-more = Inside the library scanner
+home-library-more = How the players compare
 
 home-queue = One queue for all your music.
     .body = Start with a FLAC on your drive. Queue an album from your Subsonic server. Or use a plugin to play from everywhere else. They play back to back in rox.
@@ -1005,7 +1005,7 @@ fb-right = What foobar2000 got right
 
 fb-leaves = Where it leaves you
     .p1 = On Linux there's no official foobar2000 build, so the honest options are Wine or something else. Wine works right up until it doesn't. A skin like CaTRoX leans on stacked workarounds and, in places, Internet Explorer rendering inside panels, and running that through a translation layer surfaces exactly how much is held together by luck. It's one OS update from breaking, every time.
-    .p2 = macOS is better than it used to be, since foobar2000 v2 ships a real Mac build. But the part people actually want, the component and skin ecosystem that made the Windows version worth configuring for a weekend, is Windows-side. You get the player without the reason you wanted the player.
+    .p2 = macOS is better than it used to be. foobar2000 v2 ships a real Mac build with a layout you can customise, and some components now support it. Most of the component and skin ecosystem that made the Windows version worth configuring for a weekend is still Windows-only.
     .p3 = And on Windows itself, nothing is wrong. That's worth saying plainly: if you're on Windows and your foobar2000 setup works, rox is not an emergency.
 
 fb-does = What rox does about it
@@ -1032,7 +1032,7 @@ fb-row-windows = Native on Windows
     .rox = First-class, x86_64.
 
 fb-row-panels = Panels you compose
-    .fb = Yes, through Columns UI and friends.
+    .fb = Yes. The default UI has layout editing, and Columns UI adds its own panels.
     .rox = Around fifty panel types, built in, no components to install.
 
 fb-row-sharing = Sharing a look
@@ -1056,8 +1056,8 @@ fb-row-footprint = Footprint
     .rox = One 166 MB binary in a 56 MB download, 180 MB resident at 50k tracks.
 
 fb-not = Who should not switch
-    .p1 = If you're on Windows, your components are configured, and the setup has been stable for a decade, there is nothing here worth the disruption. If you depend on a foobar2000 component for DSP or a UI panel of its own, rox can't replace it: its plugins add sources, lyrics, tag lookups and artist info, its renderers draw pictures, and that's where they stop. If you want software that has already made all its mistakes, rox is four years too young.
-    .p2 = If you moved to Linux and left the setup behind, or you're on a Mac holding a player without the ecosystem that justified it, that's the gap this was built in.
+    .p1 = If you're on Windows, your components are configured, and the setup has been stable for a decade, there is nothing here worth the disruption. If you depend on a foobar2000 component for DSP or a UI panel of its own, rox can't replace it: its plugins add sources, lyrics, tag lookups and artist info, its renderers draw pictures, and that's where they stop. If you want software that has already made all its mistakes, rox is two decades too young.
+    .p2 = If you moved to Linux and left the setup behind, or you're on a Mac without most of the components you relied on, that's the gap this was built in.
     .p3 = The other side of arriving late is worth stating. Nothing in rox has to stay compatible with a decision made in 2002, which is how a whole look ends up as one shareable file instead of a component graph, how one codebase covers all three platforms, and how around fifty panel types ship in the box rather than getting assembled one download at a time. It's also why track identity was never tied to file paths, which is the thing that makes merging a local library with anything else possible later. Most of that 166 MB is the same story.
     .aside = Panels that pop out into real OS windows, or a palette that retints itself from whatever cover is playing, never made the table above. There was nothing to put in the other column. If differences like that are what you're after, rox is the place to be.
 

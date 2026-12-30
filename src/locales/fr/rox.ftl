@@ -200,7 +200,7 @@ home-stage-swap =
 home-library = Rapide à toute échelle.
     .body = Sur { $tracks } pistes, la fenêtre s'ouvre en { $window }. Avec la bibliothèque sur un SSD externe, le processeur se calme au bout de { $loaded } et le lecteur entier occupe { $memory }.
     .scan = Le premier scan prend environ trois minutes sur ce disque. rox lit les tags et la durée de chaque fichier, puis surveille tes dossiers pour suivre les changements.
-home-library-more = Le scanner de bibliothèque en détail
+home-library-more = Comparer les lecteurs
 
 home-queue = Une file d'attente pour toute ta musique.
     .body = Commence par un FLAC sur ton disque. Mets en file un album de ton serveur Subsonic. Ou passe par un plugin pour lire ce qui se trouve ailleurs. Dans rox, ils s'enchaînent.
@@ -1054,7 +1054,7 @@ fb-right = Ce que foobar2000 a réussi
 
 fb-leaves = Là où il te laisse en plan
     .p1 = Sous Linux il n'y a pas de build foobar2000 officiel, les options honnêtes sont donc Wine ou autre chose. Wine fonctionne jusqu'au moment où il ne fonctionne plus. Un skin comme CaTRoX s'appuie sur des contournements empilés et, par endroits, sur du rendu Internet Explorer dans des panneaux, et le faire passer par une couche de traduction montre exactement quelle part tient à la chance. Chaque mise à jour du système est une occasion de tout casser.
-    .p2 = macOS va mieux qu'avant, depuis que foobar2000 v2 livre un vrai build Mac. Mais la partie que les gens veulent vraiment, l'écosystème de composants et de skins qui justifiait de passer un week-end à configurer la version Windows, est resté côté Windows. Tu obtiens le lecteur sans la raison pour laquelle tu voulais le lecteur.
+    .p2 = macOS va mieux qu'avant. foobar2000 v2 livre un vrai build Mac avec une disposition personnalisable, et certains composants le prennent désormais en charge. La plus grande partie de l'écosystème de composants et de skins qui justifiait de passer un week-end à configurer la version Windows reste réservée à Windows.
     .p3 = Et sous Windows lui-même, rien ne va mal. Cela mérite d'être dit clairement : si tu es sous Windows et que ton installation foobar2000 fonctionne, rox n'est pas une urgence.
 
 fb-does = Ce que rox y fait
@@ -1081,7 +1081,7 @@ fb-row-windows = Natif sous Windows
     .rox = Cible de premier ordre, x86_64.
 
 fb-row-panels = Des panneaux à composer
-    .fb = Oui, via Columns UI et compagnie.
+    .fb = Oui. L'interface par défaut a un mode d'édition de la disposition, et Columns UI ajoute ses propres panneaux.
     .rox = Une cinquantaine de types de panneaux, intégrés, aucun composant à installer.
 
 fb-row-sharing = Partager une apparence
@@ -1105,8 +1105,8 @@ fb-row-footprint = Empreinte
     .rox = Un binaire de 166 Mo dans un téléchargement de 56 Mo, 180 Mo en mémoire à 50k pistes.
 
 fb-not = Qui ferait mieux de rester où il est
-    .p1 = Si tu es sous Windows, que tes composants sont réglés et que l'installation est stable depuis une décennie, rien ici ne vaut le dérangement. Si tu dépends d'un composant foobar2000 pour un DSP ou un panneau d'interface à lui, rox ne peut pas le remplacer : ses plugins ajoutent des sources, des paroles, la recherche de tags et des infos d'artiste, ses moteurs de rendu dessinent des images, et ça s'arrête là. Si tu veux un logiciel qui a déjà fait toutes ses erreurs, rox est quatre ans trop jeune.
-    .p2 = Si tu es passé à Linux en laissant l'installation derrière toi, ou si tu es sur un Mac avec un lecteur privé de l'écosystème qui le justifiait, c'est le vide dans lequel ceci a été construit.
+    .p1 = Si tu es sous Windows, que tes composants sont réglés et que l'installation est stable depuis une décennie, rien ici ne vaut le dérangement. Si tu dépends d'un composant foobar2000 pour un DSP ou un panneau d'interface à lui, rox ne peut pas le remplacer : ses plugins ajoutent des sources, des paroles, la recherche de tags et des infos d'artiste, ses moteurs de rendu dessinent des images, et ça s'arrête là. Si tu veux un logiciel qui a déjà fait toutes ses erreurs, rox est trop jeune de deux décennies.
+    .p2 = Si tu es passé à Linux en laissant l'installation derrière toi, ou si tu es sur un Mac sans la plupart des composants sur lesquels tu comptais, c'est le vide dans lequel ceci a été construit.
     .p3 = L'autre versant d'arriver tard mérite d'être dit. Rien dans rox ne doit rester compatible avec une décision prise en 2002, et c'est ainsi qu'une apparence entière devient un fichier partageable au lieu d'un graphe de composants, qu'une seule base de code couvre les trois plateformes, et qu'une quarantaine de types de panneaux sont livrés d'emblée au lieu d'être assemblés téléchargement après téléchargement. C'est aussi pour ça que l'identité d'une piste n'a jamais été liée aux chemins de fichiers, et c'est ce qui rendra possible plus tard la fusion d'une bibliothèque locale avec autre chose. L'essentiel de ces 166 Mo raconte la même histoire.
     .aside = Des panneaux qui se détachent en vraies fenêtres système, ou une palette qui se reteinte d'après la pochette en cours, ne sont jamais entrés dans le tableau ci-dessus. Il n'y avait rien à mettre dans l'autre colonne. Si ce sont ces différences-là que tu cherches, c'est rox qu'il te faut.
 
