@@ -20,6 +20,11 @@
 
   // The columns long enough to read as a bar.
   const BARS = new Set(['loaded', 'memory', 'import'])
+
+  // How a phone shares its width between the figures. The import is the
+  // longest one and the two without a bar are the shortest.
+  const SHARE: Record<string, number> = { window: 0.8, loaded: 1, memory: 1, idle: 0.8, import: 1.35 }
+  const columns = $derived(metrics.map(metric => `${SHARE[metric.id] ?? 1}fr`).join(' '))
 </script>
 
 {#snippet figure(row: Benchmark, metric: Metric)}
@@ -33,18 +38,21 @@
 {/snippet}
 
 <div class="scroll">
-  <table>
+  <!-- The roles are spelled out because a phone lays each row out as a grid,
+       and Safari forgets a table is one once its display changes. -->
+  <!-- svelte-ignore a11y_no_redundant_roles -->
+  <table role="table" style:--columns={columns}>
     <caption class="visually-hidden">
       {t('benchmark-caption', {
         system: SYSTEM_NAMES[system],
         library: t(LIBRARIES[size].long, { tracks: count(num, size) }),
       })}
     </caption>
-    <thead>
-      <tr>
-        <th scope="col">{t('benchmark-player')}</th>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">{t('benchmark-player')}</th>
         {#each metrics as metric (metric.id)}
-          <th scope="col">
+          <th scope="col" role="columnheader">
             {#if pick}
               <label for="bench-metric-{metric.id}">{t(metric.key)}</label>
             {:else}
@@ -54,10 +62,10 @@
         {/each}
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {#each rows as row (row.player)}
-        <tr class:self={row.self}>
-          <th scope="row">
+        <tr class:self={row.self} role="row">
+          <th scope="row" role="rowheader">
             {#if row.url}
               <a class="plain" href={row.url} rel="noreferrer">{row.player}</a>
             {:else}
@@ -66,7 +74,7 @@
             {#if row.leftOut}<sup>*</sup>{/if}
           </th>
           {#each metrics as metric (metric.id)}
-            <td class:bar={BARS.has(metric.id)}>
+            <td class:bar={BARS.has(metric.id)} role="cell">
               {#if pick}
                 <label for="bench-metric-{metric.id}">{@render figure(row, metric)}</label>
               {:else}
@@ -103,10 +111,13 @@
     vertical-align: middle;
   }
 
+  /* A name that needs two lines splits evenly, and between phrases in Japanese. */
   thead th {
     color: var(--text);
     font-weight: 500;
     vertical-align: bottom;
+    text-wrap: balance;
+    word-break: auto-phrase;
   }
 
   tr > :first-child {
@@ -221,21 +232,63 @@
     }
   }
 
+  /* A phone has no room for a column of names. Each player's name gets a line
+     of its own and the figures share the full width under it. */
   @media (max-width: 500px) {
+    table {
+      font-size: 13px;
+    }
+
+    table {
+      display: flex;
+      flex-direction: column;
+    }
+
+    thead {
+      display: block;
+    }
+
+    /* The rows still share the height a longer table next to this one takes. */
+    tbody {
+      flex: 1;
+      display: grid;
+      grid-auto-rows: 1fr;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: var(--columns);
+      align-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
     th,
     td {
-      padding: 1em 0.23em;
+      padding: 0.25em 0.3em 0.7em;
+      border-bottom: 0;
     }
 
-    td {
-      font-size: 0.86em;
+    tbody th {
+      grid-column: 1 / -1;
+      padding: 0.65em 0.3em 0;
     }
 
-    /* Long column names break mid-word before they push the table wider than the phone. */
+    /* Still read out as the first column's name. */
+    thead th:first-child {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     thead th {
-      font-size: 0.88em;
-      hyphens: auto;
-      overflow-wrap: anywhere;
+      align-self: end;
+      padding-top: 0.8em;
+      font-size: 0.82em;
+      line-height: 1.2;
     }
 
     td.bar {

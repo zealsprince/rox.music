@@ -232,9 +232,8 @@
     position: relative;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 0.2em 0.8em;
+    align-content: start;
+    gap: 0.25em;
     padding: 1em 1.1em 0.9em;
     border: 1px solid var(--border);
     border-radius: var(--preview-radius, 10px);
@@ -248,7 +247,6 @@
   }
 
   .fig {
-    grid-column: 1 / -1;
     display: flex;
     align-items: baseline;
     gap: 0.18em;
@@ -425,11 +423,6 @@
   @media (max-width: 500px) {
     .fig {
       font-size: 9.5vw;
-    }
-
-    /* The label takes the row and the rank goes under it. */
-    .tile {
-      grid-template-columns: 1fr;
     }
   }
 </style>
