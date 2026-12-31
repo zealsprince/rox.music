@@ -1577,6 +1577,25 @@
         "windows-arm-alt": 13,
         "windows-arm-archive": 8
       }
+    },
+    {
+      "date": "2026-12-31",
+      "total": 7253,
+      "channels": {
+        "linux-archive": 1512,
+        "linux-alt": 592,
+        "linux-appimage": 581,
+        "linux-flatpak": 335,
+        "linux-arm-archive": 18,
+        "linux-arm-alt": 10,
+        "linux-arm-appimage": 13,
+        "linux-arm-flatpak": 8,
+        "macos-archive": 782,
+        "windows-archive": 1858,
+        "windows-alt": 1515,
+        "windows-arm-alt": 19,
+        "windows-arm-archive": 10
+      }
     }
   ]
 }
