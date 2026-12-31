@@ -153,7 +153,6 @@ const ALIASES: Record<string, { href: string, rel?: string, plain?: boolean }> =
   '@renderer-guide': { href: SITE.rendererGuide },
   '@renderer-examples': { href: `${SITE.repo}/tree/main/examples/renderers` },
   '@addons': { href: SITE.addons },
-  '@deadbeef': { href: 'https://github.com/DeaDBeeF-Player/deadbeef', plain: true },
 }
 
 /**

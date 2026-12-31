@@ -103,7 +103,7 @@ site-tagline = rox - Linux、macOS 和 Windows 上的原生音乐播放器
 
 # 160 个字符以内，否则 Google 会从句子中间切断。平台名标题里已经有了，省下来
 # 的位置留给标题说不了的东西。同样按汉字折合两个字符算。
-site-description = 面向大型、精心整理过标签的本地媒体库的原生播放器。面板自己拼，主题作为文件分享，成批改标签也放心，五万首曲目下依然快。自由开源，不用账号，没有安装程序。
+site-description = 面向大型、精心整理过标签的本地媒体库的原生播放器。面板自己拼，主题作为文件分享，成批改标签也放心，六万首曲目下依然快。自由开源，不用账号，没有安装程序。
 
 # static/social/ 下面那四张社交卡片，每种语言用的都是同一张图，而图里那句话是
 # 印在画面上的英文。所以这里的 alt 必须照实说图上写的是什么，并且说明那是英文，
@@ -189,12 +189,8 @@ home-stage-swap =
     .x = 左右互换
     .y = 上下互换
 
-# $tracks 是基准测试媒体库的规模。$window、$loaded 和 $memory 是旁边表格里 rox
-# 的数据，已经带好单位。
 home-library = 再大的库也一样快。
-    .body = 面对 { $tracks } 首曲目，窗口 { $window } 就出现。媒体库放在外置 SSD 上时，CPU 占用在 { $loaded } 后平静下来，整个播放器占 { $memory }。
-    .scan = 在那块盘上，第一次扫描大约要三分钟。rox 读取每个文件的标签和时长，然后监视你的文件夹有没有变化。
-home-library-more = 各个播放器的对比
+    .lede = 在同一台机器上测的，和你可能会改选的那些播放器放在一起。
 
 home-queue = 一个队列，装下你所有的音乐。
     .body = 从你硬盘上的一个 FLAC 开始。再从你的 Subsonic 服务器排进一张专辑。其他来源的音乐，装个插件就能播放。它们在 rox 里一首接一首地播放。
@@ -548,20 +544,55 @@ home-guide-script = 用脚本控制 rox
     .body = 用本地的 JSON-RPC 套接字搜索媒体库、往队列里加歌，或者在换曲时更新你的状态栏。一个可选的 MCP 代理把同样的控制交给 AI 客户端。它默认是关着的。
     .link = 控制与自动化
 
-## 基准测试表
+## 基准测试：首页的面板、其他页面上的表格，以及 /benchmarks
 
-benchmark-caption = 七款音乐播放器在同一个五万首曲目媒体库上的启动、内存和空闲 CPU
+benchmark-system = 系统
+benchmark-size = 媒体库规模
+benchmark-figure = 指标
+# $tracks 是媒体库的规模，已经格式化好。SSD 和 HDD 保持原样。
+benchmark-size-ssd = { $tracks } 首曲目，SSD
+benchmark-size-hdd = { $tracks } 首曲目，HDD
+# 同样两个媒体库，用在句子里。每一条都放在开头或冒号后面，不需要另外处理大小写。
+benchmark-on-ssd = SSD 上的 { $tracks } 首曲目
+benchmark-on-hdd = 机械硬盘上的 { $tracks } 首曲目
+# $library 是上面两条之一，$system 是 Linux 或 Windows。
+benchmark-where = { $library }，{ $system }。
+benchmark-caption = { $system } 上的音乐播放器，{ $library }
 benchmark-player = 播放器
 benchmark-window-up = 出窗口
+    .sub = 从启动到第一个窗口。
 benchmark-loaded = 完全加载
+    .sub = 从启动到播放器忙完为止。
 benchmark-memory = 内存
+    .sub = 启动半分钟后，没有播放任何东西。
 benchmark-idle-cpu = 空闲 CPU
-benchmark-never-settles = 一直静不下来
-benchmark-no-reading = 横线表示没有读数。
+    .sub = 占单个核心的比例，窗口打开，没有播放任何东西。
+benchmark-import = 首次导入
+    .sub = 一个它从没见过的文件夹，直到它安静下来。
+benchmark-all = 全部指标
+    .sub = 数值越低越好。任选一项指标，按它给播放器排名。
+    .back = 全部指标
+# rox 在某一项指标上排第几：“第 2 名，共 5 个”。
+benchmark-rank = 第 { $place } 名，共 { $count } 个
+# 后面跟着每次启动的数值。
+benchmark-launches = { $player }，{ $count } 次启动
+benchmark-cpu-time = CPU 时间
+benchmark-read = 读取量
+benchmark-tracks = 曲目
+benchmark-note-m4a = 漏掉了媒体库的一部分。缺的文件是 m4a。
+benchmark-note-partial = 漏掉了媒体库的一部分。
+benchmark-note-entries = 有些文件被列成好几个条目，所以它的曲目数没法比。
+benchmark-note-restart = 导入后媒体库显示为空，重启之后才出现。
+benchmark-note-busy = 这次导入期间，电脑还在干别的活。
 benchmark-how = 测量方法
+benchmark-more = 全部基准测试和数据
 
-benchmark-method = 这些数字都是我自己在同一台机器上测的（Ryzen 9 5950X，Linux/Wayland），同一个放在外置 SSD 上的五万首曲目媒体库，每个播放器都过同一套测试流程，并且都已经把媒体库加载好。内存是整棵进程树的 PSS。“完全加载”指启动后 CPU 平静下来的那一刻；空闲指窗口可见、播放器暂停的状态。
-    .deadbeef = [DeaDBeeF](@deadbeef) 本来会停在 44 MB 拿下内存这一项，但它没能占到一行：它的 MP3 解析器每次导入这个媒体库都会在半路段错误。rox 把全部五万首都索引下来了，包括那些绊倒它的截断文件。
+# $system 是 Linux 或 Windows。$library 是 benchmark-on-ssd 或 benchmark-on-hdd。
+benchmark-method = 这些数字都是我自己在同一台机器上测的（Ryzen 9 5950X），系统是 { $system }，用的是同一个媒体库：{ $library }。每个播放器都过同一套测试流程。出窗口、完全加载和内存取媒体库已导入后五次启动的中位数。“完全加载”指启动后 CPU 占用平静下来的那一刻。
+    .linux = 内存是整棵进程树的 PSS。空闲 CPU 测的是窗口可见、没有播放任何东西的播放器，取加载完成后的半分钟。
+    .windows = 内存是播放器所有进程的专用工作集。
+    .import = 首次导入只跑一次，从空白配置开始，到播放器安静下来为止。
+    .left-out = 这些播放器漏掉了媒体库的一部分。
 
 ## 下载按钮，不管它出现在哪里
 
@@ -726,10 +757,10 @@ page-plugins = 插件，以及它们带进来什么
     .blurb = 插件怎么把外面的音乐带进 rox，渲染器怎么在里面画画：安装一个包、沙盒、打开它等于批准了什么、“附加组件”窗口，以及怎么写你自己的。
 
 page-best-music-player = 本地媒体库最好的播放器
-    .blurb = 媒体库一旦成了真规模，真正拉开播放器差距的是什么，以及这一批在五万首曲目的收藏上表现如何。
+    .blurb = 媒体库一旦成了真规模，真正拉开播放器差距的是什么，以及这一批在六万首曲目的收藏上表现如何。
 
 page-linux = Linux 上的 rox
-    .blurb = AUR 和 Nix、Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，还有那张全是 Linux 播放器的对比表。
+    .blurb = AUR 和 Nix、Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，还有和另外六款 Linux 播放器的基准测试对比。
 
 page-windows = Windows 上的 rox
     .blurb = 安装程序或便携 zip、WASAPI 独占输出，以及在 foobar2000 主场跟它竞争的诚实说法。
@@ -742,6 +773,9 @@ page-stream = 不在你硬盘上的音乐
 
 page-setups = 六种配置方式
     .blurb = 标签整理台、听音室、迷你播放器、视觉装置、可遥控的播放器和便携副本，各自要用到哪些面板、窗口和设置。
+
+page-benchmarks = 基准测试
+    .blurb = rox 和另外十款播放器在 Linux 和 Windows 上的启动、内存、空闲 CPU 和首次导入，每次运行都有 CSV 文件。
 
 page-made = rox 是怎么做出来的
     .blurb = rox 用什么写成，怎么测试、度量和发布，它会往网络上发什么，以及是谁在写它。
@@ -764,7 +798,7 @@ platform-more = 更多内容见[它长什么样](/#looks)、[完整的 foobar200
 ## Linux
 
 linux = rox - 一款为 Linux 而生的原生音乐播放器
-    .description = 面向大型本地媒体库的原生 Linux 音乐播放器。在 AUR 上，也是一个 Nix flake，支持 Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，五万首曲目下一秒之内出窗口。
+    .description = 面向大型本地媒体库的原生 Linux 音乐播放器。在 AUR 上，也是一个 Nix flake，支持 Wayland 和 X11、ALSA 独占输出、MPRIS 媒体键，六万首曲目下一秒之内出窗口。
     .image-alt = rox 标志，下面是英文原句：a music player for Linux that was built for Linux。再下面是 Phosphor 工作区里的 rox 播放器，绿色等宽文字，曲目列表下方是进度条和波形
     .h1 = 一款为 Linux 而写的 Linux 音乐播放器
     .lede = 不是移植，不是 Electron 套壳，也不是 Wine 里的 foobar2000。一个原生可执行文件，把 Linux 当作头等目标，而不是排第三的那个。
@@ -793,8 +827,8 @@ linux-desktop = 桌面集成
 linux-desktop-1 = 媒体键和“正在播放”走的是真正的 MPRIS 服务，所以 playerctl、GNOME 和 KDE 的媒体控件，以及任何懂 `org.mpris.MediaPlayer2` 的东西，都不用配置就能看见它。
 linux-desktop-2 = 托盘图标通过 StatusNotifierItem 上总线，这也是“关到托盘”能放心用的原因：如果没有 SNI 宿主在接收它，关掉最后一个窗口就是退出，而不是留下一个无头进程，让你再也够不着。
 
-linux-benchmarks = 基准测试里全是 Linux 播放器
-linux-benchmarks-1 = 本站那张对比表是在 Linux 上、拿 Linux 软件跑的：Elisa、fooyin、Quod Libet、Strawberry、Museeks 和 Tauon，同一台机器，同一个五万首曲目媒体库。rox 0.3 秒出窗口，稳定在 180 MB。下一个能跑完加载的最轻的那个，内存大约是它的两倍。
+linux-benchmarks = 和 Linux 播放器实测对比
+linux-benchmarks-1 = [基准测试](/benchmarks)里有六款是 Linux 软件：Elisa、fooyin、Quod Libet、Strawberry、Museeks 和 Tauon。它们都在同一台机器上用同样两个媒体库跑过。在机械硬盘上放六万首曲目时，rox 最先出窗口、最先加载完，占用内存也最少。
 
 linux-limit-arch = 只有 x86_64。没有 aarch64 的 Linux 构建，所以 ARM 板子和 Asahi 得自己从源码构建。
 linux-limit-arm = ARM64 构建还没有在 ARM 硬件上测试过。
@@ -869,7 +903,7 @@ macos-limit-plugins = [插件](/plugins)能添加音乐来源、歌词、标签�
 
 best-breadcrumb = 最好的音乐播放器
 best-title = { $year } 年，本地媒体库最好的音乐播放器
-    .description = 流媒体应用和媒体库播放器该看的不是一回事。收藏一旦成了真规模，真正把桌面音乐播放器分开的五条标准，在五万首曲目上实测。
+    .description = 流媒体应用和媒体库播放器该看的不是一回事。收藏一旦成了真规模，真正把桌面音乐播放器分开的五条标准，在六万首曲目上实测。
 
 best-lede = 不是最好的音乐 App。那些是流媒体客户端，看的是曲库和价格。这里说的是更小的一个问题：音乐已经在你自己的硬盘上、而且量很大的时候，哪个桌面播放器撑得住。
 
@@ -894,7 +928,7 @@ best-criterion-yours = 它得是你留得住的
     .body = 本地媒体库正是人们在某个服务下架一张专辑或者改条款时退回去的东西。播放器要是拿账号、遥测或者订阅来回应这件事，它就没搞懂自己在放的是什么。
 
 best-measured = 第一条实测出来是什么样
-    .body = 七个播放器，一个五万首曲目媒体库，一台机器，一套流程。启动和空闲开销是每天都能感觉到的那部分。
+    .body = Linux 和 Windows 上共十一个播放器，两个媒体库，一台机器，一套流程。启动和空闲开销是每天都能感觉到的那部分。
 
 best-shortlist = 老实说，能挑的就这几个
     .p1 = 如果你在 Windows 上，而且已经在用 [foobar2000](/foobar2000-alternative)，那你二十年前就有答案了。这一页上没有任何东西能在它自己的平台上赢过一套跑得好好的 foobar2000。
@@ -935,11 +969,11 @@ musicbee-transfers = 什么能搬过来，什么更好
     .p4 = 队列自动化也在：队列空了 rox 会补上，来源可以是你的浏览顺序、老是轮不到的那些曲目，或者当前这首听起来是什么样。最后这一条靠的是在你自己机器上分析你的文件，所以哪怕整个互联网都没听说过你的媒体库，它照样有效。
 
 musicbee-size = 规模这个问题
-    .body = MusicBee 不在这张表里，因为基准测试是在 Linux 上跑的，而它不在 Linux 上跑。它出现在这儿是为了回答“替代品会不会在我这个规模上垮掉”，用五万首曲目实测。
+    .body = MusicBee 在 Windows 那张表里，和这里的其他播放器一样，在同一台机器上用同样两个媒体库跑的。在一万首和六万首曲目之间切换，看看你这种规模的媒体库在每个播放器里要付出多少代价。
 
 musicbee-split = 诚实的分界
     .p1 = 留在 Windows，用 MusicBee 同步手机、喂播客？这里没有任何东西能替掉它，换过来会丢掉两个功能，而 rox 对这两个连近似的说法都没有。
-    .p2 = 要搬去 Linux 或 Mac，或者已经在那儿、正对着 MusicBee 留下的空缺？这就是这个东西存在的全部理由，交易也很具体：你放弃同步和播客，换来一个原生播放器，标签更深、布局自己搭，五万首曲目下媒体库依然利索。
+    .p2 = 要搬去 Linux 或 Mac，或者已经在那儿、正对着 MusicBee 留下的空缺？这就是这个东西存在的全部理由，交易也很具体：你放弃同步和播客，换来一个原生播放器，标签更深、布局自己搭，六万首曲目下媒体库依然利索。
     .aside = 把一个面板弹进它自己的系统窗口，或者把整套布局作为单个文件递给别人，这两件事在功能对比表里没有行，因为对面没有可比的东西。要是你一直想要的就是这个，rox 就在这儿。
 
 musicbee-closer = 拿你自己的媒体库试试
@@ -1048,7 +1082,7 @@ fb-leaves = 它在哪儿撂下你
     .p3 = 至于 Windows 本身，没什么不对。这句话值得明说：如果你在 Windows 上，你的 foobar2000 好好的，rox 不是什么紧急情况。
 
 fb-does = rox 为此做了什么
-    .p1 = 三个平台上都是原生的，每个平台一个可执行文件，用 Rust 写在 [gpui](@gpui) 上。五十来种面板由你自己排布、带着各自独立的配置复制、弹出成真正的系统窗口。媒体库扫描器读的是完整标签、真实时长和每个文件自己的编码、采样率和位深，不是扫一眼文件头，而且在五万首曲目下撑得住。
+    .p1 = 三个平台上都是原生的，每个平台一个可执行文件，用 Rust 写在 [gpui](@gpui) 上。五十来种面板由你自己排布、带着各自独立的配置复制、弹出成真正的系统窗口。媒体库扫描器读的是完整标签、真实时长和每个文件自己的编码、采样率和位深，不是扫一眼文件头，而且在六万首曲目下撑得住。
     .p2 = 变化最大的是主题这一块的答案。一套工作区就是一个文件，布局、调色板和外观装在一起。随你改、随你玩坏，再递给别人，对方拿到的和你手上的一模一样。盒子里那 { workspace-count } 套里有一套是 [CaTRoX 重现](/catrox)，这就是最诚实的意图声明。
 
 fb-shot-alt = rox 里的 CaTRoX 工作区：foobar2000 皮肤的原生重现，封面渲染成圆形 CD，左侧一列元数据字段，右侧是按专辑分组、带评分小点的曲目。
@@ -1092,7 +1126,7 @@ fb-row-maturity = 成熟度
 
 fb-row-footprint = 体积
     .fb = 出了名的小。
-    .rox = 一个 166 MB 的可执行文件，下载包 56 MB，五万首曲目下常驻 180 MB。
+    .rox = 一个 166 MB 的可执行文件，下载包 56 MB，Linux 上六万首曲目下常驻 164 MB。
 
 fb-not = 谁不该换
     .p1 = 如果你在 Windows 上，组件都配好了，这套东西稳定了十年，那这里没有任何值得你折腾的东西。如果你依赖某个 foobar2000 组件来做 DSP 或者提供它自己的界面面板，rox 替不了它：它的插件只能添加来源、歌词、标签查询和艺人信息，它的渲染器只能画画，到此为止。如果你想要的是一个已经把所有错都犯完了的软件，rox 还差二十年火候。
@@ -1536,6 +1570,44 @@ setup-share = 交给别人
 setup-closer = 从自带的一套开始
     .body = rox 自带 { workspace-count } 套工作区，本页底部的那一栏可以让本站换成其中任何一套的样子。
 
+## /benchmarks
+
+benchmarks-title = rox 与其他音乐播放器的基准测试对比
+    .description = rox 和另外十款音乐播放器在 Linux 和 Windows 上的启动时间、内存、空闲 CPU 和首次导入，分别用一万首和六万首曲目测试。每次运行都可以下载 CSV。
+
+benchmarks-h1 = rox 的实测表现
+    .lede = Linux 上七个播放器，Windows 上五个，用的是 SSD 上的一万首曲目和机械硬盘上的六万首曲目。每一个都是我自己在同一台电脑上、用同一套测试流程跑的。选好系统和媒体库规模，再指向任意一个播放器，就能看到它的每次运行。
+
+# 下面五条各是一个指标的小节。小节标题用的是上面那一块里指标本身的名称。
+benchmarks-window = 从启动播放器到它的第一个窗口。媒体库已经导入好，所以这就是每次普通启动要花的时间。
+benchmarks-loaded = 出了窗口还不等于能用。这一项从启动算起，到第一个连续三秒的开头为止，这三秒里播放器占单核不到 5%、从磁盘读取不到 1 MB。
+benchmarks-memory = 启动半分钟后的内存，媒体库已加载，没有播放任何东西。Linux 上是播放器启动的所有进程的 PSS。Windows 上是专用工作集。两者是不同的度量，所以只在同一个系统内比较播放器。
+benchmarks-idle = 窗口可见、没有播放任何东西时，播放器在 30 秒里占单个核心的比例。你什么都不做它还在不停重绘或轮询的，会在这里露出来。这半分钟紧接着加载结束开始算，所以播放器推迟到这时才做的工作也会算进去。rox 用这段时间检查每张专辑存好的缩略图，所以它的数字随媒体库增大。做完之后，在六万首曲目下它只占一个核心的 0.002%。
+benchmarks-import = 让播放器指向一个它从没见过的媒体库。CPU 和磁盘安静满十秒，计时就停止。测试前先把音乐文件从内存缓存里清掉，所以每个播放器都要从硬盘读。它们读的东西并不一样：有的跳过封面，有的找不全曲目。
+
+# 每张图表上方的一行。$value 是 rox 的数值，$rank 是 benchmark-rank，$player 是相邻的播放器，$other 是它的数值。
+benchmarks-verdict-first = rox：{ $value }，{ $rank }。下一个：{ $player }，{ $other }。
+benchmarks-verdict-behind = rox：{ $value }，{ $rank }。排在它前面的：{ $player }，{ $other }。
+
+benchmarks-reads = 一次导入读了什么
+    .body = 导入得快却漏了曲目，就不算导完。这里再列一遍每个播放器的首次导入，附上它读了多少数据、最后得到多少首曲目。
+    .time = 导入
+    .cpu = CPU 时间
+    .read = 从硬盘读取
+    .tracks = 找到的曲目
+
+benchmarks-method = 测量方法
+benchmarks-method-machine = **机器。**一台 Ryzen 9 5950X 电脑，运行 Linux 和 Windows 11。在 Linux 上，播放器跑在 1920x1080 的 Wayland 屏幕上，没有网络，也没有声音服务器。
+benchmarks-method-libraries = **媒体库。**大的是机械硬盘上的 59,879 首曲目。小的是从中随机抽出的 812 个完整文件夹，共一万首曲目，放在 SSD 上。它有 107 GB：79.4% MP3、13.6% M4A、7.0% FLAC。
+benchmarks-method-launches = **启动。**每个数值都是媒体库已导入后五次启动的中位数。在任意图表里指向一个播放器，就能看到全部五次。
+benchmarks-method-imports = **导入。**各跑一次，用全新的配置。在 Linux 上，以及 Windows 上的 rox，从启动开始计时。Windows 上的其他播放器从点下开始扫描的那一下算起。
+# $versions 是播放器名称和版本号的列表。
+benchmarks-method-versions = **版本。**{ $versions }。
+
+benchmarks-data = 数据
+    .summary = 每个播放器、系统和媒体库各一行：本页所有图表所依据的中位数，附导入数据和每个播放器的版本。
+    .runs = 每次运行一行：五次启动和那次导入，各带时间戳。
+
 ## How rox is made
 
 made-title = rox 是怎么做出来的
@@ -1553,7 +1625,7 @@ made-stack = 它由什么搭成
     .p2 = 解码用 Symphonia，Opus、WavPack、Monkey's Audio 和 Musepack 另有纯 Rust 写的解码器。输出走 cpal，独占模式分别针对 ALSA、WASAPI 和 CoreAudio 写成。媒体库是一个 SQLite 文件，读进内存里按列存放，所以排序和搜索从不碰磁盘。标签由 Lofty 读写。Milkdrop 是 libprojectM，从源码构建并链接进来。
 
 made-measure = 先量，再写下来
-    .p1 = [基准测试表](/best-music-player)是我自己做的：七个播放器在同一台机器上、用同一个五万首曲目的媒体库，各自跑同一套测试程序。内存按整个进程树计算，“加载后”指的是启动后 CPU 已经平静下来。
+    .p1 = [基准测试](/benchmarks)是我自己做的：十一个播放器在同一台机器上，Linux 上七个、Windows 上五个，用同样两个媒体库和同一套测试程序。每次运行都在那个页面上以 CSV 文件提供。
     .p2 = 仓库里还有一套自己的规模测试，对一个生成出来的、一百万首曲目的媒体库做加载、搜索、筛选和排序。
 
 made-gates = 从一次提交到一次下载

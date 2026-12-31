@@ -21,6 +21,7 @@ export const SIDE_PAGES: SidePage[] = [
   { path: '/control', key: 'page-control' },
   { path: '/plugins', key: 'page-plugins', image: 'plugins-shelf' },
   { path: '/best-music-player', key: 'page-best-music-player' },
+  { path: '/benchmarks', key: 'page-benchmarks' },
   { path: '/linux', key: 'page-linux' },
   { path: '/windows', key: 'page-windows' },
   { path: '/macos', key: 'page-macos' },

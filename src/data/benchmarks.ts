@@ -1,61 +1,328 @@
-export interface Benchmark {
-  player: string
-  /** Home page or canonical repo. Null for rox. */
-  url: string | null
-  /** Seconds to a visible window, or null where the run never produced one. */
-  windowUpSecs: number | null
-  /** Seconds to a settled CPU, or null where it never settled. */
-  loadedSecs: number | null
-  /** PSS across the full process tree, in MB. */
-  memoryMb: number
-  /** Idle CPU as a fraction, so Intl can render it as a percent per locale. */
-  idleCpu: number
-  self: boolean
+// Every figure here comes out of the two CSV files the site also serves, so a
+// chart can't say something the download doesn't.
+import runsCsv from '../../static/data/rox-benchmark-runs.csv?raw'
+import summaryCsv from '../../static/data/rox-benchmarks.csv?raw'
+
+export const SYSTEMS = ['linux', 'windows'] as const
+export type System = typeof SYSTEMS[number]
+
+export const SIZES = [10000, 60000] as const
+export type Size = typeof SIZES[number]
+
+export const SYSTEM_NAMES: Record<System, string> = { linux: 'Linux', windows: 'Windows' }
+
+/** What the static page opens on. The script moves a Linux visitor to Linux. */
+export const DEFAULT_SYSTEM: System = 'windows'
+export const DEFAULT_SIZE: Size = 60000
+
+/** A library's message keys: `short` for a switch, `long` for a sentence. Both take `$tracks`. */
+export const LIBRARIES: Record<Size, { short: string, long: string }> = {
+  10000: { short: 'benchmark-size-ssd', long: 'benchmark-on-ssd' },
+  60000: { short: 'benchmark-size-hdd', long: 'benchmark-on-hdd' },
 }
 
-// Same machine, same 50k-track library, one harness. Mirrors the benchmark table
-// in rox's README.
-export const BENCHMARKS: Benchmark[] = [
-  { player: 'rox', url: null, windowUpSecs: 0.3, loadedSecs: 2.3, memoryMb: 180, idleCpu: 0.005, self: true },
-  { player: 'Elisa', url: 'https://invent.kde.org/multimedia/elisa', windowUpSecs: 0.7, loadedSecs: null, memoryMb: 206, idleCpu: 0.74, self: false },
-  { player: 'fooyin', url: 'https://github.com/fooyin/fooyin', windowUpSecs: 0.3, loadedSecs: 18, memoryMb: 364, idleCpu: 0, self: false },
-  { player: 'Quod Libet', url: 'https://github.com/quodlibet/quodlibet', windowUpSecs: null, loadedSecs: 19, memoryMb: 384, idleCpu: 0.002, self: false },
-  { player: 'Strawberry', url: 'https://www.strawberrymusicplayer.org/', windowUpSecs: 0.3, loadedSecs: 32, memoryMb: 434, idleCpu: 0.008, self: false },
-  { player: 'Museeks', url: 'https://github.com/martpie/museeks', windowUpSecs: null, loadedSecs: 3, memoryMb: 436, idleCpu: 0, self: false },
-  { player: 'Tauon', url: 'https://tauonmusicbox.rocks/', windowUpSecs: 8.7, loadedSecs: 12, memoryMb: 2800, idleCpu: 0, self: false },
+export const CSV_SUMMARY = '/data/rox-benchmarks.csv'
+export const CSV_RUNS = '/data/rox-benchmark-runs.csv'
+
+export type MetricId = 'window' | 'loaded' | 'memory' | 'idle' | 'import'
+
+export interface Metric {
+  id: MetricId
+  /** Message keys, written out so check-locales can grep them. */
+  key: string
+  /** One sentence on what was timed. */
+  sub: string
+  /** The paragraph that explains it on the benchmarks page. */
+  why: string
+  /** Systems it is shown for. Idle CPU has no comparable Windows reading. */
+  systems: readonly System[]
+  /** Whether it has a tile on the home page. */
+  tile: boolean
+}
+
+export const METRICS: Metric[] = [
+  { id: 'window', key: 'benchmark-window-up', sub: 'benchmark-window-up.sub', why: 'benchmarks-window', systems: SYSTEMS, tile: true },
+  { id: 'loaded', key: 'benchmark-loaded', sub: 'benchmark-loaded.sub', why: 'benchmarks-loaded', systems: SYSTEMS, tile: true },
+  { id: 'memory', key: 'benchmark-memory', sub: 'benchmark-memory.sub', why: 'benchmarks-memory', systems: SYSTEMS, tile: true },
+  { id: 'idle', key: 'benchmark-idle-cpu', sub: 'benchmark-idle-cpu.sub', why: 'benchmarks-idle', systems: ['linux'], tile: false },
+  { id: 'import', key: 'benchmark-import', sub: 'benchmark-import.sub', why: 'benchmarks-import', systems: SYSTEMS, tile: true },
 ]
 
-const MAX_MEMORY = Math.max(...BENCHMARKS.map(b => b.memoryMb))
-const MAX_LOADED = Math.max(...BENCHMARKS.map(b => b.loadedSecs ?? 0))
-
-export function memoryPct(row: Benchmark): number {
-  return Math.max(1.5, (row.memoryMb / MAX_MEMORY) * 100)
+export function metricsFor(system: System): Metric[] {
+  return METRICS.filter(metric => metric.systems.includes(system))
 }
 
-export function loadedPct(row: Benchmark): number {
-  if (row.loadedSecs === null)
-    return 100
-  return Math.max(1.5, (row.loadedSecs / MAX_LOADED) * 100)
+/** A note in the CSV, as the message key that says it in every language. */
+const NOTES: Record<string, string> = {
+  'Left out part of the library. The missing files are m4a.': 'benchmark-note-m4a',
+  'Left out part of the library.': 'benchmark-note-partial',
+  'Lists some files as several entries so its track count isn\'t comparable.': 'benchmark-note-entries',
+  'Showed an empty library after the import until it was restarted.': 'benchmark-note-restart',
+  'The PC was doing other work during this import.': 'benchmark-note-busy',
+}
+
+const LEFT_OUT = new Set(['benchmark-note-m4a', 'benchmark-note-partial'])
+
+export interface Launch {
+  windowSecs: number
+  loadedSecs: number
+  memoryMb: number
+  idleCpu: number
+}
+
+export interface Benchmark {
+  system: System
+  size: Size
+  player: string
+  version: string | null
+  /** Home page or canonical repo. Null for rox. */
+  url: string | null
+  self: boolean
+  windowSecs: number
+  loadedSecs: number
+  memoryMb: number
+  /** Idle CPU as a fraction of one core, so Intl can render it as a percent. */
+  idleCpu: number
+  importSecs: number
+  importCpuSecs: number | null
+  importReadGb: number | null
+  tracksImported: number | null
+  /** Message key, or null. */
+  note: string | null
+  /** It didn't import the whole library, which flatters every other figure. */
+  leftOut: boolean
+  launches: Launch[]
+}
+
+function parse(csv: string): Record<string, string>[] {
+  const rows: string[][] = []
+  let row: string[] = []
+  let cell = ''
+  let quoted = false
+
+  for (let at = 0; at < csv.length; at++) {
+    const char = csv[at]
+
+    if (quoted) {
+      if (char === '"' && csv[at + 1] === '"') {
+        cell += '"'
+        at++
+      }
+      else if (char === '"') {
+        quoted = false
+      }
+      else {
+        cell += char
+      }
+    }
+    else if (char === '"') {
+      quoted = true
+    }
+    else if (char === ',') {
+      row.push(cell)
+      cell = ''
+    }
+    else if (char === '\n') {
+      row.push(cell.replace(/\r$/, ''))
+      rows.push(row)
+      row = []
+      cell = ''
+    }
+    else {
+      cell += char
+    }
+  }
+
+  if (cell || row.length)
+    rows.push([...row, cell])
+
+  const [head, ...body] = rows
+
+  return body
+    .filter(cells => cells.length === head.length)
+    .map(cells => Object.fromEntries(head.map((name, at) => [name, cells[at]])))
+}
+
+function optional(value: string): number | null {
+  return value === '' ? null : Number(value)
+}
+
+function id(system: string, size: string | number, player: string): string {
+  return `${system}/${size}/${player}`
+}
+
+const LAUNCHES = new Map<string, Launch[]>()
+
+for (const run of parse(runsCsv)) {
+  if (run.kind !== 'launch')
+    continue
+
+  const key = id(run.system, run.library_tracks, run.player)
+  const list = LAUNCHES.get(key) ?? []
+
+  list.push({
+    windowSecs: Number(run.window_s),
+    loadedSecs: Number(run.loaded_s),
+    memoryMb: Number(run.memory_mb),
+    idleCpu: Number(run.idle_cpu_pct) / 100,
+  })
+  LAUNCHES.set(key, list)
+}
+
+export const BENCHMARKS: Benchmark[] = parse(summaryCsv).map((row) => {
+  const note = row.note ? NOTES[row.note] : null
+
+  // A note nobody has translated would reach the page as English in ten languages.
+  if (row.note && !note)
+    throw new Error(`benchmarks: no message key for the note "${row.note}"`)
+
+  return {
+    system: row.system as System,
+    size: Number(row.library_tracks) as Size,
+    player: row.player,
+    version: row.version || null,
+    url: row.url || null,
+    self: row.player === 'rox',
+    windowSecs: Number(row.window_s),
+    loadedSecs: Number(row.loaded_s),
+    memoryMb: Number(row.memory_mb),
+    idleCpu: Number(row.idle_cpu_pct) / 100,
+    importSecs: Number(row.import_s),
+    importCpuSecs: optional(row.import_cpu_s),
+    importReadGb: optional(row.import_read_gb),
+    tracksImported: optional(row.tracks_imported),
+    note: note ?? null,
+    leftOut: LEFT_OUT.has(note ?? ''),
+    launches: LAUNCHES.get(id(row.system, row.library_tracks, row.player)) ?? [],
+  }
+})
+
+/** The players of one system and library, rox first and the rest by name. */
+export function field(system: System, size: Size): Benchmark[] {
+  return BENCHMARKS
+    .filter(row => row.system === system && row.size === size)
+    .sort((a, b) => Number(b.self) - Number(a.self) || a.player.localeCompare(b.player, 'en', { sensitivity: 'base' }))
+}
+
+export function value(row: Benchmark | Launch, metric: MetricId): number {
+  switch (metric) {
+    case 'window':
+      return row.windowSecs
+
+    case 'loaded':
+      return row.loadedSecs
+
+    case 'memory':
+      return row.memoryMb
+
+    case 'idle':
+      return row.idleCpu
+
+    case 'import':
+      return (row as Benchmark).importSecs
+  }
+}
+
+/** Best first. Every metric here is better when it's lower. */
+export function ranked(system: System, size: Size, metric: MetricId): Benchmark[] {
+  return field(system, size).sort((a, b) => value(a, metric) - value(b, metric))
+}
+
+export function place(row: Benchmark, metric: MetricId): { place: number, count: number } {
+  const order = ranked(row.system, row.size, metric)
+
+  return { place: order.indexOf(row) + 1, count: order.length }
+}
+
+/** A bar's length against the longest in its chart. */
+export function share(row: Benchmark, metric: MetricId): number {
+  const longest = Math.max(...field(row.system, row.size).map(each => value(each, metric)))
+
+  return Math.max(1.5, (value(row, metric) / longest) * 100)
+}
+
+export function rox(system: System, size: Size): Benchmark {
+  return field(system, size)[0]
+}
+
+/** A figure and the unit after it, so the unit can be set lighter. */
+export interface Part {
+  value: string
+  unit: string
+}
+
+function fixed(locale: string, amount: number, digits: number): string {
+  return new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount)
+}
+
+export function count(locale: string, amount: number): string {
+  return new Intl.NumberFormat(locale).format(amount)
 }
 
 /** Units stay literal: Intl's unit style would turn "18 s" into "18 Sek." in German. */
-function decimal(locale: string, value: number): string {
-  return new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)
+function clock(locale: string, secs: number): Part[] {
+  if (secs < 1)
+    return [{ value: fixed(locale, secs, 2), unit: 's' }]
+  if (secs < 10)
+    return [{ value: fixed(locale, secs, 1), unit: 's' }]
+  if (secs < 59.5)
+    return [{ value: fixed(locale, secs, 0), unit: 's' }]
+
+  const whole = Math.round(secs)
+
+  return [
+    { value: fixed(locale, Math.floor(whole / 60), 0), unit: 'min' },
+    { value: String(whole % 60).padStart(2, '0'), unit: 's' },
+  ]
+}
+
+function percent(locale: string, fraction: number): Part[] {
+  const amount = fraction * 100
+  const digits = amount < 0.095 ? 2 : amount < 10 ? 1 : 0
+
+  return [{ value: fixed(locale, amount, digits), unit: '%' }]
+}
+
+export function parts(locale: string, metric: MetricId, amount: number): Part[] {
+  switch (metric) {
+    case 'memory':
+      return [{ value: fixed(locale, amount, 0), unit: 'MB' }]
+
+    case 'idle':
+      return percent(locale, amount)
+
+    default:
+      return clock(locale, amount)
+  }
+}
+
+export function label(locale: string, metric: MetricId, amount: number): string {
+  return parts(locale, metric, amount).map(part => `${part.value}${part.unit === '%' ? '' : ' '}${part.unit}`).join(' ')
 }
 
 export function secondsLabel(locale: string, secs: number): string {
-  return `${decimal(locale, secs)} s`
+  return label(locale, 'window', secs)
 }
 
-export function memoryLabel(locale: string, row: Benchmark): string {
-  return row.memoryMb >= 1000
-    ? `${decimal(locale, row.memoryMb / 1000)} GB`
-    : `${decimal(locale, row.memoryMb)} MB`
+export function gigabytes(locale: string, amount: number): string {
+  return `${fixed(locale, amount, 1)} GB`
 }
 
-export function cpuLabel(locale: string, row: Benchmark): string {
-  return new Intl.NumberFormat(locale, {
-    style: 'percent',
-    maximumFractionDigits: 1,
-  }).format(row.idleCpu)
+/**
+ * A tile's one big figure: a long time drops to whole minutes. `amount` and
+ * `digits` are what the script counts up to.
+ */
+export function headline(locale: string, metric: MetricId, raw: number): Part & { amount: number, digits: number } {
+  if (metric === 'memory')
+    return { amount: raw, digits: 0, value: fixed(locale, raw, 0), unit: 'MB' }
+
+  if (raw >= 59.5) {
+    const minutes = Math.round(raw / 60)
+
+    return { amount: minutes, digits: 0, value: fixed(locale, minutes, 0), unit: 'min' }
+  }
+
+  const digits = raw < 1 ? 2 : raw < 10 ? 1 : 0
+
+  return { amount: raw, digits, value: fixed(locale, raw, digits), unit: 's' }
 }

@@ -1,115 +1,119 @@
 <script lang="ts">
-  import Rich from '$components/Rich.svelte'
-  import { BENCHMARKS, cpuLabel, loadedPct, memoryLabel, memoryPct, secondsLabel } from '$data/benchmarks'
+  import type { Size, System } from '$data/benchmarks'
+  import BenchChart from '$components/bench/BenchChart.svelte'
+  import BenchMethod from '$components/bench/BenchMethod.svelte'
+  import BenchScope from '$components/bench/BenchScope.svelte'
+  import BenchSwitch from '$components/bench/BenchSwitch.svelte'
+  import BenchTable from '$components/bench/BenchTable.svelte'
+  import { count, headline, LIBRARIES, METRICS, metricsFor, place, rox, SIZES, SYSTEM_NAMES, SYSTEMS, value } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
   import { ArrowUpRight, Info } from '@lucide/svelte'
 
   const { t, href, info } = i18n()
 
   const num = info.htmlLang
-  const rox = BENCHMARKS.find(row => row.self)!
+  const views = SYSTEMS.flatMap(system => SIZES.map(size => ({ system, size })))
+  const tiles = METRICS.filter(metric => metric.tile)
 
-  // The size of the library every player in the table was run against.
-  const TRACKS = 50_000
-
-  // A formatted label as its figure and the unit after it, so the unit can be
-  // set lighter. Splits after the last digit, which holds for "0,5 %" too.
-  function split(label: string): [string, string] {
-    const end = Math.max(...[...'0123456789'].map(digit => label.lastIndexOf(digit))) + 1
-
-    return [label.slice(0, end), label.slice(end)]
+  function where(system: System, size: Size): string {
+    return t('benchmark-where', {
+      library: t(LIBRARIES[size].long, { tracks: count(num, size) }),
+      system: SYSTEM_NAMES[system],
+    })
   }
 </script>
 
-{#snippet figure(label: string)}
-  {@const [value, unit] = split(label)}
-  <span class="value">{value}</span><span class="unit">{unit}</span>
+{#snippet onward()}
+  <a class="onward plain" href={href('/benchmarks')}>
+    {t('benchmark-more')}
+    <ArrowUpRight size={16} aria-hidden="true" />
+  </a>
 {/snippet}
 
 <section id="library">
-  <div class="copy">
-    <h2>{t('home-library')}</h2>
-    <p>
-      {t('home-library.body', {
-        tracks: TRACKS,
-        window: secondsLabel(num, rox.windowUpSecs!),
-        loaded: secondsLabel(num, rox.loadedSecs!),
-        memory: memoryLabel(num, rox),
-      })}
-    </p>
-    <p>{t('home-library.scan')}</p>
-    <a class="onward plain" href={href('/best-music-player')}>
-      {t('home-library-more')}
-      <ArrowUpRight size={17} aria-hidden="true" />
-    </a>
-  </div>
+  <BenchScope>
+    <div class="copy">
+      <h2>{t('home-library')}</h2>
+      <p class="lede">{t('home-library.lede')}</p>
 
-  <div class="chart">
-    <table>
-      <caption class="visually-hidden">{t('benchmark-caption')}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{t('benchmark-player')}</th>
-          <th scope="col">{t('benchmark-window-up')}</th>
-          <th scope="col">{t('benchmark-loaded')}</th>
-          <th scope="col">{t('benchmark-memory')}</th>
-          <th scope="col">{t('benchmark-idle-cpu')}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each BENCHMARKS as row (row.player)}
-          <tr class:self={row.self}>
-            <th scope="row">
-              {#if row.url}
-                <a class="plain" href={row.url} rel="noreferrer">{row.player}</a>
-              {:else}
-                {row.player}
-              {/if}
-            </th>
-            <td>
-              {#if row.windowUpSecs === null}
-                <span class="none">-</span>
-              {:else}
-                {@render figure(secondsLabel(num, row.windowUpSecs))}
-              {/if}
-            </td>
-            <td>
-              {#if row.loadedSecs === null}
-                <span class="none">{t('benchmark-never-settles')}</span>
-              {:else}
-                {@render figure(secondsLabel(num, row.loadedSecs))}
-              {/if}
-              <i class:unsettled={row.loadedSecs === null} style:--value="{loadedPct(row)}%" aria-hidden="true"></i>
-            </td>
-            <td>
-              {@render figure(memoryLabel(num, row))}
-              <i style:--value="{memoryPct(row)}%" aria-hidden="true"></i>
-            </td>
-            <td>{@render figure(cpuLabel(num, row))}</td>
-          </tr>
+      <div class="pick">
+        <BenchSwitch />
+
+        <div class="how">
+          <button type="button" aria-label={t('benchmark-how')} aria-describedby="bench-how">
+            <Info size={19} aria-hidden="true" />
+          </button>
+          <div class="notes bench-stack" id="bench-how" role="tooltip">
+            {#each views as { system, size } (`${system}-${size}`)}
+              <div class="bench-pane" data-system={system} data-size={size}>
+                <BenchMethod {system} {size} />
+              </div>
+            {/each}
+          </div>
+        </div>
+      </div>
+
+      <!-- Which figure the panel ranks by. The tiles and the table's cells are its labels. -->
+      <fieldset class="visually-hidden">
+        <legend>{t('benchmark-figure')}</legend>
+        <input type="radio" name="bench-metric" id="bench-metric-all" value="all" aria-label={t('benchmark-all')} checked />
+        {#each METRICS as metric (metric.id)}
+          <input type="radio" name="bench-metric" id="bench-metric-{metric.id}" value={metric.id} aria-label={t(metric.key)} />
         {/each}
-      </tbody>
-    </table>
+      </fieldset>
 
-    <div class="method">
-      <input id="method-open" class="visually-hidden" type="checkbox" />
-      <label for="method-open">
-        <Info size={15} aria-hidden="true" />
-        {t('benchmark-how')}
-      </label>
-      <div class="notes">
-        <p><Rich key="benchmark-method" /> {t('benchmark-no-reading')}</p>
-        <p><Rich key="benchmark-method.deadbeef" /></p>
+      <div class="bench-stack figures">
+        {#each views as { system, size } (`${system}-${size}`)}
+          {@const mine = rox(system, size)}
+          <div class="bench-pane tiles" data-system={system} data-size={size}>
+            {#each tiles as metric, at (metric.id)}
+              {@const big = headline(num, metric.id, value(mine, metric.id))}
+              <label class="tile" for="bench-metric-{metric.id}" data-tile={metric.id} style:--i={at}>
+                <span class="fig">
+                  <span data-count={big.amount} data-digits={big.digits}>{big.value}</span><span class="unit">{big.unit}</span>
+                </span>
+                <span class="what">{t(metric.key)}</span>
+                <span class="rank">{t('benchmark-rank', place(mine, metric.id))}</span>
+              </label>
+            {/each}
+          </div>
+        {/each}
       </div>
     </div>
-  </div>
+
+    <div class="chart">
+      <div class="bench-stack">
+        {#each views as { system, size } (`${system}-${size}`)}
+          <div class="bench-pane" data-system={system} data-size={size} data-metric="all">
+            <div class="head">
+              <h3>{t('benchmark-all')}</h3>
+              {@render onward()}
+            </div>
+            <p class="sub">{where(system, size)} {t('benchmark-all.sub')}</p>
+            <BenchTable {system} {size} pick />
+          </div>
+
+          {#each metricsFor(system) as metric (metric.id)}
+            <div class="bench-pane" data-system={system} data-size={size} data-metric={metric.id}>
+              <div class="head">
+                <h3>{t(metric.key)}</h3>
+                <label class="back" for="bench-metric-all">{t('benchmark-all.back')}</label>
+                {@render onward()}
+              </div>
+              <p class="sub">{t(metric.sub)} {where(system, size)}</p>
+              <BenchChart {system} {size} metric={metric.id} name="{t(metric.key)}: {where(system, size)}" />
+            </div>
+          {/each}
+        {/each}
+      </div>
+    </div>
+  </BenchScope>
 </section>
 
 <style>
   section {
     display: grid;
-    grid-template-columns: 39fr 55fr;
-    align-items: center;
+    grid-template-columns: 44fr 50fr;
     gap: 6%;
     padding: calc(clamp(68px, 7vw, 155px) + var(--blend, 0px)) var(--edge);
     background: var(--bg-root);
@@ -123,239 +127,286 @@
     margin-left: -0.04em;
   }
 
-  .copy p {
+  /* Both columns end on one line: the tiles and the rows take up whatever
+     height is left over. */
+  .copy,
+  .chart {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .copy {
+    position: relative;
+  }
+
+  .lede {
     max-width: 44ch;
     margin-block: 1.15em;
     color: var(--text);
     font-size: clamp(17px, 1.24vw, 23px);
   }
 
-  .chart {
-    min-width: 0;
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: clamp(12px, 1.06vw, 19px);
-    line-height: 1.25;
-    text-align: right;
+  /* How the figures were measured, behind an info button at the end of the
+     switches. Its text follows the switches. */
+  .how {
+    margin-left: auto;
   }
 
-  th,
-  td {
-    padding: 0.88em 0.54em;
-    border-bottom: 1px solid var(--border);
-    vertical-align: bottom;
+  .how button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-muted);
+    cursor: help;
+    transition: color 0.15s, background 0.15s;
   }
 
-  thead th {
+  .how:is(:hover, :focus-within) button {
+    background: color-mix(in srgb, var(--text) 8%, transparent);
     color: var(--text);
+  }
+
+  .how button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .notes {
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    right: 0;
+    margin-top: 6px;
+    padding: 0.9em 1.1em 1.05em;
+    border: 1px solid var(--border);
+    border-radius: var(--preview-radius, 10px);
+    background: var(--bg-elevated);
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+    color: var(--text);
+    font-size: clamp(13px, 0.94vw, 16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    translate: 0 -4px;
+    transition: opacity 0.15s, translate 0.15s, visibility 0s 0.15s;
+  }
+
+  .how:is(:hover, :focus-within) .notes {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    translate: 0;
+    transition: opacity 0.15s, translate 0.15s;
+  }
+
+  .notes :global(p + p) {
+    margin-top: 0.75em;
+  }
+
+  .figures {
+    flex: 1;
+    margin-top: 18px;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 10px;
+  }
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0.2em 0.8em;
+    padding: 1em 1.1em 0.9em;
+    border: 1px solid var(--border);
+    border-radius: var(--preview-radius, 10px);
+    background: var(--bg-panel);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .tile:hover {
+    border-color: var(--gridline);
+  }
+
+  .fig {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.18em;
+    color: var(--text-bright);
+    font: 760 clamp(34px, 3.6vw, 70px) / 1 var(--font-display);
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+  }
+
+  .fig .unit {
+    color: var(--text-muted);
+    font-size: 0.36em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .what {
+    color: var(--text);
+    font-size: clamp(14px, 1.05vw, 18px);
     font-weight: 500;
   }
 
-  tr > :first-child {
-    padding-left: 0.3em;
-    text-align: left;
-  }
-
-  tr > :last-child {
-    padding-right: 0.3em;
-  }
-
-  tbody th {
-    color: var(--text);
-    font-weight: 480;
-  }
-
-  tbody th a {
-    color: inherit;
-  }
-
-  tbody th a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  /* Martian Mono ships as a variable face, wght 100 to 800 and wdth 75 to
-     112.5. Its default width is the widest, so the figures are pulled in. */
-  td {
-    color: var(--text);
-    font: 300 0.83em var(--font-mono);
-    font-variation-settings: 'wdth' 100;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-    vertical-align: middle;
-  }
-
-  .unit,
-  .none {
+  .rank {
     color: var(--text-muted);
-    font-weight: 200;
+    font: 400 clamp(11px, 0.8vw, 14px) var(--font-mono);
+    font-variation-settings: 'wdth' 100;
+    white-space: nowrap;
   }
 
-  .unit {
-    margin-left: 0.1em;
-    font-size: 0.86em;
-  }
-
-  td:nth-child(3),
-  td:nth-child(4) {
-    width: 23%;
-  }
-
-  /* The bar under a figure. The number above it is the accessible value. */
-  i {
-    display: block;
-    height: 4px;
-    margin-top: 0.46em;
-    background: var(--border);
-    opacity: 0.56;
-  }
-
-  i::before {
-    content: '';
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, currentcolor var(--value), transparent var(--value));
-  }
-
-  /* No end time was recorded for this row. */
-  .unsettled::before {
-    background: repeating-linear-gradient(-45deg, currentcolor 0 1px, transparent 1px 4px);
-  }
-
-  /* Uncover every bar at the same speed. At 20x playback the longest
-     load takes 1.6s, and each shorter one stops at its measured time. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) table:not(:global(.measured)) i::before {
-      clip-path: inset(0 100% 0 0);
-    }
-
-    table:global(.measured) i::before {
-      clip-path: inset(0);
-      transition: clip-path 1.6s linear;
-    }
-
-    table:global(.measured) td:nth-child(4) i::before {
-      transition-delay: 0.18s;
-    }
-  }
-
-  .self {
+  /* The tile of the figure the panel is ranked by. */
+  section:has(#bench-metric-window:checked) [data-tile='window'],
+  section:has(#bench-metric-loaded:checked) [data-tile='loaded'],
+  section:has(#bench-metric-memory:checked) [data-tile='memory'],
+  section:has(#bench-metric-import:checked) [data-tile='import'] {
+    border-color: var(--accent);
     background: var(--bg-tint);
+  }
+
+  section:has(#bench-metric-window:checked) [data-tile='window'] .fig,
+  section:has(#bench-metric-loaded:checked) [data-tile='loaded'] .fig,
+  section:has(#bench-metric-memory:checked) [data-tile='memory'] .fig,
+  section:has(#bench-metric-import:checked) [data-tile='import'] .fig {
     color: var(--accent-text);
   }
 
-  .self i {
-    opacity: 1;
-  }
-
-  .self th,
-  .self td {
-    color: inherit;
-  }
-
-  .self th {
-    font-weight: 700;
-  }
-
-  .self .value {
-    font-weight: 560;
-  }
-
-  .self .unit {
-    color: inherit;
-    font-weight: 300;
-  }
-
-  /* How the table was measured stays folded under it, so the section reads
-     as the claim and its proof. A tap opens it, and with a mouse it floats
-     over the table as a card while the label is hovered or focused. */
-  .method {
-    margin-top: 1.3em;
-    font-size: clamp(13px, 0.94vw, 16px);
-  }
-
-  label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: color 0.15s;
-  }
-
-  label:hover,
-  #method-open:checked + label,
-  #method-open:focus-visible + label {
-    color: var(--text);
-  }
-
-  #method-open:focus-visible + label {
+  /* Focus has to show on the tile, since the radio it belongs to is invisible. */
+  section:has(#bench-metric-window:focus-visible) [data-tile='window'],
+  section:has(#bench-metric-loaded:focus-visible) [data-tile='loaded'],
+  section:has(#bench-metric-memory:focus-visible) [data-tile='memory'],
+  section:has(#bench-metric-import:focus-visible) [data-tile='import'] {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
-  .notes {
-    display: none;
+  .chart {
+    padding-top: 0.5em;
   }
 
-  #method-open:checked ~ .notes {
-    display: block;
+  .chart .bench-stack {
+    flex: 1;
   }
 
-  .notes p {
-    max-width: 92ch;
-    margin-top: 0.75em;
-    color: var(--text);
+  .chart .bench-pane {
+    display: flex;
+    flex-direction: column;
   }
 
-  .notes p :global(a) {
-    color: inherit;
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 1.2em;
+  }
+
+  h3 {
+    font: 700 clamp(22px, 1.9vw, 34px) / 1.1 var(--font-display);
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.04em;
+  }
+
+  .back,
+  .onward {
+    color: var(--accent-text);
+    font-size: clamp(13px, 0.94vw, 16px);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .back:hover,
+  .onward:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 0.2em;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .method {
-      position: relative;
-    }
+  .onward {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    margin-left: auto;
+  }
 
-    /* Reaches up to the card, so the pointer can cross onto its link. */
-    label {
-      margin-top: -14px;
-      padding-top: 14px;
-    }
+  .sub {
+    margin: 0.45em 0 1.1em;
+    color: var(--text-muted);
+    font-size: clamp(13px, 0.94vw, 16px);
+  }
 
-    .notes,
-    #method-open:checked ~ .notes {
-      display: block;
-      position: absolute;
-      z-index: 5;
-      bottom: calc(100% - 4px);
-      left: 0;
-      right: 0;
-      padding: 0.9em 1.1em 1.05em;
-      border: 1px solid var(--border);
-      border-radius: var(--preview-radius, 10px);
-      background: var(--bg-elevated);
-      box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+  /* Each figure slams in on a slant behind a flash of the accent, once, when
+     the section comes into view. After that a switch only changes the numbers. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .figures:not(:global(.bench-seen)) .tile {
       opacity: 0;
-      visibility: hidden;
-      translate: 0 6px;
-      transition: opacity 0.15s, translate 0.15s, visibility 0s 0.15s;
     }
 
-    .method:is(:hover, :focus-within) .notes {
+    .figures:global(.bench-seen:not(.bench-landed)) .tile {
+      animation: land 0.52s cubic-bezier(0.2, 1.3, 0.3, 1) both;
+      animation-delay: calc(var(--i) * 75ms);
+    }
+
+    .figures:global(.bench-seen:not(.bench-landed)) .tile::before {
+      content: '';
+      position: absolute;
+      inset: -20% -10%;
+      background: var(--accent);
+      pointer-events: none;
+      transform: skewX(-18deg) translateX(-115%);
+      animation: slash 0.5s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 75ms + 60ms);
+    }
+  }
+
+  @keyframes land {
+    0% {
+      opacity: 0;
+      transform: translateX(-34px) skewX(-14deg) scale(0.8);
+    }
+
+    60% {
       opacity: 1;
-      visibility: visible;
-      translate: 0;
-      transition: opacity 0.15s, translate 0.15s;
+      transform: translateX(5px) skewX(-5deg) scale(1.05);
     }
 
-    .notes p:first-of-type {
-      margin-top: 0;
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes slash {
+    0% {
+      transform: skewX(-18deg) translateX(-115%);
+      opacity: 0.95;
+    }
+
+    100% {
+      transform: skewX(-18deg) translateX(115%);
+      opacity: 0;
     }
   }
 
@@ -369,33 +420,16 @@
     h2 {
       font-size: min(9vw, 60px);
     }
-
-    table {
-      font-size: clamp(11px, 3vw, 16px);
-    }
   }
 
   @media (max-width: 500px) {
-    th,
-    td {
-      padding: 1em 0.23em;
+    .fig {
+      font-size: 9.5vw;
     }
 
-    td {
-      font-size: 0.86em;
-    }
-
-    /* Long column names break mid-word before they push the table wider
-       than the phone. */
-    thead th {
-      hyphens: auto;
-      overflow-wrap: anywhere;
-    }
-
-    /* "Never settles" runs to three words in some languages. */
-    td:nth-child(3) {
-      width: 18%;
-      white-space: normal;
+    /* The label takes the row and the rank goes under it. */
+    .tile {
+      grid-template-columns: 1fr;
     }
   }
 </style>

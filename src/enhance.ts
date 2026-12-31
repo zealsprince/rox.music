@@ -1,6 +1,7 @@
 // Runs on every page. Bundled by scripts/build-enhance.ts to
 // static/js/enhance.js.
 
+import { wireBenchmarks } from './enhance/benchmarks'
 import { wireFlair } from './enhance/flair'
 import { wireLanguagePickers } from './enhance/languages'
 import { wireLookShots } from './enhance/lookshots'
@@ -416,6 +417,7 @@ function main(): void {
   if (choose)
     wireWorkspaceViews(choose)
   void markPlatform()
+  wireBenchmarks(detectPlatform())
   wireFormats()
   wireLookShots()
   wireFlair()

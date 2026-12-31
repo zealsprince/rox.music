@@ -94,7 +94,7 @@ footer-translate = Mitübersetzen
 site-tagline = rox - ein nativer Musikplayer für Linux, macOS und Windows
 
 # Unter 160 Zeichen, sonst schneidet Google mitten im Satz ab.
-site-description = Nativer Musikplayer für große, sorgfältig getaggte lokale Sammlungen. Panels selbst bauen, Themes als Datei weitergeben, bei 50.000 Titeln schnell bleiben.
+site-description = Nativer Musikplayer für große, sorgfältig getaggte lokale Sammlungen. Panels selbst bauen, Themes als Datei weitergeben, bei 60.000 Titeln schnell bleiben.
 
 # Alle vier Social-Cards unter static/social/ sind für jede Sprache dieselbe
 # Datei, und der Satz steht als englischer Text im Bild. Der Alt-Text muss also
@@ -180,12 +180,8 @@ home-stage-swap =
     .x = Links und rechts tauschen
     .y = Oben und unten tauschen
 
-# $tracks ist die Größe der Benchmark-Bibliothek. $window, $loaded und $memory
-# sind die Werte von rox aus der Tabelle daneben, schon mit Einheiten formatiert.
 home-library = Schnell in jeder Größe.
-    .body = Mit { $tracks } Titeln steht das Fenster nach { $window }. Liegt die Bibliothek auf einer externen SSD, kommt die CPU nach { $loaded } zur Ruhe, und der ganze Player belegt { $memory }.
-    .scan = Der erste Scan dauert auf diesem Laufwerk etwa drei Minuten. rox liest die Tags und die Dauer jeder Datei und beobachtet danach deine Ordner auf Änderungen.
-home-library-more = So schneiden die Player im Vergleich ab
+    .lede = Auf einer Maschine gemessen, neben den Playern, die du stattdessen nehmen würdest.
 
 home-queue = Eine Warteschlange für all deine Musik.
     .body = Fang mit einem FLAC auf deiner Platte an. Reih ein Album von deinem Subsonic-Server ein. Oder spiel mit einem Plugin alles ab, was woanders liegt. In rox laufen sie direkt nacheinander.
@@ -540,20 +536,55 @@ home-guide-script = rox per Skript steuern
     .body = Über den lokalen JSON-RPC-Socket durchsuchst du die Bibliothek, fügst Songs zur Warteschlange hinzu oder aktualisierst deine Statusleiste, wenn ein Titel wechselt. Ein optionaler MCP-Proxy gibt dieselben Steuerungen an einen KI-Client weiter. Er ist anfangs ausgeschaltet.
     .link = Steuerung und Automatisierung
 
-## Die Benchmark-Tabelle
+## Die Benchmarks: das Panel der Startseite, die Tabellen auf anderen Seiten und /benchmarks
 
-benchmark-caption = Start, Speicher und Leerlauf-CPU von sieben Musikplayern auf einer Sammlung mit 50.000 Titeln
+benchmark-system = System
+benchmark-size = Größe der Sammlung
+benchmark-figure = Messwert
+# $tracks ist die Größe der Sammlung, schon formatiert. SSD und HDD bleiben stehen.
+benchmark-size-ssd = { $tracks } Titel, SSD
+benchmark-size-hdd = { $tracks } Titel, HDD
+# Dieselben zwei Sammlungen innerhalb eines Satzes. Jede beginnt einen, bekommt aber keinen eigenen Großbuchstaben.
+benchmark-on-ssd = { $tracks } Titel auf einer SSD
+benchmark-on-hdd = { $tracks } Titel auf einer Festplatte
+# $library ist eine der beiden oben und $system ist Linux oder Windows.
+benchmark-where = { $library }, { $system }.
+benchmark-caption = Musikplayer unter { $system }, Sammlung: { $library }
 benchmark-player = Player
 benchmark-window-up = Fenster da
+    .sub = Vom Start bis zum ersten Fenster.
 benchmark-loaded = Vollständig geladen
+    .sub = Vom Start, bis der Player nichts mehr tut.
 benchmark-memory = Speicher
+    .sub = Eine halbe Minute nach dem Start, ohne Wiedergabe.
 benchmark-idle-cpu = CPU im Leerlauf
-benchmark-never-settles = beruhigt sich nie
-benchmark-no-reading = Ein Strich heißt: kein Messwert.
+    .sub = Anteil eines Kerns, Fenster offen, ohne Wiedergabe.
+benchmark-import = Erster Import
+    .sub = Ein Ordner, den er noch nie gesehen hat, bis er zur Ruhe kommt.
+benchmark-all = Alle Werte
+    .sub = Weniger ist besser. Wähl einen Wert, um die Player danach zu ordnen.
+    .back = Alle Werte
+# Wo rox bei einem Wert unter den Playern steht: „Platz 2 von 5“.
+benchmark-rank = Platz { $place } von { $count }
+# Dahinter steht der Wert jedes einzelnen Starts.
+benchmark-launches = { $player }, { $count } Starts
+benchmark-cpu-time = CPU-Zeit
+benchmark-read = Gelesen
+benchmark-tracks = Titel
+benchmark-note-m4a = Hat einen Teil der Sammlung ausgelassen. Die fehlenden Dateien sind m4a.
+benchmark-note-partial = Hat einen Teil der Sammlung ausgelassen.
+benchmark-note-entries = Führt manche Dateien als mehrere Einträge, deshalb ist die Titelzahl nicht vergleichbar.
+benchmark-note-restart = Zeigte nach dem Import eine leere Sammlung, bis er neu gestartet wurde.
+benchmark-note-busy = Der PC hat während dieses Imports noch andere Arbeit erledigt.
 benchmark-how = Wie gemessen wurde
+benchmark-more = Alle Benchmarks und die Daten
 
-benchmark-method = Alle Werte habe ich selbst gemessen, auf einer Maschine (Ryzen 9 5950X, Linux/Wayland), mit derselben Sammlung aus 50.000 Titeln auf einer externen SSD, jeder Player über dieselbe Testumgebung mit geladener Bibliothek. Speicher ist PSS über den gesamten Prozessbaum. „Geladen“ heißt, dass sich die CPU nach dem Start beruhigt hat; Leerlauf ist ein pausierter Player mit sichtbarem Fenster.
-    .deadbeef = [DeaDBeeF](@deadbeef) wäre bei 44 MB gelandet und hätte beim Speicher gewonnen, bekam aber keine Zeile: sein MP3-Parser stürzt beim Import dieser Sammlung jedes Mal mittendrin ab. rox indiziert alle 50.000 Titel, auch die abgeschnittenen Dateien, über die er stolpert.
+# $system ist Linux oder Windows. $library ist benchmark-on-ssd oder benchmark-on-hdd.
+benchmark-method = Alle Werte habe ich selbst gemessen, auf einer Maschine (Ryzen 9 5950X) unter { $system }, immer mit derselben Sammlung: { $library }. Jeder Player lief durch dieselbe Testumgebung. Fenster da, vollständig geladen und Speicher sind der Median aus fünf Starts mit bereits importierter Sammlung. „Vollständig geladen“ ist der Zeitpunkt, an dem sich die CPU nach dem Start beruhigt.
+    .linux = Speicher ist PSS über den gesamten Prozessbaum. CPU im Leerlauf ist ein Player mit sichtbarem Fenster und ohne Wiedergabe, in der halben Minute nach dem Laden.
+    .windows = Speicher ist der private Arbeitssatz aller Prozesse des Players.
+    .import = Der erste Import ist ein einzelner Durchlauf, von einem leeren Profil, bis der Player zur Ruhe kommt.
+    .left-out = Diese Player haben einen Teil der Sammlung ausgelassen.
 
 ## Der Download-Button, überall wo er auftaucht
 
@@ -719,10 +750,10 @@ page-plugins = Plugins, und was sie hereinholen
     .blurb = Wie Plugins Musik von außen in rox holen und Renderer Bilder darin zeichnen: ein Paket installieren, die Sandbox, was das Einschalten freigibt, das Add-ons-Fenster, und wie du dein eigenes schreibst.
 
 page-best-music-player = Der beste Musikplayer für eine lokale Sammlung
-    .blurb = Was Player wirklich unterscheidet, sobald deine Sammlung echt ist, und wie sich das Feld auf 50.000 Titeln schlägt.
+    .blurb = Was Player wirklich unterscheidet, sobald deine Sammlung echt ist, und wie sich das Feld auf 60.000 Titeln schlägt.
 
 page-linux = rox unter Linux
-    .blurb = AUR und Nix, Wayland und X11, exklusive ALSA-Ausgabe, MPRIS-Medientasten, und die Benchmark-Tabelle, in der ausschließlich Linux-Player stehen.
+    .blurb = AUR und Nix, Wayland und X11, exklusive ALSA-Ausgabe, MPRIS-Medientasten, und Benchmarks gegen sechs andere Linux-Player.
 
 page-windows = rox unter Windows
     .blurb = Ein Setup oder ein portables Zip, exklusive WASAPI-Ausgabe, und eine ehrliche Einschätzung dazu, mit foobar2000 auf dessen Heimatplattform zu konkurrieren.
@@ -735,6 +766,9 @@ page-stream = Musik, die nicht auf deiner Festplatte liegt
 
 page-setups = Sechs Arten, es einzurichten
     .blurb = Ein Tagging-Platz, ein Hörraum, ein Mini-Player, ein Visuals-Rig, ein ferngesteuerter Player und eine portable Kopie, jeweils mit den Panels, Fenstern und Einstellungen, die dazugehören.
+
+page-benchmarks = Benchmarks
+    .blurb = Start, Speicher, CPU im Leerlauf und erster Import für rox und zehn weitere Player unter Linux und Windows, jeder Durchlauf als CSV-Datei.
 
 page-made = Wie rox gebaut wird
     .blurb = Worin rox geschrieben ist, wie es getestet, gemessen und veröffentlicht wird, was es übers Netzwerk sendet und wer daran schreibt.
@@ -757,7 +791,7 @@ platform-more = Mehr dazu, [wie es aussieht](/#looks), der [vollständige foobar
 ## Linux
 
 linux = rox - ein nativer Musikplayer für Linux
-    .description = Ein nativer Linux-Musikplayer für große lokale Sammlungen. Im AUR und als Nix-Flake, Wayland und X11, exklusive ALSA-Ausgabe, MPRIS-Medientasten und bei 50.000 Titeln ein Fenster in unter einer Sekunde.
+    .description = Ein nativer Linux-Musikplayer für große lokale Sammlungen. Im AUR und als Nix-Flake, Wayland und X11, exklusive ALSA-Ausgabe, MPRIS-Medientasten und bei 60.000 Titeln ein Fenster in unter einer Sekunde.
     .image-alt = Das rox-Logo über dem englischen Satz: a music player for Linux that was built for Linux. Darunter der Player rox in der Phosphor-Arbeitsfläche, grüne Monospace-Schrift mit einer Titelliste über einer Fortschrittsleiste und einer Wellenform
     .h1 = Ein Musikplayer für Linux, der für Linux gebaut wurde
     .lede = Keine Portierung, kein Electron-Wrapper und kein foobar2000 unter Wine. Eine native Binärdatei, die Linux als erstklassiges Ziel behandelt statt als drittes.
@@ -786,8 +820,8 @@ linux-desktop = Desktop-Anbindung
 linux-desktop-1 = Medientasten und die Titelanzeige laufen über einen echten MPRIS-Dienst, also sehen playerctl, die Medien-Widgets von GNOME und KDE und alles andere, was `org.mpris.MediaPlayer2` spricht, es ohne Konfiguration.
 linux-desktop-2 = Das Tray-Symbol geht über StatusNotifierItem auf den Bus, und genau das macht Schließen-ins-Tray sicher: läuft kein SNI-Host, der es entgegennimmt, beendet sich rox beim Schließen des letzten Fensters, statt einen unerreichbaren Prozess ohne Oberfläche zurückzulassen.
 
-linux-benchmarks = In den Benchmarks stehen ausschließlich Linux-Player
-linux-benchmarks-1 = Die Vergleichstabelle auf dieser Seite wurde unter Linux gegen Linux-Software gefahren: Elisa, fooyin, Quod Libet, Strawberry, Museeks und Tauon, alle auf einer Maschine mit derselben Sammlung aus 50.000 Titeln. rox hat das Fenster nach 0,3 Sekunden da und bleibt bei 180 MB. Der nächstleichteste, der überhaupt fertig lädt, braucht etwa das Doppelte an Speicher.
+linux-benchmarks = Gegen Linux-Player gemessen
+linux-benchmarks-1 = Sechs der Player in den [Benchmarks](/benchmarks) sind Linux-Software: Elisa, fooyin, Quod Libet, Strawberry, Museeks und Tauon. Alle liefen auf derselben Maschine mit denselben zwei Sammlungen. Mit 60.000 Titeln auf einer Festplatte hat rox als erster ein Fenster da, ist als erster fertig geladen und braucht am wenigsten Speicher.
 
 linux-limit-arch = Nur x86_64. Es gibt keinen aarch64-Build für Linux, also brauchen ARM-Boards und Asahi einen Build aus dem Quellcode.
 linux-limit-arm = Die ARM64-Builds wurden noch nicht auf ARM-Hardware getestet.
@@ -862,7 +896,7 @@ macos-limit-plugins = [Plugins](/plugins) bringen Musikquellen, Songtexte, Tag-S
 
 best-breadcrumb = Bester Musikplayer
 best-title = Der beste Musikplayer für eine lokale Sammlung { $year }
-    .description = Streaming-Apps und Bibliotheks-Player werden an unterschiedlichen Dingen gemessen. Fünf Kriterien, die Desktop-Musikplayer wirklich unterscheiden, sobald deine Sammlung echt ist, gemessen an 50.000 Titeln.
+    .description = Streaming-Apps und Bibliotheks-Player werden an unterschiedlichen Dingen gemessen. Fünf Kriterien, die Desktop-Musikplayer wirklich unterscheiden, sobald deine Sammlung echt ist, gemessen an 60.000 Titeln.
 
 best-lede = Nicht die beste Musik-App. Das sind Streaming-Clients, und die werden am Katalog und am Preis gemessen. Hier geht es um die kleinere Frage: welcher Desktop-Player mit einer großen Sammlung klarkommt, die längst auf deiner Platte liegt.
 
@@ -887,7 +921,7 @@ best-criterion-yours = Er muss dir gehören und das auch bleiben
     .body = Auf lokale Sammlungen fällt man zurück, wenn ein Dienst ein Album entfernt oder seine Bedingungen ändert. Ein Player, der darauf mit Konto, Telemetrie oder Abo antwortet, hat den Sinn dessen verfehlt, was er abspielt.
 
 best-measured = Wie das erste Kriterium gemessen aussieht
-    .body = Sieben Player, eine Sammlung aus 50.000 Titeln, eine Maschine, eine Testumgebung. Startzeit und Leerlaufkosten sind die Teile, die du jeden einzelnen Tag spürst.
+    .body = Elf Player unter Linux und Windows, zwei Sammlungen, eine Maschine, eine Testumgebung. Startzeit und Leerlaufkosten sind die Teile, die du jeden einzelnen Tag spürst.
 
 best-shortlist = Die ehrliche Empfehlung
     .p1 = Wenn du unter Windows bist und ohnehin [foobar2000](/foobar2000-alternative) benutzt, hast du die Antwort längst, aber das wusstest du schon. Nichts auf dieser Seite schlägt ein funktionierendes foobar2000-Setup auf seiner eigenen Plattform.
@@ -928,11 +962,11 @@ musicbee-transfers = Was mitkommt, und was besser ist
     .p4 = Warteschlangen-Automatik gibt es auch: rox füllt die Warteschlange nach, wenn sie leer läuft, aus deiner Browse-Reihenfolge, aus den Titeln, zu denen du nie kommst, oder danach, wie der laufende Titel klingt. Letzteres kommt aus der Analyse deiner Dateien auf deiner eigenen Maschine, es funktioniert also auch bei einer Sammlung, von der im Internet niemand je gehört hat.
 
 musicbee-size = Die Größenfrage
-    .body = MusicBee steht nicht in dieser Tabelle, weil die Benchmarks unter Linux gefahren wurden, wo es nicht läuft. Es steht hier als Antwort auf „fällt die Alternative bei meiner Sammlungsgröße um“, gemessen an 50.000 Titeln.
+    .body = MusicBee steht in der Windows-Tabelle, gemessen auf derselben Maschine mit denselben zwei Sammlungen wie jeder andere Player hier. Wechsle zwischen 10.000 und 60.000 Titeln, um zu sehen, was deine Sammlungsgröße bei jedem kostet.
 
 musicbee-split = Die ehrliche Trennlinie
     .p1 = Du bleibst unter Windows, mit einem MusicBee-Setup, das dein Telefon synchronisiert und mit Podcasts füttert? Nichts hier ersetzt das, und ein Wechsel würde dich zwei Funktionen kosten, die rox schlicht nicht hat.
-    .p2 = Du wechselst zu Linux oder auf einen Mac, oder du bist schon dort und siehst die Lücke, die MusicBee hinterlassen hat? Genau dafür gibt es das hier, und der Tausch ist konkret: du gibst Synchronisierung und Podcasts auf und bekommst einen nativen Player mit tieferem Tagging, einem Layout, das du selbst baust, und einer Bibliothek, die bei fünfzigtausend Titeln flott bleibt.
+    .p2 = Du wechselst zu Linux oder auf einen Mac, oder du bist schon dort und siehst die Lücke, die MusicBee hinterlassen hat? Genau dafür gibt es das hier, und der Tausch ist konkret: du gibst Synchronisierung und Podcasts auf und bekommst einen nativen Player mit tieferem Tagging, einem Layout, das du selbst baust, und einer Bibliothek, die bei sechzigtausend Titeln flott bleibt.
     .aside = Ein Panel in ein eigenes Betriebssystemfenster auszukoppeln oder dein gesamtes Layout als eine Datei weiterzugeben, sind keine Zeilen in einem Funktionsvergleich, weil es auf der anderen Seite nichts zu vergleichen gibt. Wenn du darauf aus warst, bist du bei rox richtig.
 
 musicbee-closer = Probier es an deiner eigenen Sammlung
@@ -1040,7 +1074,7 @@ fb-leaves = Wo es dich hängen lässt
     .p3 = Und unter Windows selbst ist nichts falsch. Das gehört klar gesagt: wenn du unter Windows bist und dein foobar2000-Setup funktioniert, ist rox kein Notfall.
 
 fb-does = Was rox dagegen tut
-    .p1 = Nativ auf allen drei Plattformen, je eine Binärdatei, in Rust auf [gpui](@gpui) geschrieben. Rund fünfzig Panel-Typen, die du selbst anordnest, mit eigenen Konfigurationen duplizierst und in echte Betriebssystemfenster auskoppelst. Der Bibliotheksscanner liest vollständige Tags, echte Laufzeiten und den Codec, die Abtastrate und die Bittiefe jeder Datei, statt Header zu überfliegen, und er hält bei 50.000 Titeln stand.
+    .p1 = Nativ auf allen drei Plattformen, je eine Binärdatei, in Rust auf [gpui](@gpui) geschrieben. Rund fünfzig Panel-Typen, die du selbst anordnest, mit eigenen Konfigurationen duplizierst und in echte Betriebssystemfenster auskoppelst. Der Bibliotheksscanner liest vollständige Tags, echte Laufzeiten und den Codec, die Abtastrate und die Bittiefe jeder Datei, statt Header zu überfliegen, und er hält bei 60.000 Titeln stand.
     .p2 = Beim Theming hat sich am meisten geändert. Eine Arbeitsfläche ist eine einzelne Datei mit Layout, Palette und Aussehen zusammen. Du bearbeitest sie, du machst sie kaputt, du gibst sie weiter, und was ankommt, ist genau das, was du hattest. Eine der { workspace-count } mitgelieferten ist ein [CaTRoX-Nachbau](/catrox), was die ehrliche Absichtserklärung ist.
 
 fb-shot-alt = Die CaTRoX-Arbeitsfläche in rox: der foobar2000-Skin nativ nachgebaut, mit einer runden CD-Darstellung des Covers, einer Metadatenliste links und nach Alben gruppierten Titeln mit Bewertungspunkten.
@@ -1084,7 +1118,7 @@ fb-row-maturity = Reife
 
 fb-row-footprint = Fußabdruck
     .fb = Legendär klein.
-    .rox = Eine Binärdatei mit 166 MB in einem 56-MB-Download, 180 MB im Speicher bei 50k Titeln.
+    .rox = Eine Binärdatei mit 166 MB in einem 56-MB-Download, 164 MB im Speicher mit 60.000 Titeln unter Linux.
 
 fb-not = Wer nicht wechseln sollte
     .p1 = Wenn du unter Windows bist, deine Komponenten eingerichtet sind und das Setup seit einem Jahrzehnt stabil läuft, ist hier nichts die Umstellung wert. Wenn du auf eine foobar2000-Komponente für DSP oder ein eigenes UI-Panel angewiesen bist, kann rox sie nicht ersetzen: Seine Plugins bringen Quellen, Songtexte, Tag-Suche und Künstlerinfos, seine Renderer zeichnen Bilder, und da ist Schluss. Wenn du Software willst, die all ihre Fehler schon gemacht hat, ist rox zwei Jahrzehnte zu jung.
@@ -1527,6 +1561,44 @@ setup-share = Gib es weiter
 setup-closer = Fang mit einer mitgelieferten an
     .body = rox bringt { workspace-count } Arbeitsflächen mit, und die Leiste am Fuß dieser Seite zeigt die Seite in jeder davon.
 
+## /benchmarks
+
+benchmarks-title = rox im Benchmark gegen andere Musikplayer
+    .description = Startzeit, Speicher, CPU im Leerlauf und erster Import für rox und zehn weitere Musikplayer unter Linux und Windows, mit 10.000 und 60.000 Titeln. Jeder Durchlauf als CSV-Download.
+
+benchmarks-h1 = Wie rox abschneidet
+    .lede = Sieben Player unter Linux und fünf unter Windows, mit 10.000 Titeln auf einer SSD und 60.000 auf einer Festplatte. Ich habe jeden selbst laufen lassen, auf einem PC, durch dieselbe Testumgebung. Wähl dein System und eine Sammlungsgröße und fahr dann mit der Maus über einen Player, um seine Durchläufe zu sehen.
+
+# Die nächsten fünf sind jeweils der Abschnitt zu einem Messwert. Die Überschrift ist der Name des Messwerts aus dem Block oben.
+benchmarks-window = Vom Start des Players bis zu seinem ersten Fenster. Die Sammlung ist schon importiert, das kostet also jeder gewöhnliche Start.
+benchmarks-loaded = Ein Fenster ist noch kein Player, den du benutzen kannst. Gemessen wird vom Start bis zum Beginn der ersten drei Sekunden, in denen der Player unter 5 % eines Kerns nutzt und weniger als 1 MB von der Platte liest.
+benchmarks-memory = Speicher eine halbe Minute nach dem Start, mit geladener Sammlung und ohne Wiedergabe. Unter Linux ist es PSS über alle Prozesse, die der Player startet. Unter Windows ist es der private Arbeitssatz. Das sind verschiedene Maße, vergleich Player also innerhalb eines Systems.
+benchmarks-idle = Der Anteil eines Kerns, den ein Player über 30 Sekunden nutzt, mit sichtbarem Fenster und ohne Wiedergabe. Ein Player, der ständig neu zeichnet oder pollt, während du nichts tust, fällt hier auf. Die halbe Minute beginnt direkt nach dem Laden, erfasst also auch Arbeit, die ein Player bis dahin aufschiebt. rox prüft in dieser Zeit für jedes Album ein gespeichertes Vorschaubild, deshalb wächst sein Wert mit der Sammlung. Ist das erledigt, nutzt es mit 60.000 Titeln 0,002 % eines Kerns.
+benchmarks-import = Der Player wird auf eine Sammlung angesetzt, die er noch nie gesehen hat. Die Uhr stoppt, sobald CPU und Platte zehn Sekunden lang ruhig waren. Die Musikdateien wurden vorher aus dem Arbeitsspeicher geräumt, damit jeder Player vom Laufwerk liest. Sie lesen nicht alle dasselbe: manche überspringen Cover, und manche finden nicht jeden Titel.
+
+# Eine Zeile über jedem Diagramm. $value ist der Wert von rox, $rank ist benchmark-rank, $player der Nachbar und $other dessen Wert.
+benchmarks-verdict-first = rox: { $value }, { $rank }. Danach: { $player } mit { $other }.
+benchmarks-verdict-behind = rox: { $value }, { $rank }. Davor: { $player } mit { $other }.
+
+benchmarks-reads = Was ein Import liest
+    .body = Ein Import, der schnell fertig ist und Titel übersieht, ist nicht fertig. Hier steht noch einmal der erste Import jedes Players, mit der gelesenen Datenmenge und der Zahl der Titel, die am Ende da waren.
+    .time = Import
+    .cpu = CPU-Zeit
+    .read = Vom Laufwerk gelesen
+    .tracks = Gefundene Titel
+
+benchmarks-method = Wie gemessen wurde
+benchmarks-method-machine = **Die Maschine.** Ein PC mit Ryzen 9 5950X, unter Linux und Windows 11. Unter Linux liefen die Player auf einem Wayland-Bildschirm mit 1920x1080, ohne Netzwerk und ohne Soundserver.
+benchmarks-method-libraries = **Die Sammlungen.** Die große hat 59.879 Titel auf einer Festplatte. Die kleine hat 10.000 Titel in 812 ganzen Ordnern, zufällig aus der großen gezogen, auf einer SSD. Sie ist 107 GB groß: 79,4 % MP3, 13,6 % M4A und 7,0 % FLAC.
+benchmarks-method-launches = **Starts.** Jeder Wert ist der Median aus fünf Starts mit bereits importierter Sammlung. Fahr in einem Diagramm mit der Maus über einen Player, um alle fünf zu sehen.
+benchmarks-method-imports = **Importe.** Je ein Durchlauf in ein frisches Profil. Unter Linux, und bei rox unter Windows, läuft die Uhr ab dem Start. Die anderen Windows-Player werden ab dem Klick gemessen, der ihren Scan startet.
+# $versions ist eine Liste aus Playernamen und Versionsnummern.
+benchmarks-method-versions = **Versionen.** { $versions }.
+
+benchmarks-data = Die Daten
+    .summary = Eine Zeile pro Player, System und Sammlung: die Mediane, aus denen jedes Diagramm auf dieser Seite gezeichnet ist, mit den Importwerten und der Version jedes Players.
+    .runs = Eine Zeile pro Durchlauf: jeder der fünf Starts und der Import, mit Zeitstempel.
+
 ## How rox is made
 
 made-title = Wie rox gebaut wird
@@ -1544,7 +1616,7 @@ made-stack = Woraus es gebaut ist
     .p2 = Dekodiert wird mit Symphonia, mit eigenen Decodern in reinem Rust für Opus, WavPack, Monkey's Audio und Musepack. Die Ausgabe läuft über cpal, mit exklusiven Modi gegen ALSA, WASAPI und CoreAudio geschrieben. Die Bibliothek ist eine SQLite-Datei, die in Spalten in den Speicher gelesen wird, Sortieren und Suchen gehen also nie auf die Platte. Tags werden von Lofty gelesen und geschrieben. Milkdrop ist libprojectM, aus dem Quelltext gebaut und eingelinkt.
 
 made-measure = Gemessen, dann aufgeschrieben
-    .p1 = Die [Benchmark-Tabelle](/best-music-player) stammt von mir: sieben Player auf einer Maschine mit derselben Bibliothek aus 50.000 Titeln, jeder durch dasselbe Harness. Der Speicher wird über den ganzen Prozessbaum gezählt, und geladen heißt, dass sich die CPU nach dem Start beruhigt hat.
+    .p1 = Die [Benchmarks](/benchmarks) stammen von mir: elf Player auf einer Maschine, sieben unter Linux und fünf unter Windows, mit denselben zwei Sammlungen und einer Testumgebung. Jeder Durchlauf steht auf der Seite als CSV-Datei.
     .p2 = Das Repository bringt einen eigenen Scale-Bench mit, der eine erzeugte Bibliothek aus einer Million Titeln lädt, durchsucht, filtert und sortiert.
 
 made-gates = Vom Commit zum Download
