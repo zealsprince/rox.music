@@ -176,6 +176,12 @@
     gap: 10px;
   }
 
+  /* A section's title sticks while its section scrolls. Here it has to stop
+     under the bar, 60px tall, with the gap it keeps from the top elsewhere. */
+  section.block:not(.closer) h2 {
+    top: calc(60px + clamp(24px, 3vw, 56px));
+  }
+
   .bench-stack {
     margin-top: var(--space-lg);
   }
