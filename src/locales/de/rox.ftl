@@ -553,6 +553,7 @@ benchmark-on-hdd = { $tracks } Titel auf einer Festplatte
 benchmark-where = { $library }, { $system }.
 benchmark-caption = Musikplayer unter { $system }, Sammlung: { $library }
 benchmark-player = Player
+benchmark-site = Website von { $player }
 benchmark-window-up = Fenster da
     .sub = Vom Start bis zum ersten Fenster.
 benchmark-loaded = Vollständig geladen
@@ -579,6 +580,8 @@ benchmark-note-entries = Führt manche Dateien als mehrere Einträge, deshalb is
 benchmark-note-restart = Zeigte nach dem Import eine leere Sammlung, bis er neu gestartet wurde.
 benchmark-note-busy = Der PC hat während dieses Imports noch andere Arbeit erledigt.
 benchmark-note-rescan = Durchsucht die Sammlung bei jedem Start erneut.
+benchmark-ahead = Vor rox
+    .key = Fett gedruckte Werte liegen vor rox.
 benchmark-how = Wie gemessen wurde
 benchmark-more = Alle Benchmarks und die Daten
 

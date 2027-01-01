@@ -559,6 +559,7 @@ benchmark-on-hdd = { $tracks } pistas en un disco duro
 benchmark-where = { $library }, { $system }.
 benchmark-caption = Reproductores de música en { $system } con { $library }
 benchmark-player = Reproductor
+benchmark-site = Sitio de { $player }
 benchmark-window-up = Ventana abierta
     .sub = Desde el arranque hasta la primera ventana.
 benchmark-loaded = Carga completa
@@ -585,6 +586,8 @@ benchmark-note-entries = Lista algunos archivos como varias entradas, así que s
 benchmark-note-restart = Mostró una biblioteca vacía después de la importación hasta que se reinició.
 benchmark-note-busy = El PC estaba haciendo otras cosas durante esta importación.
 benchmark-note-rescan = Vuelve a escanear la biblioteca en cada arranque.
+benchmark-ahead = Por delante de rox
+    .key = Las cifras en negrita van por delante de rox.
 benchmark-how = Cómo se midió
 benchmark-more = Todos los benchmarks y los datos
 

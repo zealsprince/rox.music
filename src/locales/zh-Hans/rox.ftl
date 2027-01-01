@@ -561,6 +561,7 @@ benchmark-on-hdd = 机械硬盘上的 { $tracks } 首曲目
 benchmark-where = { $library }，{ $system }。
 benchmark-caption = { $system } 上的音乐播放器，{ $library }
 benchmark-player = 播放器
+benchmark-site = { $player } 的网站
 benchmark-window-up = 出窗口
     .sub = 从启动到第一个窗口。
 benchmark-loaded = 完全加载
@@ -587,6 +588,8 @@ benchmark-note-entries = 有些文件被列成好几个条目，所以它的曲�
 benchmark-note-restart = 导入后媒体库显示为空，重启之后才出现。
 benchmark-note-busy = 这次导入期间，电脑还在干别的活。
 benchmark-note-rescan = 每次启动都会重新扫描媒体库。
+benchmark-ahead = 优于 rox
+    .key = 加粗的数值优于 rox。
 benchmark-how = 测量方法
 benchmark-more = 全部基准测试和数据
 

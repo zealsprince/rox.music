@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Benchmark, Metric, View } from '$data/benchmarks'
-  import { count, DRIVES, field, metricsFor, parts, share, SYSTEM_NAMES, value } from '$data/benchmarks'
+  import BenchPlayer from '$components/bench/BenchPlayer.svelte'
+  import { count, DRIVES, field, metricsFor, parts, rox, share, SYSTEM_NAMES, value } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
   interface Props {
@@ -16,6 +17,14 @@
   const num = info.htmlLang
   const metrics = $derived(metricsFor(view.system))
   const rows = $derived(field(view))
+  const mine = $derived(rox(view))
+
+  // Every figure is better when it's lower.
+  function ahead(row: Benchmark, metric: Metric): boolean {
+    return !row.self && value(row, metric.id) < value(mine, metric.id)
+  }
+
+  const someAhead = $derived(rows.some(row => metrics.some(metric => ahead(row, metric))))
 
   // The columns long enough to read as a bar.
   const BARS = new Set(['loaded', 'memory', 'import'])
@@ -30,6 +39,9 @@
   {#each parts(num, metric.id, value(row, metric.id)) as part, at (at)}
     <span class="value">{part.value}</span><span class="unit">{part.unit}</span>
   {/each}
+  {#if ahead(row, metric)}
+    <span class="visually-hidden">{t('benchmark-ahead')}</span>
+  {/if}
   {#if BARS.has(metric.id)}
     <!-- Presentation only: the number above it is the accessible value. -->
     <i style:--value="{share(row, metric.id)}%" aria-hidden="true"></i>
@@ -65,15 +77,10 @@
       {#each rows as row (row.player)}
         <tr class:self={row.self} role="row">
           <th scope="row" role="rowheader">
-            {#if row.url}
-              <a class="plain" href={row.url} rel="noreferrer">{row.player}</a>
-            {:else}
-              {row.player}
-            {/if}
-            {#if row.leftOut}<sup>*</sup>{/if}
+            <BenchPlayer {row} />
           </th>
           {#each metrics as metric (metric.id)}
-            <td class:bar={BARS.has(metric.id)} role="cell">
+            <td class:bar={BARS.has(metric.id)} class:ahead={ahead(row, metric)} title={ahead(row, metric) ? t('benchmark-ahead') : undefined} role="cell">
               {#if pick}
                 <label for="bench-metric-{metric.id}">{@render figure(row, metric)}</label>
               {:else}
@@ -86,6 +93,9 @@
     </tbody>
   </table>
 </div>
+{#if someAhead}
+  <p class="key">{t('benchmark-ahead.key')}</p>
+{/if}
 
 <style>
   .scroll {
@@ -134,17 +144,6 @@
     white-space: nowrap;
   }
 
-  tbody th a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--gridline);
-    text-underline-offset: 0.2em;
-  }
-
-  tbody th a:hover {
-    color: var(--accent-text);
-  }
-
   /* Martian Mono ships as a variable face, wght 100 to 800 and wdth 75 to
      112.5. Its default width is the widest, so the figures are pulled in. */
   td {
@@ -170,13 +169,42 @@
     width: 19%;
   }
 
-  /* The bar under a figure. */
+  /* The bar under a figure: a track, and the figure's share of it on top. */
   i {
     display: block;
     height: 4px;
     margin-top: 0.46em;
     opacity: 0.56;
-    background: linear-gradient(90deg, currentcolor var(--value), var(--border) var(--value));
+    background: var(--border);
+  }
+
+  i::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, currentcolor var(--value), transparent var(--value));
+  }
+
+  /* Every bar is uncovered at the same speed when the table comes on screen,
+     so a shorter one stops sooner. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js .bench-stack:not(.bench-seen)) i::before {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    :global(.bench-seen) i::before {
+      animation: uncover 1.2s linear both;
+    }
+  }
+
+  @keyframes uncover {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
   }
 
   /* The label covers its whole cell, so the figure is one large target. */
@@ -196,6 +224,22 @@
 
   thead label:hover {
     color: var(--accent-text);
+  }
+
+  /* A figure that beats rox's in the same column. */
+  .ahead {
+    color: var(--text-bright);
+    font-weight: 600;
+  }
+
+  .ahead i {
+    opacity: 0.9;
+  }
+
+  .key {
+    margin-top: 0.8em;
+    color: var(--text-muted);
+    font-size: clamp(12px, 0.86vw, 15px);
   }
 
   .self {

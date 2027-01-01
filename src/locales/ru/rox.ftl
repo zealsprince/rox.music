@@ -573,6 +573,7 @@ benchmark-on-hdd = { $tracks } треков на жёстком диске
 benchmark-where = { $library }, { $system }.
 benchmark-caption = Музыкальные плееры на { $system }: { $library }
 benchmark-player = Плеер
+benchmark-site = Сайт { $player }
 benchmark-window-up = Окно появилось
     .sub = От запуска до первого окна.
 benchmark-loaded = Полностью загружен
@@ -599,6 +600,8 @@ benchmark-note-entries = Некоторые файлы числятся неск
 benchmark-note-restart = После импорта показывал пустую коллекцию, пока его не перезапустили.
 benchmark-note-busy = Во время этого импорта компьютер был занят другой работой.
 benchmark-note-rescan = При каждом запуске заново сканирует коллекцию.
+benchmark-ahead = Лучше, чем у rox
+    .key = Жирным выделены значения лучше, чем у rox.
 benchmark-how = Как это измерялось
 benchmark-more = Все бенчмарки и данные
 

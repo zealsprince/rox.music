@@ -518,6 +518,8 @@ benchmark-on-hdd = { $tracks } tracks on a hard drive
 benchmark-where = { $library }, { $system }.
 benchmark-caption = Music players on { $system } with { $library }
 benchmark-player = Player
+# The label of the small arrow beside a player's name, which opens that player's own site.
+benchmark-site = { $player } website
 benchmark-window-up = Window up
     .sub = Launch to the first window.
 benchmark-loaded = Fully loaded
@@ -549,6 +551,9 @@ benchmark-note-entries = Lists some files as several entries, so its track count
 benchmark-note-restart = Showed an empty library after the import until it was restarted.
 benchmark-note-busy = The PC was doing other work during this import.
 benchmark-note-rescan = Scans the library again at every start.
+# A figure in the table that beats rox's. .key is the line under the table.
+benchmark-ahead = Ahead of rox
+    .key = Figures in bold are ahead of rox.
 benchmark-how = How these were measured
 benchmark-more = All benchmarks and the data
 

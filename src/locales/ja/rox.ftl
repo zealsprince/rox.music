@@ -555,6 +555,7 @@ benchmark-on-hdd = HDD 上の { $tracks } 曲
 benchmark-where = { $library }、{ $system }。
 benchmark-caption = { $system } の音楽プレイヤー ({ $library })
 benchmark-player = プレイヤー
+benchmark-site = { $player } のサイト
 benchmark-window-up = ウィンドウ表示
     .sub = 起動から最初のウィンドウまで。
 benchmark-loaded = 読み込み完了
@@ -581,6 +582,8 @@ benchmark-note-entries = 一部のファイルが複数の項目として並ぶ�
 benchmark-note-restart = 取り込み後、再起動するまでライブラリが空のまま表示されました。
 benchmark-note-busy = この取り込みの間、PC は別の作業もしていました。
 benchmark-note-rescan = 起動のたびにライブラリをスキャンし直します。
+benchmark-ahead = rox より良い値
+    .key = 太字は rox より良い値です。
 benchmark-how = 測定方法
 benchmark-more = すべてのベンチマークとデータ
 

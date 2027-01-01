@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Benchmark, MetricId, View } from '$data/benchmarks'
+  import BenchPlayer from '$components/bench/BenchPlayer.svelte'
   import { count, gigabytes, label, parts, ranked, share, value } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
@@ -34,11 +35,7 @@
     {#each rows as row, at (row.player)}
       <div class="row" class:self={row.self} style:--i={at}>
         <span class="place">{at + 1}</span>
-        {#if row.url}
-          <a class="who plain" href={row.url} rel="noreferrer">{row.player}{#if row.leftOut}<sup>*</sup>{/if}</a>
-        {:else}
-          <span class="who">{row.player}</span>
-        {/if}
+        <span class="who"><BenchPlayer {row} /></span>
         <span class="track" aria-hidden="true"><i style:--value="{share(row, metric)}%"></i></span>
         <span class="figure">
           {#each parts(num, metric, value(row, metric)) as part, piece (piece)}
@@ -122,16 +119,6 @@
     font-weight: 480;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  a.who {
-    text-decoration: underline;
-    text-decoration-color: var(--gridline);
-    text-underline-offset: 0.2em;
-  }
-
-  a.who:hover {
-    color: var(--accent-text);
   }
 
   .track {
@@ -278,7 +265,7 @@
 
   @media (max-width: 500px) {
     .row {
-      grid-template-columns: 1.2em minmax(4.5em, 6.5em) 1fr auto;
+      grid-template-columns: 1.2em minmax(4.5em, 7.6em) 1fr auto;
       gap: 0.6em;
     }
   }
