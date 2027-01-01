@@ -1603,16 +1603,17 @@ benchmarks-reads = 取り込みで何を読むか
     .tracks = 見つかった曲数
 
 benchmarks-method = どう測ったか
-benchmarks-method-machine = **マシン。** Ryzen 9 5950X の PC で、Linux と Windows 11 を動かしています。Linux では、ネットワークもサウンドサーバーもない 1920x1080 の Wayland 画面でプレイヤーを動かしました。
+benchmarks-method-machine = **マシン。** Ryzen 9 5950X の PC で、Linux と Windows 11 を動かしています。Linux では、ネットワークもサウンドサーバーもない 1920x1080 の Wayland 画面でプレイヤーを動かしました。Windows では、5120x1440、240 Hz の画面で動かしました。
 benchmarks-method-libraries = **ライブラリ。** 大きいほうは 59,879 曲。小さいほうは、そこから無作為に選んだ 812 個のフォルダーを丸ごと使った 1 万曲です。容量は 107 GB で、MP3 が 79.4%、M4A が 13.6%、FLAC が 7.0% です。
 # 文の後には .all、.both、.one のどれか 1 つが続き、その後に .linux が続く。$system は Linux か Windows。
 benchmarks-method-drives = **ドライブ。** SSD と HDD で、同じファイルを入れています。
     .linux = Linux では、小さいほうのライブラリの SSD と大きいほうの SSD は別々の 2 台の NVMe ドライブで、2 台目は暗号化されています。
+    .windows = Windows では、SSD は USB 接続の外付けドライブです。
     .all = どのプレイヤーも、両方のライブラリを両方のドライブで測りました。
     .both = { $system } では、どのプレイヤーも両方のライブラリを両方のドライブで測りました。
     .one = { $system } では、小さいほうのライブラリを SSD に、大きいほうを HDD に置きました。
 benchmarks-method-launches = **起動。** 各値は、ライブラリを取り込み済みの状態で 5 回起動した中央値です。どのグラフでも、プレイヤーにカーソルを合わせると 5 回すべてが見られます。
-benchmarks-method-imports = **取り込み。** 新しいプロファイルに対して各 1 回です。Linux と、Windows の rox は、起動した時点から時計を始めます。Windows のほかのプレイヤーは、スキャンを始めるクリックから測ります。
+benchmarks-method-imports = **取り込み。** 新しいプロファイルに対して各 1 回です。Linux では、起動した時点から時計を始めます。Windows ではプレイヤーをあらかじめ開いておき、スキャンが始まった時点から測ります。
 # $versions はプレイヤー名とバージョン番号の一覧。
 benchmarks-method-versions = **バージョン。** { $versions }。
 

@@ -1614,16 +1614,17 @@ benchmarks-reads = O que uma importação lê
     .tracks = Faixas encontradas
 
 benchmarks-method = Como foi medido
-benchmarks-method-machine = **A máquina.** Um PC com Ryzen 9 5950X, rodando Linux e Windows 11. No Linux, os players rodaram numa tela Wayland de 1920x1080, sem rede e sem servidor de som.
+benchmarks-method-machine = **A máquina.** Um PC com Ryzen 9 5950X, rodando Linux e Windows 11. No Linux, os players rodaram numa tela Wayland de 1920x1080, sem rede e sem servidor de som. No Windows, rodaram numa tela de 5120x1440 a 240 Hz.
 benchmarks-method-libraries = **As coleções.** A grande são 59.879 faixas. A pequena são 10.000 faixas em 812 pastas inteiras sorteadas dela. São 107 GB: 79,4% MP3, 13,6% M4A e 7,0% FLAC.
 # Depois da frase vem um entre .all, .both e .one, e em seguida .linux. $system é Linux ou Windows.
 benchmarks-method-drives = **Os discos.** Um SSD e um HD, com os mesmos arquivos.
     .linux = No Linux, o SSD da coleção pequena e o da grande são dois discos NVMe, e o segundo é criptografado.
+    .windows = No Windows, o SSD é um disco externo por USB.
     .all = Todo player foi medido com as duas coleções nos dois discos.
     .both = No { $system }, todo player foi medido com as duas coleções nos dois discos.
     .one = No { $system }, a coleção pequena ficou no SSD e a grande no HD.
 benchmarks-method-launches = **Inicializações.** Cada medida é a mediana de cinco inicializações com a coleção já importada. Aponte para um player em qualquer gráfico para ver as cinco.
-benchmarks-method-imports = **Importações.** Uma execução cada, num perfil novo. No Linux, e para o rox no Windows, o relógio começa na inicialização. Os outros players de Windows são cronometrados a partir do clique que inicia a varredura deles.
+benchmarks-method-imports = **Importações.** Uma execução cada, num perfil novo. No Linux, o relógio começa na inicialização. No Windows, o player já está aberto, e o relógio começa quando a varredura dele começa.
 # $versions é uma lista de nomes de players e números de versão.
 benchmarks-method-versions = **Versões.** { $versions }.
 

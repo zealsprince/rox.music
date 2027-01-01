@@ -1626,16 +1626,17 @@ benchmarks-reads = Cosa legge un'importazione
     .tracks = Tracce trovate
 
 benchmarks-method = Come è stato misurato
-benchmarks-method-machine = **La macchina.** Un PC con Ryzen 9 5950X, con Linux e Windows 11. Su Linux i lettori giravano su uno schermo Wayland a 1920x1080, senza rete e senza server audio.
+benchmarks-method-machine = **La macchina.** Un PC con Ryzen 9 5950X, con Linux e Windows 11. Su Linux i lettori giravano su uno schermo Wayland a 1920x1080, senza rete e senza server audio. Su Windows giravano su uno schermo a 5120x1440 a 240 Hz.
 benchmarks-method-libraries = **Le librerie.** Quella grande ha 59.879 tracce. Quella piccola ha 10.000 tracce in 812 cartelle intere estratte a caso dalla grande. Sono 107 GB: 79,4% MP3, 13,6% M4A e 7,0% FLAC.
 # La frase è seguita da uno tra .all, .both e .one, poi da .linux. $system è Linux o Windows.
 benchmarks-method-drives = **I dischi.** Un SSD e un disco rigido, con gli stessi file.
     .linux = Su Linux l'SSD della libreria piccola e quello della grande sono due dischi NVMe, e il secondo è cifrato.
+    .windows = Su Windows l'SSD è un disco esterno su USB.
     .all = Ogni lettore è stato misurato con entrambe le librerie su entrambi i dischi.
     .both = Su { $system }, ogni lettore è stato misurato con entrambe le librerie su entrambi i dischi.
     .one = Su { $system }, la libreria piccola era sull'SSD e quella grande sul disco rigido.
 benchmarks-method-launches = **Gli avvii.** Ogni valore è la mediana di cinque avvii con la libreria già importata. Passa il puntatore su un lettore in un grafico qualsiasi per vederli tutti e cinque.
-benchmarks-method-imports = **Le importazioni.** Un'esecuzione ciascuna, in un profilo nuovo. Su Linux, e per rox su Windows, il cronometro parte all'avvio. Gli altri lettori Windows sono cronometrati dal clic che fa partire la scansione.
+benchmarks-method-imports = **Le importazioni.** Un'esecuzione ciascuna, in un profilo nuovo. Su Linux il cronometro parte all'avvio. Su Windows il lettore è già aperto, e il cronometro parte quando parte la scansione.
 # $versions è un elenco di nomi di lettori e numeri di versione.
 benchmarks-method-versions = **Le versioni.** { $versions }.
 

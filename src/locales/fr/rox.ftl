@@ -1620,16 +1620,17 @@ benchmarks-reads = Ce que lit un import
     .tracks = Pistes trouvées
 
 benchmarks-method = Comment la mesure a été faite
-benchmarks-method-machine = **La machine.** Un PC à Ryzen 9 5950X, sous Linux et Windows 11. Sous Linux, les lecteurs tournaient sur un écran Wayland en 1920x1080, sans réseau et sans serveur de son.
+benchmarks-method-machine = **La machine.** Un PC à Ryzen 9 5950X, sous Linux et Windows 11. Sous Linux, les lecteurs tournaient sur un écran Wayland en 1920x1080, sans réseau et sans serveur de son. Sous Windows, ils tournaient sur un écran en 5120x1440 à 240 Hz.
 benchmarks-method-libraries = **Les bibliothèques.** La grande compte 59 879 pistes. La petite compte 10 000 pistes dans 812 dossiers entiers tirés au hasard de la grande. Elle pèse 107 Go : 79,4 % de MP3, 13,6 % de M4A et 7,0 % de FLAC.
 # La phrase est suivie de .all, .both ou .one, puis de .linux. $system est Linux ou Windows.
 benchmarks-method-drives = **Les disques.** Un SSD et un disque dur, avec les mêmes fichiers.
     .linux = Sous Linux, le SSD de la petite bibliothèque et celui de la grande sont deux disques NVMe, et le second est chiffré.
+    .windows = Sous Windows, le SSD est un disque externe en USB.
     .all = Chaque lecteur a été mesuré avec les deux bibliothèques sur les deux disques.
     .both = Sous { $system }, chaque lecteur a été mesuré avec les deux bibliothèques sur les deux disques.
     .one = Sous { $system }, la petite bibliothèque était sur le SSD et la grande sur le disque dur.
 benchmarks-method-launches = **Les lancements.** Chaque chiffre est la médiane de cinq lancements avec la bibliothèque déjà importée. Survole un lecteur dans n'importe quel graphique pour voir les cinq.
-benchmarks-method-imports = **Les imports.** Un passage chacun, dans un profil neuf. Sous Linux, et pour rox sous Windows, le chronomètre part au lancement. Les autres lecteurs Windows sont chronométrés à partir du clic qui démarre leur scan.
+benchmarks-method-imports = **Les imports.** Un passage chacun, dans un profil neuf. Sous Linux, le chronomètre part au lancement. Sous Windows, le lecteur est déjà ouvert, et le chronomètre part quand son scan démarre.
 # $versions est une liste de noms de lecteurs et de numéros de version.
 benchmarks-method-versions = **Les versions.** { $versions }.
 

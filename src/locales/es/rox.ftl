@@ -1606,16 +1606,17 @@ benchmarks-reads = Lo que lee una importación
     .tracks = Pistas encontradas
 
 benchmarks-method = Cómo se midió
-benchmarks-method-machine = **La máquina.** Un PC con Ryzen 9 5950X, con Linux y Windows 11. En Linux los reproductores corrieron en una pantalla Wayland de 1920x1080, sin red y sin servidor de sonido.
+benchmarks-method-machine = **La máquina.** Un PC con Ryzen 9 5950X, con Linux y Windows 11. En Linux los reproductores corrieron en una pantalla Wayland de 1920x1080, sin red y sin servidor de sonido. En Windows corrieron en una pantalla de 5120x1440 a 240 Hz.
 benchmarks-method-libraries = **Las bibliotecas.** La grande son 59.879 pistas. La pequeña son 10.000 pistas en 812 carpetas enteras sacadas de ella al azar. Ocupa 107 GB: 79,4% MP3, 13,6% M4A y 7,0% FLAC.
 # Después de la frase va uno de .all, .both y .one, y luego .linux. $system es Linux o Windows.
 benchmarks-method-drives = **Los discos.** Un SSD y un disco duro, con los mismos archivos.
     .linux = En Linux, el SSD de la biblioteca pequeña y el de la grande son dos discos NVMe, y el segundo está cifrado.
+    .windows = En Windows, el SSD es un disco externo por USB.
     .all = Cada reproductor se midió con las dos bibliotecas en los dos discos.
     .both = En { $system }, cada reproductor se midió con las dos bibliotecas en los dos discos.
     .one = En { $system }, la biblioteca pequeña estaba en el SSD y la grande en el disco duro.
 benchmarks-method-launches = **Arranques.** Cada cifra es la mediana de cinco arranques con la biblioteca ya importada. Señala un reproductor en cualquier gráfico para ver los cinco.
-benchmarks-method-imports = **Importaciones.** Una ejecución cada una, sobre un perfil nuevo. En Linux, y para rox en Windows, el reloj empieza al arrancar. Los demás reproductores de Windows se cronometran desde el clic que inicia su escaneo.
+benchmarks-method-imports = **Importaciones.** Una ejecución cada una, sobre un perfil nuevo. En Linux el reloj empieza al arrancar. En Windows el reproductor ya está abierto, y el reloj empieza cuando empieza su escaneo.
 # $versions es una lista de nombres de reproductores y números de versión.
 benchmarks-method-versions = **Versiones.** { $versions }.
 

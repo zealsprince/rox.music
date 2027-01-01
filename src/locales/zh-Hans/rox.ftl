@@ -1609,16 +1609,17 @@ benchmarks-reads = 一次导入读了什么
     .tracks = 找到的曲目
 
 benchmarks-method = 测量方法
-benchmarks-method-machine = **机器。**一台 Ryzen 9 5950X 电脑，运行 Linux 和 Windows 11。在 Linux 上，播放器跑在 1920x1080 的 Wayland 屏幕上，没有网络，也没有声音服务器。
+benchmarks-method-machine = **机器。**一台 Ryzen 9 5950X 电脑，运行 Linux 和 Windows 11。在 Linux 上，播放器跑在 1920x1080 的 Wayland 屏幕上，没有网络，也没有声音服务器。在 Windows 上，播放器跑在 5120x1440、240 Hz 的屏幕上。
 benchmarks-method-libraries = **媒体库。**大的是 59,879 首曲目。小的是从中随机抽出的 812 个完整文件夹，共一万首曲目。它有 107 GB：79.4% MP3、13.6% M4A、7.0% FLAC。
 # 句子后面接 .all、.both、.one 中的一个，然后接 .linux。$system 是 Linux 或 Windows。
 benchmarks-method-drives = **硬盘。**一块 SSD 和一块机械硬盘，存着同样的文件。
     .linux = 在 Linux 上，小媒体库和大媒体库所在的 SSD 是两块 NVMe 硬盘，其中第二块是加密的。
+    .windows = 在 Windows 上，SSD 是一块 USB 外接硬盘。
     .all = 每个播放器都用两个媒体库在两块硬盘上测过。
     .both = 在 { $system } 上，每个播放器都用两个媒体库在两块硬盘上测过。
     .one = 在 { $system } 上，小媒体库放在 SSD 上，大媒体库放在机械硬盘上。
 benchmarks-method-launches = **启动。**每个数值都是媒体库已导入后五次启动的中位数。在任意图表里指向一个播放器，就能看到全部五次。
-benchmarks-method-imports = **导入。**各跑一次，用全新的配置。在 Linux 上，以及 Windows 上的 rox，从启动开始计时。Windows 上的其他播放器从点下开始扫描的那一下算起。
+benchmarks-method-imports = **导入。**各跑一次，用全新的配置。在 Linux 上，从启动开始计时。在 Windows 上，播放器已经开着，从扫描开始的那一刻算起。
 # $versions 是播放器名称和版本号的列表。
 benchmarks-method-versions = **版本。**{ $versions }。
 

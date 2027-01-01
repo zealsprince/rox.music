@@ -1600,16 +1600,17 @@ benchmarks-reads = Was ein Import liest
     .tracks = Gefundene Titel
 
 benchmarks-method = Wie gemessen wurde
-benchmarks-method-machine = **Die Maschine.** Ein PC mit Ryzen 9 5950X, unter Linux und Windows 11. Unter Linux liefen die Player auf einem Wayland-Bildschirm mit 1920x1080, ohne Netzwerk und ohne Soundserver.
+benchmarks-method-machine = **Die Maschine.** Ein PC mit Ryzen 9 5950X, unter Linux und Windows 11. Unter Linux liefen die Player auf einem Wayland-Bildschirm mit 1920x1080, ohne Netzwerk und ohne Soundserver. Unter Windows liefen sie auf einem Bildschirm mit 5120x1440 bei 240 Hz.
 benchmarks-method-libraries = **Die Sammlungen.** Die große hat 59.879 Titel. Die kleine hat 10.000 Titel in 812 ganzen Ordnern, zufällig aus der großen gezogen. Sie ist 107 GB groß: 79,4 % MP3, 13,6 % M4A und 7,0 % FLAC.
 # Auf den Satz folgt eines von .all, .both und .one, dann .linux. $system ist Linux oder Windows.
 benchmarks-method-drives = **Die Laufwerke.** Eine SSD und eine Festplatte mit denselben Dateien.
     .linux = Unter Linux sind die SSD der kleinen Sammlung und die der großen zwei NVMe-Laufwerke, und das zweite ist verschlüsselt.
+    .windows = Unter Windows ist die SSD ein externes Laufwerk an USB.
     .all = Jeder Player wurde mit beiden Sammlungen auf beiden Laufwerken gemessen.
     .both = Unter { $system } wurde jeder Player mit beiden Sammlungen auf beiden Laufwerken gemessen.
     .one = Unter { $system } lag die kleine Sammlung auf der SSD und die große auf der Festplatte.
 benchmarks-method-launches = **Starts.** Jeder Wert ist der Median aus fünf Starts mit bereits importierter Sammlung. Fahr in einem Diagramm mit der Maus über einen Player, um alle fünf zu sehen.
-benchmarks-method-imports = **Importe.** Je ein Durchlauf in ein frisches Profil. Unter Linux, und bei rox unter Windows, läuft die Uhr ab dem Start. Die anderen Windows-Player werden ab dem Klick gemessen, der ihren Scan startet.
+benchmarks-method-imports = **Importe.** Je ein Durchlauf in ein frisches Profil. Unter Linux läuft die Uhr ab dem Start. Unter Windows ist der Player schon offen, und die Uhr läuft ab dem Beginn seines Scans.
 # $versions ist eine Liste aus Playernamen und Versionsnummern.
 benchmarks-method-versions = **Versionen.** { $versions }.
 

@@ -38,9 +38,13 @@
     })
   }
 
-  // Each player once, with the version that was run.
-  const versions = [...new Map(BENCHMARKS.filter(row => row.version).map(row => [row.player, row.version])).entries()]
-    .map(([player, version]) => `${player} ${version}`)
+  // Each player once with the version that was run, or once per system where the two differ.
+  const ran = [...new Map(BENCHMARKS.filter(row => row.version).map(row => [`${row.player} ${row.system}`, row])).values()]
+  const versions = ran
+    .filter(row => row.system === ran.find(other => other.player === row.player && other.version === row.version)?.system)
+    .map(row => ran.some(other => other.player === row.player && other.version !== row.version)
+      ? `${row.player} (${SYSTEM_NAMES[row.system]}) ${row.version}`
+      : `${row.player} ${row.version}`)
     .join(', ')
 
   // Which libraries went on which drive, said once when every system had both on both.
@@ -134,7 +138,7 @@
   <ul class="ruled">
     <li><Rich key="benchmarks-method-machine" /></li>
     <li><Rich key="benchmarks-method-libraries" /></li>
-    <li><Rich key="benchmarks-method-drives" /> {drives} {t('benchmarks-method-drives.linux')}</li>
+    <li><Rich key="benchmarks-method-drives" /> {drives} {t('benchmarks-method-drives.linux')} {t('benchmarks-method-drives.windows')}</li>
     <li><Rich key="benchmarks-method-launches" /></li>
     <li><Rich key="benchmarks-method-imports" /></li>
     <li><Rich key="benchmarks-method-versions" args={{ versions }} /></li>

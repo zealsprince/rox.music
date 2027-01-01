@@ -1578,16 +1578,17 @@ benchmarks-reads = What an import reads
     .tracks = Tracks found
 
 benchmarks-method = How it was measured
-benchmarks-method-machine = **The machine.** A Ryzen 9 5950X PC, running Linux and Windows 11. On Linux the players ran on a 1920x1080 Wayland screen with no network and no sound server.
+benchmarks-method-machine = **The machine.** A Ryzen 9 5950X PC, running Linux and Windows 11. On Linux the players ran on a 1920x1080 Wayland screen with no network and no sound server. On Windows they ran on a 5120x1440 screen at 240 Hz.
 benchmarks-method-libraries = **The libraries.** The large one is 59,879 tracks. The small one is 10,000 tracks in 812 whole folders drawn at random from it. The small one is 107 GB: 79.4% MP3, 13.6% M4A and 7.0% FLAC.
-# One of .all, .both and .one follows the sentence, then .linux. $system is Linux or Windows.
+# One of .all, .both and .one follows the sentence, then .linux and .windows. $system is Linux or Windows.
 benchmarks-method-drives = **The drives.** An SSD and a hard drive, holding the same files.
     .linux = On Linux the small library's SSD and the large one's are two NVMe drives, and the second is encrypted.
+    .windows = On Windows the SSD is an external drive on USB.
     .all = Every player was measured with both libraries on both.
     .both = On { $system }, every player was measured with both libraries on both.
     .one = On { $system }, the small library was on the SSD and the large one on the hard drive.
 benchmarks-method-launches = **Launches.** Each figure is the median of five launches with the library already imported. Point at a player in any chart to see all five.
-benchmarks-method-imports = **Imports.** One run each, into a fresh profile. On Linux, and for rox on Windows, the clock starts at launch. The other Windows players are timed from the click that starts their scan.
+benchmarks-method-imports = **Imports.** One run each, into a fresh profile. On Linux the clock starts at launch. On Windows the player is already open, and the clock starts when its scan does.
 # $versions is a list of player names and version numbers.
 benchmarks-method-versions = **Versions.** { $versions }.
 
