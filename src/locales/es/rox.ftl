@@ -597,6 +597,12 @@ benchmark-method = Todo esto lo medí yo en una sola máquina (Ryzen 9 5950X) co
     .windows = La memoria es el conjunto de trabajo privado de todos los procesos del reproductor.
     .import = La primera importación es una sola ejecución, desde un perfil vacío hasta que el reproductor se queda quieto.
     .left-out = Estos reproductores dejaron fuera parte de la biblioteca.
+benchmark-sheet = Una sola máquina (Ryzen 9 5950X) con { $system } y esta biblioteca: { $library }. Pasé yo mismo cada reproductor por el mismo montaje.
+    .launches = Mediana de cinco arranques.
+    .memory-linux = PSS de todo el árbol de procesos.
+    .memory-windows = El conjunto de trabajo privado de todos los procesos del reproductor.
+    .idle = Medida durante el medio minuto posterior a la carga.
+    .import = Una sola ejecución, desde un perfil vacío.
 
 ## El botón de descarga, allá donde aparezca
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { View } from '$data/benchmarks'
   import BenchChart from '$components/bench/BenchChart.svelte'
-  import BenchMethod from '$components/bench/BenchMethod.svelte'
   import BenchScope from '$components/bench/BenchScope.svelte'
+  import BenchSheet from '$components/bench/BenchSheet.svelte'
   import BenchSwitch from '$components/bench/BenchSwitch.svelte'
   import BenchTable from '$components/bench/BenchTable.svelte'
   import { count, driveOf, DRIVES, headline, METRICS, metricsFor, place, rox, SYSTEM_NAMES, value, viewKey, VIEWS } from '$data/benchmarks'
@@ -63,7 +63,7 @@
           <div class="bench-stack">
             {#each VIEWS as view (viewKey(view))}
               <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
-                <BenchMethod {view} />
+                <BenchSheet {view} />
               </div>
             {/each}
           </div>
@@ -226,14 +226,11 @@
 
   .notes {
     display: none;
-    align-content: start;
-    padding: 1em 1.1em 1.05em;
-    border: 1px solid var(--border);
-    border-radius: var(--preview-radius, 10px);
-    background: var(--bg-panel);
-    color: var(--text);
-    font-size: clamp(13px, 0.94vw, 16px);
-    line-height: 1.55;
+  }
+
+  /* Each view's sheet fills the cell, so its rows can share out the height. */
+  .notes :global(:is(.bench-stack, .bench-pane)) {
+    display: grid;
   }
 
   .copy:has(#bench-how:checked) .notes {
@@ -242,10 +239,6 @@
 
   .copy:has(#bench-how:checked) .figures {
     visibility: hidden;
-  }
-
-  .notes :global(p + p) {
-    margin-top: 0.75em;
   }
 
   .tiles {

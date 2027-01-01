@@ -2,7 +2,7 @@
 // library and the figure, and CSS shows the matching view. This opens them on
 // the visitor's own system, lets a second press on a figure return to the
 // whole table, and plays the figures in when they come on screen and again
-// when they come back from behind the notes on how they were measured.
+// when they come back from the notes on how they were measured.
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -76,11 +76,13 @@ function wire(root: HTMLElement): void {
     if (!(target instanceof HTMLInputElement) || !target.name.startsWith('bench-'))
       return
 
+    const tiles = (stack: HTMLElement) => stack.querySelector('[data-count]') !== null
+
     // The notes on how it was measured take the tiles' place. When the
     // tiles come back they land again.
     if (target.name === 'bench-how') {
       if (!target.checked)
-        stacks.filter(stack => stack.querySelector('[data-count]')).forEach(land)
+        stacks.filter(tiles).forEach(land)
 
       return
     }
@@ -88,9 +90,21 @@ function wire(root: HTMLElement): void {
     // Picking a figure changes the chart and nothing in the tiles.
     const figure = target.name === 'bench-metric'
 
+    // A switch pressed while the notes are up goes back to the tiles.
+    const notes = root.querySelector<HTMLInputElement>('input[name="bench-how"]')
+    const back = !figure && notes?.checked === true
+
+    if (back)
+      notes.checked = false
+
     // Dropping the class and putting it back restarts the bars' animation in
     // the view that just came up.
     for (const stack of stacks) {
+      if (back && tiles(stack)) {
+        land(stack)
+        continue
+      }
+
       if (!stack.classList.contains('bench-seen') || (figure && !stack.querySelector('[data-metric]')))
         continue
 

@@ -614,6 +614,12 @@ benchmark-method = Ho misurato tutto io stesso, su una sola macchina (Ryzen 9 59
     .windows = La memoria è il working set privato di tutti i processi del lettore.
     .import = La prima importazione è una sola esecuzione, da un profilo vuoto finché il lettore non si quieta.
     .left-out = Questi lettori hanno lasciato fuori parte della libreria.
+benchmark-sheet = Una sola macchina (Ryzen 9 5950X) con { $system }, con una libreria da { $library }. Ho fatto passare io stesso ogni lettore attraverso lo stesso banco di prova.
+    .launches = Mediana di cinque avvii.
+    .memory-linux = PSS sull'intero albero dei processi.
+    .memory-windows = Il working set privato di tutti i processi del lettore.
+    .idle = Misurata nel mezzo minuto dopo il caricamento.
+    .import = Una sola esecuzione, da un profilo vuoto.
 
 ## Il pulsante di download, ovunque compaia
 

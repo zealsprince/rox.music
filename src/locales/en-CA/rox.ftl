@@ -563,6 +563,14 @@ benchmark-method = I measured all of these myself, on one machine (Ryzen 9 5950X
     .windows = Memory is the private working set of all the player's processes.
     .import = The first import is one run, from an empty profile until the player goes quiet.
     .left-out = These players left out part of the library.
+# The same notes on the home page, behind the info button: the setup, then what each
+# figure's one-line description leaves out. $system and $library as in benchmark-method.
+benchmark-sheet = One machine (Ryzen 9 5950X) running { $system }, with { $library }. I ran every player through the same harness myself.
+    .launches = Median of five launches.
+    .memory-linux = PSS across the full process tree.
+    .memory-windows = The private working set of all the player's processes.
+    .idle = Measured over the half minute after it loads.
+    .import = One run, from an empty profile.
 
 ## The download button, wherever it appears
 
