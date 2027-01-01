@@ -70,6 +70,7 @@ const NOTES: Record<string, string> = {
   'Lists some files as several entries so its track count isn\'t comparable.': 'benchmark-note-entries',
   'Showed an empty library after the import until it was restarted.': 'benchmark-note-restart',
   'The PC was doing other work during this import.': 'benchmark-note-busy',
+  'Scans the library again at every start.': 'benchmark-note-rescan',
 }
 
 const LEFT_OUT = new Set(['benchmark-note-m4a', 'benchmark-note-partial'])
@@ -98,6 +99,8 @@ export interface Benchmark extends View {
   tracksImported: number | null
   /** Message key, or null. */
   note: string | null
+  /** Message key for something it does at every start, or null. */
+  launchNote: string | null
   /** It didn't import the whole library, which flatters every other figure. */
   leftOut: boolean
   launches: Launch[]
@@ -190,10 +193,13 @@ for (const run of parse(runsCsv)) {
 
 export const BENCHMARKS: Benchmark[] = parse(summaryCsv).map((row) => {
   const note = row.note ? NOTES[row.note] : null
+  const launchNote = row.launch_note ? NOTES[row.launch_note] : null
 
   // A note nobody has translated would reach the page as English in ten languages.
-  if (row.note && !note)
-    throw new Error(`benchmarks: no message key for the note "${row.note}"`)
+  for (const [text, key] of [[row.note, note], [row.launch_note, launchNote]]) {
+    if (text && !key)
+      throw new Error(`benchmarks: no message key for the note "${text}"`)
+  }
 
   return {
     system: row.system as System,
@@ -212,6 +218,7 @@ export const BENCHMARKS: Benchmark[] = parse(summaryCsv).map((row) => {
     importReadGb: optional(row.import_read_gb),
     tracksImported: optional(row.tracks_imported),
     note: note ?? null,
+    launchNote: launchNote ?? null,
     leftOut: LEFT_OUT.has(note ?? ''),
     launches: LAUNCHES.get(id(row.system, row.library_tracks, row.storage, row.player)) ?? [],
   }

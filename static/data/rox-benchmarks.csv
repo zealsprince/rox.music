@@ -1,39 +1,39 @@
-system,library_tracks,storage,player,version,url,environment,launch_runs,window_s,loaded_s,memory_mb,memory_kind,idle_cpu_pct,import_s,import_cpu_s,import_read_gb,tracks_imported,note
-linux,10000,SSD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.17,0.51,135,PSS,0.07,9.3,13.6,0.79,10000,
-linux,10000,SSD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.29,2.01,141,PSS,0.31,21.8,14.9,3.13,8604,Left out part of the library. The missing files are m4a.
-linux,10000,SSD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,0.46,1.26,129,PSS,0.06,11.1,4.8,3.59,,Lists some files as several entries so its track count isn't comparable.
-linux,10000,SSD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,0.54,5.77,288,PSS,0.03,21.3,6.0,2.93,9821,Left out part of the library.
-linux,10000,SSD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,1.34,2.51,143,PSS,0.12,20.5,13.3,3.04,,
-linux,10000,SSD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.79,1.77,167,PSS,0.96,30.0,7.8,2.9,9990,
-linux,10000,SSD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.72,2.01,188,PSS,0.04,45.8,30.8,3.2,,
-windows,10000,SSD,rox,2.5.4-dev (4a6e6193),,vm,5,0.13,1.26,54,private working set,0.16,29,49.6,0.71,10000,
-windows,10000,SSD,AIMP,,https://www.aimp.ru/,vm,5,0.51,1.6,9,private working set,0.26,121.5,31.3,9.92,,
-windows,10000,SSD,foobar2000,,https://www.foobar2000.org/,vm,5,0.09,0.91,26,private working set,0.05,134.3,11,3.28,9990,
-windows,10000,SSD,MediaMonkey,,https://www.mediamonkey.com/,vm,5,1.44,6.43,157,private working set,0.68,242.3,140.2,3.31,9990,
-windows,10000,SSD,MusicBee,,https://www.getmusicbee.com/,vm,5,1.76,3.27,32,private working set,0.05,454.1,19.2,3.04,10000,Showed an empty library after the import until it was restarted.
-linux,10000,HDD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.17,0.51,132,PSS,0.08,117.6,24.5,2.4,10000,
-linux,10000,HDD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.26,2.01,119,PSS,0.3,222.6,23.4,15.87,8604,Left out part of the library. The missing files are m4a.
-linux,10000,HDD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,0.45,1.01,118,PSS,0.07,167.1,6.6,12.96,,Lists some files as several entries so its track count isn't comparable.
-linux,10000,HDD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,0.52,5.77,283,PSS,0.03,224.0,7.7,12.28,9821,Left out part of the library.
-linux,10000,HDD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,1.32,2.26,144,PSS,0.11,152.2,17.2,9.38,,
-linux,10000,HDD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.78,1.76,155,PSS,0.93,181.8,11.1,9.18,9990,
-linux,10000,HDD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.7,2.01,185,PSS,0.04,204.8,104.5,9.77,,
-linux,60000,SSD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.21,0.76,159,PSS,0.3,37.3,81.4,13.13,59879,
-linux,60000,SSD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.27,35.31,172,PSS,0.32,152.1,144.6,76.69,51855,Left out part of the library. The missing files are m4a.
-linux,60000,SSD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,1.36,4.77,424,PSS,0.06,74.2,49.4,55.28,,Lists some files as several entries so its track count isn't comparable.
-linux,60000,SSD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,1.08,7.02,473,PSS,0.03,222.6,149.1,51.89,58357,Left out part of the library.
-linux,60000,SSD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,5.0,9.02,456,PSS,0.11,115.7,95.6,43.39,,
-linux,60000,SSD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.77,5.77,516,PSS,4.24,77.1,57.0,43.1,59861,
-linux,60000,SSD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.7,2.26,392,PSS,0.04,264.4,219.9,44.67,,
-linux,60000,HDD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.2,0.76,164,PSS,0.3,687.5,113.8,14.52,59879,
-linux,60000,HDD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.31,10.02,180,PSS,16.28,1315.0,172.6,94.03,51855,Left out part of the library. The missing files are m4a.
-linux,60000,HDD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,1.4,4.77,425,PSS,0.05,937.0,46.8,74.81,,Lists some files as several entries so its track count isn't comparable.
-linux,60000,HDD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,1.1,7.02,469,PSS,0.03,1380.1,40.2,67.98,58357,Left out part of the library.
-linux,60000,HDD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,5.12,8.27,455,PSS,0.12,862.1,112.0,54.59,,
-linux,60000,HDD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.79,5.77,506,PSS,4.22,1022.4,65.5,54.1,59861,
-linux,60000,HDD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.72,2.52,393,PSS,0.03,1180.4,774.4,56.12,,
-windows,60000,HDD,rox,2.5.4-dev (4a6e6193),,vm,5,0.13,1.27,92,private working set,0.47,898.9,735.9,5.58,59879,
-windows,60000,HDD,AIMP,,https://www.aimp.ru/,vm,5,0.66,1.23,111,private working set,0.31,1959.1,242.2,54.69,59885,
-windows,60000,HDD,foobar2000,,https://www.foobar2000.org/,vm,5,0.09,5.16,113,private working set,0.05,1517.6,71.3,16.1,59864,The PC was doing other work during this import.
-windows,60000,HDD,MediaMonkey,,https://www.mediamonkey.com/,vm,5,1.51,7.13,153,private working set,0.26,1846.7,836.7,19.38,59852,
-windows,60000,HDD,MusicBee,,https://www.getmusicbee.com/,vm,5,1.91,73.19,84,private working set,1.44,3109.2,109.4,,59881,Showed an empty library after the import until it was restarted.
+system,library_tracks,storage,player,version,url,environment,launch_runs,window_s,loaded_s,memory_mb,memory_kind,idle_cpu_pct,import_s,import_cpu_s,import_read_gb,tracks_imported,note,launch_note
+linux,10000,SSD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.17,0.51,135,PSS,0.07,9.3,13.6,0.79,10000,,
+linux,10000,SSD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.29,2.01,141,PSS,0.31,21.8,14.9,3.13,8604,Left out part of the library. The missing files are m4a.,Scans the library again at every start.
+linux,10000,SSD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,0.46,1.26,129,PSS,0.06,11.1,4.8,3.59,,Lists some files as several entries so its track count isn't comparable.,
+linux,10000,SSD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,0.54,5.77,288,PSS,0.03,21.3,6.0,2.93,9821,Left out part of the library.,
+linux,10000,SSD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,1.34,2.51,143,PSS,0.12,20.5,13.3,3.04,,,
+linux,10000,SSD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.79,1.77,167,PSS,0.96,30.0,7.8,2.9,9990,,
+linux,10000,SSD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.72,2.01,188,PSS,0.04,45.8,30.8,3.2,,,
+windows,10000,SSD,rox,2.5.4-dev (4a6e6193),,vm,5,0.13,1.26,54,private working set,0.16,29,49.6,0.71,10000,,
+windows,10000,SSD,AIMP,,https://www.aimp.ru/,vm,5,0.51,1.6,9,private working set,0.26,121.5,31.3,9.92,,,
+windows,10000,SSD,foobar2000,,https://www.foobar2000.org/,vm,5,0.09,0.91,26,private working set,0.05,134.3,11,3.28,9990,,
+windows,10000,SSD,MediaMonkey,,https://www.mediamonkey.com/,vm,5,1.44,6.43,157,private working set,0.68,242.3,140.2,3.31,9990,,
+windows,10000,SSD,MusicBee,,https://www.getmusicbee.com/,vm,5,1.76,3.27,32,private working set,0.05,454.1,19.2,3.04,10000,Showed an empty library after the import until it was restarted.,
+linux,10000,HDD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.17,0.51,132,PSS,0.08,117.6,24.5,2.4,10000,,
+linux,10000,HDD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.26,2.01,119,PSS,0.3,222.6,23.4,15.87,8604,Left out part of the library. The missing files are m4a.,Scans the library again at every start.
+linux,10000,HDD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,0.45,1.01,118,PSS,0.07,167.1,6.6,12.96,,Lists some files as several entries so its track count isn't comparable.,
+linux,10000,HDD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,0.52,5.77,283,PSS,0.03,224.0,7.7,12.28,9821,Left out part of the library.,
+linux,10000,HDD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,1.32,2.26,144,PSS,0.11,152.2,17.2,9.38,,,
+linux,10000,HDD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.78,1.76,155,PSS,0.93,181.8,11.1,9.18,9990,,
+linux,10000,HDD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.7,2.01,185,PSS,0.04,204.8,104.5,9.77,,,
+linux,60000,SSD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.21,0.76,159,PSS,0.3,37.3,81.4,13.13,59879,,
+linux,60000,SSD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.27,35.31,172,PSS,0.32,152.1,144.6,76.69,51855,Left out part of the library. The missing files are m4a.,Scans the library again at every start.
+linux,60000,SSD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,1.36,4.77,424,PSS,0.06,74.2,49.4,55.28,,Lists some files as several entries so its track count isn't comparable.,
+linux,60000,SSD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,1.08,7.02,473,PSS,0.03,222.6,149.1,51.89,58357,Left out part of the library.,
+linux,60000,SSD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,5.0,9.02,456,PSS,0.11,115.7,95.6,43.39,,,
+linux,60000,SSD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.77,5.77,516,PSS,4.24,77.1,57.0,43.1,59861,,
+linux,60000,SSD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.7,2.26,392,PSS,0.04,264.4,219.9,44.67,,,
+linux,60000,HDD,rox,2.5.4-dev (4a6e6193),,hardware,5,0.2,0.76,164,PSS,0.3,687.5,113.8,14.52,59879,,
+linux,60000,HDD,Elisa,,https://invent.kde.org/multimedia/elisa,hardware,5,1.31,10.02,180,PSS,16.28,1315.0,172.6,94.03,51855,Left out part of the library. The missing files are m4a.,Scans the library again at every start.
+linux,60000,HDD,fooyin,0.9.2,https://github.com/fooyin/fooyin,hardware,5,1.4,4.77,425,PSS,0.05,937.0,46.8,74.81,,Lists some files as several entries so its track count isn't comparable.,
+linux,60000,HDD,Museeks,0.23.4,https://github.com/martpie/museeks,hardware,5,1.1,7.02,469,PSS,0.03,1380.1,40.2,67.98,58357,Left out part of the library.,
+linux,60000,HDD,Quod Libet,4.7.1,https://github.com/quodlibet/quodlibet,hardware,5,5.12,8.27,455,PSS,0.12,862.1,112.0,54.59,,,
+linux,60000,HDD,Strawberry,1.2.18,https://www.strawberrymusicplayer.org/,hardware,5,0.79,5.77,506,PSS,4.22,1022.4,65.5,54.1,59861,,
+linux,60000,HDD,Tauon,9.1.3,https://tauonmusicbox.rocks/,hardware,5,0.72,2.52,393,PSS,0.03,1180.4,774.4,56.12,,,
+windows,60000,HDD,rox,2.5.4-dev (4a6e6193),,vm,5,0.13,1.27,92,private working set,0.47,898.9,735.9,5.58,59879,,
+windows,60000,HDD,AIMP,,https://www.aimp.ru/,vm,5,0.66,1.23,111,private working set,0.31,1959.1,242.2,54.69,59885,,
+windows,60000,HDD,foobar2000,,https://www.foobar2000.org/,vm,5,0.09,5.16,113,private working set,0.05,1517.6,71.3,16.1,59864,The PC was doing other work during this import.,
+windows,60000,HDD,MediaMonkey,,https://www.mediamonkey.com/,vm,5,1.51,7.13,153,private working set,0.26,1846.7,836.7,19.38,59852,,
+windows,60000,HDD,MusicBee,,https://www.getmusicbee.com/,vm,5,1.91,73.19,84,private working set,1.44,3109.2,109.4,,59881,Showed an empty library after the import until it was restarted.,

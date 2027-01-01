@@ -586,6 +586,7 @@ benchmark-note-partial = 漏掉了媒体库的一部分。
 benchmark-note-entries = 有些文件被列成好几个条目，所以它的曲目数没法比。
 benchmark-note-restart = 导入后媒体库显示为空，重启之后才出现。
 benchmark-note-busy = 这次导入期间，电脑还在干别的活。
+benchmark-note-rescan = 每次启动都会重新扫描媒体库。
 benchmark-how = 测量方法
 benchmark-more = 全部基准测试和数据
 

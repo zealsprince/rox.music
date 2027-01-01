@@ -548,6 +548,7 @@ benchmark-note-partial = Left out part of the library.
 benchmark-note-entries = Lists some files as several entries, so its track count isn't comparable.
 benchmark-note-restart = Showed an empty library after the import until it was restarted.
 benchmark-note-busy = The PC was doing other work during this import.
+benchmark-note-rescan = Scans the library again at every start.
 benchmark-how = How these were measured
 benchmark-more = All benchmarks and the data
 

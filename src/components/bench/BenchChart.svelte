@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { MetricId, View } from '$data/benchmarks'
+  import type { Benchmark, MetricId, View } from '$data/benchmarks'
   import { count, gigabytes, label, parts, ranked, share, value } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
@@ -16,6 +16,17 @@
 
   const num = info.htmlLang
   const rows = $derived(ranked(view, metric))
+
+  // What it does at every start belongs with the two figures that pick it up.
+  // Its import note shows on the import, and everywhere if it left tracks out.
+  function notes(row: Benchmark): string[] {
+    const keys = [
+      (metric === 'loaded' || metric === 'idle') && row.launchNote,
+      (row.leftOut || metric === 'import') && row.note,
+    ]
+
+    return keys.filter(key => typeof key === 'string').map(key => t(key))
+  }
 </script>
 
 <div class="chart">
@@ -61,8 +72,8 @@
             {/each}
           </span>
         {/if}
-        {#if row.note && (row.leftOut || metric === 'import')}
-          <span class="note" title={t(row.note)}>{t(row.note)}</span>
+        {#if notes(row).length}
+          <span class="note" title={notes(row).join(' ')}>{notes(row).join(' ')}</span>
         {/if}
       </div>
     {/each}

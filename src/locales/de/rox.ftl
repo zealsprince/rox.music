@@ -578,6 +578,7 @@ benchmark-note-partial = Hat einen Teil der Sammlung ausgelassen.
 benchmark-note-entries = Führt manche Dateien als mehrere Einträge, deshalb ist die Titelzahl nicht vergleichbar.
 benchmark-note-restart = Zeigte nach dem Import eine leere Sammlung, bis er neu gestartet wurde.
 benchmark-note-busy = Der PC hat während dieses Imports noch andere Arbeit erledigt.
+benchmark-note-rescan = Durchsucht die Sammlung bei jedem Start erneut.
 benchmark-how = Wie gemessen wurde
 benchmark-more = Alle Benchmarks und die Daten
 

@@ -601,6 +601,7 @@ benchmark-note-partial = Ha lasciato fuori parte della libreria.
 benchmark-note-entries = Elenca alcuni file come più voci, quindi il suo numero di tracce non è confrontabile.
 benchmark-note-restart = Dopo l'importazione mostrava una libreria vuota finché non è stato riavviato.
 benchmark-note-busy = Durante questa importazione il PC stava facendo altro.
+benchmark-note-rescan = Rifà la scansione della libreria a ogni avvio.
 benchmark-how = Come sono state misurate
 benchmark-more = Tutti i benchmark e i dati
 

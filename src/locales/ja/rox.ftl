@@ -580,6 +580,7 @@ benchmark-note-partial = ライブラリの一部が取り込まれませんで�
 benchmark-note-entries = 一部のファイルが複数の項目として並ぶため、曲数は比較できません。
 benchmark-note-restart = 取り込み後、再起動するまでライブラリが空のまま表示されました。
 benchmark-note-busy = この取り込みの間、PC は別の作業もしていました。
+benchmark-note-rescan = 起動のたびにライブラリをスキャンし直します。
 benchmark-how = 測定方法
 benchmark-more = すべてのベンチマークとデータ
 
