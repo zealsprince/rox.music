@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { System } from '$data/benchmarks'
   import BenchMethod from '$components/bench/BenchMethod.svelte'
   import BenchScope from '$components/bench/BenchScope.svelte'
   import BenchSwitch from '$components/bench/BenchSwitch.svelte'
@@ -7,14 +8,19 @@
   import { i18n } from '$lib/i18n/context'
   import { ArrowUpRight } from '@lucide/svelte'
 
+  // Naming a system leaves out the others and the switch between them.
+  const { system }: { system?: System } = $props()
+
   const { t, href } = i18n()
+
+  const views = $derived(VIEWS.filter(view => !system || view.system === system))
 </script>
 
 <!-- The whole comparison for a page that only needs the table: every system, library size and drive. -->
 <div class="wide">
   <BenchScope>
     <div class="pick">
-      <BenchSwitch />
+      <BenchSwitch only={system} />
       <a class="onward plain" href={href('/benchmarks')}>
         {t('benchmark-more')}
         <ArrowUpRight size={16} aria-hidden="true" />
@@ -22,7 +28,7 @@
     </div>
 
     <div class="bench-stack">
-      {#each VIEWS as view (viewKey(view))}
+      {#each views as view (viewKey(view))}
         <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
           <BenchTable {view} />
           <div class="method">

@@ -64,7 +64,7 @@
     <h2>{t('musicbee-size')}</h2>
     <p class="prose">{t('musicbee-size.body')}</p>
 
-    <BenchmarkTable />
+    <BenchmarkTable system="windows" />
   </div>
 </section>
 

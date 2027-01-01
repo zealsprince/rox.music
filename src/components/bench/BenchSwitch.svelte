@@ -1,20 +1,32 @@
 <script lang="ts">
+  import type { System } from '$data/benchmarks'
   import { bothDrives, count, DEFAULT_SIZE, DEFAULT_STORAGE, DEFAULT_SYSTEM, DRIVES, SIZES, STORAGES, SYSTEM_NAMES, SYSTEMS } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
+  // A page about a player that runs on one system gives no choice of system.
+  const { only }: { only?: System } = $props()
+
   const { t, info } = i18n()
 
+  const systems = $derived(only ? [only] : SYSTEMS)
+
   // Systems with one drive per library size. The drive switch has nothing to pick there.
-  const oneDrive = SYSTEMS.filter(system => !bothDrives(system)).join(' ')
+  const oneDrive = $derived(systems.filter(system => !bothDrives(system)).join(' '))
+  const drives = $derived(systems.some(bothDrives))
 </script>
 
-<fieldset>
-  <legend class="visually-hidden">{t('benchmark-system')}</legend>
-  {#each SYSTEMS as system (system)}
-    <input type="radio" name="bench-system" id="bench-system-{system}" value={system} checked={system === DEFAULT_SYSTEM} />
-    <label for="bench-system-{system}">{SYSTEM_NAMES[system]}</label>
-  {/each}
-</fieldset>
+{#if only}
+  <!-- The panes are shown by the checked system, so the one system stays a radio. -->
+  <input type="radio" name="bench-system" value={only} checked hidden />
+{:else}
+  <fieldset>
+    <legend class="visually-hidden">{t('benchmark-system')}</legend>
+    {#each SYSTEMS as system (system)}
+      <input type="radio" name="bench-system" id="bench-system-{system}" value={system} checked={system === DEFAULT_SYSTEM} />
+      <label for="bench-system-{system}">{SYSTEM_NAMES[system]}</label>
+    {/each}
+  </fieldset>
+{/if}
 
 <fieldset>
   <legend class="visually-hidden">{t('benchmark-size')}</legend>
@@ -24,13 +36,15 @@
   {/each}
 </fieldset>
 
-<fieldset data-without={oneDrive || undefined}>
-  <legend class="visually-hidden">{t('benchmark-drive')}</legend>
-  {#each STORAGES as storage (storage)}
-    <input type="radio" name="bench-storage" id="bench-storage-{storage}" value={storage} checked={storage === DEFAULT_STORAGE} />
-    <label for="bench-storage-{storage}">{t(DRIVES[storage].short)}</label>
-  {/each}
-</fieldset>
+{#if drives}
+  <fieldset data-without={oneDrive || undefined}>
+    <legend class="visually-hidden">{t('benchmark-drive')}</legend>
+    {#each STORAGES as storage (storage)}
+      <input type="radio" name="bench-storage" id="bench-storage-{storage}" value={storage} checked={storage === DEFAULT_STORAGE} />
+      <label for="bench-storage-{storage}">{t(DRIVES[storage].short)}</label>
+    {/each}
+  </fieldset>
+{/if}
 
 <style>
   fieldset {
