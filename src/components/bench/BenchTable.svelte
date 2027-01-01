@@ -148,7 +148,7 @@
      112.5. Its default width is the widest, so the figures are pulled in. */
   td {
     color: var(--text);
-    font: 300 0.83em var(--font-mono);
+    font: 200 0.83em var(--font-mono);
     font-variation-settings: 'wdth' 100;
     letter-spacing: -0.02em;
     white-space: nowrap;
@@ -229,7 +229,7 @@
   /* A figure that beats rox's in the same column. */
   .ahead {
     color: var(--text-bright);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .ahead i {

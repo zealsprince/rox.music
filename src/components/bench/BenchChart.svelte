@@ -46,7 +46,7 @@
     {/each}
   </div>
 
-  <!-- The runs behind the row under the pointer, or rox's. One line, so the chart keeps its height. -->
+  <!-- The runs behind the row under the pointer, or rox's. They share one cell, so the chart keeps its height whichever shows. -->
   <div class="readout">
     {#each rows as row (row.player)}
       <div class="runs" class:self={row.self}>
@@ -180,8 +180,10 @@
     color: inherit;
   }
 
+  /* The column can't be wider than the chart, however long a readout is. */
   .readout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 0.9em;
     color: var(--text-muted);
     font-size: clamp(13px, 0.94vw, 16px);
@@ -190,8 +192,9 @@
   .runs {
     grid-area: 1 / 1;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 1.4em;
+    gap: 0.4em 1.4em;
     min-width: 0;
     white-space: nowrap;
     visibility: hidden;
@@ -211,6 +214,7 @@
 
   .fact {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 0.4em;
   }
@@ -248,13 +252,8 @@
 
   @media (max-width: 700px) {
     .runs {
-      flex-wrap: wrap;
       gap: 0.4em 1.2em;
       white-space: normal;
-    }
-
-    .fact {
-      flex-wrap: wrap;
     }
 
     .note {

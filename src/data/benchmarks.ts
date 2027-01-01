@@ -291,6 +291,11 @@ export function value(row: Benchmark | Launch, metric: MetricId): number {
   }
 }
 
+/** A player with the version that was measured, where one was recorded. */
+export function named(row: Benchmark): string {
+  return row.version ? `${row.player} ${row.version}` : row.player
+}
+
 /** Best first. Every metric here is better when it's lower. */
 export function ranked(view: View, metric: MetricId): Benchmark[] {
   return field(view).sort((a, b) => value(a, metric) - value(b, metric))
