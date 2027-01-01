@@ -40,17 +40,12 @@
           <BenchSwitch />
         </div>
 
+        <!-- Swaps the tiles below for the notes on how they were measured. -->
         <div class="how">
-          <button type="button" aria-label={t('benchmark-how')} aria-describedby="bench-how">
+          <input type="checkbox" name="bench-how" id="bench-how" aria-label={t('benchmark-how')} aria-controls="bench-notes" />
+          <label for="bench-how" title={t('benchmark-how')}>
             <Info size={19} aria-hidden="true" />
-          </button>
-          <div class="notes bench-stack" id="bench-how" role="tooltip">
-            {#each VIEWS as view (viewKey(view))}
-              <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
-                <BenchMethod {view} />
-              </div>
-            {/each}
-          </div>
+          </label>
         </div>
       </div>
 
@@ -63,22 +58,34 @@
         {/each}
       </fieldset>
 
-      <div class="bench-stack figures">
-        {#each VIEWS as view (viewKey(view))}
-          {@const mine = rox(view)}
-          <div class="bench-pane tiles" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
-            {#each tiles as metric, at (metric.id)}
-              {@const big = headline(num, metric.id, value(mine, metric.id))}
-              <label class="tile" for="bench-metric-{metric.id}" data-tile={metric.id} style:--i={at}>
-                <span class="fig">
-                  <span data-count={big.amount} data-digits={big.digits}>{big.value}</span><span class="unit">{big.unit}</span>
-                </span>
-                <span class="what">{t(metric.key)}</span>
-                <span class="rank">{t('benchmark-rank', place(mine, metric.id))}</span>
-              </label>
+      <div class="swap">
+        <div class="notes" id="bench-notes">
+          <div class="bench-stack">
+            {#each VIEWS as view (viewKey(view))}
+              <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
+                <BenchMethod {view} />
+              </div>
             {/each}
           </div>
-        {/each}
+        </div>
+
+        <div class="bench-stack figures">
+          {#each VIEWS as view (viewKey(view))}
+            {@const mine = rox(view)}
+            <div class="bench-pane tiles" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
+              {#each tiles as metric, at (metric.id)}
+                {@const big = headline(num, metric.id, value(mine, metric.id))}
+                <label class="tile" for="bench-metric-{metric.id}" data-tile={metric.id} style:--i={at}>
+                  <span class="fig">
+                    <span data-count={big.amount} data-digits={big.digits}>{big.value}</span><span class="unit">{big.unit}</span>
+                  </span>
+                  <span class="what">{t(metric.key)}</span>
+                  <span class="rank">{t('benchmark-rank', place(mine, metric.id))}</span>
+                </label>
+              {/each}
+            </div>
+          {/each}
+        </div>
       </div>
     </div>
 
@@ -163,71 +170,82 @@
     gap: 10px;
   }
 
-  /* How the figures were measured, behind an info button beside the
-     switches. Its text follows the switches. */
+  /* How the figures were measured. The button beside the switches swaps the
+     tiles for the notes, so it's a checkbox the way the switches are radios. */
   .how {
     margin-top: 2px;
   }
 
-  .how button {
+  /* Not display: none, so it stays focusable by keyboard. */
+  .how input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .how label {
     display: grid;
     place-items: center;
     width: 34px;
     height: 34px;
-    padding: 0;
-    border: 0;
     border-radius: 50%;
-    background: none;
     color: var(--text-muted);
-    cursor: help;
+    cursor: pointer;
     transition: color 0.15s, background 0.15s;
   }
 
-  .how:is(:hover, :focus-within) button {
+  .how label:hover {
     background: color-mix(in srgb, var(--text) 8%, transparent);
     color: var(--text);
   }
 
-  .how button:focus-visible {
+  .how input:checked + label {
+    background: var(--accent);
+    color: var(--text-on-accent);
+  }
+
+  .how input:focus-visible + label {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
-  .notes {
-    position: absolute;
-    z-index: 6;
-    left: 0;
-    right: 0;
-    margin-top: 6px;
-    padding: 0.9em 1.1em 1.05em;
-    border: 1px solid var(--border);
-    border-radius: var(--preview-radius, 10px);
-    background: var(--bg-elevated);
-    box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
-    color: var(--text);
-    font-size: clamp(13px, 0.94vw, 16px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    translate: 0 -4px;
-    transition: opacity 0.15s, translate 0.15s, visibility 0s 0.15s;
+  /* The tiles and the notes share a cell. The tiles keep their place while
+     hidden, so the cell only grows where the notes are the taller of the two. */
+  .swap {
+    flex: 1;
+    display: grid;
+    margin-top: 18px;
   }
 
-  .how:is(:hover, :focus-within) .notes {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    translate: 0;
-    transition: opacity 0.15s, translate 0.15s;
+  .swap > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .notes {
+    display: none;
+    align-content: start;
+    padding: 1em 1.1em 1.05em;
+    border: 1px solid var(--border);
+    border-radius: var(--preview-radius, 10px);
+    background: var(--bg-panel);
+    color: var(--text);
+    font-size: clamp(13px, 0.94vw, 16px);
+    line-height: 1.55;
+  }
+
+  .copy:has(#bench-how:checked) .notes {
+    display: grid;
+  }
+
+  .copy:has(#bench-how:checked) .figures {
+    visibility: hidden;
   }
 
   .notes :global(p + p) {
     margin-top: 0.75em;
-  }
-
-  .figures {
-    flex: 1;
-    margin-top: 18px;
   }
 
   .tiles {

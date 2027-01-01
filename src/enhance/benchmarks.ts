@@ -1,7 +1,8 @@
 // The benchmark panels are complete without this: radios pick the system, the
 // library and the figure, and CSS shows the matching view. This opens them on
 // the visitor's own system, lets a second press on a figure return to the
-// whole table, and plays the figures in when they come on screen.
+// whole table, and plays the figures in when they come on screen and again
+// when they come back from behind the notes on how they were measured.
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -43,6 +44,15 @@ function play(stack: HTMLElement): void {
   }
 }
 
+/** Lands the tiles and counts their figures up. After it a switch only changes the numbers. */
+function land(stack: HTMLElement): void {
+  stack.classList.remove('bench-seen', 'bench-landed')
+  void stack.offsetWidth
+  stack.classList.add('bench-seen')
+  play(stack)
+  setTimeout(() => stack.classList.add('bench-landed'), 1400)
+}
+
 function wire(root: HTMLElement): void {
   const stacks = [...root.querySelectorAll<HTMLElement>('.bench-stack')]
 
@@ -55,10 +65,7 @@ function wire(root: HTMLElement): void {
       const stack = entry.target as HTMLElement
 
       sight.unobserve(stack)
-      stack.classList.add('bench-seen')
-      play(stack)
-      // The tiles land once. After this a switch only changes the numbers.
-      setTimeout(() => stack.classList.add('bench-landed'), 1400)
+      land(stack)
     }
   }, { threshold: 0.3 })
 
@@ -69,10 +76,22 @@ function wire(root: HTMLElement): void {
     if (!(target instanceof HTMLInputElement) || !target.name.startsWith('bench-'))
       return
 
+    // The notes on how it was measured take the tiles' place. When the
+    // tiles come back they land again.
+    if (target.name === 'bench-how') {
+      if (!target.checked)
+        stacks.filter(stack => stack.querySelector('[data-count]')).forEach(land)
+
+      return
+    }
+
+    // Picking a figure changes the chart and nothing in the tiles.
+    const figure = target.name === 'bench-metric'
+
     // Dropping the class and putting it back restarts the bars' animation in
     // the view that just came up.
     for (const stack of stacks) {
-      if (!stack.classList.contains('bench-seen'))
+      if (!stack.classList.contains('bench-seen') || (figure && !stack.querySelector('[data-metric]')))
         continue
 
       stack.classList.remove('bench-seen')
