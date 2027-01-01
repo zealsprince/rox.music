@@ -180,6 +180,7 @@
   }
 
   .pick .shell {
+    container: bench-pick / inline-size;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;

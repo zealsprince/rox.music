@@ -1,12 +1,16 @@
 <script lang="ts">
   import type { System } from '$data/benchmarks'
-  import { bothDrives, count, DEFAULT_SIZE, DEFAULT_STORAGE, DEFAULT_SYSTEM, DRIVES, SIZES, STORAGES, SYSTEM_NAMES, SYSTEMS } from '$data/benchmarks'
+  import SiLinux from '$components/icons/SiLinux.svelte'
+  import SiWindows from '$components/icons/SiWindows.svelte'
+  import { bothDrives, count, DEFAULT_SIZE, DEFAULT_STORAGE, DEFAULT_SYSTEM, DRIVES, short, SIZES, STORAGES, SYSTEM_NAMES, SYSTEMS } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
   // A page about a player that runs on one system gives no choice of system.
   const { only }: { only?: System } = $props()
 
   const { t, info } = i18n()
+
+  const ICONS = { linux: SiLinux, windows: SiWindows }
 
   const systems = $derived(only ? [only] : SYSTEMS)
 
@@ -22,8 +26,12 @@
   <fieldset>
     <legend class="visually-hidden">{t('benchmark-system')}</legend>
     {#each SYSTEMS as system (system)}
+      {@const Icon = ICONS[system]}
       <input type="radio" name="bench-system" id="bench-system-{system}" value={system} checked={system === DEFAULT_SYSTEM} />
-      <label for="bench-system-{system}">{SYSTEM_NAMES[system]}</label>
+      <label for="bench-system-{system}" title={SYSTEM_NAMES[system]}>
+        <span class="long">{SYSTEM_NAMES[system]}</span>
+        <span class="short" aria-hidden="true"><Icon size={15} title="" /></span>
+      </label>
     {/each}
   </fieldset>
 {/if}
@@ -32,7 +40,10 @@
   <legend class="visually-hidden">{t('benchmark-size')}</legend>
   {#each SIZES as size (size)}
     <input type="radio" name="bench-size" id="bench-size-{size}" value={size} checked={size === DEFAULT_SIZE} />
-    <label for="bench-size-{size}">{t('benchmark-size-tracks', { tracks: count(info.htmlLang, size) })}</label>
+    <label for="bench-size-{size}">
+      <span class="long">{t('benchmark-size-tracks', { tracks: count(info.htmlLang, size) })}</span>
+      <span class="short" aria-hidden="true">{short(info.htmlLang, size)}</span>
+    </label>
   {/each}
 </fieldset>
 
@@ -92,9 +103,35 @@
     outline-offset: 3px;
   }
 
-  @media (max-width: 420px) {
+  .short {
+    display: none;
+  }
+
+  /* Where the row is too narrow for the words, the systems become their icons
+     and the sizes their short form. The words stay for a screen reader. The row
+     that holds the switches names itself `bench-pick`. */
+  @container bench-pick (max-width: 560px) {
+    .long {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .short {
+      display: inline-flex;
+      vertical-align: -0.12em;
+    }
+
     label {
       padding-inline: 0.7em;
+    }
+  }
+
+  @media (max-width: 420px) {
+    label {
+      padding-inline: 0.55em;
     }
   }
 </style>

@@ -332,6 +332,11 @@ export function count(locale: string, amount: number): string {
   return new Intl.NumberFormat(locale).format(amount)
 }
 
+/** A count the way the language shortens it: 10K, 10 mil, 1万. */
+export function short(locale: string, amount: number): string {
+  return new Intl.NumberFormat(locale, { notation: 'compact' }).format(amount)
+}
+
 /** Units stay literal: Intl's unit style would turn "18 s" into "18 Sek." in German. */
 function clock(locale: string, secs: number): Part[] {
   if (secs < 1)

@@ -42,6 +42,7 @@
 
 <style>
   .pick {
+    container: bench-pick / inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: center;

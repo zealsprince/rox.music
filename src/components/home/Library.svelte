@@ -156,6 +156,7 @@
   }
 
   .pick {
+    container: bench-pick / inline-size;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -445,37 +446,9 @@
       font-size: 9.5vw;
     }
 
-    /* The system switch shares the first row with the button, and the other
-       two start a row of their own that gets the full width. */
-    .pick {
-      flex-wrap: wrap;
-      row-gap: 0;
-    }
-
+    .pick,
     .switches {
-      display: contents;
-    }
-
-    .how {
-      order: 1;
-      margin-top: 0;
-      margin-left: auto;
-    }
-
-    .pick::after {
-      content: '';
-      order: 1;
-      flex-basis: 100%;
-    }
-
-    .switches :global(fieldset) {
-      order: 2;
-      margin-top: 10px;
-    }
-
-    .switches :global(fieldset:first-of-type) {
-      order: 0;
-      margin-top: 0;
+      gap: 8px 6px;
     }
   }
 </style>
