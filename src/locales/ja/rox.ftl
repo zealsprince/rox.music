@@ -542,11 +542,13 @@ home-guide-script = スクリプトから rox を操作する
 
 benchmark-system = システム
 benchmark-size = ライブラリの大きさ
+benchmark-drive = ドライブ
 benchmark-figure = 指標
 # $tracks はライブラリの曲数で、整形済み。SSD と HDD はそのまま。
-benchmark-size-ssd = { $tracks } 曲、SSD
-benchmark-size-hdd = { $tracks } 曲、HDD
-# 同じ 2 つのライブラリを文の中で使う形。文頭にも来るが、数字で始まるので、大文字にする形は要らない。
+benchmark-size-tracks = { $tracks } 曲
+benchmark-ssd = SSD
+benchmark-hdd = HDD
+# ライブラリと、それを置いたドライブ。下の文に $library として入る形。文頭にも来るが、数字で始まるので、大文字にする形は要らない。
 benchmark-on-ssd = SSD 上の { $tracks } 曲
 benchmark-on-hdd = HDD 上の { $tracks } 曲
 # $library は上の 2 つのどちらか、$system は Linux か Windows。
@@ -1570,7 +1572,7 @@ benchmarks-title = rox とほかの音楽プレイヤーのベンチマーク
     .description = Linux と Windows の rox とほか 10 本の音楽プレイヤーの起動時間、メモリ、アイドル時 CPU、初回取り込みを、1 万曲と 6 万曲で計測。全計測を CSV でダウンロードできます。
 
 benchmarks-h1 = rox の実力を測る
-    .lede = Linux の 7 本と Windows の 5 本を、SSD 上の 1 万曲と HDD 上の 6 万曲で測りました。どれも私が 1 台の PC で、同じ手順で動かしています。システムとライブラリの大きさを選んで、プレイヤーにカーソルを合わせると各回の計測が見られます。
+    .lede = Linux の 7 本と Windows の 5 本を、1 万曲と 6 万曲で、SSD と HDD の両方を使って測りました。どれも私が 1 台の PC で、同じ手順で動かしています。システムとライブラリを選んで、プレイヤーにカーソルを合わせると各回の計測が見られます。
 
 # 次の 5 つは、それぞれ 1 つの指標の節。見出しは上のブロックにある指標の名前。
 benchmarks-window = プレイヤーを起動してから最初のウィンドウが出るまで。ライブラリは取り込み済みなので、普段の起動で毎回かかる時間です。
@@ -1584,7 +1586,7 @@ benchmarks-verdict-first = rox: { $value }、{ $rank }。次点は { $player } �
 benchmarks-verdict-behind = rox: { $value }、{ $rank }。上にいるのは { $player } の { $other }。
 
 benchmarks-reads = 取り込みで何を読むか
-    .body = 速く終わっても曲を取りこぼす取り込みは、終わったとは言えません。各プレイヤーの初回取り込みをもう一度、読み取り量と取り込めた曲数とあわせて示します。
+    .body = 速く終わっても曲を取りこぼす取り込みは、終わったとは言えません。各プレイヤーの初回取り込みをもう一度、読み取り量と取り込めた曲数とあわせて示します。Linux は SSD よりも HDD で先読みを大きく取るため、同じ取り込みでも HDD からの読み取り量は多くなります。
     .time = 取り込み
     .cpu = CPU 時間
     .read = ドライブからの読み取り量
@@ -1592,14 +1594,20 @@ benchmarks-reads = 取り込みで何を読むか
 
 benchmarks-method = どう測ったか
 benchmarks-method-machine = **マシン。** Ryzen 9 5950X の PC で、Linux と Windows 11 を動かしています。Linux では、ネットワークもサウンドサーバーもない 1920x1080 の Wayland 画面でプレイヤーを動かしました。
-benchmarks-method-libraries = **ライブラリ。** 大きいほうは HDD 上の 59,879 曲。小さいほうは、そこから無作為に選んだ 812 個のフォルダーを丸ごと使った 1 万曲で、SSD に置いています。容量は 107 GB で、MP3 が 79.4%、M4A が 13.6%、FLAC が 7.0% です。
+benchmarks-method-libraries = **ライブラリ。** 大きいほうは 59,879 曲。小さいほうは、そこから無作為に選んだ 812 個のフォルダーを丸ごと使った 1 万曲です。容量は 107 GB で、MP3 が 79.4%、M4A が 13.6%、FLAC が 7.0% です。
+# 文の後には .all、.both、.one のどれか 1 つが続き、その後に .linux が続く。$system は Linux か Windows。
+benchmarks-method-drives = **ドライブ。** SSD と HDD で、同じファイルを入れています。
+    .linux = Linux では、小さいほうのライブラリの SSD と大きいほうの SSD は別々の 2 台の NVMe ドライブで、2 台目は暗号化されています。
+    .all = どのプレイヤーも、両方のライブラリを両方のドライブで測りました。
+    .both = { $system } では、どのプレイヤーも両方のライブラリを両方のドライブで測りました。
+    .one = { $system } では、小さいほうのライブラリを SSD に、大きいほうを HDD に置きました。
 benchmarks-method-launches = **起動。** 各値は、ライブラリを取り込み済みの状態で 5 回起動した中央値です。どのグラフでも、プレイヤーにカーソルを合わせると 5 回すべてが見られます。
 benchmarks-method-imports = **取り込み。** 新しいプロファイルに対して各 1 回です。Linux と、Windows の rox は、起動した時点から時計を始めます。Windows のほかのプレイヤーは、スキャンを始めるクリックから測ります。
 # $versions はプレイヤー名とバージョン番号の一覧。
 benchmarks-method-versions = **バージョン。** { $versions }。
 
 benchmarks-data = データ
-    .summary = プレイヤー、システム、ライブラリの組み合わせごとに 1 行。このページのすべてのグラフの元になる中央値に、取り込みの値と各プレイヤーのバージョンを加えたものです。
+    .summary = プレイヤー、システム、ライブラリ、ドライブの組み合わせごとに 1 行。このページのすべてのグラフの元になる中央値に、取り込みの値と各プレイヤーのバージョンを加えたものです。
     .runs = 計測 1 回につき 1 行。5 回の起動それぞれと取り込みを、タイムスタンプ付きで収録しています。
 
 ## How rox is made

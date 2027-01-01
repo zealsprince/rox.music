@@ -548,11 +548,13 @@ home-guide-script = 用脚本控制 rox
 
 benchmark-system = 系统
 benchmark-size = 媒体库规模
+benchmark-drive = 硬盘
 benchmark-figure = 指标
 # $tracks 是媒体库的规模，已经格式化好。SSD 和 HDD 保持原样。
-benchmark-size-ssd = { $tracks } 首曲目，SSD
-benchmark-size-hdd = { $tracks } 首曲目，HDD
-# 同样两个媒体库，用在句子里。每一条都放在开头或冒号后面，不需要另外处理大小写。
+benchmark-size-tracks = { $tracks } 首曲目
+benchmark-ssd = SSD
+benchmark-hdd = HDD
+# 一个媒体库和它所在的硬盘，写成一个短语，作为 $library 放进下面的句子。每一条都放在开头或冒号后面，不需要另外处理大小写。
 benchmark-on-ssd = SSD 上的 { $tracks } 首曲目
 benchmark-on-hdd = 机械硬盘上的 { $tracks } 首曲目
 # $library 是上面两条之一，$system 是 Linux 或 Windows。
@@ -1576,7 +1578,7 @@ benchmarks-title = rox 与其他音乐播放器的基准测试对比
     .description = rox 和另外十款音乐播放器在 Linux 和 Windows 上的启动时间、内存、空闲 CPU 和首次导入，分别用一万首和六万首曲目测试。每次运行都可以下载 CSV。
 
 benchmarks-h1 = rox 的实测表现
-    .lede = Linux 上七个播放器，Windows 上五个，用的是 SSD 上的一万首曲目和机械硬盘上的六万首曲目。每一个都是我自己在同一台电脑上、用同一套测试流程跑的。选好系统和媒体库规模，再指向任意一个播放器，就能看到它的每次运行。
+    .lede = Linux 上七个播放器，Windows 上五个，用的是一万首和六万首曲目，放在 SSD 和机械硬盘上。每一个都是我自己在同一台电脑上、用同一套测试流程跑的。选好系统和媒体库，再指向任意一个播放器，就能看到它的每次运行。
 
 # 下面五条各是一个指标的小节。小节标题用的是上面那一块里指标本身的名称。
 benchmarks-window = 从启动播放器到它的第一个窗口。媒体库已经导入好，所以这就是每次普通启动要花的时间。
@@ -1590,7 +1592,7 @@ benchmarks-verdict-first = rox：{ $value }，{ $rank }。下一个：{ $player 
 benchmarks-verdict-behind = rox：{ $value }，{ $rank }。排在它前面的：{ $player }，{ $other }。
 
 benchmarks-reads = 一次导入读了什么
-    .body = 导入得快却漏了曲目，就不算导完。这里再列一遍每个播放器的首次导入，附上它读了多少数据、最后得到多少首曲目。
+    .body = 导入得快却漏了曲目，就不算导完。这里再列一遍每个播放器的首次导入，附上它读了多少数据、最后得到多少首曲目。Linux 在机械硬盘上的预读量比在 SSD 上大，所以同样的导入从机械硬盘读取的数据更多。
     .time = 导入
     .cpu = CPU 时间
     .read = 从硬盘读取
@@ -1598,14 +1600,20 @@ benchmarks-reads = 一次导入读了什么
 
 benchmarks-method = 测量方法
 benchmarks-method-machine = **机器。**一台 Ryzen 9 5950X 电脑，运行 Linux 和 Windows 11。在 Linux 上，播放器跑在 1920x1080 的 Wayland 屏幕上，没有网络，也没有声音服务器。
-benchmarks-method-libraries = **媒体库。**大的是机械硬盘上的 59,879 首曲目。小的是从中随机抽出的 812 个完整文件夹，共一万首曲目，放在 SSD 上。它有 107 GB：79.4% MP3、13.6% M4A、7.0% FLAC。
+benchmarks-method-libraries = **媒体库。**大的是 59,879 首曲目。小的是从中随机抽出的 812 个完整文件夹，共一万首曲目。它有 107 GB：79.4% MP3、13.6% M4A、7.0% FLAC。
+# 句子后面接 .all、.both、.one 中的一个，然后接 .linux。$system 是 Linux 或 Windows。
+benchmarks-method-drives = **硬盘。**一块 SSD 和一块机械硬盘，存着同样的文件。
+    .linux = 在 Linux 上，小媒体库和大媒体库所在的 SSD 是两块 NVMe 硬盘，其中第二块是加密的。
+    .all = 每个播放器都用两个媒体库在两块硬盘上测过。
+    .both = 在 { $system } 上，每个播放器都用两个媒体库在两块硬盘上测过。
+    .one = 在 { $system } 上，小媒体库放在 SSD 上，大媒体库放在机械硬盘上。
 benchmarks-method-launches = **启动。**每个数值都是媒体库已导入后五次启动的中位数。在任意图表里指向一个播放器，就能看到全部五次。
 benchmarks-method-imports = **导入。**各跑一次，用全新的配置。在 Linux 上，以及 Windows 上的 rox，从启动开始计时。Windows 上的其他播放器从点下开始扫描的那一下算起。
 # $versions 是播放器名称和版本号的列表。
 benchmarks-method-versions = **版本。**{ $versions }。
 
 benchmarks-data = 数据
-    .summary = 每个播放器、系统和媒体库各一行：本页所有图表所依据的中位数，附导入数据和每个播放器的版本。
+    .summary = 每个播放器、系统、媒体库和硬盘各一行：本页所有图表所依据的中位数，附导入数据和每个播放器的版本。
     .runs = 每次运行一行：五次启动和那次导入，各带时间戳。
 
 ## How rox is made

@@ -1,22 +1,21 @@
 <script lang="ts">
-  import type { Benchmark, Metric, Size, System } from '$data/benchmarks'
-  import { count, field, LIBRARIES, metricsFor, parts, share, SYSTEM_NAMES, value } from '$data/benchmarks'
+  import type { Benchmark, Metric, View } from '$data/benchmarks'
+  import { count, DRIVES, field, metricsFor, parts, share, SYSTEM_NAMES, value } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
   interface Props {
-    system: System
-    size: Size
+    view: View
     /** Each figure and column heading picks that figure on the home page. */
     pick?: boolean
   }
 
-  const { system, size, pick = false }: Props = $props()
+  const { view, pick = false }: Props = $props()
 
   const { t, info } = i18n()
 
   const num = info.htmlLang
-  const metrics = $derived(metricsFor(system))
-  const rows = $derived(field(system, size))
+  const metrics = $derived(metricsFor(view.system))
+  const rows = $derived(field(view))
 
   // The columns long enough to read as a bar.
   const BARS = new Set(['loaded', 'memory', 'import'])
@@ -44,8 +43,8 @@
   <table role="table" style:--columns={columns}>
     <caption class="visually-hidden">
       {t('benchmark-caption', {
-        system: SYSTEM_NAMES[system],
-        library: t(LIBRARIES[size].long, { tracks: count(num, size) }),
+        system: SYSTEM_NAMES[view.system],
+        library: t(DRIVES[view.storage].long, { tracks: count(num, view.size) }),
       })}
     </caption>
     <thead role="rowgroup">

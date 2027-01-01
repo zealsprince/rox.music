@@ -1,22 +1,21 @@
 <script lang="ts">
-  import type { MetricId, Size, System } from '$data/benchmarks'
+  import type { MetricId, View } from '$data/benchmarks'
   import { count, gigabytes, label, parts, ranked, share, value } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
   interface Props {
-    system: System
-    size: Size
+    view: View
     metric: MetricId
     /** What the chart shows, for a screen reader. */
     name: string
   }
 
-  const { system, size, metric, name }: Props = $props()
+  const { view, metric, name }: Props = $props()
 
   const { t, info } = i18n()
 
   const num = info.htmlLang
-  const rows = $derived(ranked(system, size, metric))
+  const rows = $derived(ranked(view, metric))
 </script>
 
 <div class="chart">
@@ -45,7 +44,7 @@
       <div class="runs" class:self={row.self}>
         {#if metric === 'import'}
           <span class="fact">{row.player}</span>
-          {#if system === 'linux' && row.importCpuSecs !== null}
+          {#if view.system === 'linux' && row.importCpuSecs !== null}
             <span class="fact">{t('benchmark-cpu-time')} <b>{label(num, 'import', row.importCpuSecs)}</b></span>
           {/if}
           {#if row.importReadGb !== null}

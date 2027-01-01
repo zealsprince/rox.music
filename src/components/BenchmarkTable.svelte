@@ -3,16 +3,14 @@
   import BenchScope from '$components/bench/BenchScope.svelte'
   import BenchSwitch from '$components/bench/BenchSwitch.svelte'
   import BenchTable from '$components/bench/BenchTable.svelte'
-  import { SIZES, SYSTEMS } from '$data/benchmarks'
+  import { driveOf, viewKey, VIEWS } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
   import { ArrowUpRight } from '@lucide/svelte'
 
   const { t, href } = i18n()
-
-  const views = SYSTEMS.flatMap(system => SIZES.map(size => ({ system, size })))
 </script>
 
-<!-- The whole comparison for a page that only needs the table: both systems and both libraries. -->
+<!-- The whole comparison for a page that only needs the table: every system, library size and drive. -->
 <div class="wide">
   <BenchScope>
     <div class="pick">
@@ -24,11 +22,11 @@
     </div>
 
     <div class="bench-stack">
-      {#each views as { system, size } (`${system}-${size}`)}
-        <div class="bench-pane" data-system={system} data-size={size}>
-          <BenchTable {system} {size} />
+      {#each VIEWS as view (viewKey(view))}
+        <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
+          <BenchTable {view} />
           <div class="method">
-            <BenchMethod {system} {size} />
+            <BenchMethod {view} />
           </div>
         </div>
       {/each}

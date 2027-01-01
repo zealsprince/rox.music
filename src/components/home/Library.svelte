@@ -1,24 +1,23 @@
 <script lang="ts">
-  import type { Size, System } from '$data/benchmarks'
+  import type { View } from '$data/benchmarks'
   import BenchChart from '$components/bench/BenchChart.svelte'
   import BenchMethod from '$components/bench/BenchMethod.svelte'
   import BenchScope from '$components/bench/BenchScope.svelte'
   import BenchSwitch from '$components/bench/BenchSwitch.svelte'
   import BenchTable from '$components/bench/BenchTable.svelte'
-  import { count, headline, LIBRARIES, METRICS, metricsFor, place, rox, SIZES, SYSTEM_NAMES, SYSTEMS, value } from '$data/benchmarks'
+  import { count, driveOf, DRIVES, headline, METRICS, metricsFor, place, rox, SYSTEM_NAMES, value, viewKey, VIEWS } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
   import { ArrowUpRight, Info } from '@lucide/svelte'
 
   const { t, href, info } = i18n()
 
   const num = info.htmlLang
-  const views = SYSTEMS.flatMap(system => SIZES.map(size => ({ system, size })))
   const tiles = METRICS.filter(metric => metric.tile)
 
-  function where(system: System, size: Size): string {
+  function where(view: View): string {
     return t('benchmark-where', {
-      library: t(LIBRARIES[size].long, { tracks: count(num, size) }),
-      system: SYSTEM_NAMES[system],
+      library: t(DRIVES[view.storage].long, { tracks: count(num, view.size) }),
+      system: SYSTEM_NAMES[view.system],
     })
   }
 </script>
@@ -37,16 +36,18 @@
       <p class="lede">{t('home-library.lede')}</p>
 
       <div class="pick">
-        <BenchSwitch />
+        <div class="switches">
+          <BenchSwitch />
+        </div>
 
         <div class="how">
           <button type="button" aria-label={t('benchmark-how')} aria-describedby="bench-how">
             <Info size={19} aria-hidden="true" />
           </button>
           <div class="notes bench-stack" id="bench-how" role="tooltip">
-            {#each views as { system, size } (`${system}-${size}`)}
-              <div class="bench-pane" data-system={system} data-size={size}>
-                <BenchMethod {system} {size} />
+            {#each VIEWS as view (viewKey(view))}
+              <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
+                <BenchMethod {view} />
               </div>
             {/each}
           </div>
@@ -63,9 +64,9 @@
       </fieldset>
 
       <div class="bench-stack figures">
-        {#each views as { system, size } (`${system}-${size}`)}
-          {@const mine = rox(system, size)}
-          <div class="bench-pane tiles" data-system={system} data-size={size}>
+        {#each VIEWS as view (viewKey(view))}
+          {@const mine = rox(view)}
+          <div class="bench-pane tiles" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
             {#each tiles as metric, at (metric.id)}
               {@const big = headline(num, metric.id, value(mine, metric.id))}
               <label class="tile" for="bench-metric-{metric.id}" data-tile={metric.id} style:--i={at}>
@@ -83,25 +84,25 @@
 
     <div class="chart">
       <div class="bench-stack">
-        {#each views as { system, size } (`${system}-${size}`)}
-          <div class="bench-pane" data-system={system} data-size={size} data-metric="all">
+        {#each VIEWS as view (viewKey(view))}
+          <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)} data-metric="all">
             <div class="head">
               <h3>{t('benchmark-all')}</h3>
               {@render onward()}
             </div>
-            <p class="sub">{where(system, size)} {t('benchmark-all.sub')}</p>
-            <BenchTable {system} {size} pick />
+            <p class="sub">{where(view)} {t('benchmark-all.sub')}</p>
+            <BenchTable {view} pick />
           </div>
 
-          {#each metricsFor(system) as metric (metric.id)}
-            <div class="bench-pane" data-system={system} data-size={size} data-metric={metric.id}>
+          {#each metricsFor(view.system) as metric (metric.id)}
+            <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)} data-metric={metric.id}>
               <div class="head">
                 <h3>{t(metric.key)}</h3>
                 <label class="back" for="bench-metric-all">{t('benchmark-all.back')}</label>
                 {@render onward()}
               </div>
-              <p class="sub">{t(metric.sub)} {where(system, size)}</p>
-              <BenchChart {system} {size} metric={metric.id} name="{t(metric.key)}: {where(system, size)}" />
+              <p class="sub">{t(metric.sub)} {where(view)}</p>
+              <BenchChart {view} metric={metric.id} name="{t(metric.key)}: {where(view)}" />
             </div>
           {/each}
         {/each}
@@ -149,15 +150,23 @@
 
   .pick {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
   }
 
-  /* How the figures were measured, behind an info button at the end of the
+  /* The switches wrap among themselves, so the button beside them never ends
+     up on a line of its own. */
+  .switches {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* How the figures were measured, behind an info button beside the
      switches. Its text follows the switches. */
   .how {
-    margin-left: auto;
+    margin-top: 2px;
   }
 
   .how button {
@@ -423,6 +432,39 @@
   @media (max-width: 500px) {
     .fig {
       font-size: 9.5vw;
+    }
+
+    /* The system switch shares the first row with the button, and the other
+       two start a row of their own that gets the full width. */
+    .pick {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+
+    .switches {
+      display: contents;
+    }
+
+    .how {
+      order: 1;
+      margin-top: 0;
+      margin-left: auto;
+    }
+
+    .pick::after {
+      content: '';
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    .switches :global(fieldset) {
+      order: 2;
+      margin-top: 10px;
+    }
+
+    .switches :global(fieldset:first-of-type) {
+      order: 0;
+      margin-top: 0;
     }
   }
 </style>

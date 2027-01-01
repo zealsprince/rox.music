@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Metric, Size, System } from '$data/benchmarks'
+  import type { Metric, View } from '$data/benchmarks'
   import type { PageData } from './$types'
   import BenchChart from '$components/bench/BenchChart.svelte'
   import BenchScope from '$components/bench/BenchScope.svelte'
@@ -7,7 +7,7 @@
   import DownloadButton from '$components/DownloadButton.svelte'
   import PageHead from '$components/PageHead.svelte'
   import Rich from '$components/Rich.svelte'
-  import { BENCHMARKS, count, CSV_RUNS, CSV_SUMMARY, field, gigabytes, label, LIBRARIES, METRICS, place, ranked, SIZES, SYSTEM_NAMES, SYSTEMS, value } from '$data/benchmarks'
+  import { BENCHMARKS, bothDrives, count, CSV_RUNS, CSV_SUMMARY, driveOf, DRIVES, field, gigabytes, label, METRICS, place, ranked, SYSTEM_NAMES, SYSTEMS, value, viewKey, VIEWS } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
   const { data }: { data: PageData } = $props()
@@ -16,18 +16,17 @@
 
   const TITLE = t('benchmarks-title')
   const num = info.htmlLang
-  const views = SYSTEMS.flatMap(system => SIZES.map(size => ({ system, size })))
 
-  function where(system: System, size: Size): string {
+  function where(view: View): string {
     return t('benchmark-where', {
-      library: t(LIBRARIES[size].long, { tracks: count(num, size) }),
-      system: SYSTEM_NAMES[system],
+      library: t(DRIVES[view.storage].long, { tracks: count(num, view.size) }),
+      system: SYSTEM_NAMES[view.system],
     })
   }
 
   // rox's figure and the player beside it: the one behind when rox leads, the one ahead otherwise.
-  function verdict(system: System, size: Size, metric: Metric): string {
-    const order = ranked(system, size, metric.id)
+  function verdict(view: View, metric: Metric): string {
+    const order = ranked(view, metric.id)
     const at = order.findIndex(row => row.self)
     const other = order[at === 0 ? 1 : at - 1]
 
@@ -43,6 +42,11 @@
   const versions = [...new Map(BENCHMARKS.filter(row => row.version).map(row => [row.player, row.version])).entries()]
     .map(([player, version]) => `${player} ${version}`)
     .join(', ')
+
+  // Which libraries went on which drive, said once when every system had both on both.
+  const drives = SYSTEMS.every(bothDrives)
+    ? t('benchmarks-method-drives.all')
+    : SYSTEMS.map(system => t(bothDrives(system) ? 'benchmarks-method-drives.both' : 'benchmarks-method-drives.one', { system: SYSTEM_NAMES[system] })).join(' ')
 
   const fileName = (path: string): string => path.slice(path.lastIndexOf('/') + 1)
 </script>
@@ -66,10 +70,10 @@
         <h2>{t(metric.key)}</h2>
         <p class="prose">{t(metric.why)}</p>
         <div class="bench-stack">
-          {#each views.filter(view => metric.systems.includes(view.system)) as { system, size } (`${system}-${size}`)}
-            <div class="bench-pane" data-system={system} data-size={size}>
-              <p class="verdict">{verdict(system, size, metric)}</p>
-              <BenchChart {system} {size} metric={metric.id} name="{t(metric.key)}: {where(system, size)}" />
+          {#each VIEWS.filter(each => metric.systems.includes(each.system)) as view (viewKey(view))}
+            <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
+              <p class="verdict">{verdict(view, metric)}</p>
+              <BenchChart {view} metric={metric.id} name="{t(metric.key)}: {where(view)}" />
             </div>
           {/each}
         </div>
@@ -82,16 +86,16 @@
       <h2>{t('benchmarks-reads')}</h2>
       <p class="prose">{t('benchmarks-reads.body')}</p>
       <div class="bench-stack">
-        {#each views as { system, size } (`${system}-${size}`)}
-          <div class="bench-pane" data-system={system} data-size={size}>
+        {#each VIEWS as view (viewKey(view))}
+          <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
             <div class="scroll">
               <table>
-                <caption class="visually-hidden">{t('benchmarks-reads')}: {where(system, size)}</caption>
+                <caption class="visually-hidden">{t('benchmarks-reads')}: {where(view)}</caption>
                 <thead>
                   <tr>
                     <th scope="col">{t('benchmark-player')}</th>
                     <th scope="col">{t('benchmarks-reads.time')}</th>
-                    {#if system === 'linux'}
+                    {#if view.system === 'linux'}
                       <th scope="col">{t('benchmarks-reads.cpu')}</th>
                     {/if}
                     <th scope="col">{t('benchmarks-reads.read')}</th>
@@ -99,7 +103,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  {#each field(system, size) as row (row.player)}
+                  {#each field(view) as row (row.player)}
                     <tr class:self={row.self}>
                       <th scope="row">
                         {row.player}
@@ -108,7 +112,7 @@
                         {/if}
                       </th>
                       <td>{label(num, 'import', row.importSecs)}</td>
-                      {#if system === 'linux'}
+                      {#if view.system === 'linux'}
                         <td>{row.importCpuSecs === null ? '-' : label(num, 'import', row.importCpuSecs)}</td>
                       {/if}
                       <td>{row.importReadGb === null ? '-' : gigabytes(num, row.importReadGb)}</td>
@@ -130,6 +134,7 @@
   <ul class="ruled">
     <li><Rich key="benchmarks-method-machine" /></li>
     <li><Rich key="benchmarks-method-libraries" /></li>
+    <li><Rich key="benchmarks-method-drives" /> {drives} {t('benchmarks-method-drives.linux')}</li>
     <li><Rich key="benchmarks-method-launches" /></li>
     <li><Rich key="benchmarks-method-imports" /></li>
     <li><Rich key="benchmarks-method-versions" args={{ versions }} /></li>

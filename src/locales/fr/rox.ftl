@@ -555,11 +555,13 @@ home-guide-script = Piloter rox depuis un script
 
 benchmark-system = Système
 benchmark-size = Taille de la bibliothèque
+benchmark-drive = Disque
 benchmark-figure = Mesure
 # $tracks est la taille de la bibliothèque, déjà formatée. SSD et HDD restent tels quels.
-benchmark-size-ssd = { $tracks } pistes, SSD
-benchmark-size-hdd = { $tracks } pistes, HDD
-# Les deux mêmes bibliothèques à l'intérieur d'une phrase. Chacune en ouvre une, donc elle ne prend pas de majuscule à elle.
+benchmark-size-tracks = { $tracks } pistes
+benchmark-ssd = SSD
+benchmark-hdd = HDD
+# Une bibliothèque et le disque où elle était, sous forme d'expression insérée dans les phrases ci-dessous à la place de $library. Chacune en ouvre une, donc elle ne prend pas de majuscule à elle.
 benchmark-on-ssd = { $tracks } pistes sur un SSD
 benchmark-on-hdd = { $tracks } pistes sur un disque dur
 # $library est l'une des deux ci-dessus et $system vaut Linux ou Windows.
@@ -1587,7 +1589,7 @@ benchmarks-title = Les mesures de rox face à d'autres lecteurs de musique
     .description = Temps de lancement, mémoire, CPU au repos et premier import pour rox et dix autres lecteurs de musique sous Linux et Windows, à 10 000 et 60 000 pistes. Chaque passage se télécharge en CSV.
 
 benchmarks-h1 = Comment rox se situe
-    .lede = Sept lecteurs sous Linux et cinq sous Windows, avec 10 000 pistes sur un SSD et 60 000 sur un disque dur. Je les ai tous lancés moi-même, sur un seul PC, dans le même banc d'essai. Choisis ton système et une taille de bibliothèque, puis survole un lecteur pour voir ses passages.
+    .lede = Sept lecteurs sous Linux et cinq sous Windows, avec 10 000 et 60 000 pistes, sur un SSD et sur un disque dur. Je les ai tous lancés moi-même, sur un seul PC, dans le même banc d'essai. Choisis ton système et une bibliothèque, puis survole un lecteur pour voir ses passages.
 
 # Les cinq suivants sont chacun la section d'une mesure. Le titre est le nom de la mesure dans le bloc ci-dessus.
 benchmarks-window = Du démarrage du lecteur à sa première fenêtre. La bibliothèque est déjà importée, c'est donc ce que coûte chaque démarrage ordinaire.
@@ -1601,7 +1603,7 @@ benchmarks-verdict-first = rox : { $value }, { $rank }. Ensuite : { $player } 
 benchmarks-verdict-behind = rox : { $value }, { $rank }. Devant : { $player } avec { $other }.
 
 benchmarks-reads = Ce que lit un import
-    .body = Un import qui finit vite et rate des pistes n'est pas fini. Voici de nouveau le premier import de chaque lecteur, avec ce qu'il a lu et le nombre de pistes obtenu à la fin.
+    .body = Un import qui finit vite et rate des pistes n'est pas fini. Voici de nouveau le premier import de chaque lecteur, avec ce qu'il a lu et le nombre de pistes obtenu à la fin. Linux lit plus loin en avance sur un disque dur que sur un SSD, le même import lit donc davantage depuis un disque dur.
     .time = Import
     .cpu = Temps CPU
     .read = Lu sur le disque
@@ -1609,14 +1611,20 @@ benchmarks-reads = Ce que lit un import
 
 benchmarks-method = Comment la mesure a été faite
 benchmarks-method-machine = **La machine.** Un PC à Ryzen 9 5950X, sous Linux et Windows 11. Sous Linux, les lecteurs tournaient sur un écran Wayland en 1920x1080, sans réseau et sans serveur de son.
-benchmarks-method-libraries = **Les bibliothèques.** La grande compte 59 879 pistes sur un disque dur. La petite compte 10 000 pistes dans 812 dossiers entiers tirés au hasard de la grande, sur un SSD. Elle pèse 107 Go : 79,4 % de MP3, 13,6 % de M4A et 7,0 % de FLAC.
+benchmarks-method-libraries = **Les bibliothèques.** La grande compte 59 879 pistes. La petite compte 10 000 pistes dans 812 dossiers entiers tirés au hasard de la grande. Elle pèse 107 Go : 79,4 % de MP3, 13,6 % de M4A et 7,0 % de FLAC.
+# La phrase est suivie de .all, .both ou .one, puis de .linux. $system est Linux ou Windows.
+benchmarks-method-drives = **Les disques.** Un SSD et un disque dur, avec les mêmes fichiers.
+    .linux = Sous Linux, le SSD de la petite bibliothèque et celui de la grande sont deux disques NVMe, et le second est chiffré.
+    .all = Chaque lecteur a été mesuré avec les deux bibliothèques sur les deux disques.
+    .both = Sous { $system }, chaque lecteur a été mesuré avec les deux bibliothèques sur les deux disques.
+    .one = Sous { $system }, la petite bibliothèque était sur le SSD et la grande sur le disque dur.
 benchmarks-method-launches = **Les lancements.** Chaque chiffre est la médiane de cinq lancements avec la bibliothèque déjà importée. Survole un lecteur dans n'importe quel graphique pour voir les cinq.
 benchmarks-method-imports = **Les imports.** Un passage chacun, dans un profil neuf. Sous Linux, et pour rox sous Windows, le chronomètre part au lancement. Les autres lecteurs Windows sont chronométrés à partir du clic qui démarre leur scan.
 # $versions est une liste de noms de lecteurs et de numéros de version.
 benchmarks-method-versions = **Les versions.** { $versions }.
 
 benchmarks-data = Les données
-    .summary = Une ligne par lecteur, système et bibliothèque : les médianes dont chaque graphique de cette page est tiré, avec les chiffres d'import et la version de chaque lecteur.
+    .summary = Une ligne par lecteur, système, bibliothèque et disque : les médianes dont chaque graphique de cette page est tiré, avec les chiffres d'import et la version de chaque lecteur.
     .runs = Une ligne par passage : chacun des cinq lancements et l'import, avec son horodatage.
 
 ## How rox is made

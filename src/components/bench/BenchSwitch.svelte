@@ -1,8 +1,11 @@
 <script lang="ts">
-  import { count, DEFAULT_SIZE, DEFAULT_SYSTEM, LIBRARIES, SIZES, SYSTEM_NAMES, SYSTEMS } from '$data/benchmarks'
+  import { bothDrives, count, DEFAULT_SIZE, DEFAULT_STORAGE, DEFAULT_SYSTEM, DRIVES, SIZES, STORAGES, SYSTEM_NAMES, SYSTEMS } from '$data/benchmarks'
   import { i18n } from '$lib/i18n/context'
 
   const { t, info } = i18n()
+
+  // Systems with one drive per library size. The drive switch has nothing to pick there.
+  const oneDrive = SYSTEMS.filter(system => !bothDrives(system)).join(' ')
 </script>
 
 <fieldset>
@@ -17,7 +20,15 @@
   <legend class="visually-hidden">{t('benchmark-size')}</legend>
   {#each SIZES as size (size)}
     <input type="radio" name="bench-size" id="bench-size-{size}" value={size} checked={size === DEFAULT_SIZE} />
-    <label for="bench-size-{size}">{t(LIBRARIES[size].short, { tracks: count(info.htmlLang, size) })}</label>
+    <label for="bench-size-{size}">{t('benchmark-size-tracks', { tracks: count(info.htmlLang, size) })}</label>
+  {/each}
+</fieldset>
+
+<fieldset data-without={oneDrive || undefined}>
+  <legend class="visually-hidden">{t('benchmark-drive')}</legend>
+  {#each STORAGES as storage (storage)}
+    <input type="radio" name="bench-storage" id="bench-storage-{storage}" value={storage} checked={storage === DEFAULT_STORAGE} />
+    <label for="bench-storage-{storage}">{t(DRIVES[storage].short)}</label>
   {/each}
 </fieldset>
 
@@ -42,7 +53,7 @@
   }
 
   label {
-    padding: 0.42em 1em;
+    padding: 0.42em 0.8em;
     border-radius: 5px;
     color: var(--text-muted);
     font-size: clamp(13px, 0.94vw, 16px);

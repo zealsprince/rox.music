@@ -505,11 +505,13 @@ home-guide-script = Control rox from a script
 
 benchmark-system = System
 benchmark-size = Library size
+benchmark-drive = Drive
 benchmark-figure = Figure
 # $tracks is the library's size, already formatted. SSD and HDD stay as they are.
-benchmark-size-ssd = { $tracks } tracks, SSD
-benchmark-size-hdd = { $tracks } tracks, HDD
-# The same two libraries as a phrase that goes into the sentences below as $library.
+benchmark-size-tracks = { $tracks } tracks
+benchmark-ssd = SSD
+benchmark-hdd = HDD
+# A library and the drive it was on, as a phrase that goes into the sentences below as $library.
 benchmark-on-ssd = { $tracks } tracks on an SSD
 benchmark-on-hdd = { $tracks } tracks on a hard drive
 # $library is one of the two above and $system is Linux or Windows.
@@ -1541,7 +1543,7 @@ benchmarks-title = rox benchmarks against other music players
     .description = Launch time, memory, idle CPU and first import for rox and ten other music players on Linux and Windows, at 10,000 and 60,000 tracks. Every run is a CSV download.
 
 benchmarks-h1 = How rox measures up
-    .lede = Seven players on Linux and five on Windows, with 10,000 tracks on an SSD and 60,000 on a hard drive. I ran every one of them myself, on one PC, through the same harness. Pick your system and a library size, then point at any player to see its runs.
+    .lede = Seven players on Linux and five on Windows, with 10,000 and 60,000 tracks, on an SSD and on a hard drive. I ran every one of them myself, on one PC, through the same harness. Pick your system and a library, then point at any player to see its runs.
 
 # The next five are each a figure's section. The heading is the figure's own name from the block above.
 benchmarks-window = From starting the player to its first window. The library is already imported, so this is what every ordinary start costs.
@@ -1555,7 +1557,7 @@ benchmarks-verdict-first = rox: { $value }, { $rank }. Next: { $player } at { $o
 benchmarks-verdict-behind = rox: { $value }, { $rank }. Ahead of it: { $player } at { $other }.
 
 benchmarks-reads = What an import reads
-    .body = An import that finishes fast and misses tracks isn't finished. This is each player's first import again, with how much it read and how many tracks it ended up with.
+    .body = An import that finishes fast and misses tracks isn't finished. This is each player's first import again, with how much it read and how many tracks it ended up with. Linux reads further ahead on a hard drive than on an SSD, so the same import reads more from one.
     .time = Import
     .cpu = CPU time
     .read = Read from the drive
@@ -1563,14 +1565,20 @@ benchmarks-reads = What an import reads
 
 benchmarks-method = How it was measured
 benchmarks-method-machine = **The machine.** A Ryzen 9 5950X PC, running Linux and Windows 11. On Linux the players ran on a 1920x1080 Wayland screen with no network and no sound server.
-benchmarks-method-libraries = **The libraries.** The large one is 59,879 tracks on a hard drive. The small one is 10,000 tracks in 812 whole folders drawn at random from it, on an SSD. The small one is 107 GB: 79.4% MP3, 13.6% M4A and 7.0% FLAC.
+benchmarks-method-libraries = **The libraries.** The large one is 59,879 tracks. The small one is 10,000 tracks in 812 whole folders drawn at random from it. The small one is 107 GB: 79.4% MP3, 13.6% M4A and 7.0% FLAC.
+# One of .all, .both and .one follows the sentence, then .linux. $system is Linux or Windows.
+benchmarks-method-drives = **The drives.** An SSD and a hard drive, holding the same files.
+    .linux = On Linux the small library's SSD and the large one's are two NVMe drives, and the second is encrypted.
+    .all = Every player was measured with both libraries on both.
+    .both = On { $system }, every player was measured with both libraries on both.
+    .one = On { $system }, the small library was on the SSD and the large one on the hard drive.
 benchmarks-method-launches = **Launches.** Each figure is the median of five launches with the library already imported. Point at a player in any chart to see all five.
 benchmarks-method-imports = **Imports.** One run each, into a fresh profile. On Linux, and for rox on Windows, the clock starts at launch. The other Windows players are timed from the click that starts their scan.
 # $versions is a list of player names and version numbers.
 benchmarks-method-versions = **Versions.** { $versions }.
 
 benchmarks-data = The data
-    .summary = One row per player, system and library: the medians every chart on this page is drawn from, with the import figures and each player's version.
+    .summary = One row per player, system, library and drive: the medians every chart on this page is drawn from, with the import figures and each player's version.
     .runs = One row per run: each of the five launches and the import, with its timestamp.
 
 ## How rox is made

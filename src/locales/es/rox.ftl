@@ -546,11 +546,13 @@ home-guide-script = Controlar rox desde un script
 
 benchmark-system = Sistema
 benchmark-size = Tamaño de la biblioteca
+benchmark-drive = Disco
 benchmark-figure = Cifra
 # $tracks es el tamaño de la biblioteca, ya formateado. SSD y HDD se quedan como están.
-benchmark-size-ssd = { $tracks } pistas, SSD
-benchmark-size-hdd = { $tracks } pistas, HDD
-# Las mismas dos bibliotecas dentro de una frase. Cada una puede abrir una frase, y como empieza con un número no lleva mayúscula propia.
+benchmark-size-tracks = { $tracks } pistas
+benchmark-ssd = SSD
+benchmark-hdd = HDD
+# Una biblioteca y el disco en el que estaba, como expresión que entra en las frases de abajo como $library. Cada una puede abrir una frase, y como empieza con un número no lleva mayúscula propia.
 benchmark-on-ssd = { $tracks } pistas en un SSD
 benchmark-on-hdd = { $tracks } pistas en un disco duro
 # $library es una de las dos de arriba y $system es Linux o Windows.
@@ -1573,7 +1575,7 @@ benchmarks-title = Benchmarks de rox frente a otros reproductores de música
     .description = Tiempo de arranque, memoria, CPU en reposo y primera importación de rox y otros diez reproductores de música en Linux y Windows, con 10.000 y 60.000 pistas. Cada ejecución se puede descargar en CSV.
 
 benchmarks-h1 = Cómo queda rox al medirlo
-    .lede = Siete reproductores en Linux y cinco en Windows, con 10.000 pistas en un SSD y 60.000 en un disco duro. Los ejecuté todos yo, en un solo PC, con el mismo montaje. Elige tu sistema y un tamaño de biblioteca, y después señala cualquier reproductor para ver sus ejecuciones.
+    .lede = Siete reproductores en Linux y cinco en Windows, con 10.000 y 60.000 pistas, en un SSD y en un disco duro. Los ejecuté todos yo, en un solo PC, con el mismo montaje. Elige tu sistema y una biblioteca, y después señala cualquier reproductor para ver sus ejecuciones.
 
 # Las cinco siguientes son cada una la sección de una cifra. El título es el nombre de la cifra en el bloque de arriba.
 benchmarks-window = Desde que se inicia el reproductor hasta su primera ventana. La biblioteca ya está importada, así que esto es lo que cuesta cada arranque normal.
@@ -1587,7 +1589,7 @@ benchmarks-verdict-first = rox: { $value }, { $rank }. Le sigue: { $player } con
 benchmarks-verdict-behind = rox: { $value }, { $rank }. Por delante: { $player } con { $other }.
 
 benchmarks-reads = Lo que lee una importación
-    .body = Una importación que termina rápido y se deja pistas no ha terminado. Esta es otra vez la primera importación de cada reproductor, con cuánto leyó y cuántas pistas acabó teniendo.
+    .body = Una importación que termina rápido y se deja pistas no ha terminado. Esta es otra vez la primera importación de cada reproductor, con cuánto leyó y cuántas pistas acabó teniendo. Linux lee más por adelantado en un disco duro que en un SSD, así que la misma importación lee más de un disco duro.
     .time = Importación
     .cpu = Tiempo de CPU
     .read = Leído del disco
@@ -1595,14 +1597,20 @@ benchmarks-reads = Lo que lee una importación
 
 benchmarks-method = Cómo se midió
 benchmarks-method-machine = **La máquina.** Un PC con Ryzen 9 5950X, con Linux y Windows 11. En Linux los reproductores corrieron en una pantalla Wayland de 1920x1080, sin red y sin servidor de sonido.
-benchmarks-method-libraries = **Las bibliotecas.** La grande son 59.879 pistas en un disco duro. La pequeña son 10.000 pistas en 812 carpetas enteras sacadas de ella al azar, en un SSD. Ocupa 107 GB: 79,4% MP3, 13,6% M4A y 7,0% FLAC.
+benchmarks-method-libraries = **Las bibliotecas.** La grande son 59.879 pistas. La pequeña son 10.000 pistas en 812 carpetas enteras sacadas de ella al azar. Ocupa 107 GB: 79,4% MP3, 13,6% M4A y 7,0% FLAC.
+# Después de la frase va uno de .all, .both y .one, y luego .linux. $system es Linux o Windows.
+benchmarks-method-drives = **Los discos.** Un SSD y un disco duro, con los mismos archivos.
+    .linux = En Linux, el SSD de la biblioteca pequeña y el de la grande son dos discos NVMe, y el segundo está cifrado.
+    .all = Cada reproductor se midió con las dos bibliotecas en los dos discos.
+    .both = En { $system }, cada reproductor se midió con las dos bibliotecas en los dos discos.
+    .one = En { $system }, la biblioteca pequeña estaba en el SSD y la grande en el disco duro.
 benchmarks-method-launches = **Arranques.** Cada cifra es la mediana de cinco arranques con la biblioteca ya importada. Señala un reproductor en cualquier gráfico para ver los cinco.
 benchmarks-method-imports = **Importaciones.** Una ejecución cada una, sobre un perfil nuevo. En Linux, y para rox en Windows, el reloj empieza al arrancar. Los demás reproductores de Windows se cronometran desde el clic que inicia su escaneo.
 # $versions es una lista de nombres de reproductores y números de versión.
 benchmarks-method-versions = **Versiones.** { $versions }.
 
 benchmarks-data = Los datos
-    .summary = Una fila por reproductor, sistema y biblioteca: las medianas con las que se dibuja cada gráfico de esta página, con las cifras de importación y la versión de cada reproductor.
+    .summary = Una fila por reproductor, sistema, biblioteca y disco: las medianas con las que se dibuja cada gráfico de esta página, con las cifras de importación y la versión de cada reproductor.
     .runs = Una fila por ejecución: cada uno de los cinco arranques y la importación, con su marca de tiempo.
 
 ## How rox is made

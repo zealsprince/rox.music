@@ -9,16 +9,27 @@ export type System = typeof SYSTEMS[number]
 export const SIZES = [10000, 60000] as const
 export type Size = typeof SIZES[number]
 
+export const STORAGES = ['ssd', 'hdd'] as const
+export type Storage = typeof STORAGES[number]
+
+/** One comparison: a system, a library size and the kind of drive the library was on. */
+export interface View {
+  system: System
+  size: Size
+  storage: Storage
+}
+
 export const SYSTEM_NAMES: Record<System, string> = { linux: 'Linux', windows: 'Windows' }
 
 /** What the static page opens on. The script moves a Linux visitor to Linux. */
 export const DEFAULT_SYSTEM: System = 'windows'
 export const DEFAULT_SIZE: Size = 60000
+export const DEFAULT_STORAGE: Storage = 'hdd'
 
-/** A library's message keys: `short` for a switch, `long` for a sentence. Both take `$tracks`. */
-export const LIBRARIES: Record<Size, { short: string, long: string }> = {
-  10000: { short: 'benchmark-size-ssd', long: 'benchmark-on-ssd' },
-  60000: { short: 'benchmark-size-hdd', long: 'benchmark-on-hdd' },
+/** A drive's message keys: `short` for a switch, `long` for a sentence, which takes `$tracks`. */
+export const DRIVES: Record<Storage, { short: string, long: string }> = {
+  ssd: { short: 'benchmark-ssd', long: 'benchmark-on-ssd' },
+  hdd: { short: 'benchmark-hdd', long: 'benchmark-on-hdd' },
 }
 
 export const CSV_SUMMARY = '/data/rox-benchmarks.csv'
@@ -70,9 +81,7 @@ export interface Launch {
   idleCpu: number
 }
 
-export interface Benchmark {
-  system: System
-  size: Size
+export interface Benchmark extends View {
   player: string
   version: string | null
   /** Home page or canonical repo. Null for rox. */
@@ -147,8 +156,18 @@ function optional(value: string): number | null {
   return value === '' ? null : Number(value)
 }
 
-function id(system: string, size: string | number, player: string): string {
-  return `${system}/${size}/${player}`
+/** The CSVs name a drive the way a reader would. */
+function drive(name: string): Storage {
+  if (name === 'SSD')
+    return 'ssd'
+  if (name === 'HDD')
+    return 'hdd'
+
+  throw new Error(`benchmarks: unknown storage "${name}"`)
+}
+
+function id(system: string, size: string | number, storage: string, player: string): string {
+  return `${system}/${size}/${storage}/${player}`
 }
 
 const LAUNCHES = new Map<string, Launch[]>()
@@ -157,7 +176,7 @@ for (const run of parse(runsCsv)) {
   if (run.kind !== 'launch')
     continue
 
-  const key = id(run.system, run.library_tracks, run.player)
+  const key = id(run.system, run.library_tracks, run.storage, run.player)
   const list = LAUNCHES.get(key) ?? []
 
   list.push({
@@ -179,6 +198,7 @@ export const BENCHMARKS: Benchmark[] = parse(summaryCsv).map((row) => {
   return {
     system: row.system as System,
     size: Number(row.library_tracks) as Size,
+    storage: drive(row.storage),
     player: row.player,
     version: row.version || null,
     url: row.url || null,
@@ -193,14 +213,55 @@ export const BENCHMARKS: Benchmark[] = parse(summaryCsv).map((row) => {
     tracksImported: optional(row.tracks_imported),
     note: note ?? null,
     leftOut: LEFT_OUT.has(note ?? ''),
-    launches: LAUNCHES.get(id(row.system, row.library_tracks, row.player)) ?? [],
+    launches: LAUNCHES.get(id(row.system, row.library_tracks, row.storage, row.player)) ?? [],
   }
 })
 
-/** The players of one system and library, rox first and the rest by name. */
-export function field(system: System, size: Size): Benchmark[] {
+function same(row: View, view: View): boolean {
+  return row.system === view.system && row.size === view.size && row.storage === view.storage
+}
+
+const MEASURED: View[] = SYSTEMS
+  .flatMap(system => SIZES.flatMap(size => STORAGES.map(storage => ({ system, size, storage }))))
+  .filter(view => BENCHMARKS.some(row => same(row, view)))
+
+/** Whether a system has each library size on both kinds of drive. */
+export function bothDrives(system: System): boolean {
+  return MEASURED.filter(view => view.system === system).length === SIZES.length * STORAGES.length
+}
+
+/** The small library went on the SSD first and the large one on the hard drive. */
+const FIRST_DRIVE: Record<Size, Storage> = { 10000: 'ssd', 60000: 'hdd' }
+
+/**
+ * Every comparison the page shows, in the order the switches list them. A
+ * system that is missing a combination has no drive switch, so it keeps one
+ * drive per library size.
+ */
+export const VIEWS: View[] = MEASURED.filter((view) => {
+  if (bothDrives(view.system))
+    return true
+
+  const options = MEASURED.filter(each => each.system === view.system && each.size === view.size)
+  const kept = options.find(each => each.storage === FIRST_DRIVE[each.size]) ?? options[0]
+
+  return kept === view
+})
+
+/** The drive switch value a view answers to, or nothing when its system has no drive switch. */
+export function driveOf(view: View): Storage | undefined {
+  return bothDrives(view.system) ? view.storage : undefined
+}
+
+/** A view's place in the markup: the attributes its switches look for. */
+export function viewKey(view: View): string {
+  return `${view.system}-${view.size}-${view.storage}`
+}
+
+/** The players of one view, rox first and the rest by name. */
+export function field(view: View): Benchmark[] {
   return BENCHMARKS
-    .filter(row => row.system === system && row.size === size)
+    .filter(row => same(row, view))
     .sort((a, b) => Number(b.self) - Number(a.self) || a.player.localeCompare(b.player, 'en', { sensitivity: 'base' }))
 }
 
@@ -224,25 +285,25 @@ export function value(row: Benchmark | Launch, metric: MetricId): number {
 }
 
 /** Best first. Every metric here is better when it's lower. */
-export function ranked(system: System, size: Size, metric: MetricId): Benchmark[] {
-  return field(system, size).sort((a, b) => value(a, metric) - value(b, metric))
+export function ranked(view: View, metric: MetricId): Benchmark[] {
+  return field(view).sort((a, b) => value(a, metric) - value(b, metric))
 }
 
 export function place(row: Benchmark, metric: MetricId): { place: number, count: number } {
-  const order = ranked(row.system, row.size, metric)
+  const order = ranked(row, metric)
 
   return { place: order.indexOf(row) + 1, count: order.length }
 }
 
 /** A bar's length against the longest in its chart. */
 export function share(row: Benchmark, metric: MetricId): number {
-  const longest = Math.max(...field(row.system, row.size).map(each => value(each, metric)))
+  const longest = Math.max(...field(row).map(each => value(each, metric)))
 
   return Math.max(1.5, (value(row, metric) / longest) * 100)
 }
 
-export function rox(system: System, size: Size): Benchmark {
-  return field(system, size)[0]
+export function rox(view: View): Benchmark {
+  return field(view)[0]
 }
 
 /** A figure and the unit after it, so the unit can be set lighter. */

@@ -540,11 +540,13 @@ home-guide-script = rox per Skript steuern
 
 benchmark-system = System
 benchmark-size = Größe der Sammlung
+benchmark-drive = Laufwerk
 benchmark-figure = Messwert
 # $tracks ist die Größe der Sammlung, schon formatiert. SSD und HDD bleiben stehen.
-benchmark-size-ssd = { $tracks } Titel, SSD
-benchmark-size-hdd = { $tracks } Titel, HDD
-# Dieselben zwei Sammlungen innerhalb eines Satzes. Jede beginnt einen, bekommt aber keinen eigenen Großbuchstaben.
+benchmark-size-tracks = { $tracks } Titel
+benchmark-ssd = SSD
+benchmark-hdd = HDD
+# Eine Sammlung und das Laufwerk, auf dem sie lag, als Wendung, die unten als $library in die Sätze eingesetzt wird. Jede beginnt einen, bekommt aber keinen eigenen Großbuchstaben.
 benchmark-on-ssd = { $tracks } Titel auf einer SSD
 benchmark-on-hdd = { $tracks } Titel auf einer Festplatte
 # $library ist eine der beiden oben und $system ist Linux oder Windows.
@@ -1567,7 +1569,7 @@ benchmarks-title = rox im Benchmark gegen andere Musikplayer
     .description = Startzeit, Speicher, CPU im Leerlauf und erster Import für rox und zehn weitere Musikplayer unter Linux und Windows, mit 10.000 und 60.000 Titeln. Jeder Durchlauf als CSV-Download.
 
 benchmarks-h1 = Wie rox abschneidet
-    .lede = Sieben Player unter Linux und fünf unter Windows, mit 10.000 Titeln auf einer SSD und 60.000 auf einer Festplatte. Ich habe jeden selbst laufen lassen, auf einem PC, durch dieselbe Testumgebung. Wähl dein System und eine Sammlungsgröße und fahr dann mit der Maus über einen Player, um seine Durchläufe zu sehen.
+    .lede = Sieben Player unter Linux und fünf unter Windows, mit 10.000 und 60.000 Titeln, auf einer SSD und auf einer Festplatte. Ich habe jeden selbst laufen lassen, auf einem PC, durch dieselbe Testumgebung. Wähl dein System und eine Sammlung und fahr dann mit der Maus über einen Player, um seine Durchläufe zu sehen.
 
 # Die nächsten fünf sind jeweils der Abschnitt zu einem Messwert. Die Überschrift ist der Name des Messwerts aus dem Block oben.
 benchmarks-window = Vom Start des Players bis zu seinem ersten Fenster. Die Sammlung ist schon importiert, das kostet also jeder gewöhnliche Start.
@@ -1581,7 +1583,7 @@ benchmarks-verdict-first = rox: { $value }, { $rank }. Danach: { $player } mit {
 benchmarks-verdict-behind = rox: { $value }, { $rank }. Davor: { $player } mit { $other }.
 
 benchmarks-reads = Was ein Import liest
-    .body = Ein Import, der schnell fertig ist und Titel übersieht, ist nicht fertig. Hier steht noch einmal der erste Import jedes Players, mit der gelesenen Datenmenge und der Zahl der Titel, die am Ende da waren.
+    .body = Ein Import, der schnell fertig ist und Titel übersieht, ist nicht fertig. Hier steht noch einmal der erste Import jedes Players, mit der gelesenen Datenmenge und der Zahl der Titel, die am Ende da waren. Linux liest auf einer Festplatte weiter voraus als auf einer SSD, deshalb liest derselbe Import von einer Festplatte mehr.
     .time = Import
     .cpu = CPU-Zeit
     .read = Vom Laufwerk gelesen
@@ -1589,14 +1591,20 @@ benchmarks-reads = Was ein Import liest
 
 benchmarks-method = Wie gemessen wurde
 benchmarks-method-machine = **Die Maschine.** Ein PC mit Ryzen 9 5950X, unter Linux und Windows 11. Unter Linux liefen die Player auf einem Wayland-Bildschirm mit 1920x1080, ohne Netzwerk und ohne Soundserver.
-benchmarks-method-libraries = **Die Sammlungen.** Die große hat 59.879 Titel auf einer Festplatte. Die kleine hat 10.000 Titel in 812 ganzen Ordnern, zufällig aus der großen gezogen, auf einer SSD. Sie ist 107 GB groß: 79,4 % MP3, 13,6 % M4A und 7,0 % FLAC.
+benchmarks-method-libraries = **Die Sammlungen.** Die große hat 59.879 Titel. Die kleine hat 10.000 Titel in 812 ganzen Ordnern, zufällig aus der großen gezogen. Sie ist 107 GB groß: 79,4 % MP3, 13,6 % M4A und 7,0 % FLAC.
+# Auf den Satz folgt eines von .all, .both und .one, dann .linux. $system ist Linux oder Windows.
+benchmarks-method-drives = **Die Laufwerke.** Eine SSD und eine Festplatte mit denselben Dateien.
+    .linux = Unter Linux sind die SSD der kleinen Sammlung und die der großen zwei NVMe-Laufwerke, und das zweite ist verschlüsselt.
+    .all = Jeder Player wurde mit beiden Sammlungen auf beiden Laufwerken gemessen.
+    .both = Unter { $system } wurde jeder Player mit beiden Sammlungen auf beiden Laufwerken gemessen.
+    .one = Unter { $system } lag die kleine Sammlung auf der SSD und die große auf der Festplatte.
 benchmarks-method-launches = **Starts.** Jeder Wert ist der Median aus fünf Starts mit bereits importierter Sammlung. Fahr in einem Diagramm mit der Maus über einen Player, um alle fünf zu sehen.
 benchmarks-method-imports = **Importe.** Je ein Durchlauf in ein frisches Profil. Unter Linux, und bei rox unter Windows, läuft die Uhr ab dem Start. Die anderen Windows-Player werden ab dem Klick gemessen, der ihren Scan startet.
 # $versions ist eine Liste aus Playernamen und Versionsnummern.
 benchmarks-method-versions = **Versionen.** { $versions }.
 
 benchmarks-data = Die Daten
-    .summary = Eine Zeile pro Player, System und Sammlung: die Mediane, aus denen jedes Diagramm auf dieser Seite gezeichnet ist, mit den Importwerten und der Version jedes Players.
+    .summary = Eine Zeile pro Player, System, Sammlung und Laufwerk: die Mediane, aus denen jedes Diagramm auf dieser Seite gezeichnet ist, mit den Importwerten und der Version jedes Players.
     .runs = Eine Zeile pro Durchlauf: jeder der fünf Starts und der Import, mit Zeitstempel.
 
 ## How rox is made
