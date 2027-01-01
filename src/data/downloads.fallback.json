@@ -1062,8 +1062,8 @@
     "tag": "v1.36.5",
     "publishedAt": "2026-12-11T22:04:46Z",
     "counts": {
-      "linux-archive": 108,
-      "linux-alt": 39,
+      "linux-archive": 109,
+      "linux-alt": 40,
       "linux-appimage": 52,
       "linux-flatpak": 32,
       "macos-archive": 74,
@@ -1126,13 +1126,13 @@
     "tag": "v2.2.0",
     "publishedAt": "2026-12-25T02:15:02Z",
     "counts": {
-      "linux-archive": 46,
-      "linux-alt": 19,
-      "linux-appimage": 15,
-      "linux-flatpak": 5,
-      "macos-archive": 12,
-      "windows-archive": 38,
-      "windows-alt": 84
+      "linux-archive": 47,
+      "linux-alt": 20,
+      "linux-appimage": 16,
+      "linux-flatpak": 6,
+      "macos-archive": 13,
+      "windows-archive": 39,
+      "windows-alt": 85
     }
   },
   {
@@ -1187,7 +1187,7 @@
     "tag": "v2.5.1",
     "publishedAt": "2026-12-28T21:47:16Z",
     "counts": {
-      "linux-archive": 8,
+      "linux-archive": 9,
       "linux-alt": 2,
       "linux-appimage": 3,
       "linux-flatpak": 1,
@@ -1225,17 +1225,55 @@
     "tag": "v2.5.3",
     "publishedAt": "2026-12-30T21:08:55Z",
     "counts": {
-      "linux-archive": 14,
-      "linux-alt": 7,
-      "linux-appimage": 7,
-      "linux-flatpak": 4,
-      "linux-arm-archive": 2,
+      "linux-archive": 29,
+      "linux-alt": 10,
+      "linux-appimage": 13,
+      "linux-flatpak": 6,
+      "linux-arm-archive": 3,
+      "linux-arm-alt": 2,
+      "linux-arm-appimage": 3,
+      "linux-arm-flatpak": 4,
+      "macos-archive": 19,
+      "windows-archive": 32,
+      "windows-alt": 48,
+      "windows-arm-alt": 4,
+      "windows-arm-archive": 2
+    }
+  },
+  {
+    "tag": "v2.5.4",
+    "publishedAt": "2026-12-31T18:47:16Z",
+    "counts": {
+      "linux-archive": 7,
+      "linux-alt": 1,
+      "linux-appimage": 4,
+      "linux-flatpak": 2,
+      "linux-arm-archive": 3,
       "linux-arm-alt": 1,
       "linux-arm-appimage": 2,
+      "linux-arm-flatpak": 1,
+      "macos-archive": 2,
+      "windows-archive": 4,
+      "windows-alt": 6,
+      "windows-arm-alt": 1,
+      "windows-arm-archive": 1
+    }
+  },
+  {
+    "tag": "v2.5.5",
+    "publishedAt": "2026-12-31T21:23:41Z",
+    "counts": {
+      "linux-archive": 12,
+      "linux-alt": 4,
+      "linux-appimage": 8,
+      "linux-flatpak": 2,
+      "linux-arm-archive": 1,
+      "linux-arm-alt": 1,
+      "linux-arm-appimage": 1,
       "linux-arm-flatpak": 2,
       "macos-archive": 13,
-      "windows-archive": 16,
-      "windows-alt": 22,
+      "windows-archive": 10,
+      "windows-alt": 11,
       "windows-arm-alt": 1,
       "windows-arm-archive": 1
     }
