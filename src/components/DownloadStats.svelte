@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
    * The strip is shading and a tooltip, which a screen reader gets nothing from, so it is
-   * aria-hidden and the totals sit beside it as text. A touch screen shows no tooltip either,
-   * so a tapped bucket's line is drawn where the axis is.
+   * aria-hidden and the totals sit beside it as text. The tooltip is drawn here and not left to
+   * `title`, which a touch screen never shows.
    */
 
   import type { Strip } from '$types/downloads'
@@ -80,7 +80,7 @@
   })
 </script>
 
-<div class="chart" style="--rows: {rows.length}">
+<div class="chart">
   <div class="names">
     {#each rows as row (row.platform.id)}
       <span class="name">
@@ -94,8 +94,8 @@
        bucket is. -->
   <div class="scroller">
     <div class="strips" style="--tracks: {tracks}" aria-hidden="true">
-      {#each rows as row (row.platform.id)}
-        <div class="strip">
+      {#each rows as row, at (row.platform.id)}
+        <div class="strip" style="--at: {at}">
           {#each strip.buckets as bucket, index (bucket.key)}
             {@const count = bucket.byPlatform[row.platform.id]}
             <span
@@ -103,7 +103,7 @@
               class:opens={cells[index].opens}
               style="--fill: {fill(count, row.stats.peak)}%"
               tabindex="-1"
-              title={strip.kind === 'week'
+              data-tip={strip.kind === 'week'
                 ? t('stats-tip-week', { date: date(bucket.at), count })
                 : t('stats-tip', { version: bucket.key, date: date(bucket.at), count })}
             ></span>
@@ -239,27 +239,65 @@
     outline: none;
   }
 
-  /* A tap focuses the bucket, and its tooltip's text takes the axis row until a tap elsewhere.
-     The chart is the line's containing block, since nothing between the two is positioned, so
-     the scroller neither clips it nor carries it along. */
-  .seg:focus::after {
-    content: attr(title);
+  /* A bucket's tooltip, above its row. The chart is its containing block, since nothing between
+     the two is positioned, so the scroller doesn't clip it. Where the browser can't anchor it to
+     the bucket it sits over the middle of the chart. */
+  .seg::after {
     position: absolute;
-    top: calc(var(--rows) * (var(--row) + var(--space-sm)));
+    top: calc(var(--at) * (var(--row) + var(--space-sm)) - 0.35rem);
     left: 0;
     right: 0;
-    padding-top: 0.3rem;
-    overflow: hidden;
-    font-size: 0.75rem;
-    line-height: 1;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    translate: 0 -100%;
+    z-index: 1;
+    padding: 0.3rem 0.5rem;
+    border: var(--hairline) solid var(--border);
+    border-radius: var(--download-radius);
+    background: var(--bg-panel);
     color: var(--text-bright);
+    font-size: 0.75rem;
+    line-height: 1.2;
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    text-align: center;
+    text-wrap: balance;
+    pointer-events: none;
   }
 
-  .strips:has(.seg:focus) .axis {
-    visibility: hidden;
+  /* A pointer shows it on hover. A touch screen has none, and a tap focuses the bucket, which
+     lasts until a tap elsewhere. One of the two at a time, so only one tooltip is up. */
+  @media (hover: hover) {
+    .seg:hover {
+      anchor-name: --bucket;
+    }
+
+    .seg:hover::after {
+      content: attr(data-tip);
+    }
+  }
+
+  @media (hover: none) {
+    .seg:focus {
+      anchor-name: --bucket;
+    }
+
+    .seg:focus::after {
+      content: attr(data-tip);
+    }
+  }
+
+  /* Centred over the bucket, and shifted to stay inside the chart at either end. */
+  @supports (anchor-name: --bucket) {
+    .seg::after {
+      position-anchor: --bucket;
+      position-visibility: anchors-visible;
+      top: auto;
+      bottom: calc(anchor(top) + 0.35rem);
+      margin-inline: 0;
+      justify-self: anchor-center;
+      translate: none;
+    }
   }
 
   .total {
