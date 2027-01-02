@@ -1,7 +1,8 @@
 <script lang="ts">
   /**
-   * The strip is shading and a tooltip, which a screen reader or a touch device
-   * gets nothing from, so it is aria-hidden and the numbers sit beside it as text.
+   * The strip is shading and a tooltip, which a screen reader gets nothing from, so it is
+   * aria-hidden and the totals sit beside it as text. A touch screen shows no tooltip either,
+   * so a tapped bucket's line is drawn where the axis is.
    */
 
   import type { Strip } from '$types/downloads'
@@ -79,7 +80,7 @@
   })
 </script>
 
-<div class="chart">
+<div class="chart" style="--rows: {rows.length}">
   <div class="names">
     {#each rows as row (row.platform.id)}
       <span class="name">
@@ -101,6 +102,7 @@
               class="seg"
               class:opens={cells[index].opens}
               style="--fill: {fill(count, row.stats.peak)}%"
+              tabindex="-1"
               title={strip.kind === 'week'
                 ? t('stats-tip-week', { date: date(bucket.at), count })
                 : t('stats-tip', { version: bucket.key, date: date(bucket.at), count })}
@@ -130,6 +132,7 @@
   .chart {
     --row: 1.6rem;
 
+    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: var(--space-md);
@@ -230,8 +233,33 @@
     background: color-mix(in srgb, var(--accent) var(--fill), var(--bg-root));
   }
 
-  .seg:hover {
+  .seg:hover,
+  .seg:focus {
     background: var(--accent-hover);
+    outline: none;
+  }
+
+  /* A tap focuses the bucket, and its tooltip's text takes the axis row until a tap elsewhere.
+     The chart is the line's containing block, since nothing between the two is positioned, so
+     the scroller neither clips it nor carries it along. */
+  .seg:focus::after {
+    content: attr(title);
+    position: absolute;
+    top: calc(var(--rows) * (var(--row) + var(--space-sm)));
+    left: 0;
+    right: 0;
+    padding-top: 0.3rem;
+    overflow: hidden;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--text-bright);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .strips:has(.seg:focus) .axis {
+    visibility: hidden;
   }
 
   .total {
