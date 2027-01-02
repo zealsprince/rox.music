@@ -70,8 +70,16 @@
     return out
   })
 
+  // The gap ahead of a major comes out of its first bucket's track, so that track is wider by
+  // the gap. Without it a candidate at its narrowest had no width left.
+  const GAP = 0.3
+
   const tracks = $derived(cells
-    .map(cell => cell.candidate ? 'minmax(0.25rem, 0.35fr)' : 'minmax(0.75rem, 1fr)')
+    .map((cell) => {
+      const narrowest = (cell.candidate ? 0.25 : 0.75) + (cell.opens ? GAP : 0)
+
+      return `minmax(${narrowest}rem, ${cell.candidate ? 0.35 : 1}fr)`
+    })
     .join(' '))
 
   const rows = PLATFORMS.flatMap((platform) => {
@@ -80,7 +88,7 @@
   })
 </script>
 
-<div class="chart">
+<div class="chart" style="--gap: {GAP}rem">
   <div class="names">
     {#each rows as row (row.platform.id)}
       <span class="name">
@@ -181,7 +189,7 @@
   }
 
   .opens {
-    margin-left: 0.3rem;
+    margin-left: var(--gap);
   }
 
   .axis {
