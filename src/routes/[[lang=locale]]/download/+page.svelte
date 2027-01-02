@@ -151,8 +151,10 @@
                 <div class="gets">
                   {#each formats as format (format.id)}
                     <a class="get plain" href={format.file.url}>
-                      <Download size={17} strokeWidth={2} aria-hidden="true" />
-                      {t(format.label)}
+                      <span class="what">
+                        <Download size={17} strokeWidth={2} aria-hidden="true" />
+                        {t(format.label)}
+                      </span>
                       <span class="size">{mb(format.file.size)}</span>
                     </a>
                   {/each}
@@ -375,10 +377,19 @@ rox --portable</code></pre>
     color: var(--accent-text);
   }
 
+  /* A grid, so the one button on show fills a row that a neighbouring card made taller. */
+  .gets {
+    display: grid;
+  }
+
+  /* When the label and the size don't fit one line, the size drops under the label whole. The
+     label itself only breaks once it's too long for the button alone. */
   .get {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-sm);
+    align-content: center;
+    gap: 0.1em var(--space-sm);
     background: var(--accent);
     color: var(--text-on-accent);
     font-weight: 600;
@@ -391,8 +402,21 @@ rox --portable</code></pre>
     color: var(--text-on-accent);
   }
 
+  .what {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .what :global(svg) {
+    flex: none;
+  }
+
   .size {
     margin-left: auto;
+    white-space: nowrap;
     font-size: var(--step--1);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
@@ -521,8 +545,11 @@ rox --portable</code></pre>
     padding: 0.25rem 0.75rem;
   }
 
+  /* A neighbouring card whose formats take two lines makes this row taller. The labels keep
+     their own height. */
   .tabs.formats {
     margin-bottom: 0;
+    align-content: flex-start;
   }
 
   .tabs.formats label {
