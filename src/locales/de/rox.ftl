@@ -583,6 +583,10 @@ benchmark-note-rescan = Durchsucht die Sammlung bei jedem Start erneut.
 benchmark-ahead = Vor rox
     .key = Fett gedruckte Werte liegen vor rox.
 benchmark-how = Wie gemessen wurde
+    .launches = Median aus fünf Starts.
+    .memory-linux = PSS über den gesamten Prozessbaum.
+    .memory-windows = Der private Arbeitssatz aller Prozesse des Players.
+    .import = Ein einzelner Durchlauf, von einem leeren Profil.
 benchmark-more = Alle Benchmarks und die Daten
 
 # $system ist Linux oder Windows. $library ist benchmark-on-ssd oder benchmark-on-hdd.
@@ -591,12 +595,6 @@ benchmark-method = Alle Werte habe ich selbst gemessen, auf einer Maschine (Ryze
     .windows = Speicher ist der private Arbeitssatz aller Prozesse des Players.
     .import = Der erste Import ist ein einzelner Durchlauf, von einem leeren Profil, bis der Player zur Ruhe kommt.
     .left-out = Diese Player haben einen Teil der Sammlung ausgelassen.
-benchmark-sheet = Eine Maschine (Ryzen 9 5950X) unter { $system }, Sammlung: { $library }. Ich habe jeden Player selbst durch dieselbe Testumgebung geschickt.
-    .launches = Median aus fünf Starts.
-    .memory-linux = PSS über den gesamten Prozessbaum.
-    .memory-windows = Der private Arbeitssatz aller Prozesse des Players.
-    .idle = Gemessen in der halben Minute nach dem Laden.
-    .import = Ein einzelner Durchlauf, von einem leeren Profil.
 
 ## Der Download-Button, überall wo er auftaucht
 

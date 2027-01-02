@@ -8,9 +8,11 @@
     view: View
     /** Each figure and column heading picks that figure on the home page. */
     pick?: boolean
+    /** Explains the star under the table, where nothing else on the page does. */
+    star?: boolean
   }
 
-  const { view, pick = false }: Props = $props()
+  const { view, pick = false, star = false }: Props = $props()
 
   const { t, info } = i18n()
 
@@ -25,6 +27,7 @@
   }
 
   const someAhead = $derived(rows.some(row => metrics.some(metric => ahead(row, metric))))
+  const starred = $derived(star && rows.some(row => row.leftOut))
 
   // The columns long enough to read as a bar.
   const BARS = new Set(['loaded', 'memory', 'import'])
@@ -33,6 +36,10 @@
   // longest one and the two without a bar are the shortest.
   const SHARE: Record<string, number> = { window: 0.8, loaded: 1, memory: 1, idle: 0.8, import: 1.35 }
   const columns = $derived(metrics.map(metric => `${SHARE[metric.id] ?? 1}fr`).join(' '))
+
+  // The same columns on a wider screen: a bar gets a fixed share of the width,
+  // and the names and the figures without one split what's left.
+  const tracks = $derived(['auto', ...metrics.map(metric => BARS.has(metric.id) ? 'minmax(min-content, 19%)' : 'auto')].join(' '))
 </script>
 
 {#snippet figure(row: Benchmark, metric: Metric)}
@@ -49,10 +56,10 @@
 {/snippet}
 
 <div class="scroll">
-  <!-- The roles are spelled out because a phone lays each row out as a grid,
-       and Safari forgets a table is one once its display changes. -->
+  <!-- The roles are spelled out because the rows are laid out as a grid, and
+       Safari forgets a table is one once its display changes. -->
   <!-- svelte-ignore a11y_no_redundant_roles -->
-  <table role="table" style:--columns={columns}>
+  <table role="table" style:--columns={columns} style:--tracks={tracks}>
     <caption class="visually-hidden">
       {t('benchmark-caption', {
         system: SYSTEM_NAMES[view.system],
@@ -93,19 +100,28 @@
     </tbody>
   </table>
 </div>
-{#if someAhead}
-  <p class="key">{t('benchmark-ahead.key')}</p>
+{#if someAhead || starred}
+  <p class="key">
+    {#if someAhead}
+      <span>{t('benchmark-ahead.key')}</span>
+    {/if}
+    {#if starred}
+      <span><sup>*</sup> {t('benchmark-method.left-out')}</span>
+    {/if}
+  </p>
 {/if}
 
 <style>
+  /* A grid, so the table fills whatever height the pane gives it without a
+     percentage to resolve. */
   .scroll {
     flex: 1;
+    display: grid;
     overflow-x: auto;
   }
 
   table {
     width: 100%;
-    height: 100%;
     border-collapse: collapse;
     font-size: clamp(12px, 1.06vw, 19px);
     line-height: 1.25;
@@ -165,8 +181,39 @@
     margin-left: 0.35em;
   }
 
-  td.bar {
-    width: 19%;
+  /* A table stretched past its rows hands out the extra height by rules that
+     differ between browsers: Chromium gives it to the body rows, and Firefox
+     to the header row as well. Laid out as a grid, the body rows share it
+     evenly everywhere, and a subgrid keeps every row on the table's columns. */
+  @media (min-width: 501px) {
+    @supports (grid-template-columns: subgrid) {
+      table {
+        display: grid;
+        grid-template-columns: var(--tracks);
+        grid-template-rows: auto 1fr;
+      }
+
+      thead,
+      tbody,
+      tr {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-column: 1 / -1;
+      }
+
+      tbody {
+        grid-auto-rows: 1fr;
+      }
+
+      th,
+      td {
+        align-content: center;
+      }
+
+      thead th {
+        align-content: end;
+      }
+    }
   }
 
   /* The bar under a figure: a track, and the figure's share of it on top. */
@@ -237,6 +284,10 @@
   }
 
   .key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2em 1.6em;
     margin-top: 0.8em;
     color: var(--text-muted);
     font-size: clamp(12px, 0.86vw, 15px);
@@ -332,10 +383,6 @@
       padding-top: 0.8em;
       font-size: 0.82em;
       line-height: 1.2;
-    }
-
-    td.bar {
-      width: auto;
     }
   }
 </style>

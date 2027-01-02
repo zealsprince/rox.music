@@ -554,7 +554,13 @@ benchmark-note-rescan = Scans the library again at every start.
 # A figure in the table that beats rox's. .key is the line under the table.
 benchmark-ahead = Ahead of rox
     .key = Figures in bold are ahead of rox.
+# The info button's label. The rest is the second sentence of a tile's note,
+# after the figure's one-line description.
 benchmark-how = How these were measured
+    .launches = Median of five launches.
+    .memory-linux = PSS across the full process tree.
+    .memory-windows = The private working set of all the player's processes.
+    .import = One run, from an empty profile.
 benchmark-more = All benchmarks and the data
 
 # $system is Linux or Windows. $library is benchmark-on-ssd or benchmark-on-hdd.
@@ -563,14 +569,6 @@ benchmark-method = I measured all of these myself, on one machine (Ryzen 9 5950X
     .windows = Memory is the private working set of all the player's processes.
     .import = The first import is one run, from an empty profile until the player goes quiet.
     .left-out = These players left out part of the library.
-# The same notes on the home page, behind the info button: the setup, then what each
-# figure's one-line description leaves out. $system and $library as in benchmark-method.
-benchmark-sheet = One machine (Ryzen 9 5950X) running { $system }, with { $library }. I ran every player through the same harness myself.
-    .launches = Median of five launches.
-    .memory-linux = PSS across the full process tree.
-    .memory-windows = The private working set of all the player's processes.
-    .idle = Measured over the half minute after it loads.
-    .import = One run, from an empty profile.
 
 ## The download button, wherever it appears
 

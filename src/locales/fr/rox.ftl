@@ -601,6 +601,10 @@ benchmark-note-rescan = Relance un scan de la bibliothèque à chaque démarrage
 benchmark-ahead = Devant rox
     .key = Les mesures en gras devancent rox.
 benchmark-how = Comment ces mesures ont été prises
+    .launches = Médiane de cinq lancements.
+    .memory-linux = PSS sur l'ensemble de l'arbre de processus.
+    .memory-windows = La plage de travail privée de tous les processus du lecteur.
+    .import = Un seul passage, à partir d'un profil vide.
 benchmark-more = Toutes les mesures et les données
 
 # $system vaut Linux ou Windows. $library est benchmark-on-ssd ou benchmark-on-hdd.
@@ -609,12 +613,6 @@ benchmark-method = J'ai mesuré tout cela moi-même, sur une seule machine (Ryze
     .windows = La mémoire est la plage de travail privée de tous les processus du lecteur.
     .import = Le premier import est un seul passage, d'un profil vide jusqu'à ce que le lecteur se calme.
     .left-out = Ces lecteurs ont laissé de côté une partie de la bibliothèque.
-benchmark-sheet = Une seule machine (Ryzen 9 5950X) sous { $system }, avec une bibliothèque de { $library }. J'ai fait passer moi-même chaque lecteur dans le même banc d'essai.
-    .launches = Médiane de cinq lancements.
-    .memory-linux = PSS sur l'ensemble de l'arbre de processus.
-    .memory-windows = La plage de travail privée de tous les processus du lecteur.
-    .idle = Mesuré sur la demi-minute qui suit le chargement.
-    .import = Un seul passage, à partir d'un profil vide.
 
 ## Le bouton de téléchargement, partout où il apparaît
 

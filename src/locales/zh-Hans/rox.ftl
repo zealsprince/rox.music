@@ -591,6 +591,10 @@ benchmark-note-rescan = 每次启动都会重新扫描媒体库。
 benchmark-ahead = 优于 rox
     .key = 加粗的数值优于 rox。
 benchmark-how = 测量方法
+    .launches = 取五次启动的中位数。
+    .memory-linux = 整棵进程树的 PSS。
+    .memory-windows = 播放器所有进程的专用工作集。
+    .import = 只跑一次，从空白配置开始。
 benchmark-more = 全部基准测试和数据
 
 # $system 是 Linux 或 Windows。$library 是 benchmark-on-ssd 或 benchmark-on-hdd。
@@ -599,12 +603,6 @@ benchmark-method = 这些数字都是我自己在同一台机器上测的（Ryze
     .windows = 内存是播放器所有进程的专用工作集。
     .import = 首次导入只跑一次，从空白配置开始，到播放器安静下来为止。
     .left-out = 这些播放器漏掉了媒体库的一部分。
-benchmark-sheet = 同一台机器（Ryzen 9 5950X），系统是 { $system }，媒体库：{ $library }。每个播放器都由我自己过同一套测试流程。
-    .launches = 取五次启动的中位数。
-    .memory-linux = 整棵进程树的 PSS。
-    .memory-windows = 播放器所有进程的专用工作集。
-    .idle = 取加载完成后的半分钟。
-    .import = 只跑一次，从空白配置开始。
 
 ## 下载按钮，不管它出现在哪里
 

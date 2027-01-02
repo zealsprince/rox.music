@@ -595,6 +595,10 @@ benchmark-note-rescan = Refaz a varredura da coleção a cada inicialização.
 benchmark-ahead = À frente do rox
     .key = As medidas em negrito estão à frente do rox.
 benchmark-how = Como foi medido
+    .launches = Mediana de cinco inicializações.
+    .memory-linux = PSS da árvore de processos inteira.
+    .memory-windows = O conjunto de trabalho privado de todos os processos do player.
+    .import = Uma única execução, a partir de um perfil vazio.
 benchmark-more = Todos os benchmarks e os dados
 
 # $system é Linux ou Windows. $library é benchmark-on-ssd ou benchmark-on-hdd.
@@ -603,12 +607,6 @@ benchmark-method = Medi todos eles eu mesmo, numa máquina só (Ryzen 9 5950X) r
     .windows = Memória é o conjunto de trabalho privado de todos os processos do player.
     .import = A primeira importação é uma única execução, de um perfil vazio até o player sossegar.
     .left-out = Estes players deixaram parte da coleção de fora.
-benchmark-sheet = Uma máquina só (Ryzen 9 5950X) rodando { $system }, com esta coleção: { $library }. Eu mesmo passei cada player pela mesma bancada.
-    .launches = Mediana de cinco inicializações.
-    .memory-linux = PSS da árvore de processos inteira.
-    .memory-windows = O conjunto de trabalho privado de todos os processos do player.
-    .idle = Medida durante o meio minuto depois de carregar.
-    .import = Uma única execução, a partir de um perfil vazio.
 
 ## O botão de download, onde quer que ele apareça
 

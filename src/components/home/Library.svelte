@@ -1,8 +1,7 @@
 <script lang="ts">
-  import type { View } from '$data/benchmarks'
+  import type { MetricId, View } from '$data/benchmarks'
   import BenchChart from '$components/bench/BenchChart.svelte'
   import BenchScope from '$components/bench/BenchScope.svelte'
-  import BenchSheet from '$components/bench/BenchSheet.svelte'
   import BenchSwitch from '$components/bench/BenchSwitch.svelte'
   import BenchTable from '$components/bench/BenchTable.svelte'
   import { count, driveOf, DRIVES, headline, METRICS, metricsFor, place, rox, SYSTEM_NAMES, value, viewKey, VIEWS } from '$data/benchmarks'
@@ -13,6 +12,14 @@
 
   const num = info.htmlLang
   const tiles = METRICS.filter(metric => metric.tile)
+
+  // The second sentence of a tile's note: how its figure was taken.
+  function detail(view: View, metric: MetricId): string {
+    if (metric === 'memory')
+      return view.system === 'linux' ? 'benchmark-how.memory-linux' : 'benchmark-how.memory-windows'
+
+    return metric === 'import' ? 'benchmark-how.import' : 'benchmark-how.launches'
+  }
 
   function where(view: View): string {
     return t('benchmark-where', {
@@ -40,9 +47,9 @@
           <BenchSwitch />
         </div>
 
-        <!-- Swaps the tiles below for the notes on how they were measured. -->
+        <!-- Turns each tile below over to the note on how its figure was measured. -->
         <div class="how">
-          <input type="checkbox" name="bench-how" id="bench-how" aria-label={t('benchmark-how')} aria-controls="bench-notes" />
+          <input type="checkbox" name="bench-how" id="bench-how" aria-label={t('benchmark-how')} />
           <label for="bench-how" title={t('benchmark-how')}>
             <Info size={19} aria-hidden="true" />
           </label>
@@ -58,34 +65,26 @@
         {/each}
       </fieldset>
 
-      <div class="swap">
-        <div class="notes" id="bench-notes">
-          <div class="bench-stack">
-            {#each VIEWS as view (viewKey(view))}
-              <div class="bench-pane" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
-                <BenchSheet {view} />
-              </div>
+      <div class="bench-stack figures">
+        {#each VIEWS as view (viewKey(view))}
+          {@const mine = rox(view)}
+          <div class="bench-pane tiles" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
+            {#each tiles as metric, at (metric.id)}
+              {@const big = headline(num, metric.id, value(mine, metric.id))}
+              <label class="tile" for="bench-metric-{metric.id}" data-tile={metric.id} style:--i={at}>
+                <span class="fig">
+                  <span data-count={big.amount} data-digits={big.digits}>{big.value}</span><span class="unit">{big.unit}</span>
+                </span>
+                <span class="what">{t(metric.key)}</span>
+                <span class="rank">{t('benchmark-rank', place(mine, metric.id))}</span>
+                <span class="note">
+                  <strong>{t(metric.key)}</strong>
+                  <span>{t(metric.sub)} <small>{t(detail(view, metric.id))}</small></span>
+                </span>
+              </label>
             {/each}
           </div>
-        </div>
-
-        <div class="bench-stack figures">
-          {#each VIEWS as view (viewKey(view))}
-            {@const mine = rox(view)}
-            <div class="bench-pane tiles" data-system={view.system} data-size={view.size} data-storage={driveOf(view)}>
-              {#each tiles as metric, at (metric.id)}
-                {@const big = headline(num, metric.id, value(mine, metric.id))}
-                <label class="tile" for="bench-metric-{metric.id}" data-tile={metric.id} style:--i={at}>
-                  <span class="fig">
-                    <span data-count={big.amount} data-digits={big.digits}>{big.value}</span><span class="unit">{big.unit}</span>
-                  </span>
-                  <span class="what">{t(metric.key)}</span>
-                  <span class="rank">{t('benchmark-rank', place(mine, metric.id))}</span>
-                </label>
-              {/each}
-            </div>
-          {/each}
-        </div>
+        {/each}
       </div>
     </div>
 
@@ -98,7 +97,7 @@
               {@render onward()}
             </div>
             <p class="sub">{where(view)} {t('benchmark-all.sub')}</p>
-            <BenchTable {view} pick />
+            <BenchTable {view} pick star />
           </div>
 
           {#each metricsFor(view.system) as metric (metric.id)}
@@ -212,34 +211,9 @@
     outline-offset: 2px;
   }
 
-  /* The tiles and the notes share a cell. The tiles keep their place while
-     hidden, so the cell only grows where the notes are the taller of the two. */
-  .swap {
+  .figures {
     flex: 1;
-    display: grid;
     margin-top: 18px;
-  }
-
-  .swap > * {
-    grid-area: 1 / 1;
-    min-width: 0;
-  }
-
-  .notes {
-    display: none;
-  }
-
-  /* Each view's sheet fills the cell, so its rows can share out the height. */
-  .notes :global(:is(.bench-stack, .bench-pane)) {
-    display: grid;
-  }
-
-  .copy:has(#bench-how:checked) .notes {
-    display: grid;
-  }
-
-  .copy:has(#bench-how:checked) .figures {
-    visibility: hidden;
   }
 
   .tiles {
@@ -296,6 +270,62 @@
     font: 400 clamp(11px, 0.8vw, 14px) var(--font-mono);
     font-variation-settings: 'wdth' 100;
     white-space: nowrap;
+  }
+
+  /* A tile's note lies over its figure, so the tile keeps the size the figure
+     gave it and nothing around it moves. */
+  .note {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-content: start;
+    gap: 0.3em;
+    padding: 1em 1.1em 0.9em;
+    container-type: inline-size;
+    color: var(--text);
+    font-size: clamp(12px, 0.88vw, 15px);
+    line-height: 1.38;
+  }
+
+  .note strong {
+    color: var(--text-bright);
+    font-size: clamp(14px, 1.05vw, 18px);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .note small {
+    color: var(--text-muted);
+    font-size: inherit;
+  }
+
+  /* A narrow tile has room for what the figure is and no more. */
+  @container (max-width: 170px) {
+    .note small {
+      display: none;
+    }
+  }
+
+  .copy:has(#bench-how:checked) .tile > :not(.note) {
+    visibility: hidden;
+  }
+
+  .copy:has(#bench-how:checked) .note {
+    display: grid;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .copy:has(#bench-how:checked) .note > * {
+      animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 45ms);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
   }
 
   /* The tile of the figure the panel is ranked by. */
