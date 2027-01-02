@@ -41,6 +41,11 @@
     return [...alts.filter(a => a.lead), ...main, ...alts.filter(a => !a.lead)]
   }
 
+  // The longest file name on a view's cards, which sets the type size for all of them.
+  const longestName = (release: Release, arch: Arch) =>
+    Math.max(1, ...PLATFORMS.flatMap(platform =>
+      formatsFor(platform, release, arch).map(format => format.file.name.length)))
+
   const mb = (bytes: number): string =>
     `${new Intl.NumberFormat(info.htmlLang, { maximumFractionDigits: 1 })
       .format(bytes / 1024 / 1024)} MB`
@@ -117,7 +122,7 @@
   <div class="panels">
     {#each views as view (`${view.id}-${view.arch}`)}
       <div class="panel" data-channel={view.id} data-arch={view.arch}>
-        <div class="cards">
+        <div class="cards" style:--name-chars={longestName(view.release, view.arch)}>
           {#each PLATFORMS as platform (platform.id)}
             {@const formats = formatsFor(platform, view.release, view.arch)}
             {@const group = `fmt-${view.id}-${platform.id}`}
@@ -151,10 +156,8 @@
                 <div class="gets">
                   {#each formats as format (format.id)}
                     <a class="get plain" href={format.file.url}>
-                      <span class="what">
-                        <Download size={17} strokeWidth={2} aria-hidden="true" />
-                        {t(format.label)}
-                      </span>
+                      <Download size={17} strokeWidth={2} aria-hidden="true" />
+                      <span class="what">{t(format.label)}</span>
                       <span class="size">{mb(format.file.size)}</span>
                     </a>
                   {/each}
@@ -382,17 +385,17 @@ rox --portable</code></pre>
     display: grid;
   }
 
-  /* When the label and the size don't fit one line, the size drops under the label whole. The
-     label itself only breaks once it's too long for the button alone. */
+  /* The size sits under the label in every button. Beside it, a long label pushed the size to a
+     second line in one card and left the other two on one. */
   .get {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    align-content: center;
-    gap: 0.1em var(--space-sm);
+    column-gap: var(--space-sm);
     background: var(--accent);
     color: var(--text-on-accent);
     font-weight: 600;
+    line-height: 1.25;
     padding: 0.6em 1em;
     border-radius: var(--download-radius);
   }
@@ -402,35 +405,34 @@ rox --portable</code></pre>
     color: var(--text-on-accent);
   }
 
-  .what {
-    display: flex;
-    flex: 1 1 auto;
-    align-items: center;
-    gap: var(--space-sm);
-    min-width: 0;
-  }
-
-  .what :global(svg) {
-    flex: none;
+  .get :global(svg) {
+    grid-row: span 2;
   }
 
   .size {
-    margin-left: auto;
-    white-space: nowrap;
+    grid-column: 2;
     font-size: var(--step--1);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     opacity: 0.75;
   }
 
+  .filename {
+    container-type: inline-size;
+  }
+
+  /* Every name is set at the size that fits the longest of them on one line, so the three cards
+     match. 0.7 is Martian Mono's advance, the widest of the looks' monospace faces. */
   .filename code {
     display: block;
-    font-size: 0.75rem;
+    font-size: min(0.75rem, 100cqi / (var(--name-chars) * 0.7));
     color: var(--text-muted);
     background: none;
     border: 0;
     padding: 0;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .howto {
