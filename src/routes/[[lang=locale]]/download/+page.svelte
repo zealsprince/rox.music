@@ -445,32 +445,24 @@ rox --portable</code></pre>
     padding-left: 1.2rem;
   }
 
-  /* Matched by position: a format's button, filename and steps are the nth
-     child of their three wrappers. */
-  .gets > :not(:first-child),
-  .filename > :not(:first-child),
-  .howto > :not(:first-child) {
-    display: none;
-  }
-
+  /* Matched by position: a format's button, filename and steps are the nth child of their three
+     wrappers. Only hiding is done here, so each of them keeps the layout its own rule gives it. */
   article:has(.formats input:not(:first-of-type):checked)
     :is(.gets, .filename, .howto)
-    > :first-child {
+    > :first-child,
+  article:not(:has(.formats input:nth-of-type(2):checked))
+    :is(.gets, .filename, .howto)
+    > :nth-child(2),
+  article:not(:has(.formats input:nth-of-type(3):checked))
+    :is(.gets, .filename, .howto)
+    > :nth-child(3),
+  article:not(:has(.formats input:nth-of-type(4):checked))
+    :is(.gets, .filename, .howto)
+    > :nth-child(4),
+  article:not(:has(.formats input:nth-of-type(5):checked))
+    :is(.gets, .filename, .howto)
+    > :nth-child(5) {
     display: none;
-  }
-
-  article:has(.formats input:nth-of-type(2):checked) .gets > :nth-child(2),
-  article:has(.formats input:nth-of-type(3):checked) .gets > :nth-child(3),
-  article:has(.formats input:nth-of-type(4):checked) .gets > :nth-child(4),
-  article:has(.formats input:nth-of-type(5):checked) .gets > :nth-child(5) {
-    display: flex;
-  }
-
-  article:has(.formats input:nth-of-type(2):checked) :is(.filename, .howto) > :nth-child(2),
-  article:has(.formats input:nth-of-type(3):checked) :is(.filename, .howto) > :nth-child(3),
-  article:has(.formats input:nth-of-type(4):checked) :is(.filename, .howto) > :nth-child(4),
-  article:has(.formats input:nth-of-type(5):checked) :is(.filename, .howto) > :nth-child(5) {
-    display: block;
   }
 
   .footnote,
